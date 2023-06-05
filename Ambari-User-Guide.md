@@ -111,9 +111,11 @@ Various log, pid, and db files, depending on your install type
 
 You must use base directories that provide persistent storage locations for your components and your Hadoop data. Installing components in locations that may be removed from a host may result in cluster failure or data loss. For example: Do _**Not**_ use _**/tmp**_ in a base directory path.
 
-### 1.4. Prepare the Environment To deploy your Hortonworks stack using Ambari, you need to prepare your deployment environment:
+### 1.4. Prepare the Environment To deploy your Hortonworks stack using Ambari, you need to prepare your deployment environment.
 
-#### 1.4.1. Set Up Password-less SSH About This Task : To have Ambari Server automatically install Ambari Agents on all your cluster hosts, you must set up password-less SSH connections between the Ambari Server host and all other hosts in the cluster. The Ambari Server host uses SSH public key authentication to remotely access and install the Ambari Agent. **Note : ** You can choose to manually install an Ambari Agent on each cluster host and register them with the target Ambari server. In this case, you do not need to generate and distribute SSH keys.
+#### 1.4.1. Set Up Password-less SSH About This Task
+
+To have Ambari Server automatically install Ambari Agents on all your cluster hosts, you must set up password-less SSH connections between the Ambari Server host and all other hosts in the cluster. The Ambari Server host uses SSH public key authentication to remotely access and install the Ambari Agent. **Note : ** You can choose to manually install an Ambari Agent on each cluster host and register them with the target Ambari server. In this case, you do not need to generate and distribute SSH keys.
 
 Steps :
 
