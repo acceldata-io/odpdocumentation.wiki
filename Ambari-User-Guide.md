@@ -149,4 +149,116 @@ Retain a copy of the SSH Private Key on the machine from which you will run the 
 
 **Note**: It is possible to use a non-root SSH account, if that account can execute sudo without entering a password.
 
-#### 1.4.2. Set Up Service User Accounts Each service requires a service user account. The Ambari Cluster Install wizard creates new and preserves any existing service user accounts, and uses these accounts when configuring Hadoop services. Service user account creation applies to service user accounts on the local operating system and to LDAP/AD accounts.
+#### 1.4.2. 
+
+Set Up Service User Accounts Each service requires a service user account. The Ambari Cluster Install wizard creates new and preserves any existing service user accounts, and uses these accounts when configuring Hadoop services. Service user account creation applies to service user accounts on the local operating system and to LDAP/AD accounts.
+
+### 1.4.3. Enable NTP on the Cluster and on the Browser Host The clocks of all the nodes in your cluster and the machine that runs the browser through which you access the Ambari Web interface must be able to synchronize with each other.
+
+To install the NTP service and ensure it's ensure it's started on boot, run the following commands on each host:
+
+* RHEL/CentOS/RockyLinux
+
+` yum install -y ntp`
+ `systemctl enable ntpd`
+
+* Ubuntu
+
+`apt-get install ntp`
+`update-rc.d ntp defaults`
+
+#### 1.4.4. Check DNS and NSCD
+
+All hosts in your system must be configured for both forward and and reverse DNS. If you are unable to configure DNS in this way, you should edit the `/etc/hosts` file on every host in your cluster to contain the IP address and Fully Qualified Domain Name of each of your hosts.
+
+The following instructions are provided as an overview and cover a basic network setup for generic Linux hosts. Different versions and flavors of Linux might require slightly different commands and procedures. Please refer to the documentation for the operating system(s) deployed in your environment. Hadoop relies heavily on DNS, and as such performs many DNS lookups during normal operation. To reduce the load on your DNS infrastructure, it's highly recommended to use the Name Service Caching Daemon (NSCD) on cluster nodes running Linux. This daemon will cache host, user, and group lookups and provide better resolution performance, and reduced load on DNS infrastructure.
+
+##### 1.4.4.1. Edit the Host File
+
+1. Using a text editor, open the hosts file on every host in your cluster. For example: vi /etc/hosts
+
+2. Add a line for each host in your cluster. The line should consist of the IP address and the FQDN. For example: 1.2.3.4 <fully.qualified.domain.name>
+
+**Important**: Do not remove the following two lines from your hosts file. Removing or editing the following lines may cause various programs that require network functionality to fail.
+
+`127.0.0.1 localhost.localdomain localhost`
+`::1 localhost6.localdomain6 localhost6`
+
+#### 1.4.4.2. Set the Hostname
+
+1. Confirm that the hostname is set by running the following command:
+
+`hostname -f`
+
+This should return the <fully.qualified.domain.name> you just set.
+
+2. Use the hostname command to set the hostname on each host in your cluster. For example:
+
+`hostname <fully.qualified.domain.name>`
+
+#### 1.4.4.3. Edit the Network Configuration File
+
+1. Using a text editor, open the network configuration file on every host and set the desired network configuration for each host. For example:
+
+`vi /etc/sysconfig/network`
+
+2. Modify the HOSTNAME property to set the fully qualified domain name.
+
+` NETWORKING=yes`
+ `HOSTNAME=<fully.qualified.domain.name>`
+
+#### 1.4.5. Configuring iptables 
+
+For Ambari to communicate during setup with the hosts it deploys to and manages, certain ports must be open and available. The easiest way to do this is to temporarily disable iptables, as follows:
+
+* RHEL/CentOS/Rocky Linux
+
+` service firewalld stop`
+ `systemctl disable firewalld`
+
+* Ubuntu
+
+` sudo iptables -X`
+ `sudo iptables -t nat -F`
+ `sudo iptables -t nat -X`
+ `sudo iptables -t mangle -F`
+ `sudo iptables -t mangle -X`
+ `sudo iptables -P INPUT ACCEPT`
+ `sudo iptables -P FORWARD ACCEPT`
+ `sudo iptables -P OUTPUT ACCEPT`
+
+You can restart iptables after setup is complete. If the security protocols in your environment prevent disabling iptables, you can proceed with iptables enabled, if all required ports are open and available.
+
+Ambari checks whether iptables is running during the Ambari Server setup process. If iptables is running, a warning displays, reminding you to check that required ports are open and available. The Host Confirm step in the Cluster Install Wizard also issues a warning for each host that has iptables running.
+
+#### 1.4.6. Disable SELinux and PackageKit and check the umask Value.
+
+1. We must disable SELinux for the Ambari setup to function. On each host of the cluster, enter:
+
+`setenforce 0`
+
+**Note**: To permanently disable SELinux set SELINUX=disabled in /etc/selinux/ config This ensures that SELinux does not turn itself on after you reboot the machine .
+
+2. On an installation host running RHEL/CentOS/RockyLinux with PackageKit installed, open /etc/yum/pluginconf.d/refresh-packagekit.conf using a text editor. Make the following change:
+
+`enabled=0`
+
+**Note**: PackageKit is not enabled by default on Ubuntu systems. Unless PackageKit is specifically enabled, skip this step for Ubuntu hosts.
+
+3. **UMASK** (User Mask or User file creation MASK) sets the default permissions or base permissions granted when a new file or folder is created on a Linux machine. Most Linux distros set 022 as the default umask value. A umask value of 022 grants read, write, execute permissions of 755 for new files or folders. A umask value of 027 grants read, write, execute permissions of 750 for new files or folders. Ambari, and ODP support umask values of 022 (0022 is functionally equivalent), 027 (0027 is functionally equivalent). These values must be set on all hosts. 
+
+UMASK Examples:
+
+* Setting the umask for current login session:
+
+`umask 0022`
+
+* Checking current umask: 
+
+`umask`
+
+* Permanently changing the umask for all interactive users:
+
+`echo umask 0022 >> /etc/profile`
+
+
