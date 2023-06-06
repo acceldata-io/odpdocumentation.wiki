@@ -261,4 +261,17 @@ UMASK Examples:
 
 `echo umask 0022 >> /etc/profile`
 
+#### 1.4.7. Download and set up Database Connectors Components
+
+You must download and set up various database connectors Components like Hive, Ranger and Oozie require an operational backend database. During installation, there is an option to use an existing database or have Ambari install a new instance, in the case of Hive. For Ambari to connect to the database of choice, the necessary database drivers and connectors must be downloaded directly from the database vendor before installing the component. To better prepare for install or upgrade, set up the database connectors as while setting up the environment.
+
+
+Component | Supported Version
+-- | --
+MySql / MariaDB | 5.7.x
+Postgres | 9.x
+Oracle | 11.x to 19.x
+
+1.4.7.1. Configuring a Database Instance for Ranger A MySQL, Oracle, PostgreSQL, or Amazon RDS database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: rangeradmin and rangerlogger) and two new databases (default names: ranger and ranger_audit).
+
 
