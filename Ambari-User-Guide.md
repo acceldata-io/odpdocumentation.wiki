@@ -272,6 +272,8 @@ MySql / MariaDB | 5.7.x
 Postgres | 9.x
 Oracle | 11.x to 19.x
 
-1.4.7.1. Configuring a Database Instance for Ranger A MySQL, Oracle, PostgreSQL, or Amazon RDS database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: rangeradmin and rangerlogger) and two new databases (default names: ranger and ranger_audit).
+1.4.7.1. Configuring a Database Instance for Ranger A MySQL, Oracle, PostgreSQL, or Amazon RDS database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: `rangeradmin` and rangerlogger) and two new databases (default names: ranger and ranger_audit).
 
+1.4.7.1.1. Configuring MySQL for Ranger Prerequisites
 
+When using MySQL, the storage engine used for the Ranger admin policy store tables MUST support transactions. InnoDB is an example of engine that supports transactions. A storage engine that does not support transactions is not suitable as a policy store.
