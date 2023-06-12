@@ -543,15 +543,18 @@ installation.
 
 For example, if you are using CentOS 7, use the following syntax: 
 ```systemctl enable postgresql-9.6.service 
-systemctl start postgresql-9.6.service  ```
+systemctl start postgresql-9.6.service  
+```
 
 5. Verify that you can log in: 
-```sudo su postgres 
-psql ```
+```
+sudo su postgres 
+psql 
+```
 
 ##### 1.4.7.2.5. Configure Postgres to Allow Remote Connections 
 
-**About This Task** 
+**About This Task **
 
 It is critical that you configure Postgres to allow remote connections before you deploy a cluster. If you do not perform these steps in advance of installing your cluster, the installation fails. 
 
