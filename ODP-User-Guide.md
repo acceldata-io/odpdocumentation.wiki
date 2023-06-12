@@ -488,10 +488,10 @@ GRANT ALL PRIVILEGES ON registry.* TO 'registry'@'%' WITH GRANT OPTION ; GRANT A
 
 ##### 1.4.7.2.3. Configuring Druid and Superset Metadata Stores in MySQL 
 
-**About This Task **
+**About This Task**
 
 Druid and Superset require a relational data store to store metadata. To use MySQL for this, install MySQL and create a database for the Druid metastore. 
-**Steps **
+**Steps**
 
 1. Launch the MySQL monitor:
 ```mysql -u root -p```
@@ -593,6 +593,558 @@ If you have already installed MySQL and configured SAM and Schema Registry metad
 sudo su postgres 
 psql
 ```
+
+2. Create a database called registry with the password registry: 
+```
+create database registry; 
+CREATE USER registry WITH PASSWORD 'registry'; 
+GRANT ALL PRIVILEGES ON DATABASE "registry" to registry; 
+```
+3. Create a database called streamline with the password streamline: 
+```
+create database streamline; 
+CREATE USER streamline WITH PASSWORD 'streamline'; 
+GRANT ALL PRIVILEGES ON DATABASE "streamline" to streamline; 
+```
+##### 1.4.7.2.7. Configure Druid and Superset Metadata Stores in Postgres
+
+**About This Task**
+
+Druid and Superset require a relational data store to store metadata. To use Postgres for this, install Postgres and create a database for the Druid metastore. If you have already created a data store using MySQL, you do not need to configure additional metadata stores in Postgres. 
+
+**Steps** 
+
+1. Log in to Postgres: 
+```
+sudo su postgres 
+psql 
+```
+
+2. Create a database, user, and password, each called druid, and assign database privileges to the user druid: 
+```
+create database druid; 
+CREATE USER druid WITH PASSWORD 'druid'; 
+GRANT ALL PRIVILEGES ON DATABASE "druid" to druid; 
+```
+
+3. Create a database, user, and password, each called superset, and assign database privileges to the user superset: 
+```
+create database superset; 
+CREATE USER superset WITH PASSWORD 'superset'; 
+GRANT ALL PRIVILEGES ON DATABASE "superset" to superset;
+```
+
+##### 1.4.7.2.8. Specifying an Oracle Database to Use with SAM and Schema Registry 
+
+**About This Task** 
+
+You may use an Oracle database with SAM and Schema Registry. Oracle databases 12c and 11g Release 2 are supported 
+
+**Prerequisites** 
+You have an Oracle database installed and configured. 
+
+**Steps**
+1. Register the Oracle JDBC driver jar.
+```
+sudo ambari-server setup --jdbc-db=oracle --jdbc-driver=/usr/share/java/ ojdbc.jar 
+```
+
+2. From the SAM an Schema Registry configuration screen, select Oracle as the database type and provide the necessary Oracle Server JDBC credentials and connection string.
+
+##### 1.4.7.2.9. Switching to an Oracle Database After Installation  
+
+**About This Task** 
+
+If you want to use an Oracle database with SAM or Schema Registry after you have performed your initial HDF installation or upgrade, you can switch to an Oracle database. Oracle databases 12c and 11g Release 2 are supported 
+
+**Prerequisites** 
+
+You have an Oracle database installed and configured. 
+
+**Steps** 
+
+1. Log into Ambari Server and shut down SAM or Schema Registry. 
+
+2. From the configuration screen, select Oracle as the database type and provide Oracle credentials, the JDBC connection string, and click Save. 
+
+3. From the command line where Ambari Server is running, register the Oracle JDBC driver jar: 
+```
+sudo ambari-server setup --jdbc-db=oracle --jdbc-driver=/usr/share/java/ ojdbc.jar 
+```
+
+4. From the host where SAM or Schema Registry are installed, copy the JDBC jar to the following location, depending on which component you are updating. 
+```
+ cp ojdbc6.jar /usr/hdf/current/registry/bootstrap/lib/. 
+ cp ojdbc6.jar /usr/hdf/current/streamline/bootstrap/lib/. 
+```
+5. From the host where SAM or Schema Registry are installed, run the following command to create the required schemas for SAM or Schema Registry. 
+```
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/hdf/current/ streamline/conf/streamline-env.sh ; /usr/hdf/current/streamline/bootstrap/ bootstrap-storage.sh create 
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/hdf/current/registry/ conf/registry-env.sh ; /usr/hdf/current/registry/bootstrap/bootstrap storage.sh create 
+```
+
+**Note** 
+You only this command run once, from a single host, to prepare the database. 
+
+6. Confirm that new tables are created in the Oracle database. 
+
+7. From Ambari, restart SAM or Schema Registry.
+
+8. If you are specifying an Oracle database for SAM, run the following command after you have restarted SAM. 
+```
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/hdf/current/ streamline/conf/streamline-env.sh ; /usr/hdf/current/streamline/bootstrap/ bootstrap.sh 
+```
+
+9. Confirm that Sam or Schema Registry are available and turn off maintenance mode.
+
+
+# 2. Using a Local Repository
+
+If your enterprise clusters have limited outbound Internet access, you should consider using a local repository, which enables you to benefit from more governance and better installation performance. You can also use a local repository for routine post-installation cluster operations such as service start and restart operations. Using a local repository includes obtaining public repositories, setting up the repository using either no internet access or limited internet access, and preparing the Apache Ambari repository configuration file to use your new local repository. 
+
+* Obtain Public Repositories 
+* Set up a local repository having: 
+* Setting Up a Local Repository with No Internet Access [26] 
+* Setting up a Local Repository with Temporary Internet Access [23] 
+* Preparing the Ambari Repository Configuration File to Use the Local Repository
+
+## 2.1. Setting Up a Local Repository
+
+Based on your Internet access, choose one of the following options: 
+* **No Internet Access **
+This option involves downloading the repository tarball, moving the tarball to the selected mirror server in your cluster, and extracting the tarball to create the repository.
+
+* **Temporary Internet Access **
+This option involves using your temporary Internet access to synchronize (using reposync) the software packages to your selected mirror server to create the repository. 
+
+Both options proceed in a similar, straightforward way. Setting up for each option presents some key differences, as described in the following sections: 
+
+* Preparing to Set Up a Local Repository [22] 
+* Setting Up a Local Repository with No Internet Access [26] 
+* Setting up a Local Repository with Temporary Internet Access [23] 
+
+### 2.1.1. Preparing to Set Up a Local Repository 
+
+Before setting up your local repository, you must have met certain requirements. 
+* Selected an existing server, in or accessible to the cluster, that runs a supported operating system. 
+* Enabled network access from all hosts in your cluster to the mirror server.
+* Ensured that the mirror server has a package manager installed such as yum (for RHEL, CentOS, Oracle, or Amazon Linux), zypper (for SLES), or apt-get (for Debian and Ubuntu). 
+*** Optional**: If your repository has temporary Internet access, and you are using RHEL, CentOS, Oracle, or Amazon Linux as your OS, installed yum utilities: 
+```
+yum install yum-utils createrepo 
+```
+
+After meeting these requirements, you can take steps to prepare to set up your local repository. 
+**Steps** 
+
+1. Create an HTTP server: 
+    a. On the mirror server, install an HTTP server (such as Apache httpd) using the instructions provided on the Apache community website. 
+    b. Activate the server. 
+    c. Ensure that any firewall settings allow inbound HTTP access from your cluster nodes to your mirror server. 
+
+**Note**: If you are using Amazon EC2, make sure that SELinux is disabled. 
+
+2. On your mirror server, create a directory for your web server. 
+*  For example, from a shell window, type: 
+
+OS | Command
+-- |--
+For RHEL/CentOS/Oracle/Amazon Linux | ```mkdir -p /var/www/html/```
+For SLES | ```mkdir -p /srv/www/htdocs/rpms```
+For Debian/Ubuntu| ```mkdir -p /var/www/html/```
+
+If you are using a symlink, enable the followsymlinks on your web server. 
+
+**Next Steps**
+You next must set up your local repository, either with no Internet access or with temporary Internet access. 
+
+**More Information** <br/>
+ [https://httpd.apache.org/download.cgi](https://httpd.apache.org/download.cgi)
+
+### 2.1.2. Setting up a Local Repository with Temporary Internet Access 
+
+**Prerequisites**
+
+You must have completed the Getting Started Setting up a Local Repository procedure. - - 
+
+To finish setting up your local repository, complete the following: 
+
+**Steps**
+
+1. Install the repository configuration files for Ambari and the Stack on the host. 
+2. Confirm repository availability; 
+
+OS | Command
+-- |--
+For RHEL/CentOS/Oracle/Amazon Linux | ```yum repolist```
+For SLES | ```zypper repos```
+For Debian/Ubuntu| ```dpkg-list```
+
+3. Synchronize the repository contents to your mirror server: 
+* Browse to the web server directory:
+OS | Command
+-- |--
+For RHEL/CentOS/Oracle/Amazon Linux | ```cd /var/www/html```
+For SLES | ```cd /srv/www/htdocs/rpms```
+For Debian/Ubuntu| ```cd /var/www/html```
+
+* For Ambari, create the ambari directory and reposync: 
+```
+mkdir -p ambari/<OS> 
+cd ambari/<OS> 
+reposync -r Updates-Ambari-2.7.5.0 
+```
+In this syntax, the value of <OS> is amazonlinux2, centos7, sles12, ubuntu16, ubuntu18, or debian9. 
+
+**Important** 
+
+Due to a known issue in version 1.1.31-2 of the Debian 9 reposync, we advise using reposync version 11.3.1-3 or above when working on a Debian 9 host. 
+* For Open source Data Platform (ODP) stack repositories, create the odp directory and reposync: 
+```
+mkdir -p odp/<OS> 
+cd odp/<OS> 
+reposync -r ODP-<latest.version> 
+reposync -r ODP-UTILS-<version>
+```
+* For HDF Stack Repositories, create an hdf directory and reposync. 
+```
+ mkdir -p hdf/<OS> 
+cd hdf/<OS> 
+reposync -r HDF-<latest.version>
+```
+4. Generate the repository metadata:
+
+OS | Command
+-- |--
+For Ambari | ```createrepo <web.server.directory>/ambari/ <OS>/Updates-Ambari-2.7.5.0```
+For ODP Stack Repositories | ```createrepo <web.server.directory>/odp/<OS>/ ODP-<latest.version> createrepo <web.server.directory>/odp/<OS>/ ODP-UTILS-<version> ```
+For HDF Stack Repositories| ```createrepo <web.server.directory>/hdf/<OS>/ HDF-<latest.version>```
+
+5. Confirm that you can browse to the newly created repository: 
+
+* Ambari Base URL http://<web.server>/ambari/<OS>/Updates-Ambari-2.7.5.0
+* HDF Base URL http://<web.server>/hdf/<OS>/HDF-<latest.version> 
+* ODP Base URL http://<web.server>/odp/<OS>/ODP-<latest.version> 
+* ODP-UTILS Base URL http://<web.server>/odp/<OS>/ODP-UTILS-<version> Where: 
+  * <web.server> – The FQDN of the web server host 
+  * <version> – The Acceldata stack version number 
+  * <OS> – centos7, sles12, ubuntu16, ubuntu 18, or debian9
+
+**Important** 
+Be sure to record these Base URLs. You will need them when installing Ambari and the Cluster. 
+
+6. Optional. If you have multiple repositories configured in your environment, deploy the following plug-in on all the nodes in your cluster. 
+   a. Install the plug-in. 
+   For RHEL/CentOS/Oracle 7: ```yum install yum-plugin-priorities```
+   b. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following: 
+   
+      ```enabled=1``` 
+      ```gpgcheck=0```
+
+**More Information** <br/>
+Obtaining Public Repositories
+
+### 2.1.3. Setting Up a Local Repository with No Internet Access Prerequisites 
+
+You must have completed the Getting Started Setting up a Local Repository procedure. - - 
+To finish setting up your local repository, complete the following: 
+
+**Steps**
+
+1. Obtain the compressed tape archive file (tarball) for the repository you want to create. 
+2. Copy the repository tarball to the web server directory and uncompress (untar) the archive: 
+   a. Browse to the web server directory you created.
+
+OS | Command
+-- |--
+For RHEL/CentOS/Oracle/Amazon Linux | ```cd /var/www/html/```
+For SLES | ```cd /srv/www/htdocs/rpms```
+For Debian/Ubuntu| ```cd /var/www/html/```
+
+   b. Untar the repository tarballs and move the files to the following locations, where <web.server>, <web.server.directory>, <OS>, <version>, and 
+     <latest.version> represent the name, home directory, operating system type, version, and most recent release version, respectively: 
+
+    * **Ambari Repository**: Untar under <web.server.directory>. 
+    * **HDF Stack Repositories**: Create a directory and untar it under <web.server.directory>/hdf. 
+    * **ODP Stack Repositories**: Create a directory and untar it under <web.server.directory>/odp. 
+
+3. Confirm that you can browse to the newly created local repositories, where <web.server>, <web.server.directory>, <OS>, <version>, and <latest.version> represent the name, home directory, operating system type, version, and most recent release version, respectively: 
+
+* **Ambari Base URL**: http://<web.server>/Ambari-2.7.5.0/<OS>
+* **HDF Base URL**: http://<web.server>/hdf/HDF/<OS>/3.x/updates/ <latest.version> 
+* **ODP Base URL**: http://<web.server>/odp/ODP/<OS>/3.x/updates/ <latest.version> 
+* **ODP-UTILS Base URL**: http://<web.server>/odp/ODP-UTILS-<version>/repos/<OS> Important 
+
+Be sure to record these Base URLs. You will need them when installing 
+Ambari and the cluster. 
+
+4. Optional: If you have multiple repositories configured in your environment, deploy the following plug-in on all the nodes in your cluster. 
+
+   a. For RHEL/CentOS/Oracle 7: ```yum install yum-plugin-priorities``` 
+   b. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following values: 
+```
+    [main] 
+    enabled=1 
+    gpgcheck=0 
+```
+**More Information** <br/>
+Obtaining Public Repositories
+
+## 2.2. Preparing the Ambari Repository Configuration File to Use the Local Repository
+
+**Steps** 
+
+1. Download the ambari.repo file from the public repository: 
+```
+https://username:password@archive.cloudera.com/p/ambari/<OS>/2.x/updates/2. 7.5.0/ambari.repo 
+```
+<OS> – centos7, sles12, ubuntu16, ubuntu 18, or debian9 
+
+2. Edit the ```ambari.repo``` file and replace the Ambari Base URL ```baseurl``` obtained when setting up your local repository. 
+```
+[Updates-Ambari-2.7.5.0] 
+name=Ambari-2.7.5.0-Updates 
+baseurl=INSERT-BASE-URL 
+gpgcheck=1 
+gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/RPM GPG-KEY/RPM-GPG-KEY-Jenkins
+enabled=1 
+priority=1
+```
+
+**Note**
+You can disable the GPG check by setting gpgcheck =0. Alternatively, you can keep the check enabled but replace gpgkey with the URL to GPG-KEY in your local repository. 
+
+**Base URL for a Local Repository** 
+
+* Built with Repository Tarball (No Internet Access) : ```http://<web.server>/ambari/<OS>/Updates Ambari-2.7.5.0```
+* Built with Repository File (Temporary Internet Access) : ```http://<web.server>/Ambari-2.7.5.0/<O```
+
+
+where <web.server> = FQDN of the web server host, and <OS> is amazonlinux2, centos7, sles12, ubuntu16, ubuntu18, or debian9. 
+
+3. Place the ambari.repo file on the host you plan to use for the Ambari server:
+
+OS | Command
+-- |--
+For RHEL/CentOS/Oracle/Amazon Linux | ```/etc/yum.repos.d/ambari.repo```
+For SLES | ```/etc/zypp/repos.d/ambari.repo```
+For Debian/Ubuntu| ```/etc/apt/sources.list.d/ambari.list```
+
+4. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following values: 
+```
+[main] 
+enabled=1 
+gpgcheck=0 
+```
+**Next Steps** 
+Proceed to Installing Ambari to install and setup Ambari Server. 
+More Information 
+Setting Up a Local Repository with No Internet Access 
+Setting Up a Local Repository with Temporary Internet Access
+
+# 3. Accessing Acceldata Repositories
+
+These sections describe how to obtain: 
+* Ambari Repositories [29] 
+* ODP Stack Repositories [29] 
+
+**Note **
+Accessing Ambari repositories requiries authentication. For more information, see Section 4.1, “Accessing Ambari Repositories” [32]
+
+3.1. Ambari Repositories 
+Use the link appropriate for your OS family to download a repository file that contains the software for setting up Ambari. 
+
+**Ambari 2.7.5 Repositories**
+
+OS | Format | URL
+--|--|--
+RedHat 7 | Base URL |https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0
+CentOS 7 | Repo File |https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0
+Oracle Linux 7 | Tarball md5, asc|https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0
+amazonlinux 2 |Base URL |https://archive.cloudera.com/p/ambari/amazonlinux2/2.x/updates/2.7.5.0
+amazonlinux 2 | Repo File  | https://archive.cloudera.com/p/ambari/amazonlinux2/2.x/updates/2.7.5.0/ambari.repo
+amazonlinux 2 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/amazonlinux2/2.x/updates/2.7.5.0/ ambari-2.7.5.0-amazonlinux2.tar.gz
+SLES12 |Base URL |https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.
+SLES12| Repo File  | https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.0/ambari.repo
+SLES12 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.0/ambari-2.7.5.0- sles12.tar.gz
+Ububtu 16 |Base URL |https://archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.5.0
+Ububtu 16| Repo File  | https://archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.5.0/ambari.list
+Ububtu 16 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.5.0/ambari-2.7.5.0- ubuntu16.tar.gz
+Ububtu 18 |Base URL |https://archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.5.0
+Ububtu 18| Repo File  | https://archive.cloudera.com/p/ambari/ubuntu18/2.x.updates/2.7.5.0/ambari.list
+Ububtu 18 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.5.0/ambari-2.7.5.0- ubuntu18.tar.gz
+Debian 9 |Base URL |https://archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0
+Debian 9| Repo File  | https://archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0/ambari.list
+Debian 9 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0/ambari-2.7.5.0- debian9.tar.gz
+
+3.2. ODP Stack Repositories 
+
+## Use the link appropriate for your OS family to download a repository file that contains the software for setting up the Stack.
+
+* ODP 3.1.5 Repositories [30]
+
+### 3.2.1. Accessing ODP Repositories 
+
+Starting with the ODP 3.1.5 release, access to ODP repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
+
+Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal (https://my.cloudera.com) to obtain credentials. 
+
+Previously, ODP repositories were located on AWS S3. As of ODP 3.1.5 / Ambari 2.7.5, repositories have been moved to https://archive.cloudera.com 
+
+When you obtain your authentication credentials, use them to form the URL where you can access the ODP repository in the ODP archive, as shown below. Insert your username and password at the front of the URL. 
+
+Table 3.1. ODP Repository URLs 
+
+OS | Version Number | Repository Name | Format | URL
+--|--|--|--|--
+Redhat 7|ODP-3.1.5.6091 |ODP |Base URL|https://archive.cloudera.com/p/ODP/centos7/3.x/updates/3.1.5.6091/
+Redhat 7|ODP-3.1.5.6091|ODP|Repo URL|https://archive.cloudera.com/p/ODP/centos7/3.x/updates/3.1.5.6091/odp.rep
+Redhat 7|ODP-3.1.5.6091|ODP|Tarball mdc, asc|https://archive.cloudera.com/ p/ODP/centos7/3.x/updates/3.1.5.6091/ODP-3.1.5.6091-centos7-rpm.tar.gz
+
+### 3.2.2. ODP 3.1.5 Repositories
+
+# 4. Installing Ambari 
+
+To install Ambari server on a single host in your cluster, complete the following steps: 
+
+1. Accessing Ambari Repositories [32] 
+2. Downloading your Software [32] 
+3. Download the Ambari Repository [35] 
+4. Install the Ambari Server [41] 
+5. Set Up the Ambari Server [47]
+
+## 4.1. Accessing Ambari Repositories 
+Starting with the Ambari 2.7.5 release, access to Ambari repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
+
+Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal (https://my.cloudera.com) to obtain credentials. 
+
+Previously, Ambari repositories were located on AWS S3. As of ODP 3.1.5 / Ambari 2.7.5, repositories have been moved to https://archive.cloudera.com 
+
+When you obtain your authentication credentials, use them to form the URL where you can access the Ambari repository in the Ambari archive, as shown below. Insert your username and password at the front of the URL as shown. 
+
+For example, for Ambari 2.7.5 the complete Ambari repository URL looks
+
+Table 4.1. Ambari Repository URLs
+
+OS | Format | URL
+--|--|--
+RedHat 7/Cent OS/Oracle linux 7 | Base URL |  https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0
+RedHat 7/Cent OS/Oracle linux 7 | Repo URL |  https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0/ambari/repo
+RedHat 7/Cent OS/Oracle linux 7 | Tarball md5, asc |  https://archive.cloudera.com/ p/ambari/centos7/2.x/updates/2.7.5.0/ambari-2.7.5.0-centos7.tar.gz
+
+## 4.2. Downloading your Software 
+This section describes how to download Ambari software artifacts through the Acceldata Downloads portal. To download Ambari software artifacts, both trial and regular versions, authentication is now required. In order to access your software, you must obtain your login credentials for the Acceldata Downloads portal, select the type of installation experience you want, and specify an operating system.
+
+Access to the Ambari software artifacts for production purposes requires authentication. Prior to starting installation, you must download the Ambari software artifacts from the Acceldata Downloads portal. 
+
+You must first have an active subscription agreement that provides you access to download and use Ambari. You get the credentials from Acceldata sales representatives or from the Ambari account welcome email. The entitlement to Ambari is connected to your MyAcceldata account which you can use to access the Ambari downloads page. 
+
+Make sure that you are logged in to your MyAcceldata account at [https://www.cloudera.com/](https://www.cloudera.com/) or [https://www.cloudera.com/](https://www.cloudera.com/)
+
+1. Go to Acceldata ODP Downloads page.
+2. Choose **Automated (With Ambari)** from the **Choose Installation Type** drop-down menu.
+3. Click the **LET’S GO! ->** button. 
+4. Click **ODP 3.1.5 Automated (With Ambari 2.7.5.0)**. 
+
+## 4.3. Download the Ambari Repository 
+
+Follow the instructions in the section for the operating system that runs your installation host. 
+* RHEL/CentOS/Oracle Linux 7 [35] 
+* Amazon Linux 2 [36] 
+* SLES 12 [37] 
+* Ubuntu 16 [38] 
+* Debian 9 [40] 
+
+Use a command line editor to perform each instruction. 
+
+### 4.3.1. RHEL/CentOS/Oracle Linux 7 
+
+On a server host that has Internet access, use a command line editor to perform the following 
+
+**Steps** 
+
+1. Log in to your host as root. 
+2. Download the Ambari repository file to a directory on your installation host. 
+```
+wget -nv https://username:password@archive.cloudera.com/p/ambari/centos7/2. x/updates/2.7.5.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
+```
+**Important** 
+Do not modify the ```ambari.repo``` file name. This file is expected to be 
+available on the Ambari Server host during Agent registration. 
+3. Confirm that the repository is configured by checking the repo list. 
+```yum repolist```
+You should see values similar to the following for Ambari repositories in the list.
+```
+repo id repo name  
+ status 
+ambari-2.7.5.0-72 ambari Version - ambari-2.7.5.0-72 12 epel/x86_64 Extra Packages for Enterprise Linux 7 - x86_64   11,387 
+ol7_UEKR4/x86_64 Latest Unbreakable Enterprise Kernel Release 4  for Oracle Linux 7Server (x86_64) 295 ol7_latest/x86_64 Oracle Linux 7Server Latest (x86_64)  
+ 18,642 
+puppetlabs-deps/x86_64 Puppet Labs Dependencies El 7 - x86_64   17 
+puppetlabs-products/x86_64 Puppet Labs Products El 7 - x86_64  
+ 225 
+ repolist: 30,578 
+```
+
+Version values vary, depending on the installation. '
+
+**Note** 
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies must be available for installation. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
+**Next Step** 
+* Install the Ambari Server [41] 
+* Set Up the Ambari Server [47] 
+
+**More Information **<br/>
+Using a Local Repository
+
+### 4.3.2. Amazon Linux 2 
+On a server host that has Internet access, use a command line editor to perform the following 
+
+**Steps**
+
+1. Log in to your host as root. 
+2. Download the Ambari repository file to a directory on your installation host. 
+```
+wget -nv https://username:password@archive.cloudera.com/p/ambari/ 
+amazonlinux2/2.x/updates/2.7.5.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
+```
+**Important**
+Do not modify the ambari.repo file name. This file is expected to be 
+available on the Ambari Server host during Agent registration.
+
+3. Confirm that the repository is configured by checking the repo list. 
+   ```yum repolist```
+You should see values similar to the following for Ambari repositories in the list. 
+```
+repo id repo name  
+ status 
+ambari-2.7.5.0-72 ambari Version - ambari-2.7.5.0-72 12 epel/x86_64 Extra Packages for Enterprise Linux 7 - x86_64   11,387 
+ol7_UEKR4/x86_64 Latest Unbreakable Enterprise Kernel Release 4  for Amazon Linux 2Server (x86_64) 295 ol7_latest/x86_64 Amazon Linux 2Server Latest (x86_64)  
+ 18,642 
+puppetlabs-deps/x86_64 Puppet Labs Dependencies El 7 - x86_64   17 
+puppetlabs-products/x86_64 Puppet Labs Products El 7 - x86_64  
+ 225 
+ repolist: 30,578
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
