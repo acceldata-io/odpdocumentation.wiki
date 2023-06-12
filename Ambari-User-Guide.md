@@ -13,6 +13,7 @@ Component Name | Apache Version | Distribution Version
 Ambari | 2.7.6.0 | 2.7.6.0-0
 Ambari-Infra-Solr | 2.7.6.0 | 2.7.6.0-0
 Ambari-Metrics | 2.7.6.0 | 2.7.6.0-0
+amazonlinux 2
 
 Below table provide component version and list for the corresponding ODP release.
 
