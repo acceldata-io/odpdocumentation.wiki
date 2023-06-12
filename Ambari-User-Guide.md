@@ -114,7 +114,7 @@ You must use base directories that provide persistent storage locations for your
 
 ### 1.4. Prepare the Environment 
 
-To deploy your Hortonworks stack using Ambari, you need to prepare your deployment environment.
+To deploy your ODP stack using Ambari, you need to prepare your deployment environment.
 
 #### 1.4.1. Set Up Password-less SSH About This Task
 
