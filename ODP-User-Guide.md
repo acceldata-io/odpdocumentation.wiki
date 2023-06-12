@@ -454,8 +454,10 @@ yum install mysql-community-server
 systemctl start mysqld.service 
 ```
 3. Obtain the randomly generated MySQL root password. 
-```grep 'A temporary password is generated for root@localhost' \ 
-/var/log/mysqld.log |tail -1 ```
+```
+grep 'A temporary password is generated for root@localhost' \ 
+/var/log/mysqld.log |tail -1
+ ```
 
 4. Reset the MySQL root password. Enter the following command. You are prompted for the password you obtained in the previous step. MySQL then asks you to change the password. 
 ```/usr/bin/mysql_secure_installation ```
