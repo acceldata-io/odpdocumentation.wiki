@@ -272,8 +272,82 @@ MySql / MariaDB | 5.7.x
 Postgres | 9.x
 Oracle | 11.x to 19.x
 
-1.4.7.1. Configuring a Database Instance for Ranger A MySQL, Oracle, PostgreSQL, or Amazon RDS database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: `rangeradmin` and rangerlogger) and two new databases (default names: ranger and ranger_audit).
+##### 1.4.7.1. Configuring a Database Instance for Ranger A MySQL, Oracle, PostgreSQL, or Amazon RDS database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: `rangeradmin` and rangerlogger) and two new databases (default names: ranger and ranger_audit).
 
-1.4.7.1.1. Configuring MySQL for Ranger Prerequisites
+###### 1.4.7.1.1. Configuring MySQL for Ranger **Prerequisites**
 
-When using MySQL, the storage engine used for the Ranger admin policy store tables MUST support transactions. InnoDB is an example of engine that supports transactions. A storage engine that does not support transactions is not suitable as a policy store.
+ When using MySQL, the storage engine used for the Ranger admin policy store tables MUST support transactions. InnoDB is an example of engine that supports transactions. A storage engine that does not support transactions is not suitable as a policy store.
+
+**Steps**
+
+* The MySQL database administrator should be used to create the Ranger databases. The following series of commands could be used to create the rangerdba user with password rangerdba.
+* Log in as the root user, then use the following commands to create the rangerdba user and grant it adequate privileges.
+
+```
+CREATE USER 'rangerdba'@'localhost' IDENTIFIED BY 'rangerdba';
+GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'localhost';
+CREATE USER 'rangerdba'@'%' IDENTIFIED BY 'rangerdba';
+GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'%';
+GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'localhost' WITH GRANT OPTION; 
+GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'%' WITH GRANT OPTION; FLUSH PRIVILEGES;
+```
+
+* Use the exit command to exit MySQL.
+
+* Validate connectivity to the database as rangerdba using the following command.
+
+```mysql -u rangerdba -p rangerdba```
+
+After testing the rangerdba login, use the exit command to exit MySQL.
+
+* Use the following command to confirm that the mysql-connector-java.jar file is in the Java share directory. This command must be run on the server where Ambari server is installed.
+
+```ls /usr/share/java/mysql-connector-java.jar```
+
+If the file is not in the Java share directory, use the following command to install the MySQL connector .jar file. RHEL/CentOS/Rocky Linux : 
+```yum install mysql-connector-java```
+
+* Use the following command format to set the jdbc/driver/path based on the location of the MySQL JDBC driver .jar file.This command must be run on the server where Ambari server is installed.
+
+```ambari-server setup --jdbc-db={database-type} --jdbc-driver={/jdbc/driver/path}```
+
+For example:
+
+```ambari-server setup --jdbc-db=mysql --jdbc-driver=/usr/share/java/mysql connector-java.jar```
+
+###### 1.4.7.1.2. Configuring PostgreSQL for Ranger
+
+* On the PostgreSQL host, install the applicable PostgreSQL connector.
+
+RHEL/CentOS/Rocky Linux : ```yum install postgresql-jdbc*```
+
+* Confirm that the .jar file is in the Java share directory.
+
+```ls /usr/share/java/postgresql-jdbc.jar```
+
+* Change the access mode of the .jar file to 644.
+
+```chmod 644 /usr/share/java/postgresql-jdbc.jar```
+
+* The PostgreSQL database administrator should be used to create the Ranger databases. The following series of commands could be used to create the ```rangerdba``` user and grant it adequate privileges.
+
+```
+echo "CREATE DATABASE $dbname;" | \ 
+sudo -u $postgres psql -U postgres echo "CREATE USER $rangerdba WITH PASSWORD '$passwd';" | \
+sudo -u $postgres  psql -U postgres \
+echo "GRANT ALL PRIVILEGES ON DATABASE $dbname TO $rangerdba;" | \
+sudo -u  $postgres psql -U postgres
+```
+
+Where:
+
+  ```$postgres``` is the Postgres user.
+  ```$dbname``` is the name of your PostgreSQL database
+
+* Use the following command format to set the jdbc/driver/path based on the location of the PostgreSQL JDBC driver .jar file. This command must be run on the server where Ambari server is installed.
+
+```ambari-server setup --jdbc-db={database-type} --jdbc-driver={/jdbc/driver/path}```
+
+For example
+
+```ambari-server setup --jdbc-db=postgres --jdbc-driver=/usr/share/java/ postgresql-jdbc.jar```
