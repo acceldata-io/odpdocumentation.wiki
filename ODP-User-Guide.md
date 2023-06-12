@@ -313,8 +313,9 @@ Where:
 ```ambari-server setup --jdbc-db={database-type} --jdbc-driver={/jdbc/driver/ path}``` 
 For example: 
 ```ambari-server setup --jdbc-db=postgres --jdbc-driver=/usr/share/java/ postgresql-jdbc.jar ```
-6. Run the following command: ```
-```export HADOOP_CLASSPATH=${HADOOP_CLASSPATH}:${JAVA_JDBC_LIBS}:/connector jar  path 
+6. Run the following command: 
+```export HADOOP_CLASSPATH=${HADOOP_CLASSPATH}:${JAVA_JDBC_LIBS}:/connector jar  path ```
+
 7. Add Allow Access details for Ranger users: 
 * change ```listen_addresses='localhost' ``` to ```listen_addresses='*' ('*' = any)``` to listen from all IPs in ```postgresql.conf```. 
 * Make the following changes to the Ranger db user and Ranger audit db user in the ```pg_hba.conf``` file.
