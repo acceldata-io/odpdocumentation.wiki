@@ -1589,11 +1589,475 @@ Configuring Ambari for Non-Root
 Configuring LZO Compression 
 Oracle Java License Terms
 
+# 6. Installing, Configuring, and Deploying a Cluster 
 
+Use the Ambari Cluster Install Wizard running in your browser to install, configure, and deploy your cluster, as follows: 
 
+* Start the Ambari Server [53] 
+* Log In to Apache Ambari [54] 
+* Launch the Ambari Cluster Install Wizard [55] 
+* Name Your Cluster [55] 
+* Select Version [55] 
+* Install Options [60] 
+* Confirm Hosts [61] 
+* Choose Services [61] 
+* Assign Masters [62] 
+* Assign Slaves and Clients [63] 
+* Customize Services [63] 
+* Review [66] 
+* Install, Start and Test [67] 
+* Complete [67] 
 
+## 6.1. Start the Ambari Server 
 
+• Run the following command on the Ambari Server host: 
+
+```ambari-server start```
  
+• To check the Ambari Server processes: 
+
+```ambari-server status```
+
+• To stop the Ambari Server: 
+
+```ambari-server stop``` 
+
+**Note** 
+If you plan to use an existing database instance for Hive or for Oozie, you must prepare to use an existing database before installing your Hadoop cluster.
+
+On Ambari Server start, Ambari runs a database consistency check looking for issues. If any issues are found, Ambari Server **start will abort** and display the following message: ```DB configs consistency check failed```. Ambari writes more details about database consistency check results to the 
+```/var/log/ambari-server/ambari-server-check database.log``` file. You can force Ambari Server to start by skipping this check with the following option: ```ambari-server start --skip-database-check```
+
+If you have database issues, by choosing to skip this check, do not make any changes to your cluster topology or perform a cluster upgrade until you correct the database consistency issues. Please contact Acceldata Support and provide the ambari server-check-database.log output for assistance. 
+
+**Next Steps** 
+
+Install, Configure and Deploy a Hadoop cluster 
+
+**More Information** 
+• Using a new or existing database with Hive 
+• Using an existing database with Oozie
+
+## 6.2. Log In to Apache Ambari 
+
+**Prerequisites** 
+
+Ambari Server must be running. 
+
+To log in to Ambari Web using a web browser: 
+
+**Steps** 
+
+1. Point your web browser to ```http://<your.ambari.server>:8080``` ,where ```<your.ambari.server>``` is the name of your ambari server host. 
+
+For example, a default Ambari server host is located at ```http:// c7401.ambari.apache.org:8080```. 
+
+2. Log in to the Ambari Server using the default user name/password: ```admin/admin```. You can change these credentials later. 
+
+For a new cluster, the Cluster Install wizard displays a Welcome page.
+ 
+**Next Step** 
+
+Launch the Ambari Cluster Install Wizard [55] 
+
+**More Information**
+
+Start the Ambari Server [53]
+
+6.3. Launch the Ambari Cluster Install Wizard
+
+From the Ambari Welcome page, choose **Launch Install Wizard**. 
+
+![2as](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f1eb0b7e-e8f1-42ca-af9d-e133aa11f685)
+
+## 6.4. Name Your Cluster 
+
+**Steps** 
+
+1. In Name your cluster, type a name for the cluster you want to create. Use no white spaces or special characters in the name. 
+
+**Note** 
+
+If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 characters or less), to accommodate the fact that Kerberos principals will be appended to the cluster name string and that some identity providers impose a limit on the total principal name length. 
+
+2. Choose **Next**. 
+
+**Next Step**
+
+Select Version 
+
+## 6.5. Select Version
+ 
+In this Step, you will select the software version and method of delivery for your cluster. Using a Public Repository requires Internet connectivity. Using a Local Repository requires you have configured the software in a repository available in your network. 
+
+**Choosing Stack**
+
+The available versions are shown in TABs. When you select a TAB, Ambari attempts to discover what specific version of that Stack is available. That list is shown in a DROPDOWN. For that specific version, the available Services are displayed, with their Versions shown in the TABLE.
+
+**Choosing Version**
+
+If Ambari has access to the Internet, the specific Versions will be listed as options in the DROPDOWN. Once you select the version from the drop-down, the repository URLs will be displayed. In the repository URLs, you must include the ```username:password``` (credentials). 
+
+If you have a Version Definition File for a version that is not listed, you can click **Add Version…** and upload the VDF file. If you are uploading the VDF file, make sure to append the credentials to the base URL. If you are providing the VDF URL, you must include the ```username:password``` in the URL. For example: ```https:// username:password@archive.cloudera.com/p/ODP/ubuntu16/3.x/ updates/3.1.5.6091/ODP-3.1.5.6091-7.xml```
+
+In addition, a **Default Version Definition** is also included in the list if you do not have Internet access or are not sure which specific version to install
+
+**Note** 
+In case your Ambari Server has access to the Internet but has to go through an Internet Proxy Server, be sure to setup the Ambari Server for an Internet Proxy. 
+
+For SLES 12: Create the odp.cat file with your paywall credentials. The file is available here: /etc/zypp/credentials.d/odp.cat. This is the default location. If there is change in the location of the odp.cat file, then you must provide the changed location. You must update the username and password in the odp.cat file: ```username=<username> password=<password>```. 
+
+Add ```?credentials=odp.cat``` as a postfix to the end of BaseURL and gpgkey. For example, **https://archive.cloudera.com/p/ ODPDC/7.x/7.1.6.0/ambari.repo?credentials=odp.cat** 
+
+For more information, see https://doc.opensuse.org/projects/libzypp/12.1/ group__ZyppConfig.html
+
+**Choosing Repositories** 
+
+Ambari gives you a choice to install the software from the Public Repositories (if you have Internet access) or Local Repositories. Regardless of your choice, you can edit the Base URL of the repositories. The available operating systems are displayed and you can add/remove operating systems from the list to fit your environment. 
+
+The UI displays repository Base URLs based on Operating System Family (OS Family). Be sure to set the correct OS Family based on the Operating System you are running. 
+
+**redhat7** Red Hat 7, CentOS 7, Oracle Linux 7, Amazon Linux 2 
+
+**sles12** SUSE Linux Enterprise Server 12 
+
+**ubuntu16** Ubuntu 16
+
+**ubuntu18** Ubuntu 18 
+
+**debian9** Debian 9 
+
+**Advanced Options** 
+
+There are advanced repository options available.
+
+* **Skip Repository Base URL validation (Advanced)**: When you click **Next**, Ambari will attempt to connect to the repository Base URLs and validate that you have entered a validate repository. If not, an error will be shown that you must correct before proceeding. 
+
+* **Use RedHat Satellite/Spacewalk**: This option will only be enabled when you plan to use a Local Repository. When you choose this option for the software repositories, you are responsible for configuring the repository channel in Satellite/Spacewalk and confirming the repositories for the selected **stack version** are available on the hosts in the cluster. 
+
+**More Information**
+ 
+Using a local RedHat Satellite or Spacewalk repository
+
+### 6.5.1. Using a local RedHat Satellite or Spacewalk repository
+ 
+Many Ambari users use RedHat Satellite or Spacewalk to manage Operating System repositories in their cluster. The general process to configure Ambari to work with your Satellite or Spacewalk infrastructure is to: 
+
+1. Ensure you have created channels for the public repositories that correspond to the products you intend to use. 
+
+2. Ensure the created channels are available on all machines in the cluster.
+ 
+3. Install the Ambari Server and start it. 
+
+4. Before starting a cluster install, update Ambari so it knows not to delegate repository management to Satellite or Spacewalk, and use the appropriate channel names when installing or upgrading packages. 
+
+**Note** 
+
+Please have the names of your channels on hand before proceeding. 
+
+**Next Step** 
+
+Configuring Ambari to use RedHat Satellite or Spacewalk
+
+#### 6.5.1.1. Configuring Ambari to use RedHat Satellite or Spacewalk
+ 
+The Ambari Server uses Version Definition Files (VDF) to understand which product and component versions are included in a release. In order for Ambari to work well with Satellite or Spacewalk, you must create a custom VDF file for the specific Operating System versions in your cluster that tells Ambari which RedHat Satellite or Spacewalk channel names to use when installing or upgrading the cluster.
+
+To create a custom VDF file, we recommend downloading an existing VDF from our ODP 3.1.5 Repositories table to your local desktop. Once downloaded, open the VDF file in your preferred editor and change the <repoid/> tags for each repository to match the Satellite or Spacewalk channel names previously configured. For this example, I’ve created the following channels in Satellite or Spacewalk:
+
+**Table 6.1. Example Channel Names for Acceldata Repositories** 
+
+Acceldata Repository | RedHat Satellite or Spacewalk Channel Name
+--|--
+ODP-3.1.5.6091|odp_3.1.5.6091
+ODP-3.1-GPL* |odp_3.1_gpl
+ODP-UTILS-1.1.0.22|odp_utils_1.1.0.22
+
+* _If LZO compression is going to be used in your cluster, see Configuring LZO Compression for more information_
+```
+<repository-info> 
+ <os family="redhat7"> 
+ <package-version>3_0_0_0_*</package-version> 
+ <repo> 
+ <baseurl>http://public-repo-1.acceldata.com/ODP/centos7/3.x/updates/3.1.5. 6091</baseurl> 
+ <repoid>odp_3.1.5.6091</repoid> 
+ <reponame>ODP</reponame> 
+ <unique>true</unique> 
+ </repo> 
+ <repo> 
+ <baseurl>http://public-repo-1.acceldata.com/ODP-GPL/centos7/3.x/updates/3. 1.5.6091</baseurl> 
+ <repoid>odp_3.1_gpl</repoid> 
+ <reponame>ODP-GPL</reponame> 
+ <unique>true</unique> 
+ <tags> 
+ <tag>GPL</tag> 
+ </tags> 
+ </repo> 
+ <repo> 
+ <baseurl>http://public-repo-1.acceldata.com/ODP-UTILS-1.1.0.22/repos/ centos7</baseurl> 
+ <repoid>odp_utils_1.1.0.22</repoid> 
+ <reponame>ODP-UTILS</reponame> 
+ <unique>false</unique> 
+ </repo> 
+ </os> 
+ </repository-info> 
+```
+**Next Step** 
+Import the custom VDF into Ambari
+
+#### 6.5.1.2. Import the custom VDF into Ambari 
+
+To import the custom VDF into Ambari, follow these steps: 
+
+1. In the cluster install wizard, Select Version step, click the drop-down with the ODP version listed and select Add Version.
+
+2. In **Add Version**, choose **Upload Version Definition File** and click **Choose File**. Browse to the directory on your local desktop where the VDF file has been stored, click **Choose File**, then click **Read Version Info**. 
+
+![3as](https://github.com/acceldata-io/odpdocumentation/assets/129827620/21d8859b-b90c-4637-ac81-b094d376fcde)
+
+3. In **Select Version**, under **Repositories**, click **Use Local Repository.signal** to Ambari that repositories should not be downloaded from the internet.
+
+![4as](https://github.com/acceldata-io/odpdocumentation/assets/129827620/eca55e09-6001-43be-a974-a2551eeda0a9)
+
+This signals to Ambari that repositories should not be downloaded from the internet. 
+
+4. In **Base URL**, type the protocol that prefixes your Base URL. For example: https:// 
+
+5. Verify that the OS matches the operating system specific in the Base URL value. 
+
+6. Edit the **Name** of the repository to match the channel names in your RedHat Satellite or Spacewalk installation.
+
+![5as](https://github.com/acceldata-io/odpdocumentation/assets/129827620/951dd727-b62c-40b1-9e4c-75eec7565b0e)
+
+7. In Repositories, click the Use RedHat Satellite/Spacewalk checkbox. 
+
+8. Click **Next**. 
+
+**Next Step **
+
+Install Options [60] 
+
+**More Information** 
+
+Setting up an Internet Proxy Server for Ambari 
+
+Using a Local Repository 
+
+## 6.6. Install Options 
+In order to build up the cluster, the Cluster Install wizard prompts you for general information about how you want to set it up. You need to supply the FQDN of each of your hosts. The wizard also needs to access the private key file you created when you set up password-less SSH. Using the host names and key file information, the wizard can locate, access, and interact securely with all hosts in the cluster. 
+
+**Steps**
+
+1. In Target Hosts, enter your list of host names, one per line. You can use ranges inside brackets to indicate larger sets of hosts. For example, for host01.domain through host10.domain use ```host[01-10].domain```
+
+**Note** 
+
+If you are deploying on EC2, use the internal Private DNS host names. 
+
+2. If you want to let Ambari automatically install the Ambari Agent on all your hosts using SSH, select **Provide your SSH Private Key** and either use the **Choose File** button in the **Host Registration Information** section to find the private key file that matches the public key you installed earlier on all your hosts or cut and paste the key into the text box manually. 
+
+3. Enter the user name for the SSH key you have selected. If you do not want to use ```root```, you must provide the user name for an account that can execute ```sudo``` without entering a password. If SSH on the hosts in your environment is configured for a port other than 22, you can change that also.
+
+4. If you do not want Ambari to automatically install the Ambari Agents, select Perform manual registration. 
+
+5. Choose Register and Confirm to continue. 
+
+**Next Step** 
+
+Confirm Hosts
+
+More Information 
+
+Set Up Password-less SSH 
+
+Installing Ambari Agents Manually 
+
+## 6.7. Confirm Hosts
+
+**Confirm Hosts** prompts you to confirm that Ambari has located the correct hosts for your cluster and to check those hosts to make sure they have the correct directories, packages, and processes required to continue the install. 
+
+If any hosts were selected in error, you can remove them by selecting the appropriate checkboxes and clicking the grey **Remove Selected** button. To remove a single host, click the small white **Remove** button in the Action column. 
+
+At the bottom of the screen, you may notice a yellow box that indicates some warnings were encountered during the check process. For example, your host may have already had a copy of ```wget``` or ```curl```. Choose **Click here to see the warnings** to see a list of what was checked and what caused the warning. The warnings page also provides access to a python script that can help you clear any issues you may encounter and let you run
+
+```Rerun Checks```
+
+**Note**
+If Ambari Agents fail to register with Ambari Server during the Confirm Hosts step in the Cluster Install wizard. Click the Failed link on the Wizard page to display the Agent logs. The following log entry indicates the SSL connection between the Agent and Server failed during registration: 
+```
+INFO 2014-04-02 04:25:22,669 NetUtil.py:55 - Failed 
+to connect to https://<ambari-server>:8440/cert/ca due 
+to [Errno 1] _ssl.c:492: error:100AE081:elliptic curve 
+routines:EC_GROUP_new_by_curve_name:unknown group 
+```
+When you are satisfied with the list of hosts, choose **Next**.
+
+**Next Step** 
+
+Choose Services
+
+## 6.8. Choose Services
+ 
+Based on the Stack chosen during the **Select Stack** step, you are presented with the choice of Services to install into the cluster. A Stack comprises many services. You may choose to install any other available services now, or to add services later. The Cluster Install wizard selects all available services for installation by default.
+
+SmartSense deployment is mandatory. You cannot clear the option to install SmartSense using the Cluster Install wizard.
+
+![6as](https://github.com/acceldata-io/odpdocumentation/assets/129827620/cd24f78d-d657-417d-907d-4ef1a02603f0)
+
+
+To choose the services that you want to deploy:
+
+**Steps** 
+
+1. Choose **none** to clear all selections, or choose **all** to select all listed services. 
+
+2. Choose or clear individual check boxes to define a set of services to install now. 
+
+3. After selecting the services to install now, choose **Next**.
+
+Note 
+After adding some services, you may need to perform additional tasks. For more information about installing and configuring specific services, see the following topics: 
+• Installing Apache Spark 
+• Installing and Configuring Apache Storm 
+• Configuring Storm for Kerberos 
+• Installing and Configuring Apache Kafka 
+• Configuring Kafka for Kerberos 
+• Installing Apache Atlas 
+• Installing Apache Ranger Using Ambari 
+• Apache Solr Search Installation 
+
+**Next Step** 
+
+Assign Masters [62] 
+
+**More Information** 
+
+Add a service 
+
+Introduction to SmartSense
+
+## 6.9. Assign Masters
+ 
+The Cluster Install wizard assigns the master components for selected services to appropriate hosts in your cluster and displays the assignments in Assign Masters. The left column shows services and current hosts. The right column shows current master component assignments by host, indicating the number of CPU cores and amount of RAM installed on each host. 
+
+1. To change the host assignment for a service, select a host name from the drop-down menu for that service. 
+
+2. To remove a ZooKeeper instance, click the green - icon next to the host address you want to remove. 
+
+3. When you are satisfied with the assignments, choose **Next**. 
+
+**Next Step** 
+Assign Slaves and Clients
+
+## 6.10. Assign Slaves and Clients 
+
+The Cluster Install wizard assigns the slave components, such as DataNodes, 
+NodeManagers, and RegionServers, to appropriate hosts in your cluster. It also attempts to select hosts for installing the appropriate set of clients. 
+
+**Steps** 
+
+1. Use **all** or **none** to select all of the hosts in the column or none of the hosts, respectively. 
+If a host has an asterisk next to it, that host is also running one or more master components. Hover your mouse over the asterisk to see which master components are on that host. 
+
+2. Fine-tune your selections by using the check boxes next to specific hosts. 
+
+3. When you are satisfied with your assignments, choose **Next**. 
+
+**Next Step**
+
+Customize Services
+
+## 6.11. Customize Services 
+
+The Customize Services step presents you with a set of tabs that let you review and modify your cluster setup. The Cluster Install wizard attempts to set reasonable defaults for each of the options. You are strongly encouraged to review these settings as your requirements might be more advanced.
+
+![7as](https://github.com/acceldata-io/odpdocumentation/assets/129827620/0b4c6392-395d-4673-a686-2f776bc4d860)
+
+
+Ambari will group the commonly customized configuration elements together into four categories: Credentials, Databases, Directories, and Accounts. All other configuration will be available in the All Configurations section of the Installation Wizard 
+
+**Credentials** 
+
+Passwords for administrator and database accounts are grouped together for easy input. Depending on the services chosen, you will be prompted to input the required passwords for each item, and have the option to change the username used for administrator accounts
+
+**Note** 
+Ranger and Atlas require strong passwords for your security. Hover over each property to see its password requirements. Passwords that do not meet these requirements will be highlighted on the **All Configurations** tab at the end of the **Customize Services** step.
+
+**Databases** 
+
+Some services require a backing database to function. For each service that has been chosen for install that requires a database, you will be asked to select which database should be used and configure the connectivity details for the selected database. 
+
+**Note**
+
+By default, Ambari installs a new MySQL instance for the Hive Metastore and installs a Derby instance for Oozie. If you plan to use existing databases for MySQL/MariaDB, Oracle or PostgreSQL, modify the database type and host before proceeding. For a quick example on creating external databases on MariaDB, see Example: Install MariaDB for use with multiple components, in Administering Ambari. 
+
+**Important** 
+Using the Microsoft SQL Server or SQL Anywhere database options are not supported. 
+
+**Directories** 
+Choosing the right directories for data and log storage is critical. Ambari chooses reasonable defaults based on the mount points available in your environment but you are strongly encouraged to review the default directory settings recommended by Ambari. In particular, confirm directories such as /tmp and /var are not being used for HDFS NameNode directories and DataNode directories under the HDFS tab. 
+
+**Accounts** 
+The service account users and groups are also configurable from the Accounts tab. These are the operating system accounts the service components will run as. If these users do not exist on your hosts, Ambari will automatically create the users and groups locally on the hosts. If these users already exist, Ambari will use those accounts. 
+
+Depending on how your environment is configured, you might not allow groupmod or usermod operations. If this is the case, there are multiple options to choose how Ambari should handle user creation and modification: 
+
+**Use Ambari to Manage Service Accounts and Groups**
+
+* **Use Ambari to Manage Group Memberships**: Ambari will create the service accounts and groups that are required for each service if they do not exist in /etc/ password, and in /etc/group of the Ambari Managed hosts.
+
+* **Use Ambari to Manage Service Accounts UID's**: Ambari will add or remove the service accounts from groups.
+
+* **All Configurations**: Ambari will be able to change the UID’s of all service accounts.
+
+Here you have an opportunity to review and revise the remaining configurations for your services. Browse through each configuration tab. Hovering your cursor over each of the properties, displays a brief description of what the property does. The number of service tabs shown here depends on the services you decided to install in your cluster. **Any service with configuration issues that require attention will show up in the bell icon with the number properties that need attention.**
+
+![8as](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ad9ead86-e6fa-4595-a913-a56a7a2e50e1)
+
+The bell popover contains configurations that require your attention, configurations that are highly recommended to be reviewed and changed, and configurations that will be automatically changed based on Ambari’s recommendations unless you choose to opt out of those changes. Required Configuration must be addressed in order to proceed on to the next step in the Wizard. Carefully review the required and recommended settings and address issues before proceeding 
+
+After you complete Customizing Services, choose **Next**. 
+
+**Next Step** 
+
+Review
+ 
+**More Information** 
+
+Using an existing or installing a default database 
+
+Understanding service users and groups
+
+## 6.12. Review 
+
+Review displays the assignments you have made. Check to make sure everything is correct. If you need to make changes, use the left navigation bar to return to the appropriate screen. 
+
+To print your information for later reference, choose **Print**. 
+To export the blueprint for this cluster, choose **Generate Blueprint**. 
+When you are satisfied with your choices, choose **Deploy**. 
+
+**Next Step**
+
+**Install, Start and Test**
+
+## 6.13. Install, Start and Test 
+
+The progress of the install displays on the screen. Ambari installs, starts, and runs a simple test on each component. Overall status of the process displays in progress bar at the top of the screen and host-by-host status displays in the main section. Do not refresh your browser during this process. Refreshing the browser may interrupt the progress indicators. 
+
+To see specific information on what tasks have been completed per host, click the link in the **Message** column for the appropriate host. In the **Tasks** pop-up, click the individual task to see the related log files. You can select filter conditions by using the **Show** drop-down list. To see a larger version of the log contents, click **Open** or to copy the contents to the clipboard, use **Copy**. 
+
+When Successfully installed and started the services appears, choose **Next**. 
+
+**Next Step **
+
+Complete 
+
+## 6.14. Complete 
+
+The Summary page provides you a summary list of the accomplished tasks. Choose Complete. Ambari Web opens in your web browser.
+
+
+
 
 
 
