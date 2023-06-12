@@ -554,11 +554,11 @@ psql
 
 ##### 1.4.7.2.5. Configure Postgres to Allow Remote Connections 
 
-**About This Task **
+**About This Task**
 
 It is critical that you configure Postgres to allow remote connections before you deploy a cluster. If you do not perform these steps in advance of installing your cluster, the installation fails. 
 
-**Steps **
+**Steps**
 1. Open ```/var/lib/pgsql/9.6/data/pg_hba.conf``` and update to the following 
 ```# "local" is for Unix domain socket connections only 
 local all all trust 
