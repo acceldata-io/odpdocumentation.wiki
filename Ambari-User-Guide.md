@@ -112,7 +112,9 @@ Various log, pid, and db files, depending on your install type
 
 You must use base directories that provide persistent storage locations for your components and your Hadoop data. Installing components in locations that may be removed from a host may result in cluster failure or data loss. For example: Do _**Not**_ use _**/tmp**_ in a base directory path.
 
-### 1.4. Prepare the Environment To deploy your Hortonworks stack using Ambari, you need to prepare your deployment environment.
+### 1.4. Prepare the Environment 
+
+To deploy your Hortonworks stack using Ambari, you need to prepare your deployment environment.
 
 #### 1.4.1. Set Up Password-less SSH About This Task
 
