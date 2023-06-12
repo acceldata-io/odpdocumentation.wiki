@@ -348,6 +348,325 @@ Where:
 
 ```ambari-server setup --jdbc-db={database-type} --jdbc-driver={/jdbc/driver/path}```
 
-For example
+For example:
 
 ```ambari-server setup --jdbc-db=postgres --jdbc-driver=/usr/share/java/ postgresql-jdbc.jar```
+
+* Run the following command:
+
+``` 'export HADOOP_CLASSPATH=${HADOOP_CLASSPATH}:${JAVA_JDBC_LIBS}:/<connector_jar_path>' ```
+
+* Add Allow Access details for Ranger users:
+
+  * change listen_addresses='localhost' to listen_addresses='*' ('*' = any) to listen from all IPs in postgresql.conf.
+  * Add the following for the Ranger db user and Ranger audit db user in the pg_hba.conf file.
+
+``` host  all  postgres,rangeradmin,rangerlogger  ::/0  trust```
+
+* After editing the ```pg_hba.conf``` file, run the following command to refresh the PostgreSQL database configuration:
+
+``` sudo -u postgres /usr/bin/pg_ctl -D $PGDATA reload```
+
+For example, if the ```pg_hba.conf``` file is located in the ```/var/lib/pgsql/data``` directory, the value of ```$PGDATA``` is ```/var/lib/pgsql/data```.
+
+###### 1.4.7.1.3. Configuring Oracle for Ranger
+
+* On the Oracle host, install the appropriate JDBC .jar file.
+
+  * Download the Oracle JDBC (OJDBC) driver from http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html.
+  * For Oracle Database 11g: select Oracle Database 11g Release 2 drivers > ```ojdbc6.jar```.
+  * For Oracle Database 12c: select Oracle Database 12c Release 1 driver > ```ojdbc7.jar```.
+  * For Oracle Database 19c: select Oracle Database 19c JDBC Driver & UCP Downloads - Long Term Release > Oracle JDBC Driver > ```ojdbc8.jar```.
+  * Copy the .jar file to the Java share directory. For example:
+
+     ```cp <odbc_jar> > /usr/share/java/```
+
+**Note**
+
+   i. Make sure the .jar file has the appropriate permissions. For example: ```chmod 644 /usr/share/java/ojdbc7.jar```
+   ii. Make sure the .jar downloaded is compatible for ```JDK8```.
+
+* The Oracle database administrator should be used to create the Ranger databases. The following series of commands could be used to create the ```RANGERDBA``` user and grant it permissions using SQLPlus, the Oracle database administration utility:
+
+```
+ CREATE USER $RANGERDBA IDENTIFIED BY $RANGERDBAPASSWORD;
+ GRANT SELECT_CATALOG_ROLE TO $RANGERDBA;
+ GRANT CONNECT, RESOURCE TO $RANGERDBA;
+ QUIT;
+```
+
+* Use the following command format to set the jdbc/driver/path based on the location of the Oracle JDBC driver .jar file. This command must be run on the server where Ambari server is installed.
+
+```ambari-server setup --jdbc-db={database-type} --jdbc-driver={/jdbc/driver/path}```
+
+For example:
+
+```ambari-server setup --jdbc-db=oracle --jdbc-driver=/usr/share/java/ojdbc6. jar```
+
+# 2. 
+Using a Local Repository If your enterprise clusters have limited outbound Internet access, you should consider using a local repository, which enables you to benefit from more governance and better installation performance. You can also use a local repository for routine post installation cluster operations such as service start and restart operations. Using a local repository includes obtaining public repositories, setting up the repository using either no internet access or limited internet access, and preparing the Apache Ambari repository configuration file to use your new local repository. ##2.1. Setting Up a Local Repository Based on your Internet access, choose one of the following options:
+
+* **No Internet Access**: This option involves downloading the repository tarball, moving the tarball to the selected mirror server in your cluster, and extracting the tarball to create the repository.
+* **Temporary Internet Access**: This option involves using your temporary Internet access to synchronize (using reposync) the software packages to your selected mirror server to create the repository.
+
+Both options proceed in a similar, straightforward way. Setting up for each option presents some key differences, as described in the following sections.
+
+### 2.1.1. Preparing to Set Up a Local Repository Before setting up your local repository, you must have met certain requirements.
+
+* Selected an existing server, in or accessible to the cluster, that runs a supported operating system.
+* Enabled network access from all hosts in your cluster to the mirror server.
+* Ensured that the mirror server has a package manager installed such as yum (for RHEL, CentOS or Rocky Linux) or apt-get (for Ubuntu).
+
+**Optional**: If your repository has temporary Internet access, and you are using RHEL, CentOS or Rocky Linux as your OS, installed yum utilities:
+
+```yum install yum-utils createrepo```
+
+After meeting these requirements, you can take steps to prepare to set up your local repository.
+
+**Steps**
+
+* Create an HTTP server:
+
+  * On the mirror server, install an HTTP server (such as Apache httpd) using the instructions provided on the Apache community website.
+  * Activate the server.
+  * Ensure that any firewall settings allow inbound HTTP access from your cluster nodes to your mirror server.
+  
+   **Note**: Ensure that SELinux is disabled.
+
+* On your mirror server, create a directory for your web server.
+
+  * For example, from a shell window, type:
+
+For RHEL/CentOS/Rocky Linux: ```mkdir -p /var/www/html/```
+
+For Debian/Ubuntu: ```mkdir -p /var/www/html/```
+
+* If you are using a symlink, enable the follow symlinks on your web server.
+
+* You next must set up your local repository, either with no Internet access or with temporary Internet access.
+
+### 2.1.2. Setting up a Local Repository with Temporary Internet Access **Prerequisites**
+
+You must have completed the Getting Started Setting up a Local Repository procedure. To finish setting up your local repository, complete the following:
+
+**Steps**
+
+* Install the repository configuration files for Ambari and the Stack on the host.
+* Confirm repository availability
+
+For RHEL, CentOS or Rocky Linux: ```yum repolist```
+
+For Ubuntu: ```dpkg-list```
+
+* Synchronize the repository contents to your mirror server:
+  * Browse to the web server directory:
+
+For RHEL, CentOS or Rocky Linux: ```cd /var/www/html```
+
+For Ubuntu: ```cd /var/www/html```
+
+* For Ambari, create the ambari directory and reposync:
+
+```
+mkdir -p ambari/<OS>
+cd ambari/<OS>
+reposync -r ambari-2.7.6.0
+```
+
+In this syntax, the value of ```<OS>``` is centos7, ubuntu18, or ubuntu20.
+
+* For Open source Data Platform (ODP) stack repositories, create the ODP directory and reposync:
+
+```
+mkdir -p hdp/<OS>
+cd hdp/<OS>
+reposync -r ODP-<latest.version>
+reposync -r ODP-UTILS-<version>
+```
+
+* Generate the repository metadata:
+
+  * For Ambari:
+    ```createrepo <web.server.directory>/ambari/<OS>/ambari-2.7.6.0```
+
+  * For ODP Stack Repositories:
+
+```
+createrepo <web.server.directory>/odp/<OS>/ODP-<latest.version>
+createrepo <web.server.directory>/odp/<OS>/ODP-UTILS-<version>
+```
+
+* Confirm that you can browse to the newly created repository:
+```
+Ambari Base URL - http://<web.server>/ambari/<OS>/ambari-2.7.6.0 
+ODP Base URL - http://<web.server>/odp/<OS>/ODP-<latest.version> 
+ODP-UTILS Base URL - http://<web.server>/odp/<OS>/ODP-UTILS-<version>
+```
+
+Where:
+```
+   <web.server> – The FQDN of the web server host
+   <version> – The ODP stack version number
+   <OS> – centos7, ubuntu 18 or ubuntu20.
+```
+
+**Important**
+
+Be sure to record these Base URLs. You will need them when installing Ambari and the Cluster.
+
+**Optional**: If you have multiple repositories configured in your environment, deploy the following plug-in on all the nodes in your cluster.
+
+* Install the plug-in
+
+For RHEL/CentOS: ```yum install yum-plugin-priorities```
+
+* Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following:
+
+```
+[main]
+enabled=1
+gpgcheck=0
+```
+
+### 2.1.3. Setting Up a Local Repository with No Internet Access **Prerequisites **
+
+You must have completed the Getting Started Setting up a Local Repository procedure. To finish setting up your local repository, complete the following:
+
+**Steps**:
+
+* Obtain the compressed tape archive file (tarball) for the repository you want to create.
+
+* Copy the repository tarball to the web server directory and uncompress (untar) the archive:
+
+  * Browse to the web server directory you created.
+
+    For RHEL/CentOS/Rocky Linux: ```cd /var/www/html/```
+
+    For Ubuntu: ```cd /var/www/html/```
+
+* Untar the repository tarballs and move the files to the following locations, where ```<web.server>```, ```<web.server.directory>```, ```<OS>```, ```<version>```, and ```<latest.version>``` represent the ```name```, ```home directory```, ```operating system type```, ```version```, and ```most recent release version```, respectively:
+
+```
+Ambari Repository Untar under <web.server.directory>.
+ODP Stack Repositories Create a directory and untar it under <web.server.directory>/odp.
+```
+
+* Confirm that you can browse to the newly created local repositories, where ```<web.server>```, ```<web.server.directory>```, ```<OS>```, ```<version>```, and ```<latest.version>``` represent the ```name```, ```home directory```, ```operating system type```, ```version```, and, ```most recent release version```, respectively:
+
+```
+   Ambari Base URL http://<web.server>/Ambari-2.7.6.0/<OS>
+   ODP Base URL http://<web.server>/odp/ODP/<OS>/3.2.3.3.2.2.0-1/ <latest.version>
+   ODP-UTILS Base URL http://<web.server>/odp/ODP-UTILS-<version>/repos/<OS> 
+```
+
+**Important**: Be sure to record these Base URLs. You will need them when installing Ambari and the cluster.
+
+* Optional: If you have multiple repositories configured in your environment, deploy the following plug-in on all the nodes in your cluster.
+  * For RHEL/CentOS 7: yum install yum-plugin-priorities
+  * Edit the /etc/yum/pluginconf.d/priorities.conf file to add the following values:
+
+```
+ [main]
+ enabled=1
+ gpgcheck=0
+```
+
+## 2.2. Preparing the Ambari Repository Configuration File to Use the Local Repository
+
+**Steps**
+
+* Download the ambari.repo file from the public repository: <<>>
+
+* Edit the ambari.repo file and replace the Ambari Base URL baseurl obtained when setting up your local repository.
+
+```
+   [ambari-2.7.6.0]
+   name=ambari-2.7.6.0
+   baseurl=<<<INSERT-BASE-URL>>>
+   gpgcheck=1
+   gpgkey=<<<Insert_GPG_Key_URL>>>
+   enabled=1
+   priority=1
+```
+
+**Note**: You can disable the GPG check by setting ```gpgcheck=0```. Alternatively, you can keep the check enabled but replace gpgkey with the URL to GPG-KEY in your local repository. Place the ambari.repo file on the host you plan to use for the Ambari server:
+
+For RHEL/CentOS/Oracle/ Amazon Linux: ```/etc/yum.repos.d/ambari.repo```
+
+For Ubuntu: ```/etc/apt/sources.list.d/ambari.list Edit the /etc/yum/pluginconf.d/priorities.conf``` file to add the following values:
+
+```
+   [main]
+   enabled=1
+   gpgcheck=0
+```
+
+# 3 Accessing Acceldata ODP Repositories
+
+These sections describe how to obtain:
+
+* Ambari Repositories
+* ODP Stack Repositories
+
+**Note**
+
+Accessing Ambari repositories requiries authentication. For more information, see Section 4.1, “Accessing Ambari Repositories”
+
+## 3.1. Ambari Repositories 
+
+Use the link appropriate for your OS family to download a tar file that contains the software for setting up Ambari.
+
+OS | Component | Version| URL |
+-- | -- | --| -- 
+RHEL/CentOs 7 | Ambari | 2.7.6.0-0 |  
+RHEL/RockyLinux 8 | Ambari | 2.7.6.0-0 |  
+Ubuntu 18/20 | Ambari | 2.7.6.0-0
+
+## 3.2. ODP Stack Repositories 
+
+Use the link appropriate for your OS family to download a tar file that contains the software for setting up the Stack.
+
+### 3.2.1. Accessing ODP Repositories
+
+OS | Component | Version| URL |
+-- | -- | --| -- 
+RHEL/CentOs 7 | ODP | 3.2.2.0-1 |  
+RHEL/RockyLinux 8 | ODP | 3.2.2.0-1 |  
+Ubuntu 18/20 | ODP | 3.2.2.0-1
+
+## 3.3. ODP Ambari-MPack Repositories 
+
+Use the link appropriate for your OS family to download a tar file that contains the software for setting up the desired Mpacks.
+
+### 3.3.1. Accessing Impala Ambari-Mpack
+
+Component | Version| URL |
+-- | -- | --|
+Ambari-Impala-Mpack | 4.1.2.3.2.2.0-1
+
+### 3.3.2. Accessing Hue Ambari-Mpack
+
+Component | Version| URL |
+-- | -- | --|
+Ambari-Hue-Mpack | 4.10.0.3.2.2.0-1
+
+### 3.3.3. Accessing Spark3 Ambari-Mpack
+
+Component | Version| URL |
+-- | -- | --|
+Ambari-Spark3-Mpack | 3.2.2.3.2.2.0-1
+
+### 3.3.4. Accessing NiFi Ambari-Mpack
+
+Component | Version| URL |
+-- | -- | --|
+Ambari-NiFi-Mpack | 1.19.1.3.2.2.0-1
+
+# 4 Installing Ambari
+
+To install Ambari server on a single host in your cluster, complete the following.
+
+## 4.1. Accessing Ambari Repositories Ensure that Ambari repositories are accessible on the ambari-server and ambari-agent nodes of the cluster.
+
+
+
