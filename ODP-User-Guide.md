@@ -1128,8 +1128,315 @@ puppetlabs-products/x86_64 Puppet Labs Products El 7 - x86_64
  225 
  repolist: 30,578
 ```
+Version values vary, depending on the installation.
 
+**Note** 
 
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
+must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
+
+**Next Step** 
+* Install the Ambari Server [41] 
+* Set Up the Ambari Server [47] 
+
+**More Information** 
+Using a Local Repository
+
+### 4.3.3. SLES 12 
+On a server host that has Internet access, use a command line editor to perform the following: 
+
+**Steps** 
+
+1. Log in to your host as root. 
+2. Download the Ambari repository file to a directory on your installation host. 
+```
+wget -nv https://username:password@archive.cloudera.com/p/ambari/sles12/2.x/ updates/2.7.5.0/ambari.repo -O /etc/zypp/repos.d/ambari.repo
+```
+
+**Important** 
+
+Do not modify the ambari.repo file name. This file is expected to be available on the Ambari Server host during Agent registration.
+
+3. Confirm the downloaded repository is configured by checking the repo list.
+
+```zypper repos```
+
+You should see the Ambari repositories in the list.
+```
+# | Alias | Name |  Enabled | Refresh 
+--+------------------------- +-------------------------------------- +---------+-------- 
+1 | ambari-2.7.5.0-72 | ambari Version - ambari-2.7.5.0-72 | Yes |  No 
+2 | http-demeter.uni | SUSE-Linux-Enterprise-Software 
+ -regensburg.de-c997c8f9 | -Development-Kit-12-SP1 12.1.1-1.57 | Yes   | Yes 
+3 | opensuse | OpenSuse | Yes   | Yes 
+```
+Version values vary, depending on the installation.
+
+**Note** 
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
+must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages.
+
+**Next Step** 
+* Install the Ambari Server [41] 
+* Set Up the Ambari Server [47] 
+
+**More Information** 
+Using a Local Repository
+
+### 4.3.4. Ubuntu 16
+
+On a server host that has Internet access, use a command line editor to perform the following: 
+
+**Steps** 
+
+1. Log in to your host as root.
+2. Download the Ambari list file to a directory on your installation host. 
+```
+wget -O /etc/apt/sources.list.d/ambari.list https://username:password@archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.5. 0/ambari.list 
+
+apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD
+
+apt-get update 
+```
+**Important** 
+Do not modify the ambari.list file name. This file is expected to be available on the Ambari Server host during Agent registration. 
+
+3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
+```
+apt-cache showpkg ambari-server 
+apt-cache showpkg ambari-agent 
+apt-cache showpkg ambari-metrics-assembly 
+```
+You should see the Ambari packages in the list.
+
+**Note** 
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
+must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
+
+**Next Step** 
+* Install the Ambari Server [41] 
+* Set Up the Ambari Server [47] 
+
+**More Information** 
+Using a Local Repository 
+
+### 4.3.5. Ubuntu 18 
+
+On a server host that has Internet access, use a command line editor to perform the following: 
+
+**Steps**
+
+1. Log in to your host as root.
+2. Download the Ambari list file to a directory on your installation host. 
+```
+wget -O /etc/apt/sources.list.d/ambari.list https:// 
+username:password@archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.5. 0/ambari.list 
+apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD apt-get update
+```
+**Important** 
+Do not modify the ```ambari.list``` file name. This file is expected to be available on the Ambari Server host during Agent registration.
+
+3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
+```
+apt-cache showpkg ambari-server 
+apt-cache showpkg ambari-agent 
+apt-cache showpkg ambari-metrics-assembly
+```
+
+You should see the Ambari packages in the list. 
+
+**Note** 
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
+must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
+
+**Next Step** 
+* Install the Ambari Server [41] 
+* Set Up the Ambari Server [47]
+
+**More Information** 
+Using a Local Repository
+
+### 4.3.6. Debian 9 
+On a server host that has Internet access, use a command line editor to perform the following: 
+
+**Steps** 
+
+1. Log in to your host as root.
+2. Download the Ambari list file to a directory on your installation host. 
+```
+wget -O /etc/apt/sources.list.d/ambari.list https:// 
+username:password@archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0/ ambari.list 
+apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD apt-get update
+```
+**Important** 
+Do not modify the ambari.list file name. This file is expected to be available on the Ambari Server host during Agent registration.
+
+3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
+```
+apt-cache showpkg ambari-server 
+apt-cache showpkg ambari-agent 
+apt-cache showpkg ambari-metrics-assembly
+```
+
+You should see the Ambari packages in the list. 
+
+**Note** 
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
+must be available for installation. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
+
+**Next Step** 
+* Install the Ambari Server [41] 
+* Set Up the Ambari Server [47] 
+
+**More Information**
+Using a Local Repository
+
+## 4.4. Install the Ambari Server 
+
+Follow the instructions in the section for the operating system that runs your installation host. 
+
+* RHEL/CentOS/Oracle Linux 7 [42] 
+* SLES 12 [43]
+* Ubuntu 16 [44] 
+* Ubuntu 18 [45] 
+* Debian 9 [46] 
+
+Use a command line editor to perform each instruction.
+
+### 4.4.1. RHEL/CentOS/Oracle Linux 7 
+
+On a server host that has Internet access, use a command line editor to perform the following.
+ 
+**Steps**
+
+1. Before installing Ambari, you must update username and password in the ambari.repo file. Run the following command:  
+**vi /etc/yum.repos.d/ambari.repo** 
+
+For example, the output displays the following: 
+```
+#VERSION_NUMBER=2.7.5.0-72 
+[ambari-2.7.5.0] 
+#json.url = http://public-repo-1.acceldata.com/ODP/odp_urlinfo.json name=ambari Version - ambari-2.7.5.0 
+baseurl=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/ updates/2.7.5.0 
+gpgcheck=1 
+gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/ updates/2.7.5.0/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins 
+enabled=1 
+priority=1 
+```
+
+2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```yum install ambari-server``` 
+3. Enter y when prompted to confirm transaction and dependency checks. 
+A successful installation displays output similar to the following: 
+```
+Installing : postgresql-libs-9.2.18-1.el7.x86_64 1/4 
+Installing : postgresql-9.2.18-1.el7.x86_64 2/4 
+Installing : postgresql-server-9.2.18-1.el7.x86_64 3/4 
+Installing : ambari-server-2.7.5.0-124.x86_64 4/4 
+Verifying : ambari-server-2.7.5.0-124.x86_64 1/4 
+Verifying : postgresql-9.2.18-1.el7.x86_64 2/4 
+Verifying : postgresql-server-9.2.18-1.el7.x86_64 3/4 
+Verifying : postgresql-libs-9.2.18-1.el7.x86_64 4/4 
+Installed: 
+ ambari-server.x86_64 0:2.7.5.0-72 
+Dependency Installed: 
+ postgresql.x86_64 0:9.2.18-1.el7 
+ postgresql-libs.x86_64 0:9.2.18-1.el7 
+ postgresql-server.x86_64 0:9.2.18-1.el7 
+Complete!
+```
+
+**Note**
+
+Accept the warning about trusting the Acceldata GPG Key. That key will be automatically downloaded and used to validate packages from 
+Acceldata. You will see the following message: 
+_Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) <jenkin@acceldata.com>" From : gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0/RPM-GPG-KEY/RPM-GPG-KEY Jenkins_ 
+
+**Note** 
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
+must be available for installation. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
+
+**Next Step** 
+Set Up the Ambari Server [47] 
+
+**More Information** 
+Using a Local Repositor
+
+### 4.4.2. SLES 12 
+On a server host that has Internet access, use a command line editor to perform the following: 
+
+**Steps** 
+
+1. Before installing Ambari, you must update username and password in the ambari.repo file. Run the following command:  
+
+**vi /etc/zypp/repos.d/ambari.repo** 
+
+For example, the output displays the following: 
+```
+[ambari-2.7.5.0] 
+name=ambari Version - ambari-2.7.5.0 
+enabled=1 
+autorefresh=0 
+username=<username> 
+password=<password> 
+baseurl=https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.0 type=rpm-md 
+priority=1
+gpgcheck=0 
+gpgkey=https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.0/RPM GPG-KEY/RPM-GPG-KEY-Jenkins
+```
+
+2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```zypper install ambari-server```
+3. Enter y when prompted to confirm transaction and dependency checks. A successful installation displays output similar to the following:
+```
+Retrieving package postgresql-libs-8.3.5-1.12.x86_64 (1/4), 172.0 KiB (571.0  KiB unpacked) 
+Retrieving: postgresql-libs-8.3.5-1.12.x86_64.rpm [done (47.3 KiB/s)] Installing: postgresql-libs-8.3.5-1.12 [done] 
+Retrieving package postgresql-8.3.5-1.12.x86_64 (2/4), 1.0 MiB (4.2 MiB  unpacked) 
+Retrieving: postgresql-8.3.5-1.12.x86_64.rpm [done (148.8 KiB/s)] 
+Installing: postgresql-8.3.5-1.12 [done] 
+Retrieving package postgresql-server-8.3.5-1.12.x86_64 (3/4), 3.0 MiB (12.6  MiB unpacked) 
+Retrieving: postgresql-server-8.3.5-1.12.x86_64.rpm [done (452.5 KiB/s)] Installing: postgresql-server-8.3.5-1.12 [done] 
+Updating etc/sysconfig/postgresql... 
+Retrieving package ambari-server-2.7.4.0-118.noarch (4/4), 99.0 MiB (126.3  MiB unpacked) 
+Retrieving: ambari-server-2.7.4.0-118.noarch.rpm [done (3.0 MiB/s)] Installing: ambari-server-2.7.4.0-118 [done] 
+ambari-server 0:off 1:off 2:off 3:on 4:off 5:on 6:off
+```
+
+**Note** 
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
+must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages.
+
+**Next Step**<br/>
+Set Up the Ambari Server [47] 
+
+**More Information**
+<br/> 
+Using a Local Repository
+
+### 4.4.3. Ubuntu 16 
+On a server host that has Internet access, use a command line editor to perform the following: 
+
+Before you install Ambari server, make sure to install the ```apt-transport-https``` package on all hosts as follows:
+```
+apt-get install apt-transport-https
+```
+**Next Step** <br/>
+Set Up the Ambari Server [47] 
+
+**More Information**<br/>
+Using a Local Repository 
 
 
 
