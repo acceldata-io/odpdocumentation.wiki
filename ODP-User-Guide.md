@@ -575,16 +575,24 @@ host all all ::/0 trust
 ```listen_addresses = '*' ```
 
 3. Restart Postgres: 
-```systemctl stop postgresql-9.6.service 
-systemctl start postgresql-9.6.service ```
+```
+systemctl stop postgresql-9.6.service 
+systemctl start postgresql-9.6.service
+```
  
-##### 1.4.7.2.6. Configure SAM and Schema Registry Metadata Stores in Postgres About This Task 
+##### 1.4.7.2.6. Configure SAM and Schema Registry Metadata Stores in Postgres 
+
+**About This Task** 
+
 If you have already installed MySQL and configured SAM and Schema Registry metadata stores using MySQL, you do not need to configure additional metadata stores in Postgres. 
+
 **Steps** 
 
 1. Log in to Postgres: 
-```sudo su postgres 
-psql```
+```
+sudo su postgres 
+psql
+```
 
 
 
