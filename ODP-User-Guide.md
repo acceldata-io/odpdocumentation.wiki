@@ -1438,8 +1438,162 @@ Set Up the Ambari Server [47]
 **More Information**<br/>
 Using a Local Repository 
 
+### 4.4.4. Ubuntu 18 
+
+On a server host that has Internet access, use a command line editor to perform the following: 
+
+**Steps** 
+
+1. Before installing Ambari, you must update ```username``` and ```password``` in the ```ambari.list``` file. Run the following command:  
+
+**vi /etc/apt/sources.list.d/ambari.list** 
+
+For example, the output displays the following: 
+
+```
+#VERSION_NUMBER=2.7.5.0-72
+#json.url = https://archive.cloudera.com/p/ambari/2.7.5.0-72//ubuntu18/ODP/ odpdev_urlinfo.json 
+deb https://username:password@archive.cloudera.com/p/ambari/2.7.5.0-72/ ubuntu16 Ambari main
+```
+2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```apt-get install ambari-server```
+
+**Note** 
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
+must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages.
+
+**Next Step** 
+Set Up the Ambari Server [47] 
+
+**More Information** 
+Using a Local Repository 
+
+### 4.4.5. Debian 9
+
+On a server host that has Internet access, use a command line editor to perform the following: 
+
+**Steps** 
+
+1. Before installing Ambari, you must update ```username``` and ```password``` in the ```ambari.list``` file. Run the following command:  
+
+**vi /etc/apt/sources.list.d/ambari.list** 
+```
+For example, the output displays the following: 
+#VERSION_NUMBER=2.7.5.0-72 
+#json.url = http://public-repo-1.acceldata.com/ODP/odp_urlinfo.json deb https://username:password@archive.cloudera.com/p/ambari/debian9/2.x/ updates/2.7.5.0 Ambari main  
+```
+
+2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```apt-get install ambari-server```
+  
+**Note** 
+
+When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+
+Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
+must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
+
+**Next Step** 
+Set Up the Ambari Server [47] 
+
+**More Information** 
+Using a Local Repository 
+
+## 4.5. Set Up the Ambari Server 
+
+Before starting the Ambari Server, you must set up the Ambari Server. Setup configures Ambari to talk to the Ambari database, installs the JDK and allows you to customize the user account the Ambari Server daemon will run as. The
+ 
+```ambari-server setup```
+ 
+command manages the setup process. Run the following command on the Ambari server host to start the setup process. You may also append Setup Options to the command. 
+
+```ambari-server setup``` 
+Respond to the setup prompt:
+ 
+1. If you have not temporarily disabled SELinux, you may get a warning. Accept the default (y), and continue. 
+
+2. By default, Ambari Server runs under ```root```. Accept the default (n) at the ```Customize user account for ambari-server daemon``` prompt, to proceed as ```root```. If you want to create a different user to run the Ambari Server, or to assign a previously created user, select y at the ```Customize user account for ambari-server daemon``` prompt, then provide a user name.
+ 
+3. If you have not temporarily disabled iptables you may get a warning. Enter y to continue. 
+
+4. Select a JDK version to download. Enter 1 to download Oracle JDK 1.8. 
+
+By default, Ambari Server setup downloads and installs Oracle JDK 1.8 and the accompanying Java Cryptography Extension (JCE) Policy Files. 
+
+5. To proceed with the default installation, accept the Oracle JDK license when prompted. You must accept this license to download the necessary JDK from Oracle. The JDK is installed during the deploy phase. 
+
+Alternatively, you can enter 2 to download a Custom JDK. If you choose Custom JDK, you must manually install the JDK on all hosts and specify the Java Home path.
+
+**Note** 
+
+To install OpenJDK, use the Custom option. Be prepared to provide the valid JAVA_HOME value to Ambari. We strongly recommend that you install the JDK packages consistently on all hosts.
+
+6. Review the GPL license agreement when prompted. To explicitly enable Ambari to download and install LZO data compression libraries, you must answer y. If you enter n, Ambari will not automatically install LZO on any new host in the cluster. In this case, you must ensure LZO is installed and configured appropriately. Without LZO being installed and configured, data compressed with LZO will not be readable. If you do not want Ambari to automatically download and install LZO, you must confirm your choice to proceed. 
+
+7. Select n at ```Enter advanced database configuration``` to use the default, embedded PostgreSQL database for Ambari. The default PostgreSQL database name is ```ambari```. The default user name and password are ```ambari/bigdata```. Otherwise, to use an existing PostgreSQL, MySQL/MariaDB or Oracle database with Ambari, select y. 
+* If you are using an existing PostgreSQL, MySQL/MariaDB, or Oracle database instance, use one of the following prompts: 
+
+**Important** 
+
+You must prepare an existing database instance, before running setup and entering advanced database configuration. 
+
+**Important**
+
+Using the Microsoft SQL Server or SQL Anywhere database options are not supported.
+
+* To use an existing Oracle instance, and select your own database name, user name, and password for that database, enter 2. 
+
+Select the database you want to use and provide any information requested at the prompts, including host name, port, Service Name or SID, user name, and password.
+ 
+* To use an existing MySQL/MariaDB database, and select your own database name, user name, and password for that database, enter 3. 
+
+Select the database you want to use and provide any information requested at the prompts, including host name, port, database name, user name, and password. 
+
+* To use an existing PostgreSQL database, and select your own database name, user name, and password for that database, enter 4. 
+
+Select the database you want to use and provide any information requested at the prompts, including host name, port, database name, user name, and password. 
+
+8. At Proceed with configuring remote database connection properties [y/n] choose **y**.
+
+9. Setup completes. 
+
+**Note** 
+
+If your host accesses the Internet through a proxy server, you must configure Ambari Server to use this proxy server. 
+
+**More Information** 
+Setup Options 
+Configuring Ambari for Non-Root 
+Changing your JDK 
+Configuring LZO compression 
+Using an existing database with Ambari 
+Setting up Ambari to use an Internet proxy server 
+
+### 4.5.1. Setup Options
+
+The following options are frequently used for Ambari Server setup. 
+
+Option | Description
+--|--
+**-j (or --java-home)** | Specifies the JAVA_HOME path to use on the Ambari Server and all hosts in the cluster. By default when you do not specify this option, Ambari Server setup downloads the Oracle JDK 1.8 binary and accompanying Java Cryptography Extension (JCE) Policy Files to /var/ lib/ambari-server/resources. Ambari Server then installs the JDK to /usr/jdk64. <br/><br/> Use this option when you plan to use a JDK other than the default Oracle JDK 1.8. If you are using an alternate JDK, you must manually install the JDK on all hosts and specify the Java Home path during Ambari Server setup. If you plan to use Kerberos, you must also install the JCE on all hosts. <br/><br/>This path must be valid on all hosts. For example: ```ambari-server setup –j /usr/java/default```
+**--jdbc-driver** | Should be the path to the JDBC driver JAR file. Use this option to specify the location of the JDBC driver JAR and to make that JAR available to Ambari Server for distribution to cluster hosts during configuration. Use this option with the --jdbc-db option to specify the database type.
+**--jdbc-db**|Specifies the database type. Valid values are: [postgres | mysql | oracle] Use this option with the --jdbc-driver option to specify the location of the JDBC driver JAR file.
+**-s (or --silent)**|  Setup runs silently. Accepts all the default prompt values, such as: <br/><br/>* User account "root" for the ambari-server <br/><br/>* Oracle 1.8 JDK (which is installed at /usr/jdk64). This can be overridden by adding the -j option and specifying an existing JDK path. <br/><br/>* Embedded PostgreSQL for Ambari DB (with database name "ambari") <br/><br/> **Important** <br/><br/>By choosing the silent setup option and by not overriding the JDK selection, Oracle JDK will be installed and you will be agreeing to the Oracle Binary Code License agreement.<br/><br/> Do not use this option if you do not agree to the license terms.<br/><br/> If the Ambari Server is behind a firewall, you must instruct the ambari-server setup command to use a proxy when downloading a JDK. To do so, define the http_proxy environment variable in the shell before running the setup command. For example: <br/><br/>export http_proxy=http://{username}: {password}@{proxyHost}:{proxyPort} ambari-server setup <br/><br/>where {username} and {password} are optional. <br/><br/>If you do not define the http_proxy environment variable in a firewalled environment, the Oracle JDK download will not succeed. <br/><br/>If you want to run the Ambari Server as non-root, you must run setup in interactive mode. When prompted to customize the ambari-server user account, provide the account information.
+**--enable-lzo-under-gpl-license**| Use this option to download and install LZO compression, subject to the General Public License.
+**-v (or --verbose)**|Prints verbose info and warning messages to the console during Setup.
+**-g (or --debug)**|Prints debug info to the console during Setup.
+
+**More Information** 
+JDK Requirements 
+Configuring Ambari for Non-Root 
+Configuring LZO Compression 
+Oracle Java License Terms
 
 
+
+
+
+ 
 
 
 
