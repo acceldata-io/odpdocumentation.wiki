@@ -76,7 +76,9 @@ After Ambari Agent Start | N/A | 200
 </body>
 </html>
 
-**Note**: Size and Inode values are approximate.
+**Note**: 
+
+Size and Inode values are approximate.
 
 ### 1.2.4. Maximum Open Files Requirements
 
@@ -110,7 +112,9 @@ to check or verify the FQDN of a host.
   * ZooKeeper data, if you install ZooKeeper
   * Various log, pid, and db files, depending on your install type 
 
-**Important**:  You must use base directories that provide persistent storage locations for your components and your Hadoop data. Installing components in locations that may be removed from a host may result in cluster failure or data loss. For example: Do Not use ```/tmp``` in a base directory path. 
+**Important**:  
+
+You must use base directories that provide persistent storage locations for your components and your Hadoop data. Installing components in locations that may be removed from a host may result in cluster failure or data loss. For example: Do Not use ```/tmp``` in a base directory path. 
 
 ## 1.4. Prepare the Environment 
 
@@ -119,27 +123,42 @@ To deploy your Acceldata stack using Ambari, you need to prepare your deployment
 ### 1.4.1. Set Up Password-less SSH 
 
 **About This Task** 
+
 To have Ambari Server automatically install Ambari Agents on all your cluster hosts, you must set up password-less SSH connections between the Ambari Server host and all other hosts in the cluster. The Ambari Server host uses SSH public key authentication to remotely access and install the Ambari Agent. 
 
 **Note** 
+
 You can choose to manually install an Ambari Agent on each cluster host and register them with the target ambari server. In this case, you do not need to generate and distribute SSH keys. 
 
 **Steps**
 
-1. Generate public and private SSH keys on the Ambari Server host. <br/>
+1. Generate public and private SSH keys on the Ambari Server host. 
+
 ```ssh-keygen```
-2. Copy the SSH Public Key (id_rsa.pub) to the root account on your target hosts. <br/>
-```.ssh/id_rsa```<br/> 
+
+2. Copy the SSH Public Key (id_rsa.pub) to the root account on your target hosts. 
+
+```.ssh/id_rsa```
+
 ```.ssh/id_rsa.pub ```
-3. Add the SSH Public Key to the authorized_keys file on your target hosts. 
-cat id_rsa.pub >> authorized_keys 
+
+3. Add the SSH Public Key to the authorized_keys file on your target hosts.
+ 
+```cat id_rsa.pub >> authorized_keys ```
+
 4. Depending on your version of SSH, you may need to set permissions on the .ssh directory (to 700) and the authorized_keys file in that directory (to 600) on the target hosts. 
+
 ```chmod 700 ~/.ssh ```<br/>
 ```chmod 600 ~/.ssh/authorized_keys ```
+
 5. From the Ambari Server, make sure you can connect to each host in the cluster using SSH, without having to enter a password. 
+
 ```ssh root@<remote.target.host> ```
+
 where ```<remote.target.host>``` has the value of each host name in your cluster. 
-6. If the following warning message displays during your first connection: ```Are you sure you want to continue connecting (yes/no)?``` Enter **Yes**. 
+
+6. If the following warning message displays during your first connection: ```Are you sure you want to continue connecting (yes/no)?``` Enter **Yes**.
+ 
 7. Retain a copy of the SSH Private Key on the machine from which you will run the web based Ambari Install Wizard.
 
 **Note**: It is possible to use a non-root SSH account, if that account can execute sudo without entering a password.
