@@ -2792,29 +2792,203 @@ default-server.conf /tmp/tempfile.tmp
 mv /tmp/tempfile.tmp /etc/apache2/default-server.conf
 ```
 
-On your mirror server, create a directory for your web server. <br/>
-• For example, from a shell window, type: <br/>
-• For RHEL/CentOS/Oracle: <br/>
-```mkdir –p /var/www/html/odp/``` <br/>
-• For SLES: <br/>
-```mkdir –p /srv/www/htdocs/rpms``` <br/>
-• For Ubuntu and Debian: <br/>
-```mkdir –p /var/www/html/odp/``` <br/>
-• If you are using a symlink, enable the followsymlinks on your web server. <br/>
-• Copy the contents of entire ODP repository for your desired OS from the remote <br/>
+On your mirror server, create a directory for your web server. 
 
+• For example, from a shell window, type: 
 
+• For RHEL/CentOS/Oracle: 
 
+```mkdir –p /var/www/html/odp/``` 
 
+• For SLES: 
 
+```mkdir –p /srv/www/htdocs/rpms``` 
 
+• For Ubuntu and Debian: 
 
+```mkdir –p /var/www/html/odp/``` 
 
+• If you are using a symlink, enable the followsymlinks on your web server. 
 
+• Copy the contents of entire ODP repository for your desired OS from the remote 
 
+* Continuing the previous example, from a shell window, type:
 
+* For RHEL/CentOS/Oracle/Ubuntu: 
 
+```cd/var/www/html/odp```
 
+* For SLES: 
 
+```cd /srv/www/htdocs/rpms```
 
+Then for all hosts, type: 
 
+* ODP Repository 
+
+```reposync -r ODP reposync -r ODP-2.6.0.3 reposync -r ODP-UTILS-1.1.0. 21``` 
+
+You should see both an ODP-2.6.0.3 directory and an ODP-UTILS-1.1.0.21 directory, each with several subdirectories. 
+
+* Generate appropriate metadata. 
+
+This step defines each directory as a yum repository. From a shell window, type:
+
+* For RHEL/CentOS/Oracle:
+
+  * ODP Repository: ```createrepo /var/www/html/odp/ODP-2.6.0.3 createrepo /var/www/html/ odp/ODP-UTILS-1.1.0.21```
+
+* For SLES: 
+
+  * ODP Repository: ```createrepo /srv/www/htdocs/rpms/odp/ODP```
+
+You should see a new folder called repodata inside both ODP directories.
+
+* Verify the configuration.
+
+* The configuration is successful, if you can access the above directory through your web browser.
+
+To test this out, browse to the following location: 
+
+* ```ODP:http://$yourwebserver/odp/ODP-2.6.0.3/```
+
+* You should now see directory listing for all the ODP components.
+
+* At this point, you can disable external Internet access for the mirror server, so that the mirror server is again entirely within your data center firewall.
+
+* Depending on your cluster OS, configure the yum clients on all the nodes in your cluster
+
+* Edit the repo files, changing the value of the baseurl property to the local mirror URL.
+
+* Edit the /etc/yum.repos.d/odp.repo file, changing the value of the baseurl property to point to your local repositories based on your cluster OS. 
+```
+[ODP-2.x] 
+name=Open source Data Platform Version - ODP-2.x baseurl=http://  $yourwebserver /ODP/ $os /2.x/GA 
+gpgcheck=1 
+gpgkey=http://public-repo-1.acceldata.com/ODP/$os/RPM-GPG-KEY/RPM GPG-KEY-Jenkins 
+enabled=1 
+priority=1 
+
+[ODP-UTILS-1.1.0.21] 
+name=Open source Data Platform Utils Version - ODP-UTILS-1.1.0.21  baseurl=http:// $yourwebserver /ODP-UTILS-1.1.0.21/repos/ $os gpgcheck=1 
+gpgkey=http://public-repo-1.acceldata.com/ODP/$os/RPM-GPG-KEY/RPM GPG-KEY-Jenkins 
+enabled=1 
+priority=1 
+
+[ODP-2.6.0.3] 
+name=Open source Data Platform ODP-2.6.0.3 baseurl=http://  $yourwebserver /ODP/ $os /2.x/updates/2.6.0.3 
+gpgcheck=1 
+gpgkey=http://public-repo-1.acceldata.com/ODP/$os/RPM-GPG-KEY/RPM GPG-KEY-Jenkins 
+enabled=1 
+priority=1
+```
+where
+
+* ```$yourwebserver``` is the FQDN of your local mirror server. 
+* ```$os``` can be centos6, centos7, suse11sp3, sles12, ubuntu12, ubuntu14, or ubuntu16. Use the following options table for ```$os``` parameter:
+
+**Table 6.6. $OS Parameter Values**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-2bc75a49-7fff-6191-48d6-f1f835e4b6d1"><div dir="ltr" style="margin-left:132.19805526733398pt;" align="left">
+
+Operating System | Value
+-- | --
+Debian 7 | debian7
+RHEL 6 | centos6
+RHEL 7 | centos7
+SLES 11 SP3/SP4 | suse11sp3
+SLES 12 | sles12
+Ubuntu 12 | ubuntu12
+Ubuntu 14 | ubuntu14
+Ubuntu 16 | ubuntu16
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+* Copy the yum/zypper client configuration file to all nodes in your cluster. 
+
+  * RHEL/CentOS/Oracle Linux:
+
+    Use scp or pdsh to copy the client yum configuration file to _/etc/yum.repos.d/_ directory on every node in the cluster. 
+
+  * For SLES:
+    On every node, invoke the following command:
+
+  * **ODP Repository**: 
+```
+zypper addrepo -r http://$yourwebserver/odp/ODP/suse11/2.x/ 
+updates/2.6.0.3/odp.repo
+```
+* For Ubuntu: 
+
+  On every node, invoke the following command: 
+
+  * **ODP Repository**:
+      ```sudo add-apt-repository deb http://$yourwebserver/odp/ODP/ubuntu12/2.x/odp.list```
+
+  * Optional - Ambari Repository
+      ```sudo add-apt-repository deb http://$yourwebserver/odp/ambari/ubuntu12/1.x/updates/1.7.0/ambari.list```
+
+  * If using Ambari, verify the configuration by deploying an Ambari server on one of the cluster nodes.
+
+     ```yum install ambari-server```
+
+* If your cluster runs CentOS, Oracle, or RHEL and if you have multiple repositories configured in your environment, deploy the following plugin on all the nodes in your cluster. 
+
+  * Install the plugin. 
+
+    * For RHEL and CentOs v5.x
+
+      ```yum install yum-priorities```
+
+    * For RHEL and CentOs v6.x
+
+      ```yum install yum-plugin-priorities```
+
+    * Edit the /etc/yum/pluginconf.d/priorities.conf file to add the following:
+      ```
+      [main] 
+      enabled=1 
+      gpgcheck=0
+      ```
+## 6.6. Set up a trusted proxy server
+
+Complete the following instructions to set up a trusted proxy server: 
+
+1. Check Your Prerequisites.
+
+Select a mirror server host with the following characteristics: 
+
+* This server runs on either CentOS/RHEL/Oracle Linux (5.x or 6.x), SLES 11, or Ubuntu 12, and has several GB of storage available. 
+
+* The firewall allows all cluster nodes (the servers on which you want to install ODP) to access this server, and allows this server to access the Internet (at least those Internet servers for the repositories to be proxied)Install the Repos 
+
+2. Create a caching HTTP Proxy server on the selected host. 
+
+• It is beyond the scope of this document to show how to set up an HTTP PROXY server, given the many variations that may be required, depending on your data center’s network security policy. If you choose to use the Apache HTTPD server, it starts by installing httpd, using the instructions provided here , and then adding the mod_proxy and mod_cache modules, as stated here. Please engage your network security specialists to correctly set up the proxy server.
+
+* Activate this proxy server and configure its cache storage location. 
+
+* Ensure that the firewall settings (if any) allow inbound HTTP access from your cluster nodes to your mirror server, and outbound access to the desired repo sites, including: public-repo-1.acceldata.com. 
+
+If you are using EC2, make sure that SELinux is disabled. 
+
+* Depending on your cluster OS, configure the yum clients on all the nodes in your cluster. 
+
+The following description is taken from the CentOS documentation. On each cluster node, add the following lines to the /etc/yum.conf file. (As an example, the settings below will enable yum to use the proxy server mycache.mydomain.com, connecting to port 3128, with the following credentials: yum-user/query. 
+```
+# proxy server:port number 
+proxy=http://mycache.mydomain.com:3128  
+# account details for secure yum proxy connections 
+proxy_username=yum-user 
+proxy_password=qwerty
+```
+
+* Once all nodes have their /etc/yum.conf file updated with appropriate configuration info, you can proceed with the ODP installation just as though the nodes had direct access to the Internet repositories.
+ 
+* If this proxy configuration does not seem to work, try adding a / at the end of the proxy URL. For example:
+
+```proxy=http://mycache.mydomain.com:3128/```
