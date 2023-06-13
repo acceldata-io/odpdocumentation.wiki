@@ -884,7 +884,7 @@ This option involves using your temporary Internet access to synchronize (using 
 
 Both options proceed in a similar, straightforward way. Setting up for each option presents some key differences, as described in the following sections: 
 
-* [Preparing to Set Up a Local Repository](Preparing to Set Up a Local Repository) 
+* [Preparing to Set Up a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#211-preparing-to-set-up-a-local-repository) 
 * [Setting Up a Local Repository with No Internet Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#213-setting-up-a-local-repository-with-no-internet-access-prerequisites)
 * [Setting up a Local Repository with Temporary Internet Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#212-setting-up-a-local-repository-with-temporary-internet-access)
 
