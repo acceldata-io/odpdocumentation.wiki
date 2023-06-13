@@ -1051,9 +1051,9 @@ For Debian/Ubuntu| ```cd /var/www/html/```
    b. Untar the repository tarballs and move the files to the following locations, where <web.server>, <web.server.directory>, <OS>, <version>, and 
      <latest.version> represent the name, home directory, operating system type, version, and most recent release version, respectively: 
 
-    * **Ambari Repository**: Untar under <web.server.directory>. 
-    * **HDF Stack Repositories**: Create a directory and untar it under <web.server.directory>/hdf. 
-    * **ODP Stack Repositories**: Create a directory and untar it under <web.server.directory>/odp. 
+* **Ambari Repository**: Untar under <web.server.directory>. 
+* **HDF Stack Repositories**: Create a directory and untar it under <web.server.directory>/hdf. 
+* **ODP Stack Repositories**: Create a directory and untar it under <web.server.directory>/odp. 
 
 3. Confirm that you can browse to the newly created local repositories, where <web.server>, <web.server.directory>, <OS>, <version>, and <latest.version> represent the name, home directory, operating system type, version, and most recent release version, respectively: 
 
