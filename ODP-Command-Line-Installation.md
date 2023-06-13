@@ -158,6 +158,27 @@ openjdk version "1.7.0"
 OpenJDK Runtime Environment (build 1.7.0) 
 OpenJDK Client VM (build 20.6-b01, mixed mode)
 ```
+#### 1.1.4.3. Manually Installing the JCE 
 
+Unless you are using OpenJDK with unlimited-strength JCE, you must manually install the Java Cryptography Extension (JCE) security policy files on all hosts in the cluster: 
 
+1. Obtain the JCE policy file appropriate for the JDK version in your cluster: 
 
+* Oracle JDK 1.8 
+
+[https://www.oracle.com/java/technologies/javase-jce8-downloads.html](https://www.oracle.com/java/technologies/javase-jce8-downloads.html) 
+
+• Oracle JDK 1.7 
+
+[https://www.oracle.com/java/technologies/javase-jce8-downloads.html](https://www.oracle.com/java/technologies/javase-jce8-downloads.html)
+
+2. Save the policy file archive in a temporary location. 
+
+3. On each host in the cluster, add the unlimited security policy JCE jars to ```$JAVA_HOME/ jre/lib/security/```.
+
+For example, run the following command to extract the policy jars into the JDK installed on your host: 
+
+```unzip -o -j -q jce_policy-8.zip -d ```<br/>
+```/usr/jdk64/jdk1.8.0_60/jre/lib/security/```
+
+### 1.1.5. Metastore Database Requirements
