@@ -7,7 +7,7 @@ Getting Ready This section describes the information and materials you should ge
 
 Ambari 2.7.6.0 currently supports only ODP 3.2.2.0.
 
-Below table provide component version and list for the corresponding Ambari release.
+The following table provides component versions and list for the corresponding Ambari releases.
 
 
 Component Name | Apache Version | Distribution Version
