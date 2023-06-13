@@ -1843,6 +1843,18 @@ Configuring Ambari for Non-Root
 Configuring LZO Compression 
 Oracle Java License Terms
 
+# 5. Working with Management Packs
+
+Management packs allow you to deploy a range of services to your Ambari-managed cluster. You can use a management pack to deploy a specific component or service, or to deploy an entire platform, like HDF. 
+
+In general, when working with management packs, you perform the following tasks in this order: 
+
+1. Install the management pack. 
+2. Update the repository URL in Ambari. 
+3. Start the Ambari Server. 
+4. Launch the Ambari Installation Wizard.
+
+
 # 6. Installing, Configuring, and Deploying a Cluster 
 
 Use the Ambari Cluster Install Wizard running in your browser to install, configure, and deploy your cluster, as follows: 
