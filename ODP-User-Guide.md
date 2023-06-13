@@ -545,7 +545,7 @@ When installing Schema Registry, SAM, Druid, and Superset, you require a relatio
 
 You should install either Postgres, Oracle or MySQL; both are not necessary. It is recommended that you use MySQL. 
 
-**Warning **
+**Warning**
 
 If you are installing Postgres, you must install Postgres 9.5 or later for SAM and Schema Registry. Ambari does not install Postgres 9.5, so you must perform a manual Postgres installation. 
 
