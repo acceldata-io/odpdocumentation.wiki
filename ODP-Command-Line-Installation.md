@@ -182,3 +182,69 @@ For example, run the following command to extract the policy jars into the JDK i
 ```/usr/jdk64/jdk1.8.0_60/jre/lib/security/```
 
 ### 1.1.5. Metastore Database Requirements
+
+If you are installing Apache projects Hive and HCatalog, Oozie, Hue, or Ranger, you must install a database to store metadata information in the metastore. You can either use an existing database instance or install a new instance manually. 
+
+Refer to the Support Matrix for information regarding supported metastore databases.
+
+The following sections describe how to install and configure the metastore database.
+
+#### 1.1.5.1. Metastore Database Prerequisites 
+
+The database administrator must create the following users and specify the following values: 
+
+* For Apache Hive: hive_dbname, hive_dbuser, and hive_dbpasswd. 
+* For Apache Oozie: oozie_dbname, oozie_dbuser, and oozie_dbpasswd.
+
+**Note** 
+
+By default, Hive uses the Derby database for the metastore. However, Derby is not supported for production systems.
+
+* For Hue: Hue user name and Hue user password 
+* For Apache Ranger: RANGER_ADMIN_DB_NAME
+
+#### 1.1.5.2. Installing and Configuring PostgreSQL
+
+The following instructions explain how to install PostgreSQL as the metastore database. See your third-party documentation for instructions on how to install other supported databases. 
+
+**Important**
+
+Prior to using PostgreSQL as your Hive metastore, consult with the offiical PostgreSQL documentation and ensure you are using a JDBC 4+ driver that 
+corresponds to your implementation of PostgreSQL. 
+
+##### 1.1.5.2.1. Installing PostgreSQL on RHEL, CentOS, and Oracle Linux 
+
+Use the following instructions to install a new instance of PostgreSQL: 
+
+1. Using a terminal window, connect to the host machine where you plan to deploy a PostgreSQL instance: 
+
+```yum install postgresql-server```
+
+2. Start the instance: 
+/etc/init.d/postgresql start 
+For some newer versions of PostgreSQL, you might need to execute the command / etc/init.d/postgresql initdb. 
+3. Reconfigure PostgreSQL server: 
+• Edit the /var/lib/pgsql/data/postgresql.conf file. 
+Change the value of #listen_addresses = 'localhost' to 
+listen_addresses = '*'. 
+• Edit the /var/lib/pgsql/data/postgresql.conf file. 
+Remove comments from the "port = " line and specify the port number (default 5432). • Edit the /var/lib/pgsql/data/pg_hba.conf file by adding 
+the following: 
+host all all 0.0.0.0/0 trust 
+• If you are using PostgreSQL v9.1 or later, add the following to the /var/lib/ pgsql/data/postgresql.conf file: 
+standard_conforming_strings = off 
+4. Create users for PostgreSQL server by logging 
+in as the root user and entering the following syntax: 
+echo "CREATE DATABASE $dbname;" | sudo -u $postgres psql -U postgres echo "CREATE USER $user WITH PASSWORD '$passwd';" | sudo -u $postgres psql - U postgres 
+echo "GRANT ALL PRIVILEGES ON DATABASE $dbname TO $user;" | sudo -u  $postgres psql -U postgres 
+The previous syntax should have the following values: 
+• $postgres is the postgres user. 
+• $user is the user you want to create. 
+• $dbname is the name of your PostgreSQL database. 
+Note 
+For access to the Hive metastore, you must create hive_dbuser after Hive has been installed, and for access to the Oozie metastore, you must create oozie_dbuser after Oozie has been installed. 
+5. On the Hive metastore host, install the connector: 
+yum install postgresql-jdbc*
+
+
+
