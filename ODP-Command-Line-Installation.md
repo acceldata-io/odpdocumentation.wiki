@@ -1134,3 +1134,133 @@ NAGIOS_USER | User that owns the Nagios services. For example, nagios.
 </div></b><!--EndFragment-->
 </body>
 </html>
+
+## 1.9. Creating System Users and Groups 
+
+In general, Apache Hadoop services should be owned by specific users and not by root or application users. The following table shows the typical users for Hadoop services. If you choose to install the ODP components using the RPMs, these users are automatically set up. 
+
+If you do not install with the RPMs, or want different users, then you must identify the users that you want for your Hadoop services and the common Hadoop group and create these accounts on your system. 
+
+To create these accounts manually, you must follow this procedure: 
+
+Add the user to the group. 
+
+```useradd -G <groupname> <username>```
+
+**Table 1.4. Typical System Users and Groups**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-2a7e0715-7fff-4c2d-b710-a25974d4619c"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+Hadoop Service | User | Group
+-- | -- | --
+HDFS | hdfs | hadoop
+YARN | yarn | hadoop
+MapReduce | mapred | hadoop, mapred
+Hive | hive | hadoop
+HCatalog/WebHCatalog | hcat | hadoop
+HBase | hbase | hadoop
+Falcon | falcon | hadoop
+Sqoop | sqoop | hadoop
+ZooKeeper | zookeeper | hadoop
+Oozie | oozie | hadoop
+Knox Gateway | knox | hadoop
+Nagios | nagios | nagios
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+## 1.10. Determining ODP Memory Configuration Settings 
+
+You can use either of two methods determine YARN and MapReduce memory configuration settings: 
+
+* Running the YARN Utility Script 
+* Calculating YARN and MapReduce Memory Requirements
+ 
+The ODP utility script is the recommended method for calculating ODP memory configuration settings, but information about manually calculating YARN and MapReduce memory configuration settings is also provided for reference. 
+
+### 1.10.1. Running the YARN Utility Script
+ 
+This section describes how to use the yarn-utils.py script to calculate YARN, MapReduce, Hive, and Tez memory allocation settings based on the node hardware specifications. The yarn-utils.py script is included in the ODP companion files. See Download Companion Files.
+
+To run the yarn-utils.py script, execute the following command from the folder containing the script yarn-utils.py options, where options are as follows:
+
+**Table 1.5. yarn-utils.py Options** 
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-553d6c9c-7fff-ad04-85f9-bef85bfead10"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+Option | Description
+-- | --
+-c CORES | The number of cores on each host
+-m MEMORY | The amount of memory on each host, in gigabytes
+-d DISKS | The number of disks on each host
+-k HBASE | "True" if HBase is installed; "False" if not
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+**Notes** 
+Requires python26 to run. 
+
+You can also use the -h or --help option to display a Help message that describes the options.
+
+Example 
+Running the following command from the odp_manual_install_rpm_helper_files-2.6.0.0. $BUILD directory:
+
+```python yarn-utils.py -c 16 -m 64 -d 4 -k True```
+
+Returns
+```
+Using cores=16 memory=64GB disks=4 hbase=True 
+Profile: cores=16 memory=49152MB reserved=16GB usableMem=48GB disks=4 Num Container=8 
+Container Ram=6144MB 
+Used Ram=48GB 
+Unused Ram=16GB 
+yarn.scheduler.minimum-allocation-mb=6144 
+yarn.scheduler.maximum-allocation-mb=49152 
+yarn.nodemanager.resource.memory-mb=49152 
+mapreduce.map.memory.mb=6144 
+mapreduce.map.java.opts=-Xmx4096m 
+mapreduce.reduce.memory.mb=6144 
+mapreduce.reduce.java.opts=-Xmx4096m 
+yarn.app.mapreduce.am.resource.mb=6144 
+yarn.app.mapreduce.am.command-opts=-Xmx4096m 
+mapreduce.task.io.sort.mb=1792 
+tez.am.resource.memory.mb=6144 
+tez.am.launch.cmd-opts =-Xmx4096m 
+hive.tez.container.size=6144 
+hive.tez.java.opts=-Xmx4096m
+```
+### 1.10.2. Calculating YARN and MapReduce Memory Requirements 
+
+This section describes how to manually configure YARN and MapReduce memory allocation settings based on the node hardware specifications. 
+
+YARN takes into account all of the available compute resources on each machine in the cluster. Based on the available resources, YARN negotiates resource requests from applications running in the cluster, such as MapReduce. YARN then provides processing capacity to each application by allocating containers. A container is the basic unit of processing capacity in YARN, and is an encapsulation of resource elements such as memory and CPU. 
+
+In an Apache Hadoop cluster, it is vital to balance the use of memory (RAM), processors (CPU cores), and disks so that processing is not constrained by any one of these cluster resources. As a general recommendation, allowing for two containers per disk and per core gives the best balance for cluster utilization. 
+
+When determining the appropriate YARN and MapReduce memory configurations for a cluster node, you should start with the available hardware resources. Specifically, note the following values on each node: 
+
+* RAM (amount of memory) 
+* CORES (number of CPU cores) 
+* DISKS (number of disks) 
+
+The total available RAM for YARN and MapReduce should take into account the Reserved Memory. Reserved memory is the RAM needed by system processes and other Hadoop processes (such as HBase): 
+
+reserved memory = stack memory reserve + HBase memory reserve (if HBase is on the same node) 
+
+You can use the values in the following table to determine what you need for reserved memory per node: 
+
+**Table 1.6. Reserved Memory Recommendations** 
+
+
+
+
+
+
+
