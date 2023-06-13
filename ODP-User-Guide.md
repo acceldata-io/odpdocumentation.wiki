@@ -1816,10 +1816,15 @@ If your host accesses the Internet through a proxy server, you must configure Am
 **More Information** 
 
 [Setup Options](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#451-setup-options) 
+
 Configuring Ambari for Non-Root 
+
 Changing your JDK 
+
 Configuring LZO compression 
+
 Using an existing database with Ambari 
+
 Setting up Ambari to use an Internet proxy server 
 
 ### 4.5.1. Setup Options
