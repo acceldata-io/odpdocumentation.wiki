@@ -261,6 +261,7 @@ You can restart iptables after setup is complete. If the security protocols in y
 Ambari checks whether iptables is running during the Ambari Server setup process. If iptables is running, a warning displays, reminding you to check that required ports are open and available. The Host Confirm step in the Cluster Install Wizard also issues a warning for each host that has iptables running. 
 
 **More Information** 
+
 Configuring network port numbers 
 
 ### 1.4.6. Disable SELinux and PackageKit and check the umask Value
@@ -270,6 +271,7 @@ Configuring network port numbers
 ```setenforce 0```
 
 **Note** 
+
 To permanently disable SELinux set SELINUX=disabled in ```/etc/selinux/config``` This ensures that SELinux does not turn itself on after you reboot the machine. 
 
 2. On an installation host running RHEL/CentOS with PackageKit installed, open ```/etc/ yum/pluginconf.d/refresh-packagekit.conf``` using a text editor. Make the following change: 
@@ -277,6 +279,7 @@ To permanently disable SELinux set SELINUX=disabled in ```/etc/selinux/config```
 ```enabled=0```
 
 **Note** 
+
 PackageKit is not enabled by default on Debian, SLES, or Ubuntu systems. Unless you have specifically enabled PackageKit, you may skip this step for a 
 Debian, SLES, or Ubuntu installation host.
  
