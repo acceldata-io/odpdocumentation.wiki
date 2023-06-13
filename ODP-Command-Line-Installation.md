@@ -897,12 +897,7 @@ HDFS|HDFS_PID_DIR|Directory for storing the HDFS process ID. This directory name
 HDFS|HADOOP_CONF_DIR|Directory for storing the Hadoop configuration files. For example, ```/etc/ hadoop/conf```
 YARN|YARN_LOCAL_DIR|Space-separated list of directories where YARN should store temporary data. For example, ```/grid/hadoop/ yarn /grid1/hadoop/yarn / grid2/hadoop/yarn```
 YARN|YARN_LOG_DIR|Directory for storing the YARN logs. For example, ```/var/log/hadoop/ yarn```. This directory name is a combination of a directory and the $YARN_USER. In the example yarn is the $YARN_USER.
-
-YARN YARN_LOCAL_LOG_DIR Space-separated list of directories where YARN stores container log data. For example, ```/grid/hadoop/```
-
-Hadoop Service | Parameter | Definition
---|--|--
-a|a|```yarn/logs /grid1/hadoop/ yarn/log```.
+YARN | YARN_LOCAL_LOG_DIR| Space-separated list of directories where YARN stores container log data. For example, ```/grid/hadoop/```yarn/logs /grid1/hadoop/ yarn/log```.
 YARN|YARN_PID_DI|Directory for storing the YARN process ID. For example, ```/var/run/ hadoop/yarn```. This directory name is a combination of a directory and the $YARN_USER. In the example, yarn is the $YARN_USER
 MapReduce|MAPRED_LOG_DIR|Directory for storing the JobHistory Server logs. For example, ```/var/log/ hadoop/mapred```. This directory name is a combination of a directory and the $MAPRED_USER. In the example, mapred is the $MAPRED_USER
 
