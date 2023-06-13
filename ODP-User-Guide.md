@@ -1815,17 +1815,17 @@ If your host accesses the Internet through a proxy server, you must configure Am
 
 **More Information** 
 
-[Setup Options](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#451-setup-options) 
+* [Setup Options](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#451-setup-options) 
 
-Configuring Ambari for Non-Root 
+* Configuring Ambari for Non-Root 
 
-Changing your JDK 
+* Changing your JDK 
 
-Configuring LZO compression 
+* Configuring LZO compression 
 
-Using an existing database with Ambari 
+* Using an existing database with Ambari 
 
-Setting up Ambari to use an Internet proxy server 
+* Setting up Ambari to use an Internet proxy server 
 
 ### 4.5.1. Setup Options
 
@@ -1864,20 +1864,20 @@ In general, when working with management packs, you perform the following tasks 
 
 Use the Ambari Cluster Install Wizard running in your browser to install, configure, and deploy your cluster, as follows: 
 
-* Start the Ambari Server [53] 
-* Log In to Apache Ambari [54] 
-* Launch the Ambari Cluster Install Wizard [55] 
-* Name Your Cluster [55] 
-* Select Version [55] 
-* Install Options [60] 
-* Confirm Hosts [61] 
-* Choose Services [61] 
-* Assign Masters [62] 
-* Assign Slaves and Clients [63] 
-* Customize Services [63] 
-* Review [66] 
-* Install, Start and Test [67] 
-* Complete [67] 
+* [Start the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#61-start-the-ambari-server)
+* [Log In to Apache Ambari](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#62-log-in-to-apache-ambari)
+* Launch the Ambari Cluster Install Wizard
+* Name Your Cluster
+* Select Version 
+* Install Options
+* Confirm Hosts
+* Choose Services 
+* Assign Masters
+* Assign Slaves and Clients 
+* Customize Services
+* Review
+* Install, Start and Test
+* Complete 
 
 ## 6.1. Start the Ambari Server 
 
@@ -1935,7 +1935,7 @@ Launch the Ambari Cluster Install Wizard [55]
 
 Start the Ambari Server [53]
 
-6.3. Launch the Ambari Cluster Install Wizard
+## 6.3. Launch the Ambari Cluster Install Wizard
 
 From the Ambari Welcome page, choose **Launch Install Wizard**. 
 
