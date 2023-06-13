@@ -286,12 +286,19 @@ Debian, SLES, or Ubuntu installation host.
 3. UMASK (User Mask or User file creation MASK) sets the default permissions or base permissions granted when a new file or folder is created on a Linux machine. Most Linux distros set 022 as the default umask value. A umask value of 022 grants read, write, execute permissions of 755 for new files or folders. A umask value of 027 grants read, write, execute permissions of 750 for new files or folders. 
 
 Ambari, ODP, and HDF support umask values of 022 (0022 is functionally equivalent), 027 (0027 is functionally equivalent). These values must be set on all hosts. 
-**UMASK Examples: **
+
+**UMASK Examples:**
+
 * Setting the umask for your current login session: 
+
 ```umask 0022 ```
+
 * Checking your current umask: 
+
 ```umask```
-* Permanently changing the umask for all interactive users: 
+
+* Permanently changing the umask for all interactive users:
+ 
 ```echo umask 0022 >> /etc/profile```
 
 ### 1.4.7. Download and set up database connectors 
@@ -306,19 +313,22 @@ Using an existing or installing a default database
 A MySQL, Oracle, PostgreSQL, or Amazon RDS database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: rangeradmin and rangerlogger) and two new databases (default names: ranger and ranger_audit). 
 
 Choose from the following: 
-* Configuring MySQL for Ranger [9] 
-* Configuring PostgreSQL for Ranger [10] 
-* Configuring Oracle for Ranger [12] 
+* [Configuring MySQL for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14711-configuring-mysql-for-ranger)
+* [Configuring PostgreSQL for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14712-configuring-postgresql-for-ranger)
+* [Configuring Oracle for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14713-configuring-oracle-for-ranger)
 If you are using Amazon RDS, there are additional requirements: 
-* Amazon RDS Requirements [13] 
+* [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements) 
 
 ##### 1.4.7.1.1. Configuring MySQL for Ranger 
+
 **Prerequisites** 
 
 When using MySQL, the storage engine used for the Ranger admin policy store tables MUST support transactions. InnoDB is an example of engine that supports transactions. A storage engine that does not support transactions is not suitable as a policy store. 
+
 **Steps** 
 
-If you are using Amazon RDS, see the Amazon RDS Requirements. 
+If you are using Amazon RDS, see [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements).
+ 
 1. The MySQL database administrator should be used to create the Ranger databases. 
 The following series of commands could be used to create the ```rangerdba``` user with password ```rangerdba```. 
    a. Log in as the root user, then use the following commands to create the ```rangerdba``` user and grant it adequate privileges.
@@ -332,8 +342,11 @@ GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'localhost' WITH GRANT OPTION; GRANT 
 ```
 
    b. Use the ```exit``` command to exit MySQL. 
+
    c. You should now be able to reconnect to the database as rangerdba using the following command: 
+
       ```mysql -u rangerdba -prangerdba ```
+
       After testing the ```rangerdba``` login, use the ```exit``` command to exit MySQL.
 
 2. Use the following command to confirm that the mysql-connector-java.jar file is in the Java share directory. This command must be run on the server where Ambari server is installed.
@@ -343,31 +356,44 @@ GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'localhost' WITH GRANT OPTION; GRANT 
 If the file is not in the Java share directory, use the following command to install the MySQL connector .jar file. 
 
 * RHEL/CentOS/Oracle/Aamazon Linux 
+
 ```yum install mysql-connector-java* ```
+
 * SLES 
+
 ```zypper install mysql-connector-java*```
  
-3. Use the following command format to set the ```jdbc/driver/path``` based on the location of the MySQL JDBC driver .jar file.This command must be run on the server where Ambari server is installed. 
+3. Use the following command format to set the ```jdbc/driver/path``` based on the location of the MySQL JDBC driver .jar file. This command must be run on the server where Ambari server is installed. 
+
 ```ambari-server setup --jdbc-db={database-type} --jdbc-driver={/jdbc/driver/ path}``` 
+
 For example: 
+
 ```ambari-server setup --jdbc-db=mysql --jdbc-driver=/usr/share/java/mysql connector-java.jar```
 
 ##### 1.4.7.1.2. Configuring PostgreSQL for Ranger 
-If you are using Amazon RDS, see the Amazon RDS Requirements. 
+If you are using Amazon RDS, see [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements). 
 
 **RHEL/CentOS/Oracle/Aamazon Linux** 
+
 ```yum install postgresql-jdbc*``` 
+
 **SLES** 
+
 ```zypper install -y postgresql-jdbc```
  
 2. Confirm that the .jar file is in the Java share directory. 
+
 ```ls /usr/share/java/postgresql-jdbc.jar ```
 
 3. Change the access mode of the .jar file to 644. 
+
 ```chmod 644 /usr/share/java/postgresql-jdbc.jar``` 
 
-4. The PostgreSQL database administrator should be used to create the Ranger databases. 
+4. The PostgreSQL database administrator should be used to create the Ranger databases.
+ 
 The following series of commands could be used to create the rangerdba user and grant it adequate privileges. 
+
 ```
 echo "CREATE DATABASE $dbname;" | sudo -u $postgres psql -U postgres echo "CREATE USER $rangerdba WITH PASSWORD '$passwd';" | sudo -u $postgres  psql -U postgres 
 echo "GRANT ALL PRIVILEGES ON DATABASE $dbname TO $rangerdba;" | sudo -u  $postgres psql -U postgres 
@@ -380,35 +406,55 @@ Where:
 ```
 
 5. Use the following command format to set the ```jdbc/driver/path``` based on the location of the PostgreSQL JDBC driver .jar file. This command must be run on the server where Ambari server is installed. 
+
 ```ambari-server setup --jdbc-db={database-type} --jdbc-driver={/jdbc/driver/ path}``` 
+
 For example: 
+
 ```ambari-server setup --jdbc-db=postgres --jdbc-driver=/usr/share/java/ postgresql-jdbc.jar ```
+
 6. Run the following command: 
+
 ```export HADOOP_CLASSPATH=${HADOOP_CLASSPATH}:${JAVA_JDBC_LIBS}:/connector jar  path ```
 
 7. Add Allow Access details for Ranger users: 
+
 * change ```listen_addresses='localhost' ``` to ```listen_addresses='*' ('*' = any)``` to listen from all IPs in ```postgresql.conf```. 
+
 * Make the following changes to the Ranger db user and Ranger audit db user in the ```pg_hba.conf``` file.
 
 ![unnamed](https://github.com/acceldata-io/odpdocumentation/assets/129827620/b4539b17-9559-4179-8e1f-4df4e086279d)
 
 8. After editing the pg_hba.conf file, run the following command to refresh the PostgreSQL database configuration: 
+
 ```sudo -u postgres /usr/bin/pg_ctl -D $PGDATA reload ```
 
 For example, if the ```pg_hba.conf``` file is located in the ```/var/lib/pgsql/data``` directory, the value of ```$PGDATA``` is ```/var/lib/pgsql/data```.
 
 ##### 1.4.7.1.3. Configuring Oracle for Ranger 
-If you are using Amazon RDS, see the Amazon RDS Requirements. 
+
+If you are using Amazon RDS, see [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements).
+ 
 1. On the Oracle host, install the appropriate JDBC .jar file. 
+
 * Download the Oracle JDBC (OJDBC) driver from http://www.oracle.com/ technetwork/database/features/jdbc/index-091264.html. 
-* For Oracle Database 11g: select Oracle Database 11g Release 2 drivers > ojdbc6.jar. • For Oracle Database 12c: select Oracle Database 12c Release 1 driver > ojdbc7.jar. • Copy the .jar file to the Java share directory. For example: 
+
+* For Oracle Database 11g: select Oracle Database 11g Release 2 drivers > ojdbc6.jar. 
+
+* For Oracle Database 12c: select Oracle Database 12c Release 1 driver > ojdbc7.jar. 
+
+* Copy the .jar file to the Java share directory. For example: 
+
 ```cp ojdbc7.jar /usr/share/java/```
 
 **Note** 
+
 Make sure the .jar file has the appropriate permissions. For example: 
+
 ```chmod 644 /usr/share/java/ojdbc7.jar```
 
 2. The Oracle database administrator should be used to create the Ranger databases. 
+
 The following series of commands could be used to create the RANGERDBA user and grant it permissions using SQL*Plus, the Oracle database administration utility: 
 ```
 # sqlplus sys/root as sysdba 
@@ -419,47 +465,61 @@ QUIT;
 ```
 
 3. Use the following command format to set the jdbc/driver/path based on the location of the Oracle JDBC driver .jar file. This command must be run on the server where Ambari server is installed.
+
 ```ambari-server setup --jdbc-db={database-type} --jdbc-driver={/jdbc/driver/ path} ```
+
 For example: 
+
 ```ambari-server setup --jdbc-db=oracle --jdbc-driver=/usr/share/java/ojdbc6. jar```
 
 ##### 1.4.7.1.4. Amazon RDS Requirements 
-Ranger requires a relational database as its policy store. There are additional prerequisites for Amazon RDS-based databases due to how Amazon RDS is set up and managed: 
-* MySQL/MariaDB Prerequisite [13] 
-* PostgreSQL Prerequisite [13] 
-* Oracle Prerequisite [14] 
 
-###### 1.4.7.1.4.1. MySQL/MariaDB Prerequisite 
+Ranger requires a relational database as its policy store. There are additional prerequisites for Amazon RDS-based databases due to how Amazon RDS is set up and managed: 
+
+* [MySQL/MariaDB Prerequisites](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#147141-mysqlmariadb-prerequisite) 
+* [PostgreSQL Prerequisites](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#147142-postgresql-prerequisite) 
+* [Oracle Prerequisites](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#147143-oracle-prerequisite)
+
+###### 1.4.7.1.4.1. MySQL/MariaDB Prerequisites 
 
 You must change the variable ```log_bin_trust_function_creators``` to 1 during Ranger installation. 
+
 From RDS Dashboard>Parameter group (on the left side of the page): 
 
-1. Set the MySQL Server variable ```log_bin_trust_function_creators``` to 1. 
+1. Set the MySQL Server variable ```log_bin_trust_function_creators``` to 1.
+ 
 2. (Optional) After Ranger installation is complete, reset 
+
 ```log_bin_trust_function_creators``` to its original setting. The variable is only required to be set to 1 during Ranger installation. 
 
 For more information, see: 
+
 * Stratalux: Why You Should Always Use a Custom DB Parameter Group When Creating an RDS Instance 
 * AWS Documentation>Amazon RDS DB Instance Lifecycle » Working with DB Parameter Groups 
 * MySQL 5.7 Reference Manual >Binary Logging of Stored Programs 
 
-###### 1.4.7.1.4.2. PostgreSQL Prerequisite 
+###### 1.4.7.1.4.2. PostgreSQL Prerequisites 
+
 The Ranger database user in Amazon RDS PostgreSQL Server should be created before installing Ranger and should be granted an existing role which must have the role CREATEDB. 
 
 1. Using the master user account, log in to the Amazon RDS PostgreSQL Server from the master user account (created during RDS PostgreSQL instance creation) and execute the following commands: 
+
    a. CREATE USER $rangerdbuser WITH LOGIN PASSWORD 'password'
    b. ```GRANT $rangerdbuser to $postgresroot ```
+
 Where ```$postgresroot``` is the RDS PostgreSQL master user account (for example: postgresroot) and ```$rangerdbuser``` is the Ranger database user name (for example: rangeradmin). 
 
 2. If you are using Ranger KMS, execute the following commands: 
   a. ```CREATE USER $rangerkmsuser WITH LOGIN PASSWORD 'password'``` 
   b. ```GRANT $rangerkmsuser to $postgresroot```
  
-     Where ```$postgresroot``` is the RDS PostgreSQL master user account (for example: postgresroot) and $rangerkmsuser is the Ranger KMS user name (for example: rangerkms). 
+     Where ```$postgresroot``` is the RDS PostgreSQL master user account (for example: postgresroot) and $rangerkmsuser is the Ranger KMS user name (for 
+     example: rangerkms). 
 
-###### 1.4.7.1.4.3. Oracle Prerequisite 
+###### 1.4.7.1.4.3. Oracle Prerequisites 
 
 Due to limitations in Amazon RDS, the Ranger database user and tablespace must be created manually and the required privileges must be manually granted to the Ranger database user. 
+
 1. Log in to the RDS Oracle Server from the master user account (created during RDS Oracle instance creation) and execute following commands: 
 ```
 create user $rangerdbuser identified by “password”; 
@@ -483,29 +543,38 @@ Where ```$rangerkmsdb``` is a actual Ranger database name (for example: rangerkm
 When installing Schema Registry, SAM, Druid, and Superset, you require a relational data store to store metadata. You can use either MySQL, Postgres, Oracle, or MariaDB. These topics describe how to install MySQL, Postgres, and Oracle and how create a databases for SAM and Schema Registry. If you are installing on an existing ODP cluster by using Superset, you can skip the installation instructions, because MySQL was installed with Druid. In this case, configure the databases.
 
 **Note** 
+
 You should install either Postgres, Oracle or MySQL; both are not necessary. It is recommended that you use MySQL. 
+
 **Warning **
+
 If you are installing Postgres, you must install Postgres 9.5 or later for SAM and Schema Registry. Ambari does not install Postgres 9.5, so you must perform a manual Postgres installation. 
 
-Installing and Configuring MySQL 
-* Installing MySQL [15] 
-* Configuring SAM and Schema Registry Metadata Stores in MySQL [16] 
-* Configuring Druid and Superset Metadata Stores in MySQL [16] 
-Installing and Configuring Postgres 
-* Install Postgres [17] 
-* Configure Postgres to Allow Remote Connections [18] 
-* Configure SAM and Schema Registry Metadata Stores in Postgres [18] 
-* Configure Druid and Superset Metadata Stores in Postgres [19] 
-Using an Oracle Database 
-* Section 1.4.7.2.8, “Specifying an Oracle Database to Use with SAM and Schema Registry” [19] 
-* Section 1.4.7.2.9, “Switching to an Oracle Database After Installation” [20] 
+**Installing and Configuring MySQL** 
+
+* [Installing MySQL](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14721-installing-mysql) 
+* [Configuring SAM and Schema Registry Metadata Stores in MySQL](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14722-configuring-sam-and-schema-registry-metadata-stores-in-mysql-steps)
+* [Configuring Druid and Superset Metadata Stores in MySQL](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14723-configuring-druid-and-superset-metadata-stores-in-mysql)
+
+**Installing and Configuring Postgres** 
+
+* [Install Postgres](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14724-install-postgres)
+* [Configure Postgres to Allow Remote Connections](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14725-configure-postgres-to-allow-remote-connections)
+* [Configure SAM and Schema Registry Metadata Stores in Postgres](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14726-configure-sam-and-schema-registry-metadata-stores-in-postgres) 
+* [Configure Druid and Superset Metadata Stores in Postgres](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14727-configure-druid-and-superset-metadata-stores-in-postgres)
+
+**Using an Oracle Database** 
+
+* [Specifying an Oracle Database to use with SAM and Schema](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14728-specifying-an-oracle-database-to-use-with-sam-and-schema-registry)
+* [Switching to an Oracle Database After Installation](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14729-switching-to-an-oracle-database-after-installation)
 
 ##### 1.4.7.2.1. Installing MySQL 
-About This Task 
+
+**About This Task** 
 
 You can install MySQL 5.5 or later. 
 
-Before You Begin 
+**Before You Begin** 
 
 On the Ambari host, install the JDBC driver for MySQL, and then add it to Ambari: 
 ```
@@ -515,7 +584,9 @@ sudo ambari-server setup --jdbc-db=mysql \
 ```
  
 **Steps** 
+
 1. Log in to the node on which you want to install the MySQL metastore to use for SAM, Schema Registry, and Druid. 
+
 2. Install MySQL and the MySQL community server, and start the MySQL service:
 
 ```yum localinstall \ 
@@ -530,11 +601,15 @@ grep 'A temporary password is generated for root@localhost' \
  ```
 
 4. Reset the MySQL root password. Enter the following command. You are prompted for the password you obtained in the previous step. MySQL then asks you to change the password. 
+
 ```/usr/bin/mysql_secure_installation ```
 
-##### 1.4.7.2.2. Configuring SAM and Schema Registry Metadata Stores in MySQL Steps 
+##### 1.4.7.2.2. Configuring SAM and Schema Registry Metadata Stores in MySQL 
+
+**Steps** 
 
 1. Launch the MySQL monitor: 
+
 ```mysql -u root -p ```
 
 2. Create the database for Schema Registry and SAM metastore: 
@@ -553,7 +628,8 @@ CREATE USER 'streamline'@'%' IDENTIFIED BY 'R12$%34qw';
 GRANT ALL PRIVILEGES ON registry.* TO 'registry'@'%' WITH GRANT OPTION ; GRANT ALL PRIVILEGES ON streamline.* TO 'streamline'@'%' WITH GRANT OPTION ;
 ```
  
-5. Commit the operation: 
+5. Commit the operation:
+ 
 ```commit; ```
 
 ##### 1.4.7.2.3. Configuring Druid and Superset Metadata Stores in MySQL 
@@ -564,6 +640,7 @@ Druid and Superset require a relational data store to store metadata. To use MyS
 **Steps**
 
 1. Launch the MySQL monitor:
+
 ```mysql -u root -p```
 
 2. Create the database for the Druid and Superset metastore: 
@@ -573,6 +650,7 @@ CREATE DATABASE superset DEFAULT CHARACTER SET utf8;
 ```
 
 3. Create druid and superset user accounts, replacing the final IDENTIFIED BY string with your password: 
+
 ```
 CREATE USER 'druid'@'%' IDENTIFIED BY '9oNio)ex1ndL'; 
 CREATE USER 'superset'@'%' IDENTIFIED BY '9oNio)ex1ndL'; 
@@ -585,33 +663,45 @@ GRANT ALL PRIVILEGES ON *.* TO 'superset'@'%' WITH GRANT OPTION;
 ```
 
 5. Commit the operation: 
+
 ```commit; ```
 
 
 ##### 1.4.7.2.4. Install Postgres 
+
 Before You Begin 
+
 If you have already installed a MySQL database, you may skip these steps. 
 
 **Warning** 
+
 You must install Postgres 9.5 or later for SAM and Schema Registry. Ambari does not install Postgres 9.5, so you must perform a manual Postgres 
 installation. 
 
 **Steps **
+
 1. Install Red Hat Package Manager (RPM) according to the requirements of your operating system: 
+
 ```yum install https://yum.postgresql.org/9.6/redhat/rhel-7-x86_64/pgdg redhat96-9.6-3.noarch.rpm ```
 
 2. Install Postgres version 9.5 or later: 
+
 ```yum install postgresql96-server postgresql96-contrib postgresql96```
 
 3. Initialize the database: 
+
 * For CentOS 7, use the following syntax: 
+
 ```/usr/pgsql-9.6/bin/postgresql96-setup initdb ```
+
 * For CentOS 6, use the following syntax: 
+
 ```sudo service postgresql initdb ```
 
 4. Start Postgres.
 
 For example, if you are using CentOS 7, use the following syntax: 
+
 ```systemctl enable postgresql-9.6.service 
 systemctl start postgresql-9.6.service  
 ```
@@ -629,8 +719,11 @@ psql
 It is critical that you configure Postgres to allow remote connections before you deploy a cluster. If you do not perform these steps in advance of installing your cluster, the installation fails. 
 
 **Steps**
+
 1. Open ```/var/lib/pgsql/9.6/data/pg_hba.conf``` and update to the following 
-```# "local" is for Unix domain socket connections only 
+
+```
+# "local" is for Unix domain socket connections only 
 local all all trust 
 
 # IPv4 local connections: 
@@ -638,10 +731,10 @@ host all all 0.0.0.0/0 trust
 
 # IPv6 local connections: 
 host all all ::/0 trust 
-
 ```
 
 2. Open ```/var/lib//pgsql/9.6/data/postgresql.conf``` and update to the following: 
+
 ```listen_addresses = '*' ```
 
 3. Restart Postgres: 
@@ -753,7 +846,8 @@ export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/hdf/current/ streamline/c
 export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/hdf/current/registry/ conf/registry-env.sh ; /usr/hdf/current/registry/bootstrap/bootstrap storage.sh create 
 ```
 
-**Note** 
+**Note**
+ 
 You only this command run once, from a single host, to prepare the database. 
 
 6. Confirm that new tables are created in the Oracle database. 
@@ -773,14 +867,15 @@ export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/hdf/current/ streamline/c
 If your enterprise clusters have limited outbound Internet access, you should consider using a local repository, which enables you to benefit from more governance and better installation performance. You can also use a local repository for routine post-installation cluster operations such as service start and restart operations. Using a local repository includes obtaining public repositories, setting up the repository using either no internet access or limited internet access, and preparing the Apache Ambari repository configuration file to use your new local repository. 
 
 * Obtain Public Repositories 
-* Set up a local repository having: 
-* Setting Up a Local Repository with No Internet Access [26] 
-* Setting up a Local Repository with Temporary Internet Access [23] 
-* Preparing the Ambari Repository Configuration File to Use the Local Repository
+* [Setting Up a Local repository having](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#21-setting-up-a-local-repository): 
+  * [Setting Up a Local Repository with No Internet Access](Setting Up a Local Repository with No Internet Access)
+  * Setting up a Local Repository with Temporary Internet Access[Setting up a Local Repository with Temporary Internet Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#212-setting-up-a-local-repository-with-temporary-internet-access)
+  * [Preparing the Ambari Repository Configuration File to Use the Local Repository](Preparing the Ambari Repository Configuration File to Use the Local Repository)
 
 ## 2.1. Setting Up a Local Repository
 
-Based on your Internet access, choose one of the following options: 
+Based on your Internet access, choose one of the following options:
+ 
 * **No Internet Access **
 This option involves downloading the repository tarball, moving the tarball to the selected mirror server in your cluster, and extracting the tarball to create the repository.
 
@@ -789,32 +884,41 @@ This option involves using your temporary Internet access to synchronize (using 
 
 Both options proceed in a similar, straightforward way. Setting up for each option presents some key differences, as described in the following sections: 
 
-* Preparing to Set Up a Local Repository [22] 
-* Setting Up a Local Repository with No Internet Access [26] 
-* Setting up a Local Repository with Temporary Internet Access [23] 
+* [Preparing to Set Up a Local Repository](Preparing to Set Up a Local Repository) 
+* [Setting Up a Local Repository with No Internet Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#213-setting-up-a-local-repository-with-no-internet-access-prerequisites)
+* [Setting up a Local Repository with Temporary Internet Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#212-setting-up-a-local-repository-with-temporary-internet-access)
 
 ### 2.1.1. Preparing to Set Up a Local Repository 
 
 Before setting up your local repository, you must have met certain requirements. 
+
 * Selected an existing server, in or accessible to the cluster, that runs a supported operating system. 
 * Enabled network access from all hosts in your cluster to the mirror server.
 * Ensured that the mirror server has a package manager installed such as yum (for RHEL, CentOS, Oracle, or Amazon Linux), zypper (for SLES), or apt-get (for Debian and Ubuntu). 
-*** Optional**: If your repository has temporary Internet access, and you are using RHEL, CentOS, Oracle, or Amazon Linux as your OS, installed yum utilities: 
+
+*** Optional**: 
+
+If your repository has temporary Internet access, and you are using RHEL, CentOS, Oracle, or Amazon Linux as your OS, installed yum utilities: 
 ```
 yum install yum-utils createrepo 
 ```
 
 After meeting these requirements, you can take steps to prepare to set up your local repository. 
+
 **Steps** 
 
 1. Create an HTTP server: 
+
     a. On the mirror server, install an HTTP server (such as Apache httpd) using the instructions provided on the Apache community website. 
     b. Activate the server. 
     c. Ensure that any firewall settings allow inbound HTTP access from your cluster nodes to your mirror server. 
 
-**Note**: If you are using Amazon EC2, make sure that SELinux is disabled. 
+**Note**: 
+
+If you are using Amazon EC2, make sure that SELinux is disabled. 
 
 2. On your mirror server, create a directory for your web server. 
+
 *  For example, from a shell window, type: 
 
 OS | Command
@@ -826,9 +930,11 @@ For Debian/Ubuntu| ```mkdir -p /var/www/html/```
 If you are using a symlink, enable the followsymlinks on your web server. 
 
 **Next Steps**
+
 You next must set up your local repository, either with no Internet access or with temporary Internet access. 
 
-**More Information** <br/>
+**More Information**
+
  [https://httpd.apache.org/download.cgi](https://httpd.apache.org/download.cgi)
 
 ### 2.1.2. Setting up a Local Repository with Temporary Internet Access 
@@ -851,7 +957,9 @@ For SLES | ```zypper repos```
 For Debian/Ubuntu| ```dpkg-list```
 
 3. Synchronize the repository contents to your mirror server: 
+
 * Browse to the web server directory:
+
 OS | Command
 -- |--
 For RHEL/CentOS/Oracle/Amazon Linux | ```cd /var/www/html```
@@ -870,6 +978,7 @@ In this syntax, the value of <OS> is amazonlinux2, centos7, sles12, ubuntu16, ub
 
 Due to a known issue in version 1.1.31-2 of the Debian 9 reposync, we advise using reposync version 11.3.1-3 or above when working on a Debian 9 host. 
 * For Open source Data Platform (ODP) stack repositories, create the odp directory and reposync: 
+
 ```
 mkdir -p odp/<OS> 
 cd odp/<OS> 
@@ -901,22 +1010,30 @@ For HDF Stack Repositories| ```createrepo <web.server.directory>/hdf/<OS>/ HDF-<
   * <OS> – centos7, sles12, ubuntu16, ubuntu 18, or debian9
 
 **Important** 
+
 Be sure to record these Base URLs. You will need them when installing Ambari and the Cluster. 
 
 6. Optional. If you have multiple repositories configured in your environment, deploy the following plug-in on all the nodes in your cluster. 
+
    a. Install the plug-in. 
+
    For RHEL/CentOS/Oracle 7: ```yum install yum-plugin-priorities```
+
    b. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following: 
    
       ```enabled=1``` 
       ```gpgcheck=0```
 
-**More Information** <br/>
+**More Information**
+
 Obtaining Public Repositories
 
-### 2.1.3. Setting Up a Local Repository with No Internet Access Prerequisites 
+### 2.1.3. Setting Up a Local Repository with No Internet Access 
+
+**Prerequisites** 
 
 You must have completed the Getting Started Setting up a Local Repository procedure. - - 
+
 To finish setting up your local repository, complete the following: 
 
 **Steps**
@@ -957,7 +1074,8 @@ Ambari and the cluster.
     enabled=1 
     gpgcheck=0 
 ```
-**More Information** <br/>
+**More Information**
+
 Obtaining Public Repositories
 
 ## 2.2. Preparing the Ambari Repository Configuration File to Use the Local Repository
@@ -982,6 +1100,7 @@ priority=1
 ```
 
 **Note**
+
 You can disable the GPG check by setting gpgcheck =0. Alternatively, you can keep the check enabled but replace gpgkey with the URL to GPG-KEY in your local repository. 
 
 **Base URL for a Local Repository** 
@@ -1007,10 +1126,13 @@ enabled=1
 gpgcheck=0 
 ```
 **Next Steps** 
+
 Proceed to Installing Ambari to install and setup Ambari Server. 
-More Information 
-Setting Up a Local Repository with No Internet Access 
-Setting Up a Local Repository with Temporary Internet Access
+
+**More Information** 
+
+[Setting Up a Local Repository with No Internet Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#213-setting-up-a-local-repository-with-no-internet-access-prerequisites) 
+[Setting Up a Local Repository with Temporary Internet Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#212-setting-up-a-local-repository-with-temporary-internet-access)
 
 # 3. Accessing Acceldata Repositories
 
