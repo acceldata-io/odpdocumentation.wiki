@@ -2340,7 +2340,7 @@ To see specific information on what tasks have been completed per host, click th
 
 When Successfully installed and started the services appears, choose **Next**. 
 
-**Next Step **
+**Next Step**
 
 [Complete](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#614-complete) 
 
