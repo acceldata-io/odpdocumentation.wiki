@@ -899,3 +899,35 @@ YARN|YARN_LOCAL_DIR|Space-separated list of directories where YARN should store 
 YARN|YARN_LOG_DIR|Directory for storing the YARN logs. For example, ```/var/log/hadoop/ yarn```. This directory name is a combination of a directory and the $YARN_USER. In the example yarn is the $YARN_USER.
 
 YARN YARN_LOCAL_LOG_DIR Space-separated list of directories where YARN stores container log data. For example, ```/grid/hadoop/```
+
+Hadoop Service | Parameter | Definition
+--|--|--
+a|a|```yarn/logs /grid1/hadoop/ yarn/log```.
+YARN|YARN_PID_DI|Directory for storing the YARN process ID. For example, ```/var/run/ hadoop/yarn```. This directory name is a combination of a directory and the $YARN_USER. In the example, yarn is the $YARN_USER
+MapReduce|MAPRED_LOG_DIR|Directory for storing the JobHistory Server logs. For example, ```/var/log/ hadoop/mapred```. This directory name is a combination of a directory and the $MAPRED_USER. In the example, mapred is the $MAPRED_USER
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-939c3d2c-7fff-f8af-98ec-193c2a5c1734"><p dir="ltr" style="line-height:1.2;margin-right: 71.12149047851562pt;text-align: right;margin-top:0pt;margin-bottom:0pt;"><span style="font-size:12pt;font-family:Arial;color:#3fae2a;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Table 1.2. Directories Needed to Install Ecosystem Components</span></p><div dir="ltr" style="margin-left:79.69805526733398pt;" align="left">
+
+Hadoop Service | Parameter | Definition
+-- | -- | --
+Pig | PIG_CONF_DIR | Directory in which to store the Apache Pig configuration files: for example, /etc/pig/conf.
+Pig | PIG_LOG_DIR | Directory to store the Pig logs. For example, /var/log/pig.
+Pig | PIG_PID_DIR | Directory to store the Pig process ID. For example, /var/run/pig.
+Oozie | OOZIE_CONF_DIR | Directory to store the Oozie configuration files. For example, /etc/ oozie/conf.
+Oozie | OOZIE_DATA | Directory to store the Oozie data. For example, /var/db/oozie.
+Oozie | OOZIE_LOG_DIR | Directory to store the Oozie logs. For example, /var/log/oozie.
+Oozie | OOZIE_PID_DIR | Directory to store the Oozie process ID. For example, /var/run/oozie.
+Oozie | OOZIE_TMP_DIR | Directory to store the Oozie temporary files. For example, /var/ tmp/oozie.
+Hive | HIVE_CONF_DIR | Directory to store the Hive configuration files. For example, /etc/ hive/conf.
+Hive | HIVE_LOG_DIR | Directory to store the Hive logs. For example, /var/log/hive.
+Hive | HIVE_PID_DIR | Directory to store the Hive process ID. For example, /var/run/hive.
+WebHCat | WEBHCAT_CONF_DIR | Directory to store the WebHCat configuration files. For example, /etc/ hcatalog/conf/webhcat.
+WebHCat | WEBHCAT_LOG_DIR | Directory to store the WebHCat logs. For example, var/log/webhcat.
+WebHCat | WEBHCAT_PID_DIR | Directory to store the WebHCat process ID. For example, /var/run/ webhcat.
+HBase | HBASE_CONF_DIR | Directory to store the Apache HBase configuration files. For example, /etc/ hbase/conf.
+
+</div></b><!--EndFragment-->
+</body>
+</html>
