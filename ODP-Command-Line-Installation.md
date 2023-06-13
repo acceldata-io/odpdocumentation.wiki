@@ -221,30 +221,47 @@ Use the following instructions to install a new instance of PostgreSQL:
 ```yum install postgresql-server```
 
 2. Start the instance: 
-/etc/init.d/postgresql start 
-For some newer versions of PostgreSQL, you might need to execute the command / etc/init.d/postgresql initdb. 
+
+```/etc/init.d/postgresql start ```
+
+For some newer versions of PostgreSQL, you might need to execute the command ```/ etc/init.d/postgresql initdb```. 
+
 3. Reconfigure PostgreSQL server: 
-• Edit the /var/lib/pgsql/data/postgresql.conf file. 
-Change the value of #listen_addresses = 'localhost' to 
-listen_addresses = '*'. 
-• Edit the /var/lib/pgsql/data/postgresql.conf file. 
-Remove comments from the "port = " line and specify the port number (default 5432). • Edit the /var/lib/pgsql/data/pg_hba.conf file by adding 
-the following: 
-host all all 0.0.0.0/0 trust 
-• If you are using PostgreSQL v9.1 or later, add the following to the /var/lib/ pgsql/data/postgresql.conf file: 
-standard_conforming_strings = off 
-4. Create users for PostgreSQL server by logging 
-in as the root user and entering the following syntax: 
+
+* Edit the ```/var/lib/pgsql/data/postgresql.conf``` file.
+ 
+Change the value of ```#listen_addresses = 'localhost'``` to ```listen_addresses = '*'```. 
+
+* Edit the ```/var/lib/pgsql/data/postgresql.conf``` file. 
+
+Remove comments from the "port = " line and specify the port number (default 5432). 
+
+* Edit the ```/var/lib/pgsql/data/pg_hba.conf``` file by adding the following: 
+
+```host all all 0.0.0.0/0 trust``` 
+
+* If you are using PostgreSQL v9.1 or later, add the following to the ```/var/lib/ pgsql/data/postgresql.conf``` file: 
+
+```standard_conforming_strings = off``` 
+
+4. Create users for PostgreSQL server by logging in as the root user and entering the following syntax: 
+```
 echo "CREATE DATABASE $dbname;" | sudo -u $postgres psql -U postgres echo "CREATE USER $user WITH PASSWORD '$passwd';" | sudo -u $postgres psql - U postgres 
 echo "GRANT ALL PRIVILEGES ON DATABASE $dbname TO $user;" | sudo -u  $postgres psql -U postgres 
-The previous syntax should have the following values: 
-• $postgres is the postgres user. 
-• $user is the user you want to create. 
-• $dbname is the name of your PostgreSQL database. 
-Note 
+```
+
+The previous syntax should have the following values: <br/>
+• $postgres is the postgres user. <br/>
+• $user is the user you want to create. <br/> 
+• $dbname is the name of your PostgreSQL database. <br/>
+
+**Note** 
+
 For access to the Hive metastore, you must create hive_dbuser after Hive has been installed, and for access to the Oozie metastore, you must create oozie_dbuser after Oozie has been installed. 
+
 5. On the Hive metastore host, install the connector: 
-yum install postgresql-jdbc*
+
+```yum install postgresql-jdbc*```
 
 
 
