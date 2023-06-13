@@ -906,6 +906,7 @@ a|a|```yarn/logs /grid1/hadoop/ yarn/log```.
 YARN|YARN_PID_DI|Directory for storing the YARN process ID. For example, ```/var/run/ hadoop/yarn```. This directory name is a combination of a directory and the $YARN_USER. In the example, yarn is the $YARN_USER
 MapReduce|MAPRED_LOG_DIR|Directory for storing the JobHistory Server logs. For example, ```/var/log/ hadoop/mapred```. This directory name is a combination of a directory and the $MAPRED_USER. In the example, mapred is the $MAPRED_USER
 
+**Table 1.2. Directories Needed to Install Ecosystem Components**
 <html>
 <body>
 <!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-939c3d2c-7fff-f8af-98ec-193c2a5c1734"><p dir="ltr" style="line-height:1.2;margin-right: 71.12149047851562pt;text-align: right;margin-top:0pt;margin-bottom:0pt;"><span style="font-size:12pt;font-family:Arial;color:#3fae2a;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Table 1.2. Directories Needed to Install Ecosystem Components</span></p><div dir="ltr" style="margin-left:79.69805526733398pt;" align="left">
@@ -931,3 +932,22 @@ HBase | HBASE_CONF_DIR | Directory to store the Apache HBase configuration files
 </div></b><!--EndFragment-->
 </body>
 </html>
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-6b08d5ee-7fff-b23d-331f-f62f33451143"><p dir="ltr" style="line-height:1.2;margin-right: 2.47650146484375pt;text-align: right;margin-top:0pt;margin-bottom:0pt;"><span style="font-size:10.5pt;font-family:Arial;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Open source Data Platform Jun 1, 2023&nbsp;</span></p><div dir="ltr" style="margin-left:79.69805526733398pt;" align="left">
+
+Hadoop Service | Parameter | Definition
+-- | -- | --
+HBase | HBASE_LOG_DIR | Directory to store the HBase logs. For example, /var/log/hbase.
+HBase | HBASE_PID_DIR | Directory to store the HBase process ID. For example, /var/run/hbase.
+ZooKeeper | ZOOKEEPER_DATA_DIR | Directory where Apache ZooKeeper stores data. For example, /grid/ hadoop/zookeeper/data
+ZooKeeper | ZOOKEEPER_CONF_DIR | Directory to store the ZooKeeper configuration files. For example, /etc/ zookeeper/conf.
+ZooKeeper | ZOOKEEPER_LOG_DIR | Directory to store the ZooKeeper logs. For example, /var/log/zookeeper.
+ZooKeeper | ZOOKEEPER_PID_DIR | Directory to store the ZooKeeper process ID. For example, /var/run/ zookeeper.
+Sqoop | SQOOP_CONF_DIR | Directory to store the Apache Sqoop configuration files. For example, /etc/ sqoop/conf.
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
