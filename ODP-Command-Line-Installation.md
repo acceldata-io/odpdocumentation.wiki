@@ -263,5 +263,556 @@ For access to the Hive metastore, you must create hive_dbuser after Hive has bee
 
 ```yum install postgresql-jdbc*```
 
+6. Confirm that the ```.jar``` file is in the Java share directory:
+ 
+```ls -l /usr/share/java/postgresql-jdbc.jar```
+
+##### 1.1.5.2.2. Installing PostgreSQL on SUSE Linux Enterprise Server (SLES) 
+
+To install a new instance of PostgreSQL: 
+
+1. Connect to the host machine where you plan to deploy the PostgreSQL instance. At a terminal window, enter: 
+
+```zypper install postgresql-server```
+ 
+2. Start the instance. 
+
+```/etc/init.d/postgresql start ```
+
+**Note** 
+
+For some newer versions of PostgreSQL, you might need to execute the command:
+ 
+```/etc/init.d/postgresql initdb```
+ 
+3. Reconfigure the PostgreSQL server: 
+
+* Edit the ```/var/lib/pgsql/data/postgresql.conf``` file. 
+
+  Change the value of ```#listen_addresses = 'localhost'``` to 
+  ```listen_addresses = '*'```
+
+* Edit the ```/var/lib/pgsql/data/postgresql.conf``` file.
+ 
+Change the port setting ```#port = 5432``` to ```port = 5432``` 
+
+* Edit the ```/var/lib/pgsql/data/pg_hba.conf``` file. 
+
+Add the following: 
+
+```host all all 0.0.0.0/0 trust``` 
+
+* Optional: If you are using PostgreSQL v9.1 or later, add the following to the ```/var/ lib/pgsql/data/postgresql.conf``` file: 
+
+```standard_conforming_strings = off``` 
+
+4. Create users for PostgreSQL server. 
+Log in as the root and enter: 
+```
+echo "CREATE DATABASE $dbname;" | sudo -u $postgres psql -U postgres echo "CREATE USER $user WITH PASSWORD '$passwd';" | sudo -u $postgres psql - U postgres 
+echo "GRANT ALL PRIVILEGES ON DATABASE $dbname TO $user;" | sudo -u  $postgres psql -U postgres
+```
+
+Where: <br/>
+• $postgres is the postgres user <br/>
+• $user is the user you want to create <br/>
+• $dbname is the name of your PostgreSQL database <br/>
+
+**Note** 
+
+For access to the Hive metastore, create hive_dbuser after Hive has been installed, and for access to the Oozie metastore, create oozie_dbuser after 
+Oozie has been installed. 
+
+5. On the Hive Metastore host, install the connector.
+ 
+```zypper install -y postgresql-jdbc``` 
+6. Copy the connector .jar file to the Java share directory. 
+
+```cp /usr/share/pgsql/postgresql-*.jdbc3.jar /usr/share/java/ postgresql-jdbc.jar```
+ 
+7. Confirm that the .jar is in the Java share directory. 
+
+```ls /usr/share/java/postgresql-jdbc.jar``` 
+8. Change the access mode of the .jar file to 644. 
+
+```chmod 644 /usr/share/java/postgresql-jdbc.jar```
+
+##### 1.1.5.2.3. Installing PostgreSQL on Ubuntu and Debian 
+
+To install a new instance of PostgreSQL: 
+
+1. Connect to the host machine where you plan to deploy PostgreSQL instance. At a terminal window, enter:
+ 
+```apt-get install postgresql-server ```
+
+2. Start the instance. 
+
+**Note** 
+
+For some newer versions of PostgreSQL, you might need to execute the command: 
+
+```/etc/init.d/postgresql initdb```
+
+3. Reconfigure PostgreSQL server: 
+
+* Edit the ```/var/lib/pgsql/data/postgresql.conf``` file.
+
+Change the value of ```#listen_addresses = 'localhost'``` to ```listen_addresses = '*'```
+
+* Edit the ```/var/lib/pgsql/data/postgresql.conf``` file.
+ 
+Change the port setting from ```#port = 5432 to port = 5432```
+ 
+* Edit the ```/var/lib/pgsql/data/pg_hba.conf```
+ 
+Add the following:
+
+```host all all 0.0.0.0/0 trust```
+ 
+* Optional: If you are using PostgreSQL v9.1 or later, add the following to the ```/var/lib/ pgsql/data/postgresql.conf``` file: 
+
+```standard_conforming_strings = off```
+
+4. Create users for PostgreSQL server. 
+
+Log in as the root and enter: 
+```
+echo "CREATE DATABASE $dbname;" | sudo -u $postgres psql -U postgres echo "CREATE USER $user WITH PASSWORD '$passwd';" | sudo -u $postgres psql - U postgres 
+echo "GRANT ALL PRIVILEGES ON DATABASE $dbname TO $user;" | sudo -u  $postgres psql -U postgres
+```
+Where: 
+$postgres is the postgres user, $user is the user you want to create, and $dbname is the name of your PostgreSQL database.
+
+**Note** 
+
+For access to the Hive metastore, create hive_dbuser after Hive has been installed, and for access to the Oozie metastore, create oozie_dbuser after Oozie has been installed.
+
+5. On the Hive Metastore host, install the connector. 
+
+```apt-get install -y libpostgresql-jdbc-java```
+
+6. Copy the connector .jar file to the Java share directory.
+ 
+```cp /usr/share/java/postgresql-*jdbc3.jar /usr/share/java/ postgresql-jdbc.jar ```
+
+7. Confirm that the .jar is in the Java share directory.
+ 
+```ls /usr/share/java/postgresql-jdbc.jar```
+ 
+8. Change the access mode of the .jar file to 644.
+
+```chmod 644 /usr/share/java/postgresql-jdbc.jar```
+
+#### 1.1.5.3. Installing and Configuing MariaDB 
+
+This section describes how to install MariaDB as the metastore database. For instructions on how to install other supported databases, see your third-party documentation. 
+
+For additional information regarding MariaDB, see MariaDB.
+
+##### 1.1.5.3.1. Installing MariaDB on RHEL and CentOS
+
+**Important** 
+
+If you are installing on CentOS or RHEL, it is highly recommended that you install from a repository using yum. 
+
+Follow these steps to install a new instance of MariaDB on RHEL and CentOS: 
+
+1. There are YUM repositories for several YUM-based Linux distributions. Use the Maria DB Downloads page to generate the YUM repopository.
+ 
+2. Move the MariaDB repo file to the directory ```/etc/yum.repos.d/```. 
+
+It is suggested that you name your file ```MariaDB.repo```. 
+
+The following is an example ```MariaDB.repo``` file for CentOS 7: 
+```
+[mariadb] 
+name=MariaDB 
+baseurl=http://yum.mariadb.org/10.1/centos7-amd64 
+gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB 
+gpgcheck=1 
+```
+In this example the ```gpgkey``` line automatically fetches the GPG key that is used to sign the repositories. gpgkey enables yum and rpm to verify the integrity of the packages that it downloads.The id of MariaDB's signing key is ```0xcbcb082a1bb943db```. The short form of the id is 0x1BB943DB and the full key fingerprint is:```1993 69E5 404B D5FC 7D2F E43B CBCB 082A 1BB9 43DB```.
+ 
+If you want to fix the version to an older version, follow the instructions on Adding the MariaDB YUM Repository. 
+
+3. If you do not have the MariaDB GPG signing key installed, YUM prompts you to install it after downloading the packages. If you are prompted to do so, install the MariaDB GPG signing key. 
+
+4. Use the following command to install MariaDB: 
+
+```sudo yum install MariaDB-server MariaDB-client``` 
+
+5. If you already have the ```MariaDB-Galera-server``` package installed, you might need to remove it prior to installing ```MariaDB-server```. If you need to remove ```MariaDB Galera-server```, use the following command:
+
+```sudo yum remove MariaDB-Galera-server```
+
+No databases are removed when the ```MariaDB-Galera-server``` rpm package is removed, though with any upgrade, it is best to have backups.
+
+6. Install TokuDB with YUM by following the directions at Enabling TokuDB.
+
+7. Use one of the following commands to start MariaDB:
+
+* If your system is using systemctl: 
+
+```sudo systemctl start mariadb``` 
+
+* If your system is not using systemctl: 
+
+```sudo /etc/init.d/mysql start``` 
+
+1.1.5.4. Installing and Configuring MySQL
+ 
+This section describes how to install MySQL as the metastore database. For instructions on how to install other supported databases, see your third-party documentation. 
+
+**Important** 
+
+When you use MySQL as your Hive metastore, you must use ```mysql connector-java-5.1.35.zip``` or later JDBC driver.
+
+##### 1.1.5.4.1. Installing MySQL on RHEL and CentOS 
+
+To install a new instance of MySQL: 
+
+1. Connect to the host machine you plan to use for Hive and HCatalog. 
+
+2. Install MySQL server. 
+
+From a terminal window, enter: 
+
+```yum install mysql-server``` (for CentOS6) 
+
+```yum install mysql-community-release``` For CentOS7, install MySQL server from the ODP-Utils repository. 
+
+3. Start the instance. 
+
+```/etc/init.d/mysqld start``` 
+
+4. Set the root user password using the following command format: 
+
+```mysqladmin -u root password $mysqlpassword``` 
+
+For example, use the following command to set the password to "root": 
+
+```mysqladmin -u root password root``` 
+
+5. Remove unnecessary information from log and STDOUT:
+
+```mysqladmin -u root 2>&1 >/dev/null```
+
+6. Log in to MySQL as the root user: 
+
+```mysql -u root -proot``` 
+
+In this syntax, "root" is the root user password. 
+
+7. Log in as the root user, create the “dbuser,” and grant dbuser adequate privileges:
+```
+[root@c6402 /]# mysql -u root -proot 
+Welcome to the MySQL monitor. Commands end with ; or \g. 
+Your MySQL connection id is 11 
+Server version: 5.1.73 Source distribution 
+Copyright (c) 2000, 2013, Oracle and/or its affiliates. All rights reserved. 
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates. Other names may be trademarks of their respective owners. 
+Type 'help;' or '\h' for help. Type '\c' to clear the current input  statement. 
+mysql> CREATE USER 'dbuser'@'localhost' IDENTIFIED BY 'dbuser'; Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost'; Query OK, 0 rows affected (0.00 sec) 
+mysql> CREATE USER 'dbuser'@'%' IDENTIFIED BY 'dbuser'; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%'; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> FLUSH PRIVILEGES; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost' WITH GRANT  OPTION; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%' WITH GRANT OPTION; Query OK, 0 rows affected (0.00 sec) 
+mysql>
+```
+8. Use the **exit** command to exit MySQL. 
+
+9. You should now be able to reconnect to the database as "dbuser" by using the following command: 
+
+```mysql -u dbuser -pdbuser``` 
+
+After testing the dbuser login, use the **exit** command to exit MySQL.
+
+10.Install the MySQL connector .jar file: 
+
+```yum install mysql-connector-java*```
+
+##### 1.1.5.4.2. SUSE Linux Enterprise Server (SLES) 
+
+To install a new instance of MySQL: 
+
+1. Connect to the host machine you plan to use for Hive and HCatalog. 
+
+2. Install MySQL server. 
+
+From a terminal window, enter:
+ 
+```zypper install mysql-server``` 
+
+3. Start the instance: 
+
+```/etc/init.d/mysqld start``` 
+
+4. Set the root user password by using the following command format: 
+
+```mysqladmin -u root password $mysqlpassword``` 
+
+For example, to set the password to "root", use the following command: 
+
+```mysqladmin -u root password root``` 
+
+5. Remove unnecessary information from log and STDOUT: 
+
+```mysqladmin -u root 2>&1 >/dev/null``` 
+
+6. Log in to MySQL as the root user: 
+
+```mysql -u root -proot``` 
+
+7. Log in as the root user, create dbuser, and grant dbuser adequate privileges: 
+```
+[root@c6402 /]# mysql -u root -proot 
+Welcome to the MySQL monitor. Commands end with ; or \g. 
+Your MySQL connection id is 11 
+Server version: 5.1.73 Source distribution 
+Copyright (c) 2000, 2013, Oracle and/or its affiliates. All rights reserved. 
+Oracle is a registered trademark of Oracle Corporation and/or its 
+affiliates. Other names may be trademarks of their respective 
+owners. 
+Type 'help;' or '\h' for help. Type '\c' to clear the current input  statement. 
+mysql> CREATE USER 'dbuser'@'localhost' IDENTIFIED BY 'dbuser'; 
+Query OK, 0 rows affected (0.00 sec)
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost'; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> CREATE USER 'dbuser'@'%' IDENTIFIED BY 'dbuser'; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%'; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> FLUSH PRIVILEGES; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost' WITH GRANT  OPTION; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%' WITH GRANT OPTION; Query OK, 0 rows affected (0.00 sec) 
+mysql>
+```
+8. Use the **exit** command to exit MySQL. 
+
+9. You should now be able to reconnect to the database as dbuser by using the following command: 
+
+```mysql -u dbuser -pdbuser``` 
+
+After testing the dbuser login, use the exit command to exit MySQL. 
+
+10. Install the MySQL connector .jar file: 
+
+```zypper install mysql-connector-java*```
+
+##### 1.1.5.4.3. Ubuntu/Debian 
+
+To install a new instance of MySQL: 
+
+1. Connect to the host machine you plan to use for Hive and HCatalog. 
+
+2. Install MySQL server. 
+
+From a terminal window, enter: 
+
+```apt-get install mysql-server``` 
+
+3. Start the instance. 
+
+```/etc/init.d/mysql start``` 
+
+4. Set the root user password using the following command format: 
+
+```mysqladmin -u root password $mysqlpassword``` 
+
+For example, to set the password to "root": 
+
+```mysqladmin -u root password root```
+
+5. Remove unnecessary information from log and STDOUT. 
+
+```mysqladmin -u root 2>&1 >/dev/null```
+
+6. Log in to MySQL as the root user: 
+
+```mysql -u root -proot```
+
+7. Log in as the root user, create the dbuser, and grant it adequate privileges. 
+This user provides access to the Hive metastore. Use the following series of commands (shown here with the returned responses) to create dbuser with password dbuser. 
+```
+[root@c6402 /]# mysql -u root -proot 
+Welcome to the MySQL monitor. Commands end with ; or \g. 
+Your MySQL connection id is 11 
+Server version: 5.1.73 Source distribution 
+Copyright (c) 2000, 2013, Oracle and/or its affiliates. All rights reserved. 
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates. Other names may be trademarks of their respective owners. 
+Type 'help;' or '\h' for help. Type '\c' to clear the current input  statement. 
+mysql> CREATE USER 'dbuser'@'localhost' IDENTIFIED BY 'dbuser'; Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost'; Query OK, 0 rows affected (0.00 sec) 
+mysql> CREATE USER 'dbuser'@'%' IDENTIFIED BY 'dbuser'; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%'; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> FLUSH PRIVILEGES; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost' WITH GRANT  OPTION; 
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%' WITH GRANT OPTION; Query OK, 0 rows affected (0.00 sec) 
+mysql> 
+```
+8. Use the **exit** command to exit MySQL. 
+
+9. You should now be able to reconnect to the database as dbuser, using the following command: 
+
+```mysql -u dbuser -pdbuser```
+
+After testing the dbuser login, use the exit command to exit MySQL. 
+
+10.Install the MySQL connector JAR file. 
+
+```apt-get install mysql-connector-java*```
+
+#### 1.1.5.5. Configuring Oracle as the Metastore Database 
+
+You can select Oracle as the metastore database. For instructions on how to install the databases, see your third-party documentation. To configure Oracle as the Hive Metastore, install ODP and Hive, and then follow the instructions in "Set up Oracle DB for use with Hive Metastore" in this guide.
+
+## 1.2. Virtualization and Cloud Platforms 
+
+Open source Data Platform (ODP) is certified and supported when running on virtual or cloud platforms (for example, VMware vSphere or Amazon Web Services EC2) if the respective guest operating system is supported by ODP and any issues detected on these platforms are reproducible on the same supported operating system installed elsewhere. 
+
+See Support Matrix for the list of supported operating systems for ODP.
+
+## 1.3. Configuring Remote Repositories 
+
+The standard ODP install fetches the software from a remote yum repository over the Internet. To use this option, you must set up access to the remote repository and have an available Internet connection for each of your hosts. To download the ODP maven artifacts and build your own repository, see Download the ODP Maven Artifacts.
+ 
+**Important** 
+
+See the ODP Release Notes and ODP 2.6 repo information. 
+
+**Note** 
+
+If your cluster does not have access to the Internet, or if you are creating a large cluster and you want to conserve bandwidth, you can instead provide 
+a local copy of the ODP repository that your hosts can access. For more information, see Deploying ODP in Production Data Centers with Firewalls in 
+the ODP Reference Guide. 
+
+* 6.x line of RHEL/CentOS/Oracle Linux 
+
+```wget -nv http://public-repo-1.acceldata.com/ODP/centos6/2.x/updates/2.6.3. 0/odp.repo -O /etc/yum.repos.d/odp.repo``` 
+  
+* 7.x line of RHEL/CentOS/Oracle Linux
+ 
+```wget -nv http://public-repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.3. 0/odp.repo```
+
+* SLES 
+
+```wget -nv http://public-repo-1.acceldata.com/ODP/suse11sp3/2.x/updates/2.6. 3.0/odp.repo``` 
+
+* Ubuntu 
+```
+apt-get update 
+wget http://public-repo-1.acceldata.com/ODP/ubuntu<version>/2.x/updates/2. 6.3.0/odp.list -O /etc/apt/sources.list.d/odp.list
+```
+Debian 
+```
+apt-get update 
+wget http://public-repo-1.acceldata.com/ODP/debian<version>/2.x/updates/2. 6.3.0/odp.list -O /etc/apt/sources.list.d/odp.list
+```
+
+## 1.4. Deciding on a Deployment Type 
+
+While it is possible to deploy all of ODP on a single host, you should use at least four hosts: one master host and three slaves.
+
+## 1.5. Collect Information
+ 
+To deploy your ODP, you need the following information: 
+
+* The fully qualified domain name (FQDN) for each host in your system, and the components you want to set up on each host. You can use hostname -f to check for the FQDN. 
+
+* If you install Apache Hive, HCatalog, or Apache Oozie, you need the host name, database name, user name, and password for the metastore instance. 
+
+**Note** 
+If you are using an existing instance, the dbuser you create for ODP must be granted ALL PRIVILEGES permissions on that instance.
+
+## 1.6. Prepare the Environment 
+To deploy your ODP instance, you must prepare your deployment environment: 
+
+* Enable NTP on Your Cluster 
+* Disable SELinux 
+* Disable IPTables
+
+### 1.6.1. Enable NTP on Your Cluster 
+
+The clocks of all the nodes in your cluster must be synchronized. If your system does not have access to the Internet, you should set up a master node as an NTP xserver to achieve this synchronization.
+
+Use the following instructions to enable NTP for your cluster: 
+1. Configure NTP clients by executing the following command on each node in your cluster: 
+
+* For RHEL/CentOS/Oracle Linux 6: 
+
+```yum install ntp```
+
+For RHEL/CentOS/Oracle Linux 7: 
+
+a. Configure the NTP clients: 
+
+```yum install ntp``` 
+
+b. Enable the service: 
+
+```systemctl enable ntpd``` 
+
+c. Start NTPD: 
+
+```systemctl start ntpd``` 
+
+* For SLES: 
+
+```zypper install ntp``` 
+
+* For Ubuntu and Debian: 
+
+```apt-get install ntp```
+
+2. Enable the service by executing the following command on each node in your cluster:
+
+ * For RHEL/CentOS/Oracle Linux: 
+
+```chkconfig ntpd on``` 
+
+* For SLES, Ubuntu, and Debian: 
+
+```chkconfig ntp on``` 
+
+3. Start the NTP. Execute the following command on all the nodes in your cluster. • For RHEL/CentOS/Oracle Linux: 
+
+```/etc/init.d/ntpd start``` 
+
+* For SLES: 
+
+```/etc/init.d/ntp start``` 
+
+* For Ubuntu and Debian: 
+
+```/etc/init.d/ntp start``` 
+
+4. If you want to use an existing NTP server as the X server in your environment, complete the following steps:
+
+   a. Configure the firewall on the local NTP server to enable UDP input traffic on Port 123 and replace 192.168.1.0/24 with the IP addresses in the 
+      cluster, as shown in the following example using RHEL hosts: 
+
+     ```# iptables -A RH-Firewall-1-INPUT -s 192.168.1.0/24 -m state --state NEW -p udp --dport 123 -j ACCEPT```
+
+   b. Save and restart iptables. Execute the following command on all the nodes in your cluster: 
+     ```
+      # service iptables save 
+      # service iptables restart 
+    ```
+    c. Finally, configure clients to use the local NTP server. Edit the /etc/ntp.conf file and add the following line: 
+       server $LOCAL_SERVER_IP OR HOSTNAME
+
+
 
 
