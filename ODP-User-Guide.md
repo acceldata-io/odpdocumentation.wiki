@@ -1866,18 +1866,18 @@ Use the Ambari Cluster Install Wizard running in your browser to install, config
 
 * [Start the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#61-start-the-ambari-server)
 * [Log In to Apache Ambari](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#62-log-in-to-apache-ambari)
-* Launch the Ambari Cluster Install Wizard
-* Name Your Cluster
-* Select Version 
-* Install Options
-* Confirm Hosts
-* Choose Services 
-* Assign Masters
-* Assign Slaves and Clients 
-* Customize Services
-* Review
-* Install, Start and Test
-* Complete 
+* [Launch the Ambari Cluster Installation Wizard](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#63-launch-the-ambari-cluster-install-wizard)
+* [Name Your Cluster](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#64-name-your-cluster)
+* [Select Version](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#65-select-version) 
+* [Install Options](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#66-install-options)
+* [Confirm Hosts](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#67-confirm-hosts)
+* [Choose Services](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#68-choose-services) 
+* [Assign Masters](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#69-assign-masters)
+* [Assign Slaves and Clients](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#610-assign-slaves-and-clients) 
+* [Customize Services](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#611-customize-services)
+* [Review](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#612-review)
+* [Install, Start and Test](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#613-install-start-and-test)
+* [Complete](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#614-complete) 
 
 ## 6.1. Start the Ambari Server 
 
@@ -1894,10 +1894,15 @@ Use the Ambari Cluster Install Wizard running in your browser to install, config
 ```ambari-server stop``` 
 
 **Note** 
+
 If you plan to use an existing database instance for Hive or for Oozie, you must prepare to use an existing database before installing your Hadoop cluster.
 
-On Ambari Server start, Ambari runs a database consistency check looking for issues. If any issues are found, Ambari Server **start will abort** and display the following message: ```DB configs consistency check failed```. Ambari writes more details about database consistency check results to the 
-```/var/log/ambari-server/ambari-server-check database.log``` file. You can force Ambari Server to start by skipping this check with the following option: ```ambari-server start --skip-database-check```
+On Ambari Server start, Ambari runs a database consistency check looking for issues. If any issues are found, Ambari Server **start will abort** and display the following message: ```DB configs consistency check failed```. 
+
+Ambari writes more details about database consistency check results to the 
+```/var/log/ambari-server/ambari-server-check database.log``` file. 
+
+You can force Ambari Server to start by skipping this check with the following option: ```ambari-server start --skip-database-check```
 
 If you have database issues, by choosing to skip this check, do not make any changes to your cluster topology or perform a cluster upgrade until you correct the database consistency issues. Please contact Acceldata Support and provide the ambari server-check-database.log output for assistance. 
 
@@ -1906,7 +1911,9 @@ If you have database issues, by choosing to skip this check, do not make any cha
 Install, Configure and Deploy a Hadoop cluster 
 
 **More Information** 
+
 • Using a new or existing database with Hive 
+
 • Using an existing database with Oozie
 
 ## 6.2. Log In to Apache Ambari 
@@ -1929,11 +1936,11 @@ For a new cluster, the Cluster Install wizard displays a Welcome page.
  
 **Next Step** 
 
-Launch the Ambari Cluster Install Wizard [55] 
+[Launch the Ambari Cluster Installation Wizard](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#63-launch-the-ambari-cluster-install-wizard)
 
 **More Information**
 
-Start the Ambari Server [53]
+[Start the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#61-start-the-ambari-server) [53]
 
 ## 6.3. Launch the Ambari Cluster Install Wizard
 
@@ -1955,7 +1962,7 @@ If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 
 
 **Next Step**
 
-Select Version 
+[Select Version](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#65-select-version) 
 
 ## 6.5. Select Version
  
@@ -1974,6 +1981,7 @@ If you have a Version Definition File for a version that is not listed, you can 
 In addition, a **Default Version Definition** is also included in the list if you do not have Internet access or are not sure which specific version to install
 
 **Note** 
+
 In case your Ambari Server has access to the Internet but has to go through an Internet Proxy Server, be sure to setup the Ambari Server for an Internet Proxy. 
 
 For SLES 12: Create the odp.cat file with your paywall credentials. The file is available here: /etc/zypp/credentials.d/odp.cat. This is the default location. If there is change in the location of the odp.cat file, then you must provide the changed location. You must update the username and password in the odp.cat file: ```username=<username> password=<password>```. 
@@ -2074,7 +2082,8 @@ ODP-UTILS-1.1.0.22|odp_utils_1.1.0.22
  </repository-info> 
 ```
 **Next Step** 
-Import the custom VDF into Ambari
+
+[Import the custom VDF into Ambari](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#6512-import-the-custom-vdf-into-ambari)
 
 #### 6.5.1.2. Import the custom VDF into Ambari 
 
@@ -2104,17 +2113,18 @@ This signals to Ambari that repositories should not be downloaded from the inter
 
 8. Click **Next**. 
 
-**Next Step **
+**Next Step**
 
-Install Options [60] 
+[Install Options](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#66-install-options)
 
 **More Information** 
 
-Setting up an Internet Proxy Server for Ambari 
+* Setting up an Internet Proxy Server for Ambari 
 
-Using a Local Repository 
+* [Using a Local Repository ](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ## 6.6. Install Options 
+
 In order to build up the cluster, the Cluster Install wizard prompts you for general information about how you want to set it up. You need to supply the FQDN of each of your hosts. The wizard also needs to access the private key file you created when you set up password-less SSH. Using the host names and key file information, the wizard can locate, access, and interact securely with all hosts in the cluster. 
 
 **Steps**
@@ -2135,13 +2145,13 @@ If you are deploying on EC2, use the internal Private DNS host names.
 
 **Next Step** 
 
-Confirm Hosts
+[Confirm Hosts](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#67-confirm-hosts)
 
-More Information 
+**More Information** 
 
-Set Up Password-less SSH 
+* [Set Up Password-less SSH](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#141-set-up-password-less-ssh) 
 
-Installing Ambari Agents Manually 
+* Installing Ambari Agents Manually 
 
 ## 6.7. Confirm Hosts
 
@@ -2154,6 +2164,7 @@ At the bottom of the screen, you may notice a yellow box that indicates some war
 ```Rerun Checks```
 
 **Note**
+
 If Ambari Agents fail to register with Ambari Server during the Confirm Hosts step in the Cluster Install wizard. Click the Failed link on the Wizard page to display the Agent logs. The following log entry indicates the SSL connection between the Agent and Server failed during registration: 
 ```
 INFO 2014-04-02 04:25:22,669 NetUtil.py:55 - Failed 
@@ -2165,7 +2176,7 @@ When you are satisfied with the list of hosts, choose **Next**.
 
 **Next Step** 
 
-Choose Services
+[Choose Services](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#68-choose-services)
 
 ## 6.8. Choose Services
  
@@ -2186,8 +2197,10 @@ To choose the services that you want to deploy:
 
 3. After selecting the services to install now, choose **Next**.
 
-Note 
+**Note** 
+
 After adding some services, you may need to perform additional tasks. For more information about installing and configuring specific services, see the following topics: 
+
 • Installing Apache Spark 
 • Installing and Configuring Apache Storm 
 • Configuring Storm for Kerberos 
