@@ -10,11 +10,11 @@ This section describes the information and materials you should get ready to ins
 
 Ambari 2.7.6 supports only ODP-3.2.2.0-1
 
-The Support Matrix tool provides information about: <br/>
-• Operating Systems <br/>
-• Databases <br/>
-• Browsers <br/>
-• JDK <br/>
+The Support Matrix tool provides information about: <br/><br/>
+• Operating Systems <br/><br/>
+• Databases <br/><br/>
+• Browsers <br/><br/>
+• JDK <br/><br/>
 
 ## 1.2 Meet Minimum System Requirements 
 
