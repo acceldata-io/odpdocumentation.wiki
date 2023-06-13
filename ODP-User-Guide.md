@@ -316,8 +316,7 @@ Choose from the following:
 * [Configuring MySQL for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14711-configuring-mysql-for-ranger)
 * [Configuring PostgreSQL for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14712-configuring-postgresql-for-ranger)
 * [Configuring Oracle for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14713-configuring-oracle-for-ranger)
-If you are using Amazon RDS, there are additional requirements: 
-* [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements) 
+* If you are using Amazon RDS, there are additional requirements:  [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements) 
 
 ##### 1.4.7.1.1. Configuring MySQL for Ranger 
 
