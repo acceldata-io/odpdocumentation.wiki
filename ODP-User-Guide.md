@@ -896,7 +896,7 @@ Before setting up your local repository, you must have met certain requirements.
 * Enabled network access from all hosts in your cluster to the mirror server.
 * Ensured that the mirror server has a package manager installed such as yum (for RHEL, CentOS, Oracle, or Amazon Linux), zypper (for SLES), or apt-get (for Debian and Ubuntu). 
 
-*** Optional**: 
+**Optional**: 
 
 If your repository has temporary Internet access, and you are using RHEL, CentOS, Oracle, or Amazon Linux as your OS, installed yum utilities: 
 ```
