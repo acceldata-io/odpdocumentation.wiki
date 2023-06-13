@@ -2,11 +2,14 @@
 
 The Open source Data Platform, powered by Apache Hadoop, is a massively scalable and 100% open source platform for storing, processing and analyzing large volumes of data. It is designed to deal with data from many sources and formats in a very quick, easy and cost-effective manner. The Open source Data Platform consists of the essential set of Apache Hadoop projects including MapReduce, Hadoop Distributed File System (HDFS), HCatalog, Hive, HBase, ZooKeeper and Ambari. These projects have been integrated and tested as part of the Open source Data Platform release process and installation and configuration tools have also been included. 
 
-# 1. Getting Ready 
+# 1. Getting Ready
+ 
 This section describes the information and materials you should get ready to install a cluster using Ambari. Ambari provides an end-to-end management and monitoring solution for your cluster. Using the Ambari Web UI and REST APIs, you can deploy, operate, manage configuration changes, and monitor services for all nodes in your cluster from a central point. 
 
 ## 1.1 Product Interoperability 
+
 Ambari 2.7.6 supports only ODP-3.2.2.0-1
+
 The Support Matrix tool provides information about: 
 • Operating Systems 
 • Databases 
@@ -16,19 +19,19 @@ The Support Matrix tool provides information about:
 ## 1.2 Meet Minimum System Requirements 
 
 Your system must meet the following minimum requirements: 
-• Software Requirements [1] 
-• Memory Requirements [2] 
-• Package Size and Inode Count Requirements [2] 
-• Maximum Open Files Requirements [3] 
+
+• [Software Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#121-software-requirements)
+• [Memory Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#122-memory-requirements)
+• [Package Size and Inode Count Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#123-package-size-and-inode-count-requirements)
+• [Maximum Open Files Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#124-maximum-open-files-requirements)
 
 ### 1.2.1. Software Requirements
 
 On each of your hosts: 
-* ```yum``` and ```rpm``` (RHEL/CentOS/Rocky Linux)
 
-Open source Data Platform
-* apt (Debian/Ubuntu) 
-* scp, curl, unzip, tar, wget, and gcc* 
+* ```yum``` and ```rpm``` (RHEL/CentOS/Rocky Linux)
+* ```apt``` (Debian/Ubuntu) 
+* ```scp```, ```curl```, ```unzip```, ```tar```, ```wget```, and ```gcc```* 
 * OpenSSL (v1.01, build 16 or later) 
 * Python 2.7.12 (with python-devel) 
 
@@ -39,21 +42,39 @@ The Ambari host should have at least 1 GB RAM, with 500 MB free.
 To check the available memory on any host, run the following command. 
 
 ```free -m```
-**Note**: Use these values as guidelines. Be sure to test them for your specific 
-environment.
+
+**Note**: 
+
+Use these values as guidelines. Be sure to test them for your specific environment.
 
 ### 1.2.3. Package Size and Inode Count Requirements
 
-Server | Size | Inodes
--- | -- | --
-Ambari Server | 100 MB | 5,000
-Ambari Agent | 8 MB | 4,000
-After Ambari Server Setup | N/A | 1,000
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-46a46ce8-7fff-59b1-0b77-16cc8d78f61b"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
 
-Server | Size | Inodes
--- | -- |--
+  | Size | Inodes
+-- | -- | --
+Ambari Server | 100MB | 5,000
+Ambari Agent | 8MB | 1,000
+After Ambari Server Setup | N/A | 4,000
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-fe3acf29-7fff-81a6-94fa-65c1f21e3302"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+  | Size | Inodes
+-- | -- | --
 After Ambari Server Start | N/A | 500
-After Ambari Server Start | N/A | 200
+After Ambari Agent Start | N/A | 200
+
+</div></b><!--EndFragment-->
+</body>
+</html>
 
 **Note**: Size and Inode values are approximate.
 
