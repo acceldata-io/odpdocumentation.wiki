@@ -1258,7 +1258,398 @@ You can use the values in the following table to determine what you need for res
 
 **Table 1.6. Reserved Memory Recommendations** 
 
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-ad1c2999-7fff-daab-70f2-3ef3a6f849eb"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
 
+Total Memory per Node | Recommended Reserved System Memory | Recommended Reserved HBase Memory
+-- | -- | --
+4 GB | 1 GB | 1 GB
+8 GB | 2 GB | 1 GB
+16 GB 24 GB | 2 GB 4 GB | 2 GB 4 GB
+48 GB | 6 GB | 8 GB
+64 GB | 8 GB | 8 GB
+72 GB | 8 GB | 8 GB
+96 GB 128 GB | 12 GB 24 GB | 16 GB 24 GB
+256 GB | 32 GB | 32 GB
+512 GB | 64 GB | 64 GB
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+After you determine the amount of memory you need per node, you must determine the maximum number of containers allowed per node: 
+
+# of containers = min (2*CORES, 1.8*DISKS, (total available RAM) / MIN_CONTAINER_SIZE) DISKS is the value for dfs.data.dirs (number of data disks) per machine.
+
+MIN_CONTAINER_SIZE is the minimum container size (in RAM). This value depends on the amount of RAM available; in smaller memory nodes, the minimum container size should also be smaller. 
+
+The following table provides the recommended values:
+
+**Table 1.7. Recommended Container Size Values**
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-dce201f6-7fff-bc0d-3c8e-c2c880553c57"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+Total RAM per Node | Recommended Minimum Container Size
+-- | --
+Less than 4 GB | 256 MB
+Between 4 GB and 8 GB | 512 MB
+Between 8 GB and 24 GB | 1024 MB
+Above 24 GB | 2048 MB
+
+</div><br /></b><!--EndFragment-->
+</body>
+</html>
+
+Finally, you must determine the amount of RAM per container: 
+
+RAM per container = max(MIN_CONTAINER_SIZE, (total available RAM, per containers) 
+
+Using the results of all the previous calculations, you can configure YARN and MapReduce.
+
+**Table 1.8. YARN and MapReduce Configuration Values**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-f2130e40-7fff-60ec-4fb2-079a2d458a3a"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+Configuration File | Configuration Setting | Value Calculation
+-- | -- | --
+yarn-site.xml | yarn.nodemanager.resource.memory mb | = containers * RAM-per-container
+yarn-site.xml | yarn.scheduler.minimum-allocation mb | = RAM-per-container
+yarn-site.xml | yarn.scheduler.maximum-allocation mb | = containers * RAM-per-container
+mapred-site.xml | mapreduce.map.memory.mb | = RAM-per-container
+mapred-site.xml | mapreduce.reduce.memory.mb | = 2 * RAM-per-container
+mapred-site.xml | mapreduce.map.java.opts | = 0.8 * RAM-per-container
+mapred-site.xml | mapreduce.reduce.java.opts | = 0.8 * 2 * RAM-per-container
+mapred-site.xml | yarn.app.mapreduce.am.resource.mb | = 2 * RAM-per-container
+mapred-site.xml | yarn.app.mapreduce.am.command opts | = 0.8 * 2 * RAM-per-container
+
+</div><br /></b><!--EndFragment-->
+</body>
+</html>
+
+**Note**
+
+After installation, both yarn-site.xml and mapred-site.xml are located in the ```/etc/ hadoop/conf``` folder.
+
+**Examples** 
+Assume that your cluster nodes have 12 CPU cores, 48 GB RAM, and 12 disks: 
+
+Reserved memory = 6 GB system memory reserve + 8 GB for HBase min container size = 2 GB 
+
+If there is no HBase, then you can use the following calculation: 
+
+# of containers = min (2*12, 1.8* 12, (48-6)/2) = min (24, 21.6, 21) = 21 RAM-per-container = max (2, (48-6)/21) = max (2, 2) = 2
+
+**Table 1.9. Example Value Calculations Without HBase**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-02c19e19-7fff-d95b-0c19-7bf7b987a3a2"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+Configuration | Value Calculation
+-- | --
+yarn.nodemanager.resource.memory-mb | = 21 * 2 = 42*1024 MB
+yarn.scheduler.minimum-allocation-mb | = 2*1024 MB
+yarn.scheduler.maximum-allocation-mb | = 21 * 2 = 42*1024 MB
+mapreduce.map.memory.mb | = 2*1024 MB
+mapreduce.reduce.memory.mb | = 2 * 2 = 4*1024 MB
+mapreduce.map.java.opts | = 0.8 * 2 = 1.6*1024 MB
+mapreduce.reduce.java.opts | = 0.8 * 2 * 2 = 3.2*1024 MB
+yarn.app.mapreduce.am.resource.mb | = 2 * 2 = 4*1024 MB
+yarn.app.mapreduce.am.command-opts | = 0.8 * 2 * 2 = 3.2*1024 MB
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+If HBase is included: 
+
+# of containers = min (2*12, 1.8* 12, (48-6-8)/2) = min (24, 21.6, 17) = 17 RAM-per-container = max (2, (48-6-8)/17) = max (2, 2) = 2
+
+**Table 1.10. Example Value Calculations with HBase**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-7af70203-7fff-5d87-8a5c-ae46ff558e39"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+Configuration | Value Calculation
+-- | --
+yarn.nodemanager.resource.memory-mb | = 17 * 2 = 34*1024 MB
+yarn.scheduler.minimum-allocation-mb | = 2*1024 MB
+yarn.scheduler.maximum-allocation-mb | = 17 * 2 = 34*1024 MB
+mapreduce.map.memory.mb | = 2*1024 MB
+mapreduce.reduce.memory.mb | = 2 * 2 = 4*1024 MB
+mapreduce.map.java.opts | = 0.8 * 2 = 1.6*1024 MB
+mapreduce.reduce.java.opts | = 0.8 * 2 * 2 = 3.2*1024 MB
+yarn.app.mapreduce.am.resource.mb | = 2 * 2 = 4*1024 MB
+yarn.app.mapreduce.am.command-opts | = 0.8 * 2 * 2 = 3.2*1024 MB
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+**Notes:**
+
+* Updating values for yarn.scheduler.minimum-allocation-mb without also changing yarn.nodemanager.resource.memory-mb, or changing 
+yarn.nodemanager.resource.memory-mb without also changing 
+yarn.scheduler.minimum-allocation-mb changes the number of containers per node. 
+* If your installation has a large amount of RAM but not many disks or cores, you can free RAM for other tasks by lowering both yarn.scheduler.minimum-allocation-mb and yarn.nodemanager.resource.memory-mb. 
+* With MapReduce on YARN, there are no longer preconfigured static slots for Map and Reduce tasks. 
+
+The entire cluster is available for dynamic resource allocation of Map and Reduce tasks as needed by each job. In the previous example cluster, with the previous configurations, YARN is able to allocate up to 10 Mappers (40/4) or 5 Reducers (40/8) on each node (or some other combination of Mappers and Reducers within the 40 GB per node limit).
+
+## 1.11. Configuring NameNode Heap Size
+
+NameNode heap size depends on many factors, such as the number of files, the number of blocks, and the load on the system. The following table provides recommendations for NameNode heap size configuration. These settings should work for typical Hadoop clusters in which the number of blocks is very close to the number of files (generally, the average ratio of number of blocks per file in a system is 1.1 to 1.2). 
+
+Some clusters might require further tweaking of the following settings. Also, it is generally better to set the total Java heap to a higher value. 
+
+**Table 1.11. Recommended NameNode Heap Size Settings**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-421685a2-7fff-9ddb-e0e0-817e3ace50cf"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+Number of Files, in Millions | Total Java Heap (Xmx and Xms) | Young Generation Size (-XX:NewSize - XX:MaxNewSize)
+-- | -- | --
+< 1 million files | 1126m | 128m
+1-5 million files | 3379m | 512m
+5-10 | 5913m | 768m
+10-20 | 10982m | 1280m
+20-30 | 16332m | 2048m
+30-40 | 21401m | 2560m
+40-50 | 26752m | 3072m
+50-70 | 36889m | 4352m
+70-100 | 52659m | 6144m
+100-125 | 65612m | 7680m
+125-150 | 78566m | 8960m
+150-200 | 104473m | 8960m
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+**Note**
+
+Acceldata recommends a maximum of 300 million files on the NameNode. You should also set -XX:PermSize to 128m and -XX:MaxPermSize to 256m.
+
+Following are the recommended settings for HADOOP_NAMENODE_OPTS in the hadoop env.sh file (replacing the ##### placeholder for -XX:NewSize, -XX:MaxNewSize, -Xms, and - Xmx with the recommended values from the table):
+```
+-server -XX:ParallelGCThreads=8 -XX:+UseConcMarkSweepGC -XX:ErrorFile=/var/ log/hadoop/$USER/hs_err_pid%p.log -XX:NewSize=##### -XX:MaxNewSize=##### - Xms##### -Xmx##### -XX:PermSize=128m -XX:MaxPermSize=256m -Xloggc:/var/log/ hadoop/$USER/gc.log-`date +'%Y%m%d%H%M'` -verbose:gc -XX:+PrintGCDetails -XX: +PrintGCTimeStamps -XX:+PrintGCDateStamps -Dhadoop.security.logger=INFO,DRFAS  -Dhdfs.audit.logger=INFO,DRFAAUDIT ${HADOOP_NAMENODE_OPTS}
+```
+
+If the cluster uses a secondary NameNode, you should also set HADOOP_SECONDARYNAMENODE_OPTS to HADOOP_NAMENODE_OPTS in the hadoop env.sh file:
+
+```HADOOP_SECONDARYNAMENODE_OPTS=$HADOOP_NAMENODE_OPTS```
+
+Another useful HADOOP_NAMENODE_OPTS setting is -XX:+HeapDumpOnOutOfMemoryError. 
+
+This option specifies that a heap dump should be executed when an out-of-memory error occurs. You should also use -XX:HeapDumpPath to specify the location for the heap dump file: 
+
+```-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=./etc/heapdump.hprof```
+
+## 1.12. Allocating Adequate Log Space for ODP
+
+Logs are an important part of managing and operating your ODP cluster. The directories and disks that you assign for logging in ODP must have enough space to maintain logs during ODP operations. Allocate at least 10 GB of free space for any disk you want to use for ODP logging. 
+
+## 1.13. Downloading the ODP Maven Artifacts
+
+The Acceldata Release Engineering team hosts all the released ODP maven artifacts at http://repo.acceldata.com/content/repositories/releases/
+
+Other than the release artifacts, some non-Acceldata artifacts are necessary for building the ODP stack. These third-party artifacts are hosted in the Acceldata nexus repository: 
+
+http://repo.acceldata.com/content/repositories/jetty-hadoop/
+
+and
+
+http://repo.acceldata.com/content/repositories/re-hosted/
+
+If developers want to develop an application against the ODP stack, and they also have a maven repository manager in-house, then they can proxy these three repositories and continue referring to the internal maven groups repo. 
+
+If developers do not have access to their in-house maven repos, they can directly use the Acceldata public groups repo http://repo.acceldata.com/content/groups/public/ and continue to develop applications.
+
+# 2. Installing Apache ZooKeeper
+
+This section describes installing and testing Apache ZooKeeper, a centralized tool for providing services to highly distributed systems.
+
+**Note** 
+
+HDFS and YARN depend on ZooKeeper, so install ZooKeeper first.
+
+1. Install the ZooKeeper Package 
+2. Securing ZooKeeper with Kerberos (optional)
+3. Securing ZooKeeper Access 
+4. Set Directories and Permissions
+5. Set Up the Configuration Files
+6. Start ZooKeeper 
+
+## 2.1. Install the ZooKeeper Package
+
+**Note**
+
+In a production environment, Acceldata recommends installing ZooKeeper server on three (or a higher odd number) nodes to ensure that ZooKeeper 
+service is available. 
+
+On all nodes of the cluster that you have identified as ZooKeeper servers, type:
+
+ * For RHEL/CentOS/Oracle Linux
+
+```yum install zookeeper-server```
+
+* For SLES
+ 
+```zypper install zookeeper```
+
+For Ubuntu and Debian:
+
+```apt-get install zookeeper```
+
+**Note** 
+
+Grant the zookeeper user shell access on Ubuntu and Debian. 
+
+```usermod -s /bin/bash zookeeper```
+
+## 2.2. Securing ZooKeeper with Kerberos (optional)
+
+**Note**
+
+Before starting the following steps, refer to Setting up Security for Manual 
+Installs.
+
+(Optional) To secure ZooKeeper with Kerberos, perform the following steps on the host that runs KDC (Kerberos Key Distribution Center):
+
+1. Start the kadmin.local utility: 
+
+```/usr/sbin/kadmin.local``` 
+
+2. Create a principal for ZooKeeper: 
+
+```sudo kadmin.local -q 'addprinc zookeeper/``` 
+```<ZOOKEEPER_HOSTNAME>@STORM.EXAMPLE.COM'``` 
+
+3. Create a keytab for ZooKeeper: 
+
+```sudo kadmin.local -q "ktadd -k /tmp/zk.keytab zookeeper/ <ZOOKEEPER_HOSTNAME>@STORM.EXAMPLE.COM"```
+
+4. Copy the keytab to all ZooKeeper nodes in the cluster. 
+
+**Note** 
+
+Verify that only the ZooKeeper and Storm operating system users can access the ZooKeeper keytab. 
+
+5. Administrators must add the following properties to the zoo.cfg configuration file located at /etc/zookeeper/conf: 
+```
+authProvider.1 = org.apache.zookeeper.server.auth.SASLAuthenticationProvider kerberos.removeHostFromPrincipal = true 
+kerberos.removeRealmFromPrincipal = true 
+```
+**Note**
+ 
+Grant the zookeeper user shell access on Ubuntu and Debian. 
+
+```usermod -s /bin/bash zookeeper```
+
+## 2.3. Securing ZooKeeper Access 
+
+The default value of yarn.resourcemanager.zk-acl allows anyone to have full access to the znode. Acceldata recommends that you modify this permission to restrict access by performing the steps in the following sections.
+
+* ZooKeeper Configuration 
+* YARN Configuration
+* HDFS Configuration
+
+### 2.3.1. ZooKeeper Configuration 
+
+**Note** 
+
+The steps in this section only need to be performed once for the ODP cluster. If this task has been done to secure HBase for example, then there is no need to repeat these ZooKeeper steps if the YARN cluster uses the same ZooKeeper server. 
+
+1. Create a keytab for ZooKeeper called zookeeper.service.keytab and save it to / etc/security/keytabs. 
+```
+sudo kadmin.local -q "ktadd -k /tmp/zk.keytab zookeeper/ 
+ <ZOOKEEPER_HOSTNAME>@STORM.EXAMPLE.COM" 
+```
+
+2. Add the following to the zoo.cfg file: 
+```
+authProvider.1=org.apache.zookeeper.server.auth.SASLAuthenticationProvider jaasLoginRenew=3600000 
+kerberos.removeHostFromPrincipal=true 
+kerberos.removeRealmFromPrincipal=true 
+```
+3. Create the zookeeper_client_jaas.conf file. 
+```
+Client { 
+com.sun.security.auth.module.Krb5LoginModule required 
+useKeyTab=false 
+useTicketCache=true; 
+}; 
+```
+4. Create the zookeeper_jaas.conf file. 
+```
+Server { 
+com.sun.security.auth.module.Krb5LoginModule required 
+useKeyTab=true 
+storeKey=true 
+useTicketCache=false 
+keyTab="$PATH_TO_ZOOKEEPER_KEYTAB" 
+(such as"/etc/security/keytabs/zookeeper.service.keytab") 
+principal="zookeeper/$HOST"; 
+(such as "zookeeper/xuan-sec-yarn-ha-2.novalocal@SCL42.HORTONWORKS.COM";) };
+ ```
+5. Add the following information to zookeeper-env-sh: 
+```
+export CLIENT_JVMFLAGS="-Djava.security.auth.login.config=/etc/zookeeper/ conf/zookeeper_client_jaas.conf" 
+export SERVER_JVMFLAGS="-Xmx1024m 
+-Djava.security.auth.login.config=/etc/zookeeper/conf/zookeeper_jaas.conf"
+```
+### 2.3.2. YARN Configuration 
+
+**Note** 
+
+The following steps must be performed on all nodes that launch the ResourceManager. 
+
+1. Create a new configuration file called ```yarn_jaas.conf``` in the directory that contains the Hadoop Core configurations (typically, ```/etc/hadoop/conf```).
+```
+Client { 
+com.sun.security.auth.module.Krb5LoginModule required 
+useKeyTab=true 
+storeKey=true 
+useTicketCache=false 
+keyTab="$PATH_TO_RM_KEYTAB" 
+(such as "/etc/security/keytabs/rm.service.keytab") 
+principal="rm/$HOST"; 
+(such as "rm/xuan-sec-yarn-ha-1.novalocal@EXAMPLE.COM";) 
+}; 
+```
+2. Add a new property to the ```yarn-site.xml``` file.
+```
+<property> 
+<name>yarn.resourcemanager.zk-acl</name> 
+<value>sasl:rm:rwcda</value> 
+</property>
+```
+**Note** 
+Because ```yarn-resourcemanager.zk-acl``` is set to sasl, you do not need to set any value for ```yarn.resourcemanager.zk-auth```. 
+Setting the value to sasl also means that you cannot run the command ```addauth<scheme><auth>``` in the zkclient CLI.
+
+3. Add a new YARN_OPTS to the yarn-env.sh file and make sure this YARN_OPTS is picked up when you start your ResourceManagers. 
+```
+YARN_OPTS="$YARN_OPTS -Dzookeeper.sasl.client=true 
+-Dzookeeper.sasl.client.username=zookeeper 
+-Djava.security.auth.login.config=/etc/hadoop/conf/yarn_jaas.conf 
+-Dzookeeper.sasl.clientconfig=Client"
+``` 
+### 2.3.3. HDFS Configuration 
+
+1. In the hdfs-site.xml file, set the following property, for security of ZooKeeper based fail-over controller. when NameNode HA is enabled: 
+```
+<property> 
+<name>ha.zookeeper.acl</name> 
+ <value>sasl:nn:rwcda</value> 
+</property>
+```
 
 
 
