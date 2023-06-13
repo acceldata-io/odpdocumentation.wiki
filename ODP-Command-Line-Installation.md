@@ -2480,3 +2480,136 @@ su - $CLIENT_USER
 
 # 6. Deploying ODP In Production Data Centers With Firewalls
 
+A typical Open source Data Platform (ODP) install requires access to the Internet in order to fetch software packages from a remote repository. Because corporate networks typically have various levels of firewalls, these firewalls may limit or restrict Internet access, making it impossible for your cluster nodes to access the ODP repository during the install process.
+
+The solution for this is to either: 
+* Create a local mirror repository inside your firewall hosted on a local mirror server inside your firewall; or 
+* Provide a trusted proxy server inside your firewall that can access the hosted repositories.
+
+**Note**
+
+Many of the descriptions in this section assume you are using RHEL/Centos/Oracle Linux. If you are using SLES, please adjust the commands and 
+directories accordingly. 
+
+This document will cover these two options in detail, discuss the trade-offs, provide configuration guidelines, and will also provide recommendations for your deployment strategy. 
+
+In general, before installing Open source Data Platform in a production data center, it is best to ensure that both the Data Center Security team and the Data Center Networking team are informed and engaged to assist with these aspects of the deployment. 
+
+# 6.1. Terminology
+
+The table below lists the various terms used throughout this section. 
+
+**Table 6.1. Terminology**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-6ca29e11-7fff-5a18-0541-e0182326cc3c"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+Item | Description
+-- | --
+Yum Package Manager (yum) | A package management tool that fetches and installs software packages and performs automatic dependency resolution.
+Local Mirror Repository | The yum repository hosted on your Local Mirror Server that will serve the ODP software.
+Local Mirror Server | The server in your network that will host the Local Mirror Repository. This server must be accessible from all hosts in your cluster where you will install ODP.
+ODP Repositories | A set of repositories hosted by Acceldata that contains the ODP software packages. ODP software packages include the ODP Repository and the ODP-UTILS Repository.
+ODP Repository Tarball | A tarball image that contains the complete contents of the ODP Repositories.
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+## 6.2. Mirroring or Proxying
+
+ODP uses yum or zypper to install software, and this software is obtained from the ODP Repositories. If your firewall prevents Internet access, you must mirror or proxy the ODP Repositories in your Data Center. 
+
+Mirroring a repository involves copying the entire repository and all its contents onto a local server and enabling an HTTPD service on that server to serve the repository locally. Once the local mirror server setup is complete, the *.repo configuration files on every cluster node must be updated, so that the given package names are associated with the local mirror server instead of the remote repository server. 
+
+There are two options for creating a local mirror server. Each of these options is explained in detail in a later section.
+
+* Mirror server has no access to Internet at all: Use a web browser on your workstation to download the ODP Repository Tarball, move the tarball to the selected mirror server using scp or an USB drive, and extract it to create the repository on the local mirror server. 
+
+* Mirror server has temporary access to Internet: Temporarily configure a server to have Internet access, download a copy of the ODP Repository to this server using the reposync command, then reconfigure the server so that it is back behind the firewall. 
+
+**Note**
+
+Option I is probably the least effort, and in some respects, is the most secure 
+deployment option. 
+
+Option III is best if you want to be able to update your Hadoop installation 
+periodically from the Acceldata Repositories.
+
+**Trusted proxy server**: Proxying a repository involves setting up a standard HTTP proxy on a local server to forward repository access requests to the remote repository server and route responses back to the original requestor. Effectively, the proxy server makes the repository server accessible to all clients, by acting as an intermediary. 
+
+Once the proxy is configured, change the /etc/yum.conf file on every cluster node, so that when the client attempts to access the repository during installation, the request goes through the local proxy server instead of going directly to the remote repository server.
+
+## 6.3. Considerations for choosing a Mirror or Proxy solution
+
+The following table lists some benefits provided by these alternative deployment strategies:
+
+Advantages of Repository Mirroring | Advantages of creating a proxy
+--|--
+Is therefore faster, reliable, and more cost effective (reduced WAN bandwidth minimizes the data center costs). Allows security-conscious data centers to qualify a fixed set of repository files. It also ensures that the remote server will not change these repository files. Large data centers may already have existing repository mirror servers for the purpose of OS upgrades and software maintenance. You can easily add the ODP Repositories to these existing servers | New versions, and bug fixes). Almost all data centers already have a setup of well-known proxies. In such cases, you can simply add the local proxy server to the existing proxies configurations. This approach is easier compared to creating local mirror servers in data centers with no mirror server setup. The network access is same as that required when using a mirror repository, but the source repository handles file management.
+
+However, each of the above approaches are also known to have the following disadvantages:
+
+* Mirrors have to be managed for updates, upgrades, new versions, and bug fixes. 
+* Proxy servers rely on the repository provider to not change the underlying files without notice. 
+* Caching proxies are necessary, because non-caching proxies do not decrease WAN traffic and do not speed up the install process. 
+
+## 6.4. Recommendations for Deploying ODP 
+
+This section provides information on the various components of the Apache Hadoop ecosystem.
+ 
+In many data centers, using a mirror for the ODP Repositories can be the best deployment strategy. The ODP Repositories are small and easily mirrored, allowing you secure control over the contents of the Hadoop packages accepted for use in your data center. 
+
+**Note** 
+
+The installer pulls many packages from the base OS repositories (repos). If you do not have a complete base OS available to all your machines at the time of installation, you may run into issues. If you encounter problems with base OS repos being unavailable, please contact your system administrator to arrange for these additional repos to be proxied or mirrored. 
+
+## 6.5. Detailed Instructions for Creating Mirrors and Proxies 
+
+### 6.5.1. Option I - Mirror server has no access to the Internet
+
+Complete the following instructions to set up a mirror server that has no access to the Internet: 
+
+1. Check Your Prerequisites. 
+
+Select a mirror server host with the following characteristics:
+
+* The server OS is Debian 7, CentOS (6,7), RHEL (6,7), Oracle Linux(6,7), SLES (11,12), or Ubuntu (12,14,16), and has several GB of storage available. 
+* This server and the cluster nodes are all running the same OS.
+
+**Note** 
+
+To support repository mirroring for heterogeneous clusters requires a more complex procedure than the one documented here. 
+
+* The firewall lets all cluster nodes (the servers on which you want to install ODP) access this serve.
+
+2. Install the Repos. 
+
+   a. Use a workstation with access to the Internet and download the tarball image of the appropriate Acceldata yum repository. 
+
+**Table 6.2. Acceldata Yum Repositories**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-a6cfc2a9-7fff-fae2-8d4f-b10587328b4a"><div dir="ltr" style="margin-left:92.29806137084961pt;" align="left">
+
+Cluster OS | ODP Repository Tarballs
+-- | --
+Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/ updates/2.6.0.3/ODP-2.6.0.3-debian7- deb.tar.gz wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/debian7/ODP UTILS-1.1.0.21-debian7.tar.gz
+RHEL/CentOS/Oracle LINUX 6 | wget http://public repo-1.acceldata.com/ODP/centos6/2.x/ updates/2.6.0.3/ODP-2.6.0.3-centos6- rpm.tar.gz wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos6/ODP UTILS-1.1.0.21-centos6.tar.gz
+RHEL/CentOS/Oracle LINUX 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/ updates/2.6.0.3/ODP-2.6.0.3-centos7- rpm.tar.gz wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos7/ODP UTILS-1.1.0.21-centos7.tar.gz
+SLES 11 SP3/SP4 | wget http://public repo-1.acceldata.com/ODP/ suse11sp3/2.x/updates/2.6.0.3/ ODP-2.6.0.3-suse11sp3-rpm.tar.gz wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/suse11sp3/ODP UTILS-1.1.0.21-suse11sp3.tar.gz
+SLES 12 | wget http://publicrepo-1.acceldata.com/ODP/sles12/2.x/updates/2.6.0.3/ODP-2.6.0.3-sles12- rpm.tar.gz wget http://public repo1.acceldata.com/ODP UTILS-1.1.0.21/repos/sles12/ODP UTILS-1.1.0.21-sles12.tar.gz
+
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+
+
+
+
+
+
