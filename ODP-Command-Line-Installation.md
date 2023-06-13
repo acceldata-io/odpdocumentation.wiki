@@ -2596,16 +2596,221 @@ To support repository mirroring for heterogeneous clusters requires a more compl
 
 Cluster OS | ODP Repository Tarballs
 -- | --
-Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/ updates/2.6.0.3/ODP-2.6.0.3-debian7- deb.tar.gz wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/debian7/ODP UTILS-1.1.0.21-debian7.tar.gz
-RHEL/CentOS/Oracle LINUX 6 | wget http://public repo-1.acceldata.com/ODP/centos6/2.x/ updates/2.6.0.3/ODP-2.6.0.3-centos6- rpm.tar.gz wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos6/ODP UTILS-1.1.0.21-centos6.tar.gz
-RHEL/CentOS/Oracle LINUX 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/ updates/2.6.0.3/ODP-2.6.0.3-centos7- rpm.tar.gz wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos7/ODP UTILS-1.1.0.21-centos7.tar.gz
-SLES 11 SP3/SP4 | wget http://public repo-1.acceldata.com/ODP/ suse11sp3/2.x/updates/2.6.0.3/ ODP-2.6.0.3-suse11sp3-rpm.tar.gz wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/suse11sp3/ODP UTILS-1.1.0.21-suse11sp3.tar.gz
-SLES 12 | wget http://publicrepo-1.acceldata.com/ODP/sles12/2.x/updates/2.6.0.3/ODP-2.6.0.3-sles12- rpm.tar.gz wget http://public repo1.acceldata.com/ODP UTILS-1.1.0.21/repos/sles12/ODP UTILS-1.1.0.21-sles12.tar.gz
+Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/ updates/2.6.0.3/ODP-2.6.0.3-debian7- deb.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/debian7/ODP UTILS-1.1.0.21-debian7.tar.gz
+RHEL/CentOS/Oracle LINUX 6 | wget http://public repo-1.acceldata.com/ODP/centos6/2.x/ updates/2.6.0.3/ODP-2.6.0.3-centos6- rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos6/ODP UTILS-1.1.0.21-centos6.tar.gz
+RHEL/CentOS/Oracle LINUX 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/ updates/2.6.0.3/ODP-2.6.0.3-centos7- rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos7/ODP UTILS-1.1.0.21-centos7.tar.gz
+SLES 11 SP3/SP4 | wget http://public repo-1.acceldata.com/ODP/ suse11sp3/2.x/updates/2.6.0.3/ ODP-2.6.0.3-suse11sp3-rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/suse11sp3/ODP UTILS-1.1.0.21-suse11sp3.tar.gz
+SLES 12 | wget http://publicrepo-1.acceldata.com/ODP/sles12/2.x/updates/2.6.0.3/ODP-2.6.0.3-sles12- rpm.tar.gz <br/> wget http://public repo1.acceldata.com/ODP UTILS-1.1.0.21/repos/sles12/ODP UTILS-1.1.0.21-sles12.tar.gz
+Ubuntu 12 | wget http://public repo-1.acceldata.com/ODP/ubuntu12/2.x/ updates/2.6.0.3/ODP-2.6.0.3-ubuntu12- deb.tar.gz <br/> wget http://public repo1.acceldata.com/ODP UTILS-1.1.0.21/repos/ubuntu12/ODP UTILS-1.1.0.21-ubuntu12.tar.g
+Ubuntu 14 | wget http://public repo-1.acceldata.com/ODP/ubuntu14/2.x/ updates/2.6.0.3/ODP-2.6.0.3-ubuntu14- deb.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/ubuntu14/ODP UTILS-1.1.0.21-ubuntu14.tar.gz
+Ubuntu 16 | wget http://public repo-1.acceldata.com/ODP/ubuntu16/2.x/ updates/2.6.0.3/ODP-2.6.0.3-ubuntu16- deb.tar.gz <br/> wget http://public repo-1.acceldata.com.s3.amazonaws.com/ ODP-UTILS-1.1.0.21/repos/ubuntu16/ODP UTILS-1.1.0.21-ubuntu16.tar.gz
+
 
 
 </div></b><!--EndFragment-->
 </body>
 </html>
+
+b. Create an HTTP server. <br/>
+• On the mirror server, install an HTTP server (such as Apache httpd) using the instructions provided here. <br/>
+• Activate this web server. <br/>
+• Ensure that the firewall settings (if any) allow inbound HTTP access from your cluster nodes to your mirror server. <br/>
+
+**Note**
+
+If you are using EC2, make sure that SELinux is disabled. 
+
+If you are using EC2, make sure that SELinux is disabled. 
+
+c. On your mirror server, create a directory for your web server.
+
+For example, from a shell window, type:
+
+* ForRHEL/CentOS/Oracle: 
+
+```mkdir –p /var/www/html/odp/```
+
+* For SLES: 
+
+```mkdir –p /srv/www/htdocs/rpms``` 
+
+For Ubuntu:
+ 
+```mkdir –p /var/www/html/odp/```
+
+If you are using a symlink, enable thefollowsymlinks on your web server.
+
+d. Copy the ODP Repository Tarball to the directory created in step 3, and untar it. 
+
+e. Verify the configuration. 
+
+* The configuration is successful, if you can access the above directory through your web browser. 
+
+To test this out, browse to the following location: http://$yourwebserver/odp/$os/ ODP-2.6.0.3/. 
+
+You should see directory listing for all the ODP components along with the RPMs at: $os/ODP-2.6.0.3. 
+
+**Note**
+
+If you are installing a 2.x.0 release, use: http://$yourwebserver /odp/ 
+$os /2.x/GA 
+
+If you are installing a 2.x.x release, use: http://$yourwebserver /odp/ 
+$os /2.x/updates 
+
+where
+
+* ```$os``` can be debian7, centos6, centos7, suse11sp3, sles12, ubuntu12, ubuntu14, or ubuntu16. Use the following options table for $osparameter:
+
+**Table 6.3. ODP Component Options**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-f3e13c0f-7fff-6c19-8314-c98a918cc4bc"><div dir="ltr" style="margin-left:113.29806137084961pt;" align="left">
+
+Operating System | Value
+-- | --
+Debian 7 | debian7
+RHEL 6 | centos6
+RHEL 7 | centos7
+SLES 11 SP3/SP4 | suse11sp3
+SLES 12 | sles12
+Ubuntu 12 | ubuntu12
+Ubuntu 14 | ubuntu14
+Ubuntu 16 | ubuntu16
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+f. Configure the yum clients on all the nodes in your cluster. 
+
+* Fetch the yum configuration file from your mirror server. 
+* Store the ```odp.repo``` file to a temporary location. 
+* Edit the ```odp.repo``` file changing the value of the base url property to point to your local repositories based on your cluster OS. 
+
+where 
+
+* ```$yourwebserver``` is the FQDN of your local mirror server. 
+* ```$os``` can be centos6, centos7, suse11sp3, sles12, ubuntu12, ubuntu14, or ubuntu16. Use the following options table for ```$os``` parameter: 
+
+**Table 6.4. Yum Client Options**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-226779c0-7fff-9b93-892c-9dc316a02cd1"><div dir="ltr" style="margin-left:113.29806137084961pt;" align="left">
+
+Operating System | Value
+-- | --
+Debian 7 | debian7
+RHEL 6 | centos6
+RHEL 7 | centos7
+SLES 11 SP3/SP4 | suse11sp3
+SLES 12 | sles12
+Ubuntu 12 | ubuntu12
+Ubuntu 14 | ubuntu14
+Ubuntu 16 | ubuntu16
+
+</div><br /></b><!--EndFragment-->
+</body>
+</html>
+
+* Use ```scp``` or ```pdsh``` to copy the client yum configuration file to _/etc/yum.repos.d/_ directory on every node in the cluster. 
+* [Conditional]: If you have multiple repositories configured in your environment, deploy the following plugin on all the nodes in your cluster. 
+
+* Install the plugin. 
+
+* For RHEL and CentOS
+
+```yum install yum-plugin-priorities```
+
+* Edit the /etc/yum/pluginconf.d/priorities.conf file to add the following: 
+```
+[main] 
+enabled=1 
+gpgcheck=0 
+```
+
+### 6.5.2. Option II - Mirror server has temporary or continuous access to the Internet
+
+Complete the following instructions to set up a mirror server that has temporary access to the Internet: 
+
+1. Check Your Prerequisites. 
+
+Select a local mirror server host with the following characteristics:
+
+* The server OS is Debian 7, CentOS (6,7), RHEL (6,7), Oracle Linux(6,7), SLES (11,12), or Ubuntu (12,14,16), and has several GB of storage available. 
+* The local mirror server and the cluster nodes must have the same OS. If they are not running CentOS or RHEL, the mirror server must not be a member of the Hadoop cluster. 
+
+**Note** 
+
+To support repository mirroring for heterogeneous clusters requires a more complex procedure than the one documented here.
+
+* The firewall allows all cluster nodes (the servers on which you want to install ODP) to access this server. 
+* Ensure that the mirror server hasyum installed. 
+* Add the ```yum-utils``` and ```createrepo``` packages on the mirror server. ```yum install yum-utils createrepo``` 
+
+2. Install the Repos.
+ 
+* Temporarily reconfigure your firewall to allow Internet access from your mirror server host. 
+* Execute the following command to download the appropriate Acceldata yum client configuration file and save it in /etc/yum.repos.d/ directory on the mirror server host.
+
+**Table 6.5. Yum Client Configuration Commands**
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-4f34bf26-7fff-c2ca-67ec-6adaa7c217f0"><div dir="ltr" style="margin-left:90.19805526733398pt;" align="left">
+
+Cluster OS | ODP Repository Tarballs
+-- | --
+Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/ updates/2.6.0.3/odp.list -O /etc/apt/ sources.list.d/odp.list
+RHEL/CentOS/Oracle LINUX 6 | wget http://public repo-1.acceldata.com/ODP/centos6/2.x/ updates/2.6.0.3/odp.repo -O /etc/ yum.repos.d/odp.repo
+RHEL/CentOS/Oracle LINUX 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/ updates/2.6.0.3/odp.repo -O /etc/zypp/ repos.d/odp.repo
+SLES 11 SP3/SP4 | wget http://public repo-1.acceldata.com/ODP/ suse11sp3/2.x/updates/2.6.0.3/odp.repo - O /etc/zypp/repos.d/odp.repo
+SLES 12| wget http://public repo-1.acceldata.com/ODP/sles12/2.x/updates/2.6.0.3/odp.repo -O /etc/zypp/ repos.d/odp.repo
+Ubuntu 12| wget http://public repo-1.acceldata.com/ODP/ubuntu12/2.x/ updates/2.6.0.3/odp.list -O /etc/apt/ sources.list.d/odp.list
+Ubuntu 14| wget http://public repo-1.acceldata.com/ODP/ubuntu14/2.x/ updates/2.6.0.3/odp.list -O /etc/apt/ sources.list.d/odp.list
+Ubuntu 16| wget http://public repo-1.acceldata.com/ODP/ubuntu16/2.x/ updates/2.6.0.3/odp.list -O /etc/apt/ sources.list.d/odp.list 
+
+</div></b><!--EndFragment-->
+</body>
+</html>
+
+* Create an HTTP server. 
+  * On the mirror server, install an HTTP server (such as Apache httpd using the instructions provided 
+  * Activate this web server. 
+  * Ensure that the firewall settings (if any) allow inbound HTTP access from your cluster nodes to your mirror server.
+
+**Note** 
+
+If you are using EC2, make sure that SELinux is disabled.
+
+Optional - If your mirror server uses SLES, modify the ```default-server.conf``` file to enable the docs root folder listing.
+```
+sed -e s/Options None/Options Indexes MultiViews/ig /etc/apache2/ 
+default-server.conf /tmp/tempfile.tmp 
+mv /tmp/tempfile.tmp /etc/apache2/default-server.conf
+```
+
+On your mirror server, create a directory for your web server. <br/>
+• For example, from a shell window, type: <br/>
+• For RHEL/CentOS/Oracle: <br/>
+```mkdir –p /var/www/html/odp/``` <br/>
+• For SLES: <br/>
+```mkdir –p /srv/www/htdocs/rpms``` <br/>
+• For Ubuntu and Debian: <br/>
+```mkdir –p /var/www/html/odp/``` <br/>
+• If you are using a symlink, enable the followsymlinks on your web server. <br/>
+• Copy the contents of entire ODP repository for your desired OS from the remote <br/>
+
+
+
+
+
+
+
+
+
 
 
 
