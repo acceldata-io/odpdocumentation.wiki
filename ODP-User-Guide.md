@@ -164,46 +164,66 @@ where ```<remote.target.host>``` has the value of each host name in your cluster
 **Note**: It is possible to use a non-root SSH account, if that account can execute sudo without entering a password.
 
 ### 1.4.2. Set Up Service User Accounts 
+
 Each service requires a service user account. The Ambari Cluster Install wizard creates new and preserves any existing service user accounts, and uses these accounts when configuring Hadoop services. Service user account creation applies to service user accounts on the local operating system and to LDAP/AD accounts. 
+
 ### 1.4.3. Enable NTP on the Cluster and on the Browser Host 
 The clocks of all the nodes in your cluster and the machine that runs the browser through which you access the Ambari Web interface must be able to synchronize with each other.
 
 To install the NTP service and ensure it's ensure it's started on boot, run the following commands on each host:
 
 * RHEL/CentOS/Rocky Linux 
- ```yum install -y ntp```<br/>
-```systemctl enable ntpd```<br/>
-* SLES  
+
+ ```yum install -y ntp```
+```systemctl enable ntpd```
+
+* SLES 
+ 
 ``` zypper install ntp``` 
+
 ```chkconfig ntp on ```
+
 * Ubuntu 
+
 ```apt-get install ntp``` 
+
 ```update-rc.d ntp defaults``` 
+
 * Debian 
+
 ```apt-get install ntp``` 
+
 ```update-rc.d ntp defaults```
 
 ### 1.4.4. Check DNS and NSCD 
 All hosts in your system must be configured for both forward and reverse DNS. 
+
 If you are unable to configure DNS in this way, you should edit the /etc/hosts file on every host in your cluster to contain the IP address and Fully Qualified Domain Name of each of your hosts. The following instructions are provided as an overview and cover a basic network setup for generic Linux hosts. Different versions and flavors of Linux might require slightly different commands and procedures. Please refer to the documentation for the operating system(s) deployed in your environment. 
 
 Hadoop relies heavily on DNS, and as such performs many DNS lookups during normal operation. To reduce the load on your DNS infrastructure, it's highly recommended to use the Name Service Caching Daemon (NSCD) on cluster nodes running Linux. This daemon will cache host, user, and group lookups and provide better resolution performance, and reduced load on DNS infrastructure.
 
 #### 1.4.4.1. Edit the Host File 
+
 1. Using a text editor, open the hosts file on every host in your cluster. 
 
 For example: ```vi /etc/hosts ```
+
 2. Add a line for each host in your cluster. The line should consist of the IP address and the FQDN. 
 
 For example: 
+
 ```1.2.3.4 <fully.qualified.domain.name> ```
+
 **Important** 
-Do not remove the following two lines from your hosts file. Removing or 
-editing the following lines may cause various programs that require network functionality to fail. 
-```127.0.0.1 localhost.localdomain localhost ```<br/>
+
+Do not remove the following two lines from your hosts file. Removing or editing the following lines may cause various programs that require network functionality to fail. 
+
+```127.0.0.1 localhost.localdomain localhost ```
+
 ```::1 localhost6.localdomain6 localhost6 ```
 
 #### 1.4.4.2. Set the Hostname 
+
 1. Confirm that the hostname is set by running the following command:
 
 ```hostname -f```
@@ -211,16 +231,23 @@ editing the following lines may cause various programs that require network func
 This should return the <fully.qualified.domain.name> you just set. 
 
 2. Use the "hostname" command to set the hostname on each host in your cluster. For example: 
+
 ```hostname <fully.qualified.domain.name>```
 
 #### 1.4.4.3. Edit the Network Configuration File 
+
 1. Using a text editor, open the network configuration file on every host and set the desired network configuration for each host. For example: 
+
 ```vi /etc/sysconfig/network ```
+
 2. Modify the HOSTNAME property to set the fully qualified domain name. 
-```NETWORKING=yes ```<br/>
+
+```NETWORKING=yes ```
+
 ```HOSTNAME=<fully.qualified.domain.name>```
 
 ### 1.4.5. Configuring iptables 
+
 For Ambari to communicate during setup with the hosts it deploys to and manages, certain ports must be open and available. The easiest way to do this is to temporarily disable iptables, as follows: 
 
 OS | Command |
