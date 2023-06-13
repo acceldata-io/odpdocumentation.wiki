@@ -2199,26 +2199,26 @@ To choose the services that you want to deploy:
 
 **Note** 
 
-After adding some services, you may need to perform additional tasks. For more information about installing and configuring specific services, see the following topics: 
+After adding some services, you may need to perform additional tasks. For more information about installing and configuring specific services, see the following topics: <br/>
 
-• Installing Apache Spark 
-• Installing and Configuring Apache Storm 
-• Configuring Storm for Kerberos 
-• Installing and Configuring Apache Kafka 
-• Configuring Kafka for Kerberos 
-• Installing Apache Atlas 
-• Installing Apache Ranger Using Ambari 
-• Apache Solr Search Installation 
+• Installing Apache Spark  <br/>
+• Installing and Configuring Apache Storm  <br/>
+• Configuring Storm for Kerberos  <br/>
+• Installing and Configuring Apache Kafka  <br/>
+• Configuring Kafka for Kerberos  <br/>
+• Installing Apache Atlas  <br/>
+• Installing Apache Ranger Using Ambari  <br/>
+• Apache Solr Search Installation  <br/>
 
 **Next Step** 
 
-Assign Masters [62] 
+[Assign Masters](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#69-assign-masters)
 
 **More Information** 
 
-Add a service 
+* Add a service 
 
-Introduction to SmartSense
+* Introduction to SmartSense
 
 ## 6.9. Assign Masters
  
@@ -2231,7 +2231,8 @@ The Cluster Install wizard assigns the master components for selected services t
 3. When you are satisfied with the assignments, choose **Next**. 
 
 **Next Step** 
-Assign Slaves and Clients
+
+[Assign Slaves and Clients](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#610-assign-slaves-and-clients)
 
 ## 6.10. Assign Slaves and Clients 
 
@@ -2249,7 +2250,7 @@ If a host has an asterisk next to it, that host is also running one or more mast
 
 **Next Step**
 
-Customize Services
+[Customize Services](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#611-customize-services)
 
 ## 6.11. Customize Services 
 
@@ -2265,6 +2266,7 @@ Ambari will group the commonly customized configuration elements together into f
 Passwords for administrator and database accounts are grouped together for easy input. Depending on the services chosen, you will be prompted to input the required passwords for each item, and have the option to change the username used for administrator accounts
 
 **Note** 
+
 Ranger and Atlas require strong passwords for your security. Hover over each property to see its password requirements. Passwords that do not meet these requirements will be highlighted on the **All Configurations** tab at the end of the **Customize Services** step.
 
 **Databases** 
@@ -2276,12 +2278,15 @@ Some services require a backing database to function. For each service that has 
 By default, Ambari installs a new MySQL instance for the Hive Metastore and installs a Derby instance for Oozie. If you plan to use existing databases for MySQL/MariaDB, Oracle or PostgreSQL, modify the database type and host before proceeding. For a quick example on creating external databases on MariaDB, see Example: Install MariaDB for use with multiple components, in Administering Ambari. 
 
 **Important** 
+
 Using the Microsoft SQL Server or SQL Anywhere database options are not supported. 
 
 **Directories** 
+
 Choosing the right directories for data and log storage is critical. Ambari chooses reasonable defaults based on the mount points available in your environment but you are strongly encouraged to review the default directory settings recommended by Ambari. In particular, confirm directories such as /tmp and /var are not being used for HDFS NameNode directories and DataNode directories under the HDFS tab. 
 
 **Accounts** 
+
 The service account users and groups are also configurable from the Accounts tab. These are the operating system accounts the service components will run as. If these users do not exist on your hosts, Ambari will automatically create the users and groups locally on the hosts. If these users already exist, Ambari will use those accounts. 
 
 Depending on how your environment is configured, you might not allow groupmod or usermod operations. If this is the case, there are multiple options to choose how Ambari should handle user creation and modification: 
@@ -2304,13 +2309,13 @@ After you complete Customizing Services, choose **Next**.
 
 **Next Step** 
 
-Review
+[Review](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#612-review)
  
 **More Information** 
 
-Using an existing or installing a default database 
+* Using an existing or installing a default database 
 
-Understanding service users and groups
+* Understanding service users and groups
 
 ## 6.12. Review 
 
@@ -2322,7 +2327,7 @@ When you are satisfied with your choices, choose **Deploy**.
 
 **Next Step**
 
-**Install, Start and Test**
+[install, Start, and Test](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#613-install-start-and-test)
 
 ## 6.13. Install, Start and Test 
 
@@ -2334,7 +2339,7 @@ When Successfully installed and started the services appears, choose **Next**.
 
 **Next Step **
 
-Complete 
+[Complete](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#614-complete) 
 
 ## 6.14. Complete 
 
