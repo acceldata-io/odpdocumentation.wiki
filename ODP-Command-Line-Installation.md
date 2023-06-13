@@ -811,8 +811,78 @@ c. Start NTPD:
       # service iptables restart 
     ```
     c. Finally, configure clients to use the local NTP server. Edit the /etc/ntp.conf file and add the following line: 
-       server $LOCAL_SERVER_IP OR HOSTNAME
+       
+       ```server $LOCAL_SERVER_IP OR HOSTNAME```
 
+### 1.6.2. Disable SELinux 
 
+The Security-Enhanced (SE) Linux feature should be disabled during the installation process. 1. Check the state of SELinux. On all the host machines, execute the following command: ```getenforce```
+ 
+If the command returns "disabled" or "permissive" as the response, no further actions are required. If the result is ```enabled```, proceed to Step 2. 
+
+2. Disable SELinux either temporarily for each session or permanently.
+ 
+* Disable SELinux temporarily by executing the following command: 
+
+```setenforce 0```
+
+* Disable SELinux permanently in the ```/etc/sysconfig/selinux``` file by changing the value of the SELINUX field to permissive or disabled. Restart your system.
+
+### 1.6.3. Disable IPTables 
+
+Because certain ports must be open and available during installation, you should temporarily disable iptables. If the security protocols at your installation do not allow you to disable iptables, you can proceed with them on if all of the relevant ports are open and available; otherwise, cluster installation fails. See "Configuring Ports" in the ODP Reference Guide for more information. 
+
+* On all RHEL/CentOS 6 host machines, execute the following commands to disable iptables: 
+```
+chkconfig iptables off 
+service iptables stop
+```
+Restart iptables after your setup is complete. 
+
+* On RHEL/CENTOS 7 host machines, execute the following commands to disable firewalld: 
+
+```systemctl stop firewalld```
+```systemctl mask firewalld```
+
+Restart firewalld after your setup is complete.
+
+On Ubuntu and Debian host machines, execute the following command to disable iptables:
+
+```service ufw stop```
+
+Restart iptables after your setup is complete. 
+
+**Important** 
+
+If you leave iptables enabled and do not set up the necessary ports, the cluster installation fails.
+
+## 1.7. Download Companion Files
+ 
+You can download and extract a set of companion files, including script files and configuration files, that you can then modify to match your own cluster environment: 
+
+To download and extract the files:
+
+```
+wget http://public-repo-1.acceldata.com/ODP/tools/2.6.0.3/ 
+odp_manual_install_rpm_helper_files-2.6.0.3.8.tar.gz 
+tar zxvf odp_manual_install_rpm_helper_files-2.6.0.3.8.tar.gz
+```
+**Important** 
+
+See the ODP Release Notes for the ODP 2.6.0.0 repo information.
+
+## 1.8. Define Environment Parameters 
+
+You must set up specific users and directories for your ODP installation by using the following instructions: 
+
+1. Define directories. 
+
+The following table describes the directories you need for installation, configuration, data storage, process IDs, and log information based on the Apache Hadoop Services you plan to install. Use this table to define what you are going to use to set up your environment.
+
+**Note**
+
+The scripts.zip file that you downloaded in the supplied companion files includes a script, directories.sh, for setting directory environment parameters. 
+
+You should edit and source (or copy the contents to your ~/.bash_profile) to set up these environment variables in your environment.
 
 
