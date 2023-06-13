@@ -1844,8 +1844,11 @@ Option | Description
 **More Information** 
 
 JDK Requirements 
+
 Configuring Ambari for Non-Root 
+
 Configuring LZO Compression 
+
 Oracle Java License Terms
 
 # 5. Working with Management Packs
