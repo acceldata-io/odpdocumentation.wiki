@@ -1127,7 +1127,7 @@ gpgcheck=0
 ```
 **Next Steps** 
 
-Proceed to Installing Ambari to install and setup Ambari Server. 
+Proceed to [Installing Ambari](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#4-installing-ambari) to install and setup Ambari Server. 
 
 **More Information** 
 
@@ -1137,13 +1137,15 @@ Proceed to Installing Ambari to install and setup Ambari Server.
 # 3. Accessing Acceldata Repositories
 
 These sections describe how to obtain: 
-* Ambari Repositories [29] 
-* ODP Stack Repositories [29] 
+* [Ambari Repositories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#41-accessing-ambari-repositories) 
+* ODP Stack Repositories
 
 **Note **
-Accessing Ambari repositories requiries authentication. For more information, see Section 4.1, “Accessing Ambari Repositories” [32]
 
-3.1. Ambari Repositories 
+Accessing Ambari repositories requires authentication. For more information, see [Accessing Ambari Repositories](Accessing Ambari Repositories)
+
+3.1. Ambari Repositories
+ 
 Use the link appropriate for your OS family to download a repository file that contains the software for setting up Ambari. 
 
 **Ambari 2.7.5 Repositories**
@@ -1169,9 +1171,9 @@ Debian 9 |Base URL |https://archive.cloudera.com/p/ambari/debian9/2.x/updates/2.
 Debian 9| Repo File  | https://archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0/ambari.list
 Debian 9 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0/ambari-2.7.5.0- debian9.tar.gz
 
-3.2. ODP Stack Repositories 
+## 3.2. ODP Stack Repositories 
 
-## Use the link appropriate for your OS family to download a repository file that contains the software for setting up the Stack.
+Use the link appropriate for your OS family to download a repository file that contains the software for setting up the Stack.
 
 * ODP 3.1.5 Repositories [30]
 
