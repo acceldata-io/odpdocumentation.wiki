@@ -2,16 +2,17 @@
 
 This chapter describes how to prepare to install Open source Data Platform (ODP) manually. You must complete the following tasks before you deploy Hadoop cluster using ODP: 
 
-1. Meeting Minimum System Requirements [1] 
-2. Configuring Remote Repositories [16] 
-3. Deciding on a Deployment Type [17] 
-4. Collect Information [17] 
-5. Prepare the Environment [17] 
-6. Download Companion Files [20] 
-7. Define Environment Parameters [20] 
-8. [Optional] Create System Users and Groups 
-9. Determining ODP Memory Configuration Settings [27] 
-10.Allocating Adequate Log Space for ODP [33] 
+1. [Meeting Minimum System Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#1-preparing-to-manually-install-odp)
+2. [https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#1-preparing-to-manually-install-odp](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#13-configuring-remote-repositories)
+3. [Deciding on a Deployment Type](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#14-deciding-on-a-deployment-type) 
+4. [Collect Information](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#15-collect-information) 
+5. [Prepare the Environment](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#16-prepare-the-environment) 
+6. [Download Companion Files](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#17-download-companion-files) 
+7. [Define Environment Parameters](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#18-define-environment-parameters)
+8. [Optional] [Create System Users and Groups](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#19-creating-system-users-and-groups) 
+9. [Determining ODP Memory Configuration Settings](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#110-determining-odp-memory-configuration-settings) 
+10. [Allocating Adequate Log Space for ODP](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#112-allocating-adequate-log-space-for-odp)
+11. [Download ODP Maven Artifacts](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#113-downloading-the-odp-maven-artifacts)
 
 **Important**
 
@@ -1275,7 +1276,7 @@ Total Memory per Node | Recommended Reserved System Memory | Recommended Reserve
 
 After you determine the amount of memory you need per node, you must determine the maximum number of containers allowed per node: 
 
-# of containers = min (2*CORES, 1.8*DISKS, (total available RAM) / MIN_CONTAINER_SIZE) DISKS is the value for dfs.data.dirs (number of data disks) per machine.
+Number of containers = min (2*CORES, 1.8*DISKS, (total available RAM) / MIN_CONTAINER_SIZE) DISKS is the value for dfs.data.dirs (number of data disks) per machine.
 
 MIN_CONTAINER_SIZE is the minimum container size (in RAM). This value depends on the amount of RAM available; in smaller memory nodes, the minimum container size should also be smaller. 
 
@@ -1336,7 +1337,7 @@ Reserved memory = 6 GB system memory reserve + 8 GB for HBase min container size
 
 If there is no HBase, then you can use the following calculation: 
 
-# of containers = min (2*12, 1.8* 12, (48-6)/2) = min (24, 21.6, 21) = 21 RAM-per-container = max (2, (48-6)/21) = max (2, 2) = 2
+Number of containers = min (2*12, 1.8* 12, (48-6)/2) = min (24, 21.6, 21) = 21 RAM-per-container = max (2, (48-6)/21) = max (2, 2) = 2
 
 **Table 1.9. Example Value Calculations Without HBase**
 
@@ -1362,7 +1363,7 @@ yarn.app.mapreduce.am.command-opts | = 0.8 * 2 * 2 = 3.2*1024 MB
 
 If HBase is included: 
 
-# of containers = min (2*12, 1.8* 12, (48-6-8)/2) = min (24, 21.6, 17) = 17 RAM-per-container = max (2, (48-6-8)/17) = max (2, 2) = 2
+Number of containers = min (2*12, 1.8* 12, (48-6-8)/2) = min (24, 21.6, 17) = 17 RAM-per-container = max (2, (48-6-8)/17) = max (2, 2) = 2
 
 **Table 1.10. Example Value Calculations with HBase**
 
@@ -1474,12 +1475,12 @@ This section describes installing and testing Apache ZooKeeper, a centralized to
 
 HDFS and YARN depend on ZooKeeper, so install ZooKeeper first.
 
-1. Install the ZooKeeper Package 
-2. Securing ZooKeeper with Kerberos (optional)
-3. Securing ZooKeeper Access 
-4. Set Directories and Permissions
-5. Set Up the Configuration Files
-6. Start ZooKeeper 
+1. [Install the ZooKeeper Package](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#21-install-the-zookeeper-package) 
+2. [Securing ZooKeeper with Kerberos (optional)](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#22-securing-zookeeper-with-kerberos-optional)
+3. [Securing ZooKeeper Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#23-securing-zookeeper-access) 
+4. [Set Directories and Permissions](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#24-set-directories-and-permissions)
+5. [Set Up the Configuration Files](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#25-set-up-the-configuration-files)
+6. [Start Zookeeper](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#26-start-zookeeper) 
 
 ## 2.1. Install the ZooKeeper Package
 
@@ -1752,10 +1753,10 @@ This section describes how to install the Hadoop Core components, HDFS, YARN, an
 
 Complete the following instructions to install Hadoop Core components:
 
-1. Set Default File and Directory Permissions [41] 
-2. Install the Hadoop Packages [41] 
-3. Install Compression Libraries [42] 
-4. Create Directories [42] 
+1. [Set Default File and Directory Permissions](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#31-set-default-file-and-directory-permissions)
+2. [Install the Hadoop Packages](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#32-install-the-hadoop-packages) 
+3. [Install Compression Libraries](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#33-install-compression-libraries)
+4. [Create Directories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#34-create-directories)
 
 ## 3.1. Set Default File and Directory Permissions
 
@@ -2254,12 +2255,12 @@ By default CMS GC uses a set of heuristic rules to trigger garbage collection. T
  
 Use the following instructions to start core Hadoop and perform the smoke tests.
 
-1. Format and Start HDFS [54] 
-2. Smoke Test HDFS [54] 
-3. Configure YARN and MapReduce [55] 
-4. Start YARN [57] 
-5. Start MapReduce JobHistory Server [57] 
-6. Smoke Test MapReduce [58]
+1. [Format and Start HDFS](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#51-format-and-start-hdfs) 
+2. [Smoke Test HDFS](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#52-smoke-test-hdfs)
+3. [Configure YARN and MapReduce](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#53-configure-yarn-and-mapreduce)
+4. [Start YARN](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#54-start-yarn)
+5. [Start MapReduce JobHistory Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#55-start-mapreduce-jobhistory-server)
+6. [Smoke Test MapReduce](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#56-smoke-test-mapreduce)
 
 ## 5.1. Format and Start HDFS 
 
