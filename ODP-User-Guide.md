@@ -1137,14 +1137,15 @@ Proceed to [Installing Ambari](https://github.com/acceldata-io/odpdocumentation/
 # 3. Accessing Acceldata Repositories
 
 These sections describe how to obtain: 
-* [Ambari Repositories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#41-accessing-ambari-repositories) 
-* ODP Stack Repositories
 
-**Note **
+* [Ambari Repositories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#41-accessing-ambari-repositories) 
+* [ODP Stack Repositories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#32-odp-stack-repositories)
+
+**Note**
 
 Accessing Ambari repositories requires authentication. For more information, see [Accessing Ambari Repositories](Accessing Ambari Repositories)
 
-3.1. Ambari Repositories
+## 3.1. Ambari Repositories
  
 Use the link appropriate for your OS family to download a repository file that contains the software for setting up Ambari. 
 
@@ -1175,7 +1176,7 @@ Debian 9 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/debian9/2.x/u
 
 Use the link appropriate for your OS family to download a repository file that contains the software for setting up the Stack.
 
-* ODP 3.1.5 Repositories [30]
+* [ODP Repositories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#321-accessing-odp-repositories)
 
 ### 3.2.1. Accessing ODP Repositories 
 
@@ -1197,17 +1198,20 @@ Redhat 7|ODP-3.1.5.6091|ODP|Tarball mdc, asc|https://archive.cloudera.com/ p/ODP
 
 ### 3.2.2. ODP 3.1.5 Repositories
 
+<<Missing Table>> 
+
 # 4. Installing Ambari 
 
 To install Ambari server on a single host in your cluster, complete the following steps: 
 
-1. Accessing Ambari Repositories [32] 
-2. Downloading your Software [32] 
-3. Download the Ambari Repository [35] 
-4. Install the Ambari Server [41] 
-5. Set Up the Ambari Server [47]
+1. [Accessing Ambari Repositories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#41-accessing-ambari-repositories)
+2. [Downloading your Software](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#42-downloading-your-software)
+3. [Download the Ambari Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#43-download-the-ambari-repository)
+4. [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#4-installing-ambari)
+5. [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
 
 ## 4.1. Accessing Ambari Repositories 
+
 Starting with the Ambari 2.7.5 release, access to Ambari repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
 
 Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal (https://my.cloudera.com) to obtain credentials. 
@@ -1227,6 +1231,7 @@ RedHat 7/Cent OS/Oracle linux 7 | Repo URL |  https://archive.cloudera.com/p/amb
 RedHat 7/Cent OS/Oracle linux 7 | Tarball md5, asc |  https://archive.cloudera.com/ p/ambari/centos7/2.x/updates/2.7.5.0/ambari-2.7.5.0-centos7.tar.gz
 
 ## 4.2. Downloading your Software 
+
 This section describes how to download Ambari software artifacts through the Acceldata Downloads portal. To download Ambari software artifacts, both trial and regular versions, authentication is now required. In order to access your software, you must obtain your login credentials for the Acceldata Downloads portal, select the type of installation experience you want, and specify an operating system.
 
 Access to the Ambari software artifacts for production purposes requires authentication. Prior to starting installation, you must download the Ambari software artifacts from the Acceldata Downloads portal. 
@@ -1243,11 +1248,12 @@ Make sure that you are logged in to your MyAcceldata account at [https://www.clo
 ## 4.3. Download the Ambari Repository 
 
 Follow the instructions in the section for the operating system that runs your installation host. 
-* RHEL/CentOS/Oracle Linux 7 [35] 
-* Amazon Linux 2 [36] 
-* SLES 12 [37] 
-* Ubuntu 16 [38] 
-* Debian 9 [40] 
+
+* [RHEL/CentOS/Oracle Linux 7](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#431-rhelcentosoracle-linux-7)
+* [Amazon Linux 2](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#432-amazon-linux-2)
+* [SLES 12](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#433-sles-12)
+* [Ubuntu 16](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#434-ubuntu-16)
+* [Debian 9](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#436-debian-9)
 
 Use a command line editor to perform each instruction. 
 
@@ -1262,11 +1268,15 @@ On a server host that has Internet access, use a command line editor to perform 
 ```
 wget -nv https://username:password@archive.cloudera.com/p/ambari/centos7/2. x/updates/2.7.5.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
 ```
+
 **Important** 
-Do not modify the ```ambari.repo``` file name. This file is expected to be 
-available on the Ambari Server host during Agent registration. 
+
+Do not modify the ```ambari.repo``` file name. This file is expected to be available on the Ambari Server host during Agent registration. 
+
 3. Confirm that the repository is configured by checking the repo list. 
+
 ```yum repolist```
+
 You should see values similar to the following for Ambari repositories in the list.
 ```
 repo id repo name  
@@ -1283,17 +1293,22 @@ puppetlabs-products/x86_64 Puppet Labs Products El 7 - x86_64
 Version values vary, depending on the installation. '
 
 **Note** 
+
 When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies must be available for installation. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
+
 **Next Step** 
-* Install the Ambari Server [41] 
-* Set Up the Ambari Server [47] 
+
+* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server)
+* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
 
 **More Information **<br/>
-Using a Local Repository
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ### 4.3.2. Amazon Linux 2 
+
 On a server host that has Internet access, use a command line editor to perform the following 
 
 **Steps**
@@ -1305,11 +1320,12 @@ wget -nv https://username:password@archive.cloudera.com/p/ambari/
 amazonlinux2/2.x/updates/2.7.5.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
 ```
 **Important**
-Do not modify the ambari.repo file name. This file is expected to be 
-available on the Ambari Server host during Agent registration.
+
+Do not modify the ambari.repo file name. This file is expected to be available on the Ambari Server host during Agent registration.
 
 3. Confirm that the repository is configured by checking the repo list. 
    ```yum repolist```
+
 You should see values similar to the following for Ambari repositories in the list. 
 ```
 repo id repo name  
@@ -1332,19 +1348,24 @@ Ambari Server by default uses an embedded PostgreSQL database. When you install 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
 
 **Next Step** 
-* Install the Ambari Server [41] 
-* Set Up the Ambari Server [47] 
+
+* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server) 
+* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
 
 **More Information** 
-Using a Local Repository
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ### 4.3.3. SLES 12 
+
 On a server host that has Internet access, use a command line editor to perform the following: 
 
 **Steps** 
 
 1. Log in to your host as root. 
+
 2. Download the Ambari repository file to a directory on your installation host. 
+
 ```
 wget -nv https://username:password@archive.cloudera.com/p/ambari/sles12/2.x/ updates/2.7.5.0/ambari.repo -O /etc/zypp/repos.d/ambari.repo
 ```
@@ -1357,7 +1378,8 @@ Do not modify the ambari.repo file name. This file is expected to be available o
 
 ```zypper repos```
 
-You should see the Ambari repositories in the list.
+You must view the Ambari repositories in the list.
+
 ```
 # | Alias | Name |  Enabled | Refresh 
 --+------------------------- +-------------------------------------- +---------+-------- 
@@ -1368,18 +1390,21 @@ You should see the Ambari repositories in the list.
 ```
 Version values vary, depending on the installation.
 
-**Note** 
+**Note**
+ 
 When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages.
 
 **Next Step** 
-* Install the Ambari Server [41] 
-* Set Up the Ambari Server [47] 
+
+* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server)
+* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
 
 **More Information** 
-Using a Local Repository
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ### 4.3.4. Ubuntu 16
 
@@ -1397,6 +1422,7 @@ apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD
 apt-get update 
 ```
 **Important** 
+
 Do not modify the ambari.list file name. This file is expected to be available on the Ambari Server host during Agent registration. 
 
 3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
@@ -1408,17 +1434,20 @@ apt-cache showpkg ambari-metrics-assembly
 You should see the Ambari packages in the list.
 
 **Note** 
+
 When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
 
 **Next Step** 
-* Install the Ambari Server [41] 
-* Set Up the Ambari Server [47] 
+
+* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server)
+* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
 
 **More Information** 
-Using a Local Repository 
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ### 4.3.5. Ubuntu 18 
 
@@ -1434,6 +1463,7 @@ username:password@archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.5. 0/am
 apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD apt-get update
 ```
 **Important** 
+
 Do not modify the ```ambari.list``` file name. This file is expected to be available on the Ambari Server host during Agent registration.
 
 3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
@@ -1443,22 +1473,26 @@ apt-cache showpkg ambari-agent
 apt-cache showpkg ambari-metrics-assembly
 ```
 
-You should see the Ambari packages in the list. 
+You must view the Ambari packages in the list. 
 
 **Note** 
+
 When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
 
 **Next Step** 
-* Install the Ambari Server [41] 
-* Set Up the Ambari Server [47]
+
+* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server)
+* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
 
 **More Information** 
-Using a Local Repository
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ### 4.3.6. Debian 9 
+
 On a server host that has Internet access, use a command line editor to perform the following: 
 
 **Steps** 
@@ -1471,6 +1505,7 @@ username:password@archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0/ amb
 apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD apt-get update
 ```
 **Important** 
+
 Do not modify the ambari.list file name. This file is expected to be available on the Ambari Server host during Agent registration.
 
 3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
@@ -1479,31 +1514,33 @@ apt-cache showpkg ambari-server
 apt-cache showpkg ambari-agent 
 apt-cache showpkg ambari-metrics-assembly
 ```
-
-You should see the Ambari packages in the list. 
+You must view the Ambari packages in the list. 
 
 **Note** 
+
 When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for installation. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
 
 **Next Step** 
-* Install the Ambari Server [41] 
-* Set Up the Ambari Server [47] 
+
+* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server)
+* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
 
 **More Information**
-Using a Local Repository
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ## 4.4. Install the Ambari Server 
 
 Follow the instructions in the section for the operating system that runs your installation host. 
 
-* RHEL/CentOS/Oracle Linux 7 [42] 
-* SLES 12 [43]
-* Ubuntu 16 [44] 
-* Ubuntu 18 [45] 
-* Debian 9 [46] 
+* [RHEL/CentOS/Oracle Linux 7](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#431-rhelcentosoracle-linux-7)
+* [SLES 12](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#433-sles-12)
+* [Ubuntu 16](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#434-ubuntu-16)
+* [Ubuntu 18](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#435-ubuntu-18)
+* [Debian 9](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#436-debian-9)
 
 Use a command line editor to perform each instruction.
 
@@ -1514,6 +1551,7 @@ On a server host that has Internet access, use a command line editor to perform 
 **Steps**
 
 1. Before installing Ambari, you must update username and password in the ambari.repo file. Run the following command:  
+
 **vi /etc/yum.repos.d/ambari.repo** 
 
 For example, the output displays the following: 
@@ -1529,7 +1567,9 @@ priority=1
 ```
 
 2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```yum install ambari-server``` 
+
 3. Enter y when prompted to confirm transaction and dependency checks. 
+
 A successful installation displays output similar to the following: 
 ```
 Installing : postgresql-libs-9.2.18-1.el7.x86_64 1/4 
@@ -1553,21 +1593,26 @@ Complete!
 
 Accept the warning about trusting the Acceldata GPG Key. That key will be automatically downloaded and used to validate packages from 
 Acceldata. You will see the following message: 
+
 _Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) <jenkin@acceldata.com>" From : gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0/RPM-GPG-KEY/RPM-GPG-KEY Jenkins_ 
 
 **Note** 
+
 When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for installation. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
 
 **Next Step** 
-Set Up the Ambari Server [47] 
+
+[Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server) 
 
 **More Information** 
-Using a Local Repositor
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ### 4.4.2. SLES 12 
+
 On a server host that has Internet access, use a command line editor to perform the following: 
 
 **Steps** 
@@ -1591,6 +1636,7 @@ gpgkey=https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.0/RPM GPG-
 ```
 
 2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```zypper install ambari-server```
+
 3. Enter y when prompted to confirm transaction and dependency checks. A successful installation displays output similar to the following:
 ```
 Retrieving package postgresql-libs-8.3.5-1.12.x86_64 (1/4), 172.0 KiB (571.0  KiB unpacked) 
@@ -1607,30 +1653,35 @@ ambari-server 0:off 1:off 2:off 3:on 4:off 5:on 6:off
 ```
 
 **Note** 
+
 When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages.
 
-**Next Step**<br/>
-Set Up the Ambari Server [47] 
+**Next Step**
+
+[Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
 
 **More Information**
-<br/> 
-Using a Local Repository
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ### 4.4.3. Ubuntu 16 
+
 On a server host that has Internet access, use a command line editor to perform the following: 
 
 Before you install Ambari server, make sure to install the ```apt-transport-https``` package on all hosts as follows:
 ```
 apt-get install apt-transport-https
 ```
-**Next Step** <br/>
-Set Up the Ambari Server [47] 
+**Next Step**
+
+[Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server) 
 
 **More Information**<br/>
-Using a Local Repository 
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository) 
 
 ### 4.4.4. Ubuntu 18 
 
@@ -1652,16 +1703,19 @@ deb https://username:password@archive.cloudera.com/p/ambari/2.7.5.0-72/ ubuntu16
 2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```apt-get install ambari-server```
 
 **Note** 
+
 When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages.
 
 **Next Step** 
-Set Up the Ambari Server [47] 
+
+[Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server) 
 
 **More Information** 
-Using a Local Repository 
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository) 
 
 ### 4.4.5. Debian 9
 
@@ -1688,10 +1742,13 @@ Ambari Server by default uses an embedded PostgreSQL database. When you install 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
 
 **Next Step** 
-Set Up the Ambari Server [47] 
+
+[Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server) 
 
 **More Information** 
-Using a Local Repository 
+
+[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
+ 
 
 ## 4.5. Set Up the Ambari Server 
 
@@ -1702,6 +1759,7 @@ Before starting the Ambari Server, you must set up the Ambari Server. Setup conf
 command manages the setup process. Run the following command on the Ambari server host to start the setup process. You may also append Setup Options to the command. 
 
 ```ambari-server setup``` 
+
 Respond to the setup prompt:
  
 1. If you have not temporarily disabled SELinux, you may get a warning. Accept the default (y), and continue. 
@@ -1756,7 +1814,8 @@ Select the database you want to use and provide any information requested at the
 If your host accesses the Internet through a proxy server, you must configure Ambari Server to use this proxy server. 
 
 **More Information** 
-Setup Options 
+
+[Setup Options](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#451-setup-options) 
 Configuring Ambari for Non-Root 
 Changing your JDK 
 Configuring LZO compression 
@@ -1778,6 +1837,7 @@ Option | Description
 **-g (or --debug)**|Prints debug info to the console during Setup.
 
 **More Information** 
+
 JDK Requirements 
 Configuring Ambari for Non-Root 
 Configuring LZO Compression 
