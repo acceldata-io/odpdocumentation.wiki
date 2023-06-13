@@ -1650,8 +1650,833 @@ YARN_OPTS="$YARN_OPTS -Dzookeeper.sasl.client=true
  <value>sasl:nn:rwcda</value> 
 </property>
 ```
+## 2.4. Set Directories and Permissions 
 
+Create directories and configure ownership and permissions on the appropriate hosts as described below. If any of these directories already exist, we recommend deleting and recreating them. 
 
+Acceldata provides a set of configuration files that represent a working ZooKeeper configuration. (See Download Companion Files.) You can use these files as a reference point, however, you need to modify them to match your own cluster environment. 
 
+If you choose to use the provided configuration files to set up your ZooKeeper environment, complete the following steps to create the appropriate directories. 
 
+1. Execute the following commands on all ZooKeeper nodes:
+```
+mkdir -p $ZOOKEEPER_LOG_DIR; 
+chown -R $ZOOKEEPER_USER:$HADOOP_GROUP $ZOOKEEPER_LOG_DIR; 
+chmod -R 755 $ZOOKEEPER_LOG_DIR; 
+
+mkdir -p $ZOOKEEPER_PID_DIR; 
+chown -R $ZOOKEEPER_USER:$HADOOP_GROUP $ZOOKEEPER_PID_DIR; 
+chmod -R 755 $ZOOKEEPER_PID_DIR; 
+
+mkdir -p $ZOOKEEPER_DATA_DIR; 
+chmod -R 755 $ZOOKEEPER_DATA_DIR; 
+chown -R $ZOOKEEPER_USER:$HADOOP_GROUP $ZOOKEEPER_DATA_DIR 
+```
+where: <br/>
+• $ZOOKEEPER_USER is the user owning the ZooKeeper services. For example, zookeeper. <br/>
+• $ZOOKEEPER_LOG_DIR is the directory to store the ZooKeeper logs. For example, ```/ var/log/zookeeper```. <br/>
+• $ZOOKEEPER_PID_DIR is the directory to store the ZooKeeper process ID. For example, ```/var/run/zookeeper```. <br/>
+• $ZOOKEEPER_DATA_DIR is the directory where ZooKeeper stores data. For example, ```/grid/hadoop/zookeeper/data```. <br/>
+
+2. Initialize the ZooKeeper data directories with the 'myid' file. Create one file per ZooKeeper server, and put the number of that server in each file: 
+
+```vi $ZOOKEEPER_DATA_DIR/myid``` 
+
+* In the myid file on the first server, enter the corresponding number: 1 
+* In the myid file on the second server, enter the corresponding number: 2 
+* In the myid file on the third server, enter the corresponding number: 3
+
+## 2.5. Set Up the Configuration Files 
+
+You must set up several configuration files for ZooKeeper. Acceldata provides a set of configuration files that represent a working ZooKeeper configuration. (See Download Companion Files. You can use these files as a reference point, however, you need to modify them to match your own cluster environment. 
+
+If you choose to use the provided configuration files to set up your ZooKeeper environment, complete the following steps:
+ 
+1. Extract the ZooKeeper configuration files to a temporary directory. 
+
+The files are located in the ```configuration_files/zookeeper``` directories where you decompressed the companion files. 
+
+2. Modify the configuration files. 
+
+In the respective temporary directories, locate the ```zookeeper-env.sh``` file and modify the properties based on your environment including the JDK version you downloaded. 
+
+3. Edit the ```zookeeper-env.sh``` file to match the Java home directory, ZooKeeper log directory, ZooKeeper PID directory in your cluster environment and the directories you set up above. 
+
+See below for an example configuration: 
+```
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_40 
+export ZOOKEEPER_HOME=/usr/odp/current/zookeeper-server 
+export ZOOKEEPER_LOG_DIR=/var/log/zookeeper 
+export ZOOKEEPER_PID_DIR=/var/run/zookeeper/zookeeper_server.pid 
+export SERVER_JVMFLAGS=-Xmx1024m 
+export JAVA=$JAVA_HOME/bin/java 
+CLASSPATH=$CLASSPATH:$ZOOKEEPER_HOME/* 
+```
+4. Edit the zoo.cfg file to match your cluster environment. Below is an example of a typical zoo.cfs file: 
+```
+dataDir=$zk.data.directory.path 
+server.1=$zk.server1.full.hostname:2888:3888 
+server.2=$zk.server2.full.hostname:2888:3888 
+server.3=$zk.server3.full.hostname:2888:3888 
+```
+5. Copy the configuration files. 
+
+* On all hosts create the config directory: 
+```
+rm -r $ZOOKEEPER_CONF_DIR ; 
+mkdir -p $ZOOKEEPER_CONF_DIR ; 
+```
+* Copy all the ZooKeeper configuration files to the $ZOOKEEPER_CONF_DIR directory. • Set appropriate permissions: 
+```
+chmod a+x $ZOOKEEPER_CONF_DIR/; 
+chown -R $ZOOKEEPER_USER:$HADOOP_GROUP $ZOOKEEPER_CONF_DIR/../; 
+chmod -R 755 $ZOOKEEPER_CONF_DIR/../
+```
+
+**Note:** 
+
+* $ZOOKEEPER_CONF_DIR is the directory to store the ZooKeeper configuration files. For example, ```/etc/zookeeper/conf```. 
+* $ZOOKEEPER_USER is the user owning the ZooKeeper services. For example, zookeeper.
+
+## 2.6. Start ZooKeeper 
+
+To install and configure HBase and other Hadoop ecosystem components, you must start the ZooKeeper service and the ZKFC: 
+```
+sudo -E -u zookeeper bash -c "export ZOOCFGDIR=$ZOOKEEPER_CONF_DIR ; export  ZOOCFG=zoo.cfg; 
+ source $ZOOKEEPER_CONF_DIR/zookeeper-env.sh ; $ZOOKEEPER_HOME/bin/ zkServer.sh 
+ start" 
+```
+For example: 
+```
+su - zookeeper -c "export ZOOCFGDIR=/usr/odp/current/zookeeper-server/ conf ; export ZOOCFG=zoo.cfg; source /usr/odp/current/zookeeper-server/conf/ zookeeper-env.sh ; /usr/odp/current/zookeeper-server/bin/zkServer.sh start" 
+su -l hdfs -c "/usr/odp/current/hadoop-hdfs-namenode/../hadoop/sbin/hadoop daemon.sh start zkfc"
+```
+# 3. Installing HDFS, YARN, and MapReduce
+
+This section describes how to install the Hadoop Core components, HDFS, YARN, and MapReduce. 
+
+Complete the following instructions to install Hadoop Core components:
+
+1. Set Default File and Directory Permissions [41] 
+2. Install the Hadoop Packages [41] 
+3. Install Compression Libraries [42] 
+4. Create Directories [42] 
+
+## 3.1. Set Default File and Directory Permissions
+
+Set the default operating system file and directory permissions to 0022 (022).
+
+Use the umask command to confirm that the permissions are set as necessary. For example, to see what the current umask setting are, enter: 
+
+```umask```
+
+If you want to set a default umask for all users of the OS, edit the ```/etc/profile``` file, or other appropriate file for system-wide shell configuration. 
+
+Ensure that the umask is set for all terminal sessions that you use during installation.
+
+## 3.2. Install the Hadoop Packages
+
+Execute the following command on all cluster nodes. 
+
+* For RHEL/CentOS/Oracle Linux: 
+
+```yum install hadoop hadoop-hdfs hadoop-libhdfs hadoop-yarn hadoop mapreduce hadoop-client openssl```
+ 
+For SLES: 
+
+```zypper install hadoop hadoop-hdfs hadoop-libhdfs hadoop-yarn hadoop- mapreduce hadoop-client openssl```
+
+* For Ubuntu/Debian: 
+
+```apt-get install hadoop hadoop-hdfs libhdfs0 hadoop-yarn hadoop mapreduce hadoop-client openssl```
+
+## 3.3. Install Compression Libraries
+ 
+Make the following compression libraries available on all the cluster nodes.
+
+### 3.3.1. Install Snappy
+
+Install Snappy on all the nodes in your cluster. At each node:
+
+* For RHEL/CentOS/Oracle Linux: 
+
+```yum install snappy snappy-devel``` 
+
+* For SLES: 
+
+```zypper install snappy snappy-devel``` 
+
+* For Ubuntu/Debian: 
+
+```apt-get install libsnappy1 libsnappy-dev```
+
+### 3.3.2. Install LZO 
+
+Execute the following command at all the nodes in your cluster:
+ 
+* RHEL/CentOS/Oracle Linux: 
+
+```yum install lzo lzo-devel hadooplzo hadooplzo-native``` 
+
+* For SLES: 
+
+```zypper install lzo lzo-devel hadooplzo hadooplzo-native``` 
+
+• For Ubuntu/Debian: 
+
+```apt-get install liblzo2-2 liblzo2-dev hadooplzo``` 
+
+## 3.4. Create Directories 
+
+Create directories and configure ownership + permissions on the appropriate hosts as described below. 
+
+Before you begin: 
+
+* If any of these directories already exist, we recommend deleting and recreating them. 
+
+* Acceldata provides a set of configuration files that represent a working ZooKeeper configuration. (See Download Companion Files. You can use these files as a reference point, however, you need to modify them to match your own cluster environment. 
+
+Use the following instructions to create appropriate directories: 
+
+1. Create the NameNode Directories
+2. Create the SecondaryNameNode Directories 
+3. Create DataNode and YARN NodeManager Local Directories
+4. Create the Log and PID Directories 
+5. Symlink Directories with odp-select
+
+### 3.4.1. Create the NameNode Directories 
+
+On the node that hosts the NameNode service, execute the following commands:
+```
+mkdir -p $DFS_NAME_DIR; 
+chown -R $HDFS_USER:$HADOOP_GROUP $DFS_NAME_DIR; 
+chmod -R 755 $DFS_NAME_DIR;
+```
+Where:
+ 
+* $DFS_NAME_DIR is the space separated list of directories where NameNode stores the file system image. For example, ```/grid/hadoop/hdfs/nn /grid1/hadoop/hdfs/ nn```. 
+* $HDFS_USER is the user owning the HDFS services. For example, hdfs. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop.
+
+### 3.4.2. Create the SecondaryNameNode Directories
+
+On all the nodes that can potentially run the SecondaryNameNode service, execute the following commands: 
+```
+mkdir -p $FS_CHECKPOINT_DIR; 
+chown -R $HDFS_USER:$HADOOP_GROUP $FS_CHECKPOINT_DIR; 
+chmod -R 755 $FS_CHECKPOINT_DIR; 
+```
+where: 
+
+* $FS_CHECKPOINT_DIR is the space-separated list of directories where 
+  SecondaryNameNode should store the checkpoint image. For example, ```/grid/hadoop/ hdfs/snn /grid1/hadoop/hdfs/snn /grid2/hadoop/hdfs/snn```. 
+* $HDFS_USER is the user owning the HDFS services. For example, hdfs. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop.
+
+### 3.4.3. Create DataNode and YARN NodeManager Local Directories 
+
+At each DataNode, execute the following commands: 
+```
+mkdir -p $DFS_DATA_DIR; 
+chown -R $HDFS_USER:$HADOOP_GROUP $DFS_DATA_DIR; 
+chmod -R 750 $DFS_DATA_DIR; 
+```
+where:
+
+* $DFS_DATA_DIR is the space-separated list of directories where DataNodes should store the blocks. For example, ```/grid/hadoop/hdfs/dn /grid1/hadoop/hdfs/dn / grid2/hadoop/hdfs/dn```. 
+* $HDFS_USER is the user owning the HDFS services. For example, hdfs. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop. At each ResourceManager and all DataNodes, execute the following commands.
+```
+mkdir -p $YARN_LOCAL_DIR; 
+chown -R $YARN_USER:$HADOOP_GROUP $YARN_LOCAL_DIR; 
+chmod -R 755 $YARN_LOCAL_DIR;
+```
+where: 
+* $YARN_LOCAL_DIR is the space separated list of directories where YARN should store container log data. For example, ```/grid/hadoop/yarn/local /grid1/hadoop/ yarn/local /grid2/hadoop/yarn/local```. 
+* $YARN_USER is the user owning the YARN services. For example, yarn. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop. At each ResourceManager and all DataNodes, execute the following commands: 
+```
+mkdir -p $YARN_LOCAL_LOG_DIR; 
+chown -R $YARN_USER:$HADOOP_GROUP $YARN_LOCAL_LOG_DIR; 
+chmod -R 755 $YARN_LOCAL_LOG_DIR;
+```
+where: 
+
+* $YARN_LOCAL_LOG_DIR is the space-separated list of directories where YARN should store temporary data. For example, ```/grid/hadoop/yarn/logs 
+  /grid1/hadoop/``` 
+* yarn/logs /grid2/hadoop/yarn/logs. 
+* $YARN_USER is the user owning the YARN services. For example, yarn. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop. 
+
+### 3.4.4. Create the Log and PID Directories
+ 
+Each ZooKeeper service requires a log and PID directory. In this section, you create directories for each service. If you choose to use the companion file scripts, these environment variables are already defined and you can copy and paste the examples into your terminal window. 
+
+#### 3.4.4.1. HDFS Logs
+
+At all nodes, execute the following commands:
+```
+mkdir -p $HDFS_LOG_DIR; 
+chown -R $HDFS_USER:$HADOOP_GROUP $HDFS_LOG_DIR; 
+chmod -R 755 $HDFS_LOG_DIR;
+```
+
+where: 
+* $HDFS_LOG_DIR is the directory for storing the HDFS logs. <br/>
+This directory name is a combination of a directory and the $HDFS_USER. For example, / var/log/hadoop/hdfs, where hdfs is the $HDFS_USER. 
+* $HDFS_USER is the user owning the HDFS services. For example, hdfs. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop
+
+#### 3.4.4.2. Yarn Logs
+
+At all nodes, execute the following commands: 
+```
+mkdir -p $YARN_LOG_DIR; 
+chown -R $YARN_USER:$HADOOP_GROUP $YARN_LOG_DIR; 
+chmod -R 755 $YARN_LOG_DIR; 
+```
+where: 
+
+* $YARN_LOG_DIR is the directory for storing the YARN logs. <br/>
+  This directory name is a combination of a directory and the $YARN_USER. For example, / var/log/hadoop/yarn, where yarn is the $YARN_USER. 
+* $YARN_USER is the user owning the YARN services. For example, yarn. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop.
+
+#### 3.4.4.3. HDFS Process
+
+At all nodes, execute the following commands: 
+```
+mkdir -p $HDFS_PID_DIR; 
+chown -R $HDFS_USER:$HADOOP_GROUP $HDFS_PID_DIR; 
+chmod -R 755 $HDFS_PID_DIR; 
+```
+
+where: 
+* $HDFS_PID_DIR is the directory for storing the HDFS process ID. 
+This directory name is a combination of a directory and the $HDFS_USER. For example, ```/ var/run/hadoop/hdfs``` where hdfs is the $HDFS_USER. 
+* $HDFS_USER is the user owning the HDFS services. For example, hdfs. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop.
+
+#### 3.4.4.4. Yarn Process ID 
+
+At all nodes, execute the following commands: 
+```
+mkdir -p $YARN_PID_DIR; 
+chown -R $YARN_USER:$HADOOP_GROUP $YARN_PID_DIR; 
+chmod -R 755 $YARN_PID_DIR;
+```
+
+where: 
+* $YARN_PID_DIR is the directory for storing the YARN process ID. <br/>
+ This directory name is a combination of a directory and the $YARN_USER. For example, / var/run/hadoop/yarn where yarn is the $YARN_USER. 
+* $YARN_USER is the user owning the YARN services. For example, yarn. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop.
+
+#### 3.4.4.5. JobHistory Server Logs
+
+At all nodes, execute the following commands: 
+```
+mkdir -p $MAPRED_LOG_DIR; 
+chown -R $MAPRED_USER:$HADOOP_GROUP $MAPRED_LOG_DIR; 
+chmod -R 755 $MAPRED_LOG_DIR; 
+```
+where: 
+* $MAPRED_LOG_DIR is the directory for storing the JobHistory Server logs. 
+  This directory name is a combination of a directory and the $MAPRED_USER. For example, ```/var/log/hadoop/mapred``` where mapred is the $MAPRED_USER. 
+* $MAPRED_USER is the user owning the MAPRED services. For example, mapred. • $HADOOP_GROUP is a common group shared by services. For example, hadoop. 
+
+#### 3.4.4.6. JobHistory Server Process ID 
+
+At all nodes, execute the following commands: 
+```
+mkdir -p $MAPRED_PID_DIR; 
+chown -R $MAPRED_USER:$HADOOP_GROUP $MAPRED_PID_DIR; 
+chmod -R 755 $MAPRED_PID_DIR; 
+```
+where: 
+
+* $MAPRED_PID_DIR is the directory for storing the JobHistory Server process ID. 
+This directory name is a combination of a directory and the $MAPRED_USER. For example, ```/var/run/hadoop/mapred``` where mapred is the $MAPRED_USER. 
+* $MAPRED_USER is the user owning the MAPRED services. For example, mapred. • $HADOOP_GROUP is a common group shared by services. For example, hadoop.
+
+### 3.4.5. Symlink Directories with odp-select 
+
+**Important**
+ 
+ODP 2.6.0 installs odp-select automatically with the installation or upgrade of the first ODP component.
+
+To prevent version-specific directory issues for your scripts and updates, Acceldata provides odp-select, a script that symlinks directories to odp-current and modifies paths for configuration directories. 
+
+Determine the version number of the odp-select installed package: 
+```
+yum list | grep odp (on Cent OS6) 
+rpm –q -a | grep odp (on Cent OS7) 
+dpkg -l | grep odp (on Ubuntu)
+```
+For example: 
+
+```/usr/bin/odp-select set all 2.6.0.0-<$BUILD>```
+
+Run odp-select set all on the NameNode and on all DataNodes. If YARN is deployed separately, also run odp-select on the Resource Manager and all Node Managers. 
+
+```odp-select set all 2.6.0.0-<$BUILD>```
+
+# 4. Setting Up the Hadoop Configuration
+
+This section describes how to set up and edit the deployment configuration files for HDFS and MapReduce. 
+
+You must be set up several configuration files for HDFS and MapReduce. Acceldata provides a set of configuration files that represent a working HDFS and MapReduce configuration. (See Download Companion Files.) You can use these files as a reference point, however, you need to modify them to match your own cluster environment. 
+
+If you choose to use the provided configuration files to set up your HDFS and MapReduce environment, complete the following steps: 
+1. Extract the core Hadoop configuration files to a temporary directory.
+ 
+The files are located in the ```configuration_files/core_hadoop``` directory where you decompressed the companion files. 
+
+2. Modify the configuration files. 
+
+In the temporary directory, locate the following files and modify the properties based on your environment. 
+Search for TODO in the files for the properties to replace. For further information, see "Define Environment Parameters" in this guide. 
+
+* Edit core-site.xml and modify the following properties:
+```
+<property> 
+ <name>fs.defaultFS</name> 
+ <value>hdfs://$namenode.full.hostname:8020</value> 
+ <description>Enter your NameNode hostname</description> 
+</property> 
+
+<property> 
+ <name>odp.version</name> 
+ <value>${odp.version}</value> 
+ <description>Replace with the actual ODP version</description> </property> 
+```
+* Edit hdfs-site.xml and modify the following properties:
+```
+<property> 
+ <name>dfs.namenode.name.dir</name> 
+ <value>/grid/hadoop/hdfs/nn,/grid1/hadoop/hdfs/nn</value> 
+ <description>Comma-separated list of paths. Use the list of 
+ directories from $DFS_NAME_DIR. For example, /grid/hadoop/hdfs/nn,/grid1/ hadoop/hdfs/nn.</description> 
+</property> 
+
+<property> 
+ <name>dfs.datanode.data.dir</name> 
+ <value>file:///grid/hadoop/hdfs/dn, file:///grid1/hadoop/hdfs/dn</ value>
+ <description>Comma-separated list of paths. Use the list of  directories from $DFS_DATA_DIR. For example, file:///grid/hadoop/hdfs/dn,  file:///grid1/ hadoop/hdfs/dn.</description> 
+</property>
+
+<property> 
+ <name>dfs.namenode.http-address</name> 
+ <value>$namenode.full.hostname:50070</value> 
+ <description>Enter your NameNode hostname for http access.</ description> 
+</property> 
+
+<property> 
+ <name>dfs.namenode.secondary.http-address</name> 
+ <value>$secondary.namenode.full.hostname:50090</value>  <description>Enter your Secondary NameNode hostname.</description> 
+</property> 
+
+<property> 
+ <name>dfs.namenode.checkpoint.dir</name> 
+ <value>/grid/hadoop/hdfs/snn,/grid1/hadoop/hdfs/snn,/grid2/hadoop/ hdfs/snn</value> 
+ <description>A comma-separated list of paths. Use the list of  directories from $FS_CHECKPOINT_DIR. For example, /grid/hadoop/hdfs/snn, sbr/grid1/hadoop/hdfs/ snn,sbr/grid2/hadoop/hdfs/snn </description> 
+</property> 
+
+<property> 
+ <name>dfs.namenode.checkpoint.edits.dir</name> 
+ <value>/grid/hadoop/hdfs/snn,/grid1/hadoop/hdfs/snn,/grid2/hadoop/ hdfs/snn</value> 
+ <description>A comma-separated list of paths. Use the list of  directories from $FS_CHECKPOINT_DIR. For example, /grid/hadoop/hdfs/snn, sbr/grid1/hadoop/hdfs/ snn,sbr/grid2/hadoop/hdfs/snn </description>
+ </property> 
+
+<property> 
+ <name>dfs.namenode.rpc-address</name> 
+ <value>namenode_host_name:8020> 
+ <description>The RPC address that handles all clients requests.</ description.> 
+</property> 
+
+<property> 
+ <name>dfs.namenode.https-address</name> 
+ <value>namenode_host_name:50470> 
+ <description>The namenode secure http server address and port.</ description.> 
+</property>
+```
+**Note** 
+The maximum value of the NameNode new generation size (- XX:MaxnewSize ) should be 1/8 of the maximum heap size (-Xmx). Ensure that you check the default setting for your environment.
+
+* Edit yarn-site.xml and modify the following properties:
+```
+<property> 
+ <name>yarn.resourcemanager.scheduler.class</name> 
+ <value>org.apache.hadoop.yarn.server.resourcemanager.scheduler. capacity.CapacityScheduler</value> 
+</property> 
+
+<property> 
+ <name>yarn.resourcemanager.resource-tracker.address</name>  <value>$resourcemanager.full.hostname:8025</value> 
+ <description>Enter your ResourceManager hostname.</description> 
+</property> 
+
+<property> 
+ <name>yarn.resourcemanager.scheduler.address</name>  <value>$resourcemanager.full.hostname:8030</value> 
+ <description>Enter your ResourceManager hostname.</description> 
+</property> 
+
+<property> 
+ <name>yarn.resourcemanager.address</name> 
+ <value>$resourcemanager.full.hostname:8050</value> 
+ <description>Enter your ResourceManager hostname.</description> 
+</property> 
+
+<property> 
+ <name>yarn.resourcemanager.admin.address</name> 
+ <value>$resourcemanager.full.hostname:8141</value> 
+ <description>Enter your ResourceManager hostname.</description> 
+</property> 
+
+<property> 
+ <name>yarn.nodemanager.local-dirs</name> 
+ <value>/grid/hadoop/yarn/local,/grid1/hadoop/yarn/local</value>  <description>Comma separated list of paths. Use the list of  directories from $YARN_LOCAL_DIR.For example, /grid/hadoop/yarn/local,/ grid1/hadoop/yarn/ local.</description> 
+</property> 
+
+<property> 
+ <name>yarn.nodemanager.log-dirs</name> 
+ <value>/grid/hadoop/yarn/log</value> 
+ <description>Use the list of directories from $YARN_LOCAL_LOG_DIR.  For example, /grid/hadoop/yarn/log,/grid1/hadoop/yarn/ log,/grid2/hadoop/ yarn/log</description> 
+</property> 
+
+<property> 
+ <name>yarn.nodemanager.recovery</name.dir> 
+ <value>{hadoop.tmp.dir}/yarn-nm-recovery</value> 
+</property> 
+
+<property> 
+ <name>yarn.log.server.url</name> 
+ <value>http://$jobhistoryserver.full.hostname:19888/jobhistory/logs/ </ value> 
+ <description>URL for job history server</description> 
+</property>
+ 
+<property>
+<name>yarn.resourcemanager.webapp.address</name> 
+ <value>$resourcemanager.full.hostname:8088</value> 
+ <description>URL for job history server</description> 
+</property> 
+
+<property> 
+ <name>yarn.timeline-service.webapp.address</name> 
+ <value><Resource_Manager_full_hostname>:8188</value> 
+</property>
+```
+* Edit ```mapred-site.xml``` and modify the following properties:
+```
+<property> 
+ <name>mapreduce.jobhistory.address</name> 
+ <value>$jobhistoryserver.full.hostname:10020</value> 
+ <description>Enter your JobHistoryServer hostname.</description>
+ </property> 
+
+<property> 
+ <name>mapreduce.jobhistory.webapp.address</name> 
+ <value>$jobhistoryserver.full.hostname:19888</value> 
+ <description>Enter your JobHistoryServer hostname.</description>
+ </property>
+```
+3. On each node of the cluster, create an empty file named dfs.exclude inside $HADOOP_CONF_DIR. Append the following to /etc/profile: 
+```
+touch $HADOOP_CONF_DIR/dfs.exclude 
+JAVA_HOME=<java_home_path> 
+export JAVA_HOME 
+HADOOP_CONF_DIR=/etc/hadoop/conf/ 
+export HADOOP_CONF_DIR 
+export PATH=$PATH:$JAVA_HOME:$HADOOP_CONF_DIR 
+```
+4. Optional: Configure MapReduce to use Snappy Compression. 
+
+To enable Snappy compression for MapReduce jobs, edit core-site.xml and mapred site.xml. 
+
+* Add the following properties to mapred-site.xml: 
+```
+<property> 
+ <name>mapreduce.admin.map.child.java.opts</name> 
+ <value>-server -XX:NewRatio=8 -Djava.library.path=/usr/odp/current/ hadoop/lib/native/ -Djava.net.preferIPv4Stack=true</value>  <final>true</final> 
+</property> 
+
+<property> 
+ <name>mapreduce.admin.reduce.child.java.opts</name> 
+ <value>-server -XX:NewRatio=8 -Djava.library.path=/usr/odp/current/ hadoop/lib/native/ -Djava.net.preferIPv4Stack=true</value>  <final>true</final> 
+</property>
+```
+* Add the SnappyCodec to the codecs list in core-site.xml:
+```
+<property> 
+ <name>io.compression.codecs</name>
+ <value>org.apache.hadoop.io.compress.GzipCodec,org.apache.hadoop.io.compress.DefaultCodec,org.apache.hadoop.io.compress.SnappyCodec</value> 
+</property>
+```
+
+5. **Optional**: If you are using the ```LinuxContainerExecutor```, you must set up ```container-executor.cfg``` in the ```config``` directory. The file must be owned by ```root:root```. The settings are in the form of key=value with one key per line. There must entries for all keys. If you do not want to assign a value for a key, you can leave it unset in the form of ```key=#```. 
+
+The keys are defined as follows:
+
+* ```yarn.nodemanager.linux-container-executor.group``` - the configured value of ```yarn.nodemanager.linux-container-executor.group```. This must match the value of ```yarn.nodemanager.linux-container-executor.group``` in yarn-site.xml. 
+* ```banned.users``` - a comma separated list of users who cannot run ```container executor```. 
+* ```min.user.id``` - the minimum value of user id, this is to prevent system users from running ```container-executor```. 
+* ```allowed.system.users``` - a comma separated list of allowed system users. 
+
+6. Replace the default memory configuration settings in yarn-site.xml and mapred site.xml with the YARN and MapReduce memory configuration settings you calculated previously. Fill in the memory/CPU values that match what the documentation or helper scripts suggests for your environment.
+
+7. Copy the configuration files. 
+* On all hosts in your cluster, create the Hadoop configuration directory:
+```
+rm -rf $HADOOP_CONF_DIR 
+mkdir -p $HADOOP_CONF_DIR 
+```
+where $HADOOP_CONF_DIR is the directory for storing the Hadoop configuration files. For example, ```/etc/hadoop/conf```. 
+
+* Copy all the configuration files to $HADOOP_CONF_DIR. 
+* Set the appropriate permissions: 
+```
+chown -R $HDFS_USER:$HADOOP_GROUP $HADOOP_CONF_DIR/../ 
+chmod -R 755 $HADOOP_CONF_DIR/../ 
+```
+where: 
+
+* $HDFS_USER is the user owning the HDFS services. For example, hdfs. 
+* $HADOOP_GROUP is a common group shared by services. For example, hadoop. 
+
+8. Set the Concurrent Mark-Sweep (CMS) Garbage Collector (GC) parameters.
+
+On the NameNode host, open the ```etc/hadoop/conf/hadoop-env.sh``` file. Locate ```export HADOOP_NAMENODE_OPTS=<parameters>``` and add the following parameters:
+```
+-XX:+UseCMSInitiatingOccupancyOnly 
+-XX:CMSInitiatingOccupancyFraction=70
+```
+By default CMS GC uses a set of heuristic rules to trigger garbage collection. This makes garbage collection less predictable and tends to delay collection until the old generation is almost fully occupied. Initiating it in advance allows garbage collection to complete before the old generation is full, and thus avoid Full GC (i.e. a stop-the-world pause).
+
+* ```XX:+UseCMSInitiatingOccupancyOnly``` prevents the use of GC heuristics. 
+
+• ```-XX:CMSInitiatingOccupancyFraction=<percent>``` tells the Java VM when CMS should be triggered. Basically, it allows the creation of a buffer in heap, which can be filled with data while CMS is running. This percent should be back calculated from the speed with which memory is consumed in the old generation during production load. If this percent is set too low, the CMS runs too often; if it is set too high, the CMS is triggered too late and concurrent mode failure may occur. The recommended setting for ```-XX:CMSInitiatingOccupancyFraction``` is 70, which means that the application should utilize less than 70% of the old generation.
+
+# 5. Validating the Core Hadoop Installation
+ 
+Use the following instructions to start core Hadoop and perform the smoke tests.
+
+1. Format and Start HDFS [54] 
+2. Smoke Test HDFS [54] 
+3. Configure YARN and MapReduce [55] 
+4. Start YARN [57] 
+5. Start MapReduce JobHistory Server [57] 
+6. Smoke Test MapReduce [58]
+
+## 5.1. Format and Start HDFS 
+
+1. Modify the JAVA_HOME value in the hadoop-env.sh file: 
+
+```export JAVA_HOME=/usr/java/default``` 
+
+2. Execute the following commands on the NameNode host machine: 
+```
+su - $HDFS_USER 
+/usr/odp/current/hadoop-hdfs-namenode/../hadoop/bin/hdfs namenode -format /usr/odp/current/hadoop-hdfs-namenode/../hadoop/sbin/hadoop-daemon.sh -- config $HADOOP_CONF_DIR start namenode 
+```
+3. Execute the following commands on the SecondaryNameNode: 
+```
+su - $HDFS_USER 
+/usr/odp/current/hadoop-hdfs-secondarynamenode/../hadoop/sbin/hadoop-daemon. sh --config $HADOOP_CONF_DIR start secondarynamenode 
+```
+4. Execute the following commands on all DataNodes: 
+```
+su - $HDFS_USER 
+/usr/odp/current/hadoop-hdfs-datanode/../hadoop/sbin/hadoop-daemon.sh -- config $HADOOP_CONF_DIR start datanode 
+```
+Where $HADOOP_CONF_DIR is the directory for storing the Hadoop configuration files. For example, ```/etc/hadoop/conf```. 
+
+Where $HDFS_USER is the HDFS user, for example, ```hdfs```. 
+
+## 5.2. Smoke Test HDFS 
+
+1. Determine if you can reach the NameNode server with your browser:
+
+```http://$namenode.full.hostname:50070```
+
+2. Create the hdfs user directory in HDFS: 
+```
+su - $HDFS_USER 
+hdfs dfs -mkdir -p /user/hdfs 
+```
+3. Try copying a file into HDFS and listing that file: 
+```
+su - $HDFS_USER 
+hdfs dfs -copyFromLocal /etc/passwd passwd 
+hdfs dfs -ls 
+```
+4. Use the Namenode web UI and the Utilities menu to browse the file system.
+
+## 5.3. Configure YARN and MapReduce
+
+After you install Hadoop, modify your configs.
+
+1. As the HDFS user, for example 'hdfs', upload the MapReduce tarball to HDFS.
+```
+su - $HDFS_USER 
+hdfs dfs -mkdir -p /odp/apps/<odp_version>/mapreduce/ 
+hdfs dfs -put /usr/odp/current/hadoop-client/mapreduce.tar.gz /odp/apps/ <odp_version>/mapreduce/ 
+hdfs dfs -chown -R hdfs:hadoop /odp 
+hdfs dfs -chmod -R 555 /odp/apps/<odp_version>/mapreduce 
+hdfs dfs -chmod 444 /odp/apps/<odp_version>/mapreduce/mapreduce.tar.gz
+```
+
+Where $HDFS_USER is the HDFS user, for example hdfs, and <odp_version> is the current ODP version, for example 2.6.0.0.
+
+2. Copy mapred-site.xml from the companion files and make the following changes to mapred-site.xml: 
+
+* Add
+```
+<property> 
+ <name>mapreduce.admin.map.child.java.opts</name> 
+ <value>-server -Djava.net.preferIPv4Stack=true -Dodp.version=${odp. version}</value> 
+ <final>true</final> 
+</property>
+```
+
+**Note** 
+
+You do not need to modify ${odp.version}. 
+
+* Modify the following existing properties to include ${odp.version}: 
+```
+<property> 
+ <name>mapreduce.admin.user.env</name> 
+ <value>LD_LIBRARY_PATH=/usr/odp/${odp.version}/hadoop/lib/native:/ usr/odp/${odp.version}/hadoop/lib/native/Linux-amd64-64</value> 
+</property>
+
+<property> 
+ <name>mapreduce.application.framework.path</name> 
+ <value>/odp/apps/${odp.version}/mapreduce/mapreduce.tar.gz#mr framework</value> 
+</property> 
+
+<property> 
+<name>mapreduce.application.classpath</name> 
+<value>$PWD/mr-framework/hadoop/share/hadoop/mapreduce/*:$PWD/mr framework/hadoop/share/hadoop/mapreduce/lib/*:$PWD/mr-framework/hadoop/ share/hadoop/common/*:$PWD/mr-framework/hadoop/share/hadoop/common/lib/ *:$PWD/mr-framework/hadoop/share/hadoop/yarn/*:$PWD/mr-framework/hadoop/ share/hadoop/yarn/lib/*:$PWD/mr-framework/hadoop/share/hadoop/hdfs/*: $PWD/mr-framework/hadoop/share/hadoop/hdfs/lib/*:/usr/odp/${odp.version}/ hadoop/lib/hadoop-lzo-0.6.0.${odp.version}.jar:/etc/hadoop/conf/secure</ value> 
+</property>
+```
+**Note** 
+
+You do not need to modify ${odp.version}.
+
+3. Copy yarn-site.xml from the companion files and modify: 
+```
+<property> 
+ <name>yarn.application.classpath</name> 
+ <value>$HADOOP_CONF_DIR,/usr/odp/${odp.version}/hadoop-client/*,  /usr/odp/${odp.version}/hadoop-client/lib/*, 
+ /usr/odp/${odp.version}/hadoop-hdfs-client/*, 
+ /usr/odp/${odp.version}/hadoop-hdfs-client/lib/*, 
+ /usr/odp/${odp.version}/hadoop-yarn-client/*, 
+ /usr/odp/${odp.version}/hadoop-yarn-client/lib/*</value> 
+</property>
+```
+4. For secure clusters, you must create and configure the container-executor.cfg configuration file: 
+
+* Create the container-executor.cfg file in ```/etc/hadoop/conf/```
+
+* Insert the following properties:
+```
+yarn.nodemanager.linux-container-executor.group=hadoop 
+banned.users=hdfs,yarn,mapred 
+min.user.id=1000 
+```
+* Set the file ```/etc/hadoop/conf/container-executor.cfg``` file permissions to only be readable by root: 
+```
+chown root:hadoop /etc/hadoop/conf/container-executor.cfg 
+chmod 400 /etc/hadoop/conf/container-executor.cfg 
+```
+* Set the container-executor program so that only root or hadoop group users can execute it: 
+```
+chown root:hadoop /usr/odp/${odp.version}/hadoop-yarn/bin/container executor 
+chmod 6050 /usr/odp/${odp.version}/hadoop-yarn/bin/container-executor
+```
+
+## 5.4. Start YARN
+ 
+**Note** 
+
+To install and configure the Timeline Server see Configuring the Timeline Server. 1. As $YARN_USER, run the following command from the ResourceManager server: 
+
+```su -l yarn -c "/usr/odp/current/hadoop-yarn-resourcemanager/sbin/yarn daemon.sh --config $HADOOP_CONF_DIR start resourcemanager"``` 
+
+2. As $YARN_User, run the following command from all NodeManager nodes: 
+
+```su -l yarn -c "/usr/odp/current/hadoop-yarn-nodemanager/sbin/yarn-daemon.sh  --config $HADOOP_CONF_DIR start nodemanager"```
+
+where: $HADOOP_CONF_DIR is the directory for storing the Hadoop configuration files. For example, ```/etc/hadoop/conf```. 
+
+## 5.5. Start MapReduce JobHistory Server 
+
+1. Change permissions on the container-executor file. 
+
+```chown -R root:hadoop /usr/odp/current/hadoop-yarn*/bin/container-executor chmod -R 6050 /usr/odp/current/hadoop-yarn*/bin/container-executor``` 
+
+**Note** 
+If these permissions are not set, the healthcheck script returns an error stating that the DataNode is UNHEALTHY. 
+
+2. Execute these commands from the JobHistory server to set up directories on HDFS: 
+```
+su $HDFS_USER 
+hdfs dfs -mkdir -p /mr-history/tmp 
+hdfs dfs -mkdir -p /mr-history/done 
+
+hdfs dfs -chmod 1777 /mr-history 
+hdfs dfs -chmod 1777 /mr-history/tmp 
+hdfs dfs -chmod 1770 /mr-history/done 
+
+hdfs dfs -chown $MAPRED_USER:$MAPRED_USER_GROUP /mr-history 
+hdfs dfs -chown $MAPRED_USER:$MAPRED_USER_GROUP /mr-history/tmp 
+hdfs dfs -chown $MAPRED_USER:$MAPRED_USER_GROUP /mr-history/done 
+
+Where 
+
+$MAPRED_USER : mapred 
+$MAPRED_USER_GROUP: mapred or hadoop 
+hdfs dfs -mkdir -p /app-logs 
+hdfs dfs -chmod 1777 /app-logs 
+hdfs dfs -chown $YARN_USER:$HADOOP_GROUP /app-logs 
+
+Where
+
+$YARN_USER : yarn 
+$HADOOP_GROUP: hadoop
+```
+3. Run the following command from the JobHistory server:
+
+```
+su -l $YARN_USER -c 
+"/usr/odp/current/hadoop-mapreduce-historyserver/sbin/
+ mr-jobhistory-daemon.sh --config $HADOOP_CONF_DIR start historyserver" 
+```
+$HADOOP_CONF_DIR is the directory for storing the Hadoop configuration files. For example, ```/etc/hadoop/conf```. 
+
+## 5.6. Smoke Test MapReduce 
+
+1. Browse to the ResourceManager: 
+
+```http://$resourcemanager.full.hostname:8088/```
+ 
+2. Create a $CLIENT_USER in all of the nodes and add it to the users group. 
+```
+useradd client 
+usermod -a -G users client 
+```
+3. As the HDFS user, create a /user/$CLIENT_USER. 
+```
+sudo su - $HDFS_USER 
+hdfs dfs -mkdir /user/$CLIENT_USER 
+hdfs dfs -chown $CLIENT_USER:$CLIENT_USER /user/$CLIENT_USER 
+hdfs dfs -chmod -R 755 /user/$CLIENT_USER 
+```
+4. Run the smoke test as the $CLIENT_USER. Using Terasort, sort 10GB of data. 
+```
+su - $CLIENT_USER 
+/usr/odp/current/hadoop-client/bin/hadoop jar /usr/odp/current/hadoop mapreduce-client/hadoop-mapreduce-examples-*.jar teragen 10000 tmp/ teragenout 
+/usr/odp/current/hadoop-client/bin/hadoop jar /usr/odp/current/hadoop mapreduce-client/hadoop-mapreduce-examples-*.jar terasort tmp/teragenout  tmp/terasortout
+```
+
+# 6. Deploying ODP In Production Data Centers With Firewalls
 
