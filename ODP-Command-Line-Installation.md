@@ -33,6 +33,6 @@ Refer to the Acceldata Support Matrix for information regarding supported operat
 
 You must install the following software on each of your hosts: 
 
-* '''apt-get''' (for Ubuntu and Debian) 
-* chkconfig (Ubuntu and Debian)
+* ```apt-get``` (for Ubuntu and Debian) 
+* ```chkconfig``` (Ubuntu and Debian)
 
