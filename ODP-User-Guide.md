@@ -18,12 +18,12 @@ The Support Matrix tool provides information about: <br/><br/>
 
 ## 1.2 Meet Minimum System Requirements 
 
-Your system must meet the following minimum requirements: 
+Your system must meet the following minimum requirements: <br/><br/>
 
-• [Software Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#121-software-requirements)
-• [Memory Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#122-memory-requirements)
-• [Package Size and Inode Count Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#123-package-size-and-inode-count-requirements)
-• [Maximum Open Files Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#124-maximum-open-files-requirements)
+• [Software Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#121-software-requirements) <br/><br/>
+• [Memory Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#122-memory-requirements) <br/><br/>
+• [Package Size and Inode Count Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#123-package-size-and-inode-count-requirements) <br/><br/>
+• [Maximum Open Files Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#124-maximum-open-files-requirements) <br/><br/>
 
 ### 1.2.1. Software Requirements
 
