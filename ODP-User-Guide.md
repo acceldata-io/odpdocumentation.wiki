@@ -802,7 +802,8 @@ GRANT ALL PRIVILEGES ON DATABASE "superset" to superset;
 
 You may use an Oracle database with SAM and Schema Registry. Oracle databases 12c and 11g Release 2 are supported 
 
-**Prerequisites** 
+**Prerequisites**
+ 
 You have an Oracle database installed and configured. 
 
 **Steps**
