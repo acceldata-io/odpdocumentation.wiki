@@ -1303,7 +1303,7 @@ Ambari Server by default uses an embedded PostgreSQL database. When you install 
 * [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server)
 * [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
 
-**More Information **<br/>
+**More Information**<br/>
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
