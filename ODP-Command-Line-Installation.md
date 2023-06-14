@@ -2749,7 +2749,7 @@ Cluster OS | ODP Repository Tarballs
 -- | --
 Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list
 RHEL/CentOS/Oracle LINUX 6 | wget http://public repo-1.acceldata.com/ODP/centos6/2.x/updates/2.6.0.3/odp.repo-O/etc/yum.repos.d/odp.repo
-RHEL/CentOS/Oracle LINUX 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/ updates/2.6.0.3/odp.repo-O/etc/zypp/repos.d/odp.repo
+RHEL/CentOS/Oracle LINUX 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.0.3/odp.repo-O/etc/zypp/repos.d/odp.repo
 SLES 11 SP3/SP4 | wget http://publicrepo-1.acceldata.com/ODP/suse11sp3/2.x/updates/2.6.0.3/odp.repo-O/etc/zypp/repos.d/odp.repo
 SLES 12| wget http://publicrepo-1.acceldata.com/ODP/sles12/2.x/updates/2.6.0.3/odp.repo-O/etc/zypp/repos.d/odp.repo
 Ubuntu 12| wget http://publicrepo-1.acceldata.com/ODP/ubuntu12/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list
