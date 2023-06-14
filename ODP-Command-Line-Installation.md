@@ -2744,24 +2744,18 @@ To support repository mirroring for heterogeneous clusters requires a more compl
 
 **Table 6.5. Yum Client Configuration Commands**
 
-<html>
-<body>
-<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-4f34bf26-7fff-c2ca-67ec-6adaa7c217f0"><div dir="ltr" style="margin-left:90.19805526733398pt;" align="left">
 
 Cluster OS | ODP Repository Tarballs
 -- | --
-Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/ updates/2.6.0.3/odp.list -O /etc/apt/ sources.list.d/odp.list
-RHEL/CentOS/Oracle LINUX 6 | wget http://public repo-1.acceldata.com/ODP/centos6/2.x/ updates/2.6.0.3/odp.repo -O /etc/ yum.repos.d/odp.repo
-RHEL/CentOS/Oracle LINUX 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/ updates/2.6.0.3/odp.repo -O /etc/zypp/ repos.d/odp.repo
-SLES 11 SP3/SP4 | wget http://public repo-1.acceldata.com/ODP/ suse11sp3/2.x/updates/2.6.0.3/odp.repo - O /etc/zypp/repos.d/odp.repo
-SLES 12| wget http://public repo-1.acceldata.com/ODP/sles12/2.x/updates/2.6.0.3/odp.repo -O /etc/zypp/ repos.d/odp.repo
-Ubuntu 12| wget http://public repo-1.acceldata.com/ODP/ubuntu12/2.x/ updates/2.6.0.3/odp.list -O /etc/apt/ sources.list.d/odp.list
-Ubuntu 14| wget http://public repo-1.acceldata.com/ODP/ubuntu14/2.x/ updates/2.6.0.3/odp.list -O /etc/apt/ sources.list.d/odp.list
-Ubuntu 16| wget http://public repo-1.acceldata.com/ODP/ubuntu16/2.x/ updates/2.6.0.3/odp.list -O /etc/apt/ sources.list.d/odp.list 
+Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list
+RHEL/CentOS/Oracle LINUX 6 | wget http://public repo-1.acceldata.com/ODP/centos6/2.x/updates/2.6.0.3/odp.repo-O/etc/yum.repos.d/odp.repo
+RHEL/CentOS/Oracle LINUX 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/ updates/2.6.0.3/odp.repo-O/etc/zypp/repos.d/odp.repo
+SLES 11 SP3/SP4 | wget http://publicrepo-1.acceldata.com/ODP/suse11sp3/2.x/updates/2.6.0.3/odp.repo-O/etc/zypp/repos.d/odp.repo
+SLES 12| wget http://publicrepo-1.acceldata.com/ODP/sles12/2.x/updates/2.6.0.3/odp.repo-O/etc/zypp/repos.d/odp.repo
+Ubuntu 12| wget http://publicrepo-1.acceldata.com/ODP/ubuntu12/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list
+Ubuntu 14| wget http://publicrepo-1.acceldata.com/ODP/ubuntu14/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list
+Ubuntu 16| wget http://publicrepo-1.acceldata.com/ODP/ubuntu16/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list 
 
-</div></b><!--EndFragment-->
-</body>
-</html>
 
 * Create an HTTP server. 
   * On the mirror server, install an HTTP server (such as Apache httpd using the instructions provided 
