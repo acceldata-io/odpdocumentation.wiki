@@ -73,7 +73,7 @@ Use the following instructions to manually install JDK 1.7 or JDK 1.8:
 
 1. If you do not have a ```/usr/java``` directory, create one:
  
-```mkdir /usr/java``` 
+   ```mkdir /usr/java``` 
 
 2. Download the Oracle 64-bit JDK (```jdk-7u67-linux-x64.tar.gz``` or ```jdk-8u51- linux-x64.tar.gz```) from the Oracle download site.
 
@@ -86,7 +86,7 @@ Use the following instructions to manually install JDK 1.7 or JDK 1.8:
     or 
    ```cd /usr/java tar zxvf jdk-8u51-linux-x64.tar.gz```
 
-The JDK files are extracted into a ```/usr/java/jdk1.7.0_67``` directory or a ```/usr/ java/jdk1.8.0_51``` directory.
+   The JDK files are extracted into a ```/usr/java/jdk1.7.0_67``` directory or a ```/usr/ java/jdk1.8.0_51``` directory.
 
 6. Create a symbolic link (symlink) to the JDK: 
    ```ln -s /usr/java/jdk1.7.0_67 /usr/java/default``` 
@@ -94,14 +94,14 @@ The JDK files are extracted into a ```/usr/java/jdk1.7.0_67``` directory or a ``
    ```ln -s /usr/java/jdk1.8.0_51 /usr/java/default```
 
 7. Set the ```JAVA_HOME``` and ```PATH``` environment variables: 
-```
+   ```
    export JAVA_HOME=/usr/java/default 
    export PATH=$JAVA_HOME/bin:$PATH 
-```
+   ```
 
 8. Verify that Java is installed in your environment: 
 
-```java -version```
+   ```java -version```
  
 You should see output similar to the following: 
 
@@ -2586,10 +2586,6 @@ To support repository mirroring for heterogeneous clusters requires a more compl
 
 **Table 6.2. Acceldata Yum Repositories**
 
-<html>
-<body>
-<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-a6cfc2a9-7fff-fae2-8d4f-b10587328b4a"><div dir="ltr" style="margin-left:92.29806137084961pt;" align="left">
-
 Cluster OS | ODP Repository Tarballs
 -- | --
 Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/ updates/2.6.0.3/ODP-2.6.0.3-debian7- deb.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/debian7/ODP UTILS-1.1.0.21-debian7.tar.gz
@@ -2601,11 +2597,6 @@ Ubuntu 12 | wget http://public repo-1.acceldata.com/ODP/ubuntu12/2.x/ updates/2.
 Ubuntu 14 | wget http://public repo-1.acceldata.com/ODP/ubuntu14/2.x/ updates/2.6.0.3/ODP-2.6.0.3-ubuntu14- deb.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/ubuntu14/ODP UTILS-1.1.0.21-ubuntu14.tar.gz
 Ubuntu 16 | wget http://public repo-1.acceldata.com/ODP/ubuntu16/2.x/ updates/2.6.0.3/ODP-2.6.0.3-ubuntu16- deb.tar.gz <br/> wget http://public repo-1.acceldata.com.s3.amazonaws.com/ ODP-UTILS-1.1.0.21/repos/ubuntu16/ODP UTILS-1.1.0.21-ubuntu16.tar.gz
 
-
-
-</div></b><!--EndFragment-->
-</body>
-</html>
 
 b. Create an HTTP server. <br/>
 • On the mirror server, install an HTTP server (such as Apache httpd) using the instructions provided here. <br/>
