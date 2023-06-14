@@ -2588,7 +2588,7 @@ To support repository mirroring for heterogeneous clusters requires a more compl
 
 Cluster OS | ODP Repository Tarballs
 -- | --
-Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/ updates/2.6.0.3/ODP-2.6.0.3-debian7- deb.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/debian7/ODP UTILS-1.1.0.21-debian7.tar.gz
+Debian 7 | wget http://public repo-1.acceldata.com/ODP/debian7/2.x/updates/2.6.0.3/ODP-2.6.0.3-debian7- deb.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/debian7/ODPUTILS-1.1.0.21-debian7.tar.gz
 RHEL/CentOS/Oracle LINUX 6 | wget http://public repo-1.acceldata.com/ODP/centos6/2.x/ updates/2.6.0.3/ODP-2.6.0.3-centos6- rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos6/ODP UTILS-1.1.0.21-centos6.tar.gz
 RHEL/CentOS/Oracle LINUX 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/ updates/2.6.0.3/ODP-2.6.0.3-centos7- rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos7/ODP UTILS-1.1.0.21-centos7.tar.gz
 SLES 11 SP3/SP4 | wget http://public repo-1.acceldata.com/ODP/ suse11sp3/2.x/updates/2.6.0.3/ ODP-2.6.0.3-suse11sp3-rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/suse11sp3/ODP UTILS-1.1.0.21-suse11sp3.tar.gz
