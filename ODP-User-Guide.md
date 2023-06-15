@@ -249,10 +249,6 @@ You can restart iptables after setup is complete. If the security protocols in y
 
 Ambari checks whether iptables is running during the Ambari Server setup process. If iptables is running, a warning displays, reminding you to check that required ports are open and available. The Host Confirm step in the Cluster Install Wizard also issues a warning for each host that has iptables running. 
 
-**More Information** 
-
-Configuring network port numbers 
-
 ### 1.4.6. Disable SELinux and PackageKit and check the umask Value
 
 1. You must disable SELinux for the Ambari setup to function. On each host in your cluster, enter:
@@ -293,9 +289,6 @@ Ambari, ODP, and odp support umask values of 022 (0022 is functionally equivalen
 ### 1.4.7. Download and set up database connectors 
 
 Components like Druid, Hive, Ranger & Oozie require an operational database. During installation, you have the option to use an existing database or have Ambari install a new instance, in the case of Hive. For Ambari to connect to the database of your choice, you must download the necessary database drivers and connectors directly from the database vendor before installing the component. To better prepare for your install or upgrade, set up the database connectors as you set up your environment. 
-
-**More Information** <br/>
-Using an existing or installing a default database 
 
 #### 1.4.7.1. Configuring a Database Instance for Ranger 
 
@@ -462,10 +455,6 @@ From RDS Dashboard>Parameter group (on the left side of the page):
 2. (Optional) After Ranger installation is complete, reset 
 
 ```log_bin_trust_function_creators``` to its original setting. The variable is only required to be set to 1 during Ranger installation. 
-
-For more information, see: 
-  
-* MySQL 5.7 Reference Manual >Binary Logging of Stored Programs 
 
 ###### 1.4.7.1.4.2. PostgreSQL Prerequisites 
 
@@ -978,10 +967,6 @@ Be sure to record these Base URLs. You will need them when installing Ambari and
       ```enabled=1``` 
       ```gpgcheck=0```
 
-**More Information**
-
-Obtaining Public Repositories
-
 ### 2.1.3. Setting Up a Local Repository with No Internet Access 
 
 **Prerequisites** 
@@ -1027,9 +1012,6 @@ Ambari and the cluster.
     enabled=1 
     gpgcheck=0 
 ```
-**More Information**
-
-Obtaining Public Repositories
 
 ## 2.2. Preparing the Ambari Repository Configuration File to Use the Local Repository
 
@@ -1122,10 +1104,9 @@ Use the link appropriate for your OS family to download a repository file that c
 
 Starting with the ODP 3.2.2.0 release, access to ODP repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
 
-Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal (https://my.cloudera.com) to obtain credentials. 
+Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal to obtain credentials. 
 
-Previously, ODP repositories were located on AWS S3. As of ODP 3.2.2.0 / Ambari 2.7.6, repositories have been moved to https://archive.cloudera.com 
-
+Previously, ODP repositories were located on AWS S3. As of ODP 3.2.2.0.
 When you obtain your authentication credentials, use them to form the URL where you can access the ODP repository in the ODP archive, as shown below. Insert your username and password at the front of the URL. 
 
 **Table 3.1. ODP Repository URLs** 
@@ -1159,9 +1140,9 @@ To install Ambari server on a single host in your cluster, complete the followin
 
 Starting with the Ambari 2.7.6 release, access to Ambari repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
 
-Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal (https://my.cloudera.com) to obtain credentials. 
+Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal to obtain credentials. 
 
-Previously, Ambari repositories were located on AWS S3. As of ODP 3.2.2.0 / Ambari 2.7.6, repositories have been moved to https://archive.cloudera.com 
+Previously, Ambari repositories were located on AWS S3. As of ODP 3.2.2.0 / Ambari 2.7.6. 
 
 When you obtain your authentication credentials, use them to form the URL where you can access the Ambari repository in the Ambari archive, as shown below. Insert your username and password at the front of the URL as shown. 
 
@@ -1183,7 +1164,7 @@ Access to the Ambari software artifacts for production purposes requires authent
 
 You must first have an active subscription agreement that provides you access to download and use Ambari. You get the credentials from Acceldata sales representatives or from the Ambari account welcome email. The entitlement to Ambari is connected to your MyAcceldata account which you can use to access the Ambari downloads page. 
 
-Make sure that you are logged in to your MyAcceldata account at [https://www.cloudera.com/](https://www.cloudera.com/) or [https://www.cloudera.com/](https://www.cloudera.com/)
+Make sure that you are logged in to your MyAcceldata account.
 
 1. Go to Acceldata ODP Downloads page.
 2. Choose **Automated (With Ambari)** from the **Choose Installation Type** drop-down menu.
@@ -1258,8 +1239,7 @@ On a server host that has Internet access, use a command line editor to perform 
 
 1. Log in to your host as root. 
 2. Download the Ambari repository file to a directory on your installation host. 
-```
-wget -nv https://username:password@archive.cloudera.com/p/ambari/ 
+``` 
 amazonlinux2/2.x/updates/2.7.6.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
 ```
 **Important**
@@ -1290,7 +1270,7 @@ When deploying a cluster having limited or no Internet access, you should provid
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
 
-**Next Step** 
+**Next Steps** 
 
 * [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server) 
 * [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
@@ -1298,7 +1278,6 @@ must be available for install. These packages are typically available as part of
 **More Information** 
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
-
 
 
 ### 4.3.3. Ubuntu 16
@@ -1515,8 +1494,6 @@ must be available for install. These packages are typically available as part of
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository) 
 
 
- 
-
 ## 4.5. Set Up the Ambari Server 
 
 Before starting the Ambari Server, you must set up the Ambari Server. Setup configures Ambari to talk to the Ambari database, installs the JDK and allows you to customize the user account the Ambari Server daemon will run as. The
@@ -1584,15 +1561,6 @@ If your host accesses the Internet through a proxy server, you must configure Am
 
 * [Setup Options](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#451-setup-options) 
 
-* Configuring Ambari for Non-Root 
-
-* Changing your JDK 
-
-* Configuring LZO compression 
-
-* Using an existing database with Ambari 
-
-* Setting up Ambari to use an Internet proxy server 
 
 ### 4.5.1. Setup Options
 
@@ -1607,16 +1575,6 @@ Option | Description
 **--enable-lzo-under-gpl-license**| Use this option to download and install LZO compression, subject to the General Public License.
 **-v (or --verbose)**|Prints verbose info and warning messages to the console during Setup.
 **-g (or --debug)**|Prints debug info to the console during Setup.
-
-**More Information** 
-
-JDK Requirements 
-
-Configuring Ambari for Non-Root 
-
-Configuring LZO Compression 
-
-Oracle Java License Terms
 
 # 5. Working with Management Packs
 
@@ -1675,16 +1633,6 @@ Ambari writes more details about database consistency check results to the
 You can force Ambari Server to start by skipping this check with the following option: ```ambari-server start --skip-database-check```
 
 If you have database issues, by choosing to skip this check, do not make any changes to your cluster topology or perform a cluster upgrade until you correct the database consistency issues. Please contact Acceldata Support and provide the ambari server-check-database.log output for assistance. 
-
-**Next Steps** 
-
-Install, Configure and Deploy a Hadoop cluster 
-
-**More Information** 
-
-• Using a new or existing database with Hive 
-
-• Using an existing database with Oozie
 
 ## 6.2. Log In to Apache Ambari 
 
@@ -1755,7 +1703,7 @@ In addition, a **Default Version Definition** is also included in the list if yo
 In case your Ambari Server has access to the Internet but has to go through an Internet Proxy Server, be sure to setup the Ambari Server for an Internet Proxy. 
 
 
-For more information, see https://doc.opensuse.org/projects/libzypp/12.1/group__ZyppConfig.html
+For more information, see [Opensuse Documentation](https://doc.opensuse.org/projects/libzypp/12.1/group__ZyppConfig.html)
 
 **Choosing Repositories** 
 
@@ -1775,10 +1723,6 @@ There are advanced repository options available.
 * **Skip Repository Base URL validation (Advanced)**: When you click **Next**, Ambari will attempt to connect to the repository Base URLs and validate that you have entered a validate repository. If not, an error will be shown that you must correct before proceeding. 
 
 * **Use RedHat Satellite/Spacewalk**: This option will only be enabled when you plan to use a Local Repository. When you choose this option for the software repositories, you are responsible for configuring the repository channel in Satellite/Spacewalk and confirming the repositories for the selected **stack version** are available on the hosts in the cluster. 
-
-**More Information**
- 
-Using a local RedHat Satellite or Spacewalk repository
 
 ### 6.5.1. Using a local RedHat Satellite or Spacewalk repository
  
@@ -1881,8 +1825,6 @@ This signals to Ambari that repositories should not be downloaded from the inter
 
 **More Information** 
 
-* Setting up an Internet Proxy Server for Ambari 
-
 * [Using a Local Repository ](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
 ## 6.6. Install Options 
@@ -1912,8 +1854,6 @@ If you are deploying on EC2, use the internal Private DNS host names.
 **More Information** 
 
 * [Set Up Password-less SSH](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#141-set-up-password-less-ssh) 
-
-* Installing Ambari Agents Manually 
 
 ## 6.7. Confirm Hosts
 
@@ -1957,28 +1897,11 @@ To choose the services that you want to deploy:
 
 2. Choose or clear individual check boxes to define a set of services to install now. 
 
-3. After selecting the services to install now, choose **Next**.
-
-**Note** 
-
-After adding some services, you may need to perform additional tasks. For more information about installing and configuring specific services, see the following topics: <br/>
-
-• Installing Apache Spark  <br/>
-• Installing and Configuring Apache Storm  <br/>
-• Configuring Storm for Kerberos  <br/>
-• Installing and Configuring Apache Kafka  <br/>
-• Configuring Kafka for Kerberos  <br/>
-• Installing Apache Atlas  <br/>
-• Installing Apache Ranger Using Ambari  <br/>
-• Apache Solr Search Installation  <br/>
+3. After selecting the services to install now, choose **Next**
 
 **Next Step** 
 
 [Assign Masters](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#69-assign-masters)
-
-**More Information** 
-
-* Add a service 
 
 * Introduction to SmartSense
 
@@ -2072,12 +1995,6 @@ After you complete Customizing Services, choose **Next**.
 **Next Step** 
 
 [Review](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#612-review)
- 
-**More Information** 
-
-* Using an existing or installing a default database 
-
-* Understanding service users and groups
 
 ## 6.12. Review 
 
