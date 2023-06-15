@@ -1076,7 +1076,7 @@ You can disable the GPG check by setting gpgcheck =0. Alternatively, you can kee
 * Built with Repository File (Temporary Internet Access) : ```http://<web.server>/Ambari-2.7.6.0/<O```
 
 
-where <web.server> = FQDN of the web server host, and <OS> is amazonlinux2, centos7, Ubuntu16, or Ubuntu18.
+where <web.server> = FQDN of the web server host, and <OS> is Centos 7, Ubuntu 18, or Ubuntu 20.
 
 3. Place the ambari.repo file on the host you plan to use for the Ambari server:
 
