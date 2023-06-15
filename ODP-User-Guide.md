@@ -443,10 +443,10 @@ cp ojdbc*.jar /usr/share/java/
 >**Note** 
 >
 >Make sure the .jar file has the appropriate permissions. For example: 
-
-```
-chmod 644 /usr/share/java/ojdbc*.jar
-```
+>
+>```
+>chmod 644 /usr/share/java/ojdbc*.jar
+>```
 
 2. The Oracle database administrator should be used to create the Ranger databases. 
 
