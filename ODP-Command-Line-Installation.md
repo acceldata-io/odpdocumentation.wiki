@@ -43,7 +43,7 @@ You must install the following software on each of your hosts:
 * ```tar``` 
 * ```unzip``` 
 * ```wget``` 
-* ```yum``` (for RHEL or CentOS) 
+* ```yum``` (for RHEL or CentOS 7) 
  
 
 In addition, if you are creating local mirror repositories as part of the installation process and you are using RHEL, CentOS 7, you need the following utilities on the mirror repo server:
