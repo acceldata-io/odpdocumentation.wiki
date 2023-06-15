@@ -1012,7 +1012,7 @@ ACCUMULO_LOG_DIR="/var/log/accumulo"
 
 <html>
 <body>
-<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-fa011e82-7fff-81d3-bfb4-fdf83b9f51c8"><p dir="ltr" style="line-height:1.2;margin-left: 80.30605697631836pt;margin-top:14.537689208984375pt;margin-bottom:0pt;"><span style="font-size:12pt;font-family:Arial;color:#3fae2a;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Table 1.3. Define Users and Groups for Systems</span></p><div dir="ltr" style="margin-left:79.69805526733398pt;" align="left">
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-fa011e82-7fff-81d3-bfb4-fdf83b9f51c8"><p dir="ltr" style="line-height:1.2;margin-left: 80.30605697631836pt;margin-top:14.537689208984375pt;margin-bottom:0pt;"><span style="font-size:12pt;font-family:Arial;color:#3fae2a;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"></span></p><div dir="ltr" style="margin-left:79.69805526733398pt;" align="left">
 
 Parameter | Definition
 -- | --
