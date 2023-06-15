@@ -1,1 +1,1 @@
-2023, Acceldata Inc — All Rights Reserved.
+© 2023, Acceldata Inc — All Rights Reserved.
