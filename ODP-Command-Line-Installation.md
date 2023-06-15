@@ -2570,7 +2570,7 @@ where
 
 <html>
 <body>
-<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-87610ebc-7fff-ea72-0627-ef66e12a5046"><p dir="ltr" style="line-height:1.2;margin-left: 113.90604782104492pt;margin-top:14.53350830078125pt;margin-bottom:0pt;"><span style="font-size:12pt;font-family:Arial;color:#3fae2a;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Table 6.4. Yum Client Options&nbsp;</span></p><div dir="ltr" style="margin-left:113.29806137084961pt;" align="left">
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-87610ebc-7fff-ea72-0627-ef66e12a5046"><p dir="ltr" style="line-height:1.2;margin-left: 113.90604782104492pt;margin-top:14.53350830078125pt;margin-bottom:0pt;"><span style="font-size:12pt;font-family:Arial;color:#3fae2a;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"></span></p><div dir="ltr" style="margin-left:113.29806137084961pt;" align="left">
 
 Operating System | Value
 -- | --
