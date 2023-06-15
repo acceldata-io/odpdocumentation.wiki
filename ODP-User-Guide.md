@@ -45,7 +45,7 @@ To check the available memory on any host, run the following command.
 
 >**Note**: 
 >
->>Use these values as guidelines. Be sure to test them for your specific environment.
+>Use these values as guidelines. Be sure to test them for your specific environment.
 
 ### 1.2.3. Package Size and Inode Count Requirements
 
@@ -76,9 +76,9 @@ After Ambari Agent Start | N/A | 200
 </body>
 </html>
 
-**Note**: 
-
-Size and Inode values are approximate.
+>**Note**: 
+>
+>Size and Inode values are approximate.
 
 ### 1.2.4. Maximum Open Files Requirements
 
@@ -115,9 +115,9 @@ to check or verify the FQDN of a host.
   * ZooKeeper data, if you install ZooKeeper
   * Various log, pid, and db files, depending on your install type 
 
-**Important**:  
-
-You must use base directories that provide persistent storage locations for your components and your Hadoop data. Installing components in locations that may be removed from a host may result in cluster failure or data loss. For example: Do Not use ```/tmp``` in a base directory path. 
+>**Important**:  
+>
+>You must use base directories that provide persistent storage locations for your components and your Hadoop data. Installing components in locations that may be removed from a host may result in cluster failure or data loss. For example: Do Not use ```/tmp``` in a base directory path. 
 
 ## 1.4. Prepare the Environment 
 
@@ -129,9 +129,10 @@ To deploy your Acceldata stack using Ambari, you need to prepare your deployment
 
 To have Ambari Server automatically install Ambari Agents on all your cluster hosts, you must set up password-less SSH connections between the Ambari Server host and all other hosts in the cluster. The Ambari Server host uses SSH public key authentication to remotely access and install the Ambari Agent. 
 
-**Note** 
-
-You can choose to manually install an Ambari Agent on each cluster host and register them with the target ambari server. In this case, you do not need to generate and distribute SSH keys. 
+>**Note** 
+>
+>You can choose to manually install an Ambari Agent on each cluster host and register them with the target ambari server. In this case, you do not need 
+ to generate and distribute SSH keys. 
 
 **Steps**
 
@@ -170,7 +171,9 @@ where ```<remote.target.host>``` has the value of each hostname in your cluster.
  
 7. Retain a copy of the SSH Private Key on the machine from which you will run the web-based Ambari Install Wizard.
 
-**Note**: It is possible to use a non-root SSH account, if that account can execute sudo without entering a password.
+>**Note**: 
+>
+>It is possible to use a non-root SSH account, if that account can execute sudo without entering a password.
 
 ### 1.4.2. Set Up Service User Accounts 
 
@@ -217,9 +220,9 @@ For example:
 1.2.3.4 <fully.qualified.domain.name> 
 ```
 
-**Important** 
-
-Do not remove the following two lines from your hosts file. Removing or editing the following lines may cause various programs that require network functionality to fail. 
+>**Important** 
+>
+>Do not remove the following two lines from your hosts file. Removing or editing the following lines may cause various programs that require network functionality to fail. 
 
 ```
 127.0.0.1 localhost.localdomain localhost 
@@ -270,17 +273,17 @@ Ambari checks whether iptables is running during the Ambari Server setup process
 
 ```setenforce 0```
 
-**Note** 
-
-To permanently disable SELinux set SELINUX=disabled in ```/etc/selinux/config``` This ensures that SELinux does not turn itself on after you reboot the machine. 
+>**Note** 
+>
+>To permanently disable SELinux set SELINUX=disabled in ```/etc/selinux/config``` This ensures that SELinux does not turn itself on after you reboot the machine. 
 
 2. On an installation host running RHEL/CentOS with PackageKit installed, open ```/etc/ yum/pluginconf.d/refresh-packagekit.conf``` using a text editor. Make the following change: 
 
 ```enabled=0```
 
-**Note** 
-
-PackageKit is not enabled by default on Ubuntu systems. Unless you have specifically enabled PackageKit, you may skip this step for a 
+>**Note** 
+>
+>PackageKit is not enabled by default on Ubuntu systems. Unless you have specifically enabled PackageKit, you may skip this step for a 
 Ubuntu installation host.
  
 3. UMASK (User Mask or User file creation MASK) sets the default permissions or base permissions granted when a new file or folder is created on a Linux machine. Most Linux distros set 022 as the default umask value. A umask value of 022 grants read, write, execute permissions of 755 for new files or folders. A umask value of 027 grants read, write, execute permissions of 750 for new files or folders. 
@@ -437,9 +440,9 @@ For example, if the ```pg_hba.conf``` file is located in the ```/var/lib/pgsql/d
 cp ojdbc*.jar /usr/share/java/
 ```
 
-**Note** 
-
-Make sure the .jar file has the appropriate permissions. For example: 
+>**Note** 
+>
+>Make sure the .jar file has the appropriate permissions. For example: 
 
 ```
 chmod 644 /usr/share/java/ojdbc*.jar
@@ -524,9 +527,9 @@ Where ```$rangerkmsdb``` is a actual Ranger database name (for example: rangerkm
 
 When installing Schema Registry, SAM, and Druid you require a relational data store to store metadata. You can use either MySQL, Postgres, Oracle, or MariaDB. These topics describe how to install MySQL, Postgres, and Oracle and how create a databases for SAM and Schema Registry.
 
-**Note** 
-
-You should install either Postgres, Oracle or MySQL; both are not necessary. It is recommended that you use MySQL. 
+>**Note** 
+>
+>You should install either Postgres, Oracle or MySQL; both are not necessary. It is recommended that you use MySQL. 
 
 **Warning**
 
@@ -821,9 +824,9 @@ export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/odp/current/ streamline/c
 export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/odp/current/registry/ conf/registry-env.sh ; /usr/odp/current/registry/bootstrap/bootstrap storage.sh create 
 ```
 
-**Note**
- 
-You only this command run once, from a single host, to prepare the database. 
+>**Note**
+> 
+>You only this command run once, from a single host, to prepare the database. 
 
 6. Confirm that new tables are created in the Oracle database. 
 
@@ -890,9 +893,9 @@ After meeting these requirements, you can take steps to prepare to set up your l
     b. Activate the server. 
     c. Ensure that any firewall settings allow inbound HTTP access from your cluster nodes to your mirror server. 
 
-**Note**: 
-
-If you are using Amazon EC2, make sure that SELinux is disabled. 
+>**Note**: 
+>
+>If you are using Amazon EC2, make sure that SELinux is disabled. 
 
 2. On your mirror server, create a directory for your web server. 
 
@@ -948,9 +951,9 @@ reposync -r Updates-Ambari-2.7.6.0
 ```
 In this syntax, the value of <OS> is centos7, Ubuntu 18, or Ubuntu 20. 
 
-**Important** 
- 
-* For Open source Data Platform (ODP) stack repositories, create the odp directory and reposync: 
+>**Important** 
+> 
+>For Open source Data Platform (ODP) stack repositories, create the odp directory and reposync: 
 
 ```
 mkdir -p odp/<OS> 
@@ -982,9 +985,9 @@ For odp Stack Repositories| ```createrepo <web.server.directory>/odp/<OS>/odp-<l
   * <version> – The Acceldata stack version number 
   * <OS> – centos 7, Ubuntu 18, or Ubuntu 20.
 
-**Important** 
-
-Be sure to record these Base URLs. You will need them when installing Ambari and the Cluster. 
+>**Important** 
+>
+>Be sure to record these Base URLs. You will need them when installing Ambari and the Cluster. 
 
 6. Optional. If you have multiple repositories configured in your environment, deploy the following plug-in on all the nodes in your cluster. 
 
@@ -1030,9 +1033,11 @@ For Ubuntu 18/20| ```cd /var/www/html/```
 * **Ambari Base URL**: http://<web.server>/Ambari-2.7.6.0/<OS>
 * **odp Base URL**: http://<web.server>/odp/odp/<OS>/3.x/updates/ <latest.version> 
 * **ODP Base URL**: http://<web.server>/odp/ODP/<OS>/3.x/updates/ <latest.version> 
-* **ODP-UTILS Base URL**: http://<web.server>/odp/ODP-UTILS-<version>/repos/<OS> Important 
+* **ODP-UTILS Base URL**: http://<web.server>/odp/ODP-UTILS-<version>/repos/<OS> 
 
-Be sure to record these Base URLs. You will need them when installing 
+>**Important** 
+>
+>Be sure to record these Base URLs. You will need them when installing 
 Ambari and the cluster. 
 
 4. Optional: If you have multiple repositories configured in your environment, deploy the following plug-in on all the nodes in your cluster. 
@@ -1066,9 +1071,9 @@ enabled=1
 priority=1
 ```
 
-**Note**
-
-You can disable the GPG check by setting gpgcheck =0. Alternatively, you can keep the check enabled but replace gpgkey with the URL to GPG-KEY in your local repository. 
+>**Note**
+>
+>You can disable the GPG check by setting gpgcheck =0. Alternatively, you can keep the check enabled but replace gpgkey with the URL to GPG-KEY in your local repository. 
 
 **Base URL for a Local Repository** 
 
@@ -1107,9 +1112,9 @@ These sections describe how to obtain:
 * [Ambari Repositories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#41-accessing-ambari-repositories) 
 * [ODP Stack Repositories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#32-odp-stack-repositories)
 
-**Note**
-
-Accessing Ambari repositories requires authentication. For more information, see [Accessing Ambari Repositories](Accessing Ambari Repositories)
+>**Note**
+>
+>Accessing Ambari repositories requires authentication. For more information, see [Accessing Ambari Repositories](Accessing Ambari Repositories)
 
 ## 3.1. Ambari Repositories
  
@@ -1210,9 +1215,9 @@ On a server host that has Internet access, use a command line editor to perform 
 wget -nv  
 ```
 
-**Important** 
-
-Do not modify the ```ambari.repo``` file name. This file is expected to be available on the Ambari Server host during Agent registration. 
+>**Important** 
+>
+>Do not modify the ```ambari.repo``` file name. This file is expected to be available on the Ambari Server host during Agent registration. 
 
 3. Confirm that the repository is configured by checking the repo list. 
 
@@ -1227,9 +1232,9 @@ ambari-2.7.6.0-0 ambari Version - ambari-2.7.6.0-0 12 epel/x86_64 Extra Packages
 
 Version values vary, depending on the installation. '
 
-**Note** 
-
-When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+>**Note** 
+>
+>When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies must be available for installation. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
 
@@ -1255,9 +1260,9 @@ wget -O /etc/apt/sources.list.d/ambari.list
 apt-key adv --recv-keys --keyserver keyserver.ubuntu.com <insert_key> 
 apt-get update
 ```
-**Important** 
-
-Do not modify the ```ambari.list``` file name. This file is expected to be available on the Ambari Server host during Agent registration.
+>**Important** 
+>
+>Do not modify the ```ambari.list``` file name. This file is expected to be available on the Ambari Server host during Agent registration.
 
 3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
 ```
@@ -1268,9 +1273,9 @@ apt-cache showpkg ambari-metrics-assembly
 
 You must view the Ambari packages in the list. 
 
-**Note** 
-
-When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+>**Note** 
+>
+>When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
@@ -1341,9 +1346,9 @@ Dependency Installed:
 Complete!
 ```
 
-**Note**
-
-Accept the warning about trusting the Acceldata GPG Key. That key will be automatically downloaded and used to validate packages from 
+>**Note**
+>
+>Accept the warning about trusting the Acceldata GPG Key. That key will be automatically downloaded and used to validate packages from 
 Acceldata. You will see the following message: 
 
 _Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) <jenkin@acceldata.com>" From : gpgkey= 
@@ -1399,9 +1404,9 @@ deb
 ```
 2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```apt-get install ambari-server```
 
-**Note** 
-
-When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
+>**Note** 
+>
+>When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
 
 Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
 must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages.
@@ -1441,42 +1446,45 @@ By default, Ambari Server setup downloads and installs Oracle JDK 1.8 and the ac
 
 Alternatively, you can enter 2 to download a Custom JDK. If you choose Custom JDK, you must manually install the JDK on all hosts and specify the Java Home path.
 
-**Note** 
-
-To install OpenJDK, use the Custom option. Be prepared to provide the valid JAVA_HOME value to Ambari. We strongly recommend that you install the JDK packages consistently on all hosts.
+>**Note** 
+>
+>To install OpenJDK, use the Custom option. Be prepared to provide the valid JAVA_HOME value to Ambari. We strongly recommend that you install the JDK packages consistently on all hosts.
 
 6. Review the GPL license agreement when prompted. To explicitly enable Ambari to download and install LZO data compression libraries, you must answer y. If you enter n, Ambari will not automatically install LZO on any new host in the cluster. In this case, you must ensure LZO is installed and configured appropriately. Without LZO being installed and configured, data compressed with LZO will not be readable. If you do not want Ambari to automatically download and install LZO, you must confirm your choice to proceed. 
 
 7. Select n at ```Enter advanced database configuration``` to use the default, embedded PostgreSQL database for Ambari. The default PostgreSQL database name is ```ambari```. The default user name and password are ```ambari/bigdata```. Otherwise, to use an existing PostgreSQL, MySQL/MariaDB or Oracle database with Ambari, select y. 
 * If you are using an existing PostgreSQL, MySQL/MariaDB, or Oracle database instance, use one of the following prompts: 
 
-**Important** 
+>**Important** 
+>
+>You must prepare an existing database instance, before running setup and entering advanced database configuration. 
 
-You must prepare an existing database instance, before running setup and entering advanced database configuration. 
+>**Important**
+>
+>Using the Microsoft SQL Server or SQL Anywhere database options are not supported.
+>
+>* To use an existing Oracle instance, and select your own database name, user name, and password for that database, enter 2. 
 
-**Important**
-
-Using the Microsoft SQL Server or SQL Anywhere database options are not supported.
-
-* To use an existing Oracle instance, and select your own database name, user name, and password for that database, enter 2. 
-
-Select the database you want to use and provide any information requested at the prompts, including host name, port, Service Name or SID, user name, and password.
- 
-* To use an existing MySQL/MariaDB database, and select your own database name, user name, and password for that database, enter 3. 
-
-Select the database you want to use and provide any information requested at the prompts, including host name, port, database name, user name, and password. 
-
-* To use an existing PostgreSQL database, and select your own database name, user name, and password for that database, enter 4. 
-
-Select the database you want to use and provide any information requested at the prompts, including host name, port, database name, user name, and password. 
+>Select the database you want to use and provide any information requested at the prompts, including host name, port, Service Name or SID, user name, 
+ and password.
+>
+>* To use an existing MySQL/MariaDB database, and select your own database name, user name, and password for that database, enter 3. 
+>
+>Select the database you want to use and provide any information requested at the prompts, including host name, port, database name, user name, and 
+ password. 
+>
+>* To use an existing PostgreSQL database, and select your own database name, user name, and password for that database, enter 4. 
+>
+>Select the database you want to use and provide any information requested at the prompts, including host name, port, database name, user name, and 
+ password. 
 
 8. At Proceed with configuring remote database connection properties [y/n] choose **y**.
 
 9. Setup completes. 
 
-**Note** 
-
-If your host accesses the Internet through a proxy server, you must configure Ambari Server to use this proxy server. 
+>**Note** 
+>
+>If your host accesses the Internet through a proxy server, you must configure Ambari Server to use this proxy server. 
 
 **More Information** 
 
@@ -1492,7 +1500,11 @@ Option | Description
 **-j (or --java-home)** | Specifies the JAVA_HOME path to use on the Ambari Server and all hosts in the cluster. By default when you do not specify this option, Ambari Server setup downloads the Oracle JDK 1.8 binary and accompanying Java Cryptography Extension (JCE) Policy Files to /var/ lib/ambari-server/resources. Ambari Server then installs the JDK to /usr/jdk64. <br/><br/> Use this option when you plan to use a JDK other than the default Oracle JDK 1.8. If you are using an alternate JDK, you must manually install the JDK on all hosts and specify the Java Home path during Ambari Server setup. If you plan to use Kerberos, you must also install the JCE on all hosts. <br/><br/>This path must be valid on all hosts. For example: ```ambari-server setup –j /usr/java/default```
 **--jdbc-driver** | Should be the path to the JDBC driver JAR file. Use this option to specify the location of the JDBC driver JAR and to make that JAR available to Ambari Server for distribution to cluster hosts during configuration. Use this option with the --jdbc-db option to specify the database type.
 **--jdbc-db**|Specifies the database type. Valid values are: [postgres | mysql | oracle] Use this option with the --jdbc-driver option to specify the location of the JDBC driver JAR file.
-**-s (or --silent)**|  Setup runs silently. Accepts all the default prompt values, such as: <br/><br/>* User account "root" for the ambari-server <br/><br/>* Oracle 1.8 JDK (which is installed at /usr/jdk64). This can be overridden by adding the -j option and specifying an existing JDK path. <br/><br/>* Embedded PostgreSQL for Ambari DB (with database name "ambari") <br/><br/> **Important** <br/><br/>By choosing the silent setup option and by not overriding the JDK selection, Oracle JDK will be installed and you will be agreeing to the Oracle Binary Code License agreement.<br/><br/> Do not use this option if you do not agree to the license terms.<br/><br/> If the Ambari Server is behind a firewall, you must instruct the ambari-server setup command to use a proxy when downloading a JDK. To do so, define the http_proxy environment variable in the shell before running the setup command. For example: <br/><br/>export http_proxy=http://{username}: {password}@{proxyHost}:{proxyPort} ambari-server setup <br/><br/>where {username} and {password} are optional. <br/><br/>If you do not define the http_proxy environment variable in a firewalled environment, the Oracle JDK download will not succeed. <br/><br/>If you want to run the Ambari Server as non-root, you must run setup in interactive mode. When prompted to customize the ambari-server user account, provide the account information.
+**-s (or --silent)**|  Setup runs silently. Accepts all the default prompt values, such as: <br/><br/>* User account "root" for the ambari-server <br/><br/>* Oracle 1.8 JDK (which is installed at /usr/jdk64). This can be overridden by adding the -j option and specifying an existing JDK path. <br/><br/>* Embedded PostgreSQL for Ambari DB (with database name "ambari") <br/><br/> 
+
+>**Important** <br/><br/>
+>
+>By choosing the silent setup option and by not overriding the JDK selection, Oracle JDK will be installed and you will be agreeing to the Oracle Binary Code License agreement.<br/><br/> Do not use this option if you do not agree to the license terms.<br/><br/> If the Ambari Server is behind a firewall, you must instruct the ambari-server setup command to use a proxy when downloading a JDK. To do so, define the http_proxy environment variable in the shell before running the setup command. For example: <br/><br/>export http_proxy=http://{username}: {password}@{proxyHost}:{proxyPort} ambari-server setup <br/><br/>where {username} and {password} are optional. <br/><br/>If you do not define the http_proxy environment variable in a firewalled environment, the Oracle JDK download will not succeed. <br/><br/>If you want to run the Ambari Server as non-root, you must run setup in interactive mode. When prompted to customize the ambari-server user account, provide the account information.
 **--enable-lzo-under-gpl-license**| Use this option to download and install LZO compression, subject to the General Public License.
 **-v (or --verbose)**|Prints verbose info and warning messages to the console during Setup.
 **-g (or --debug)**|Prints debug info to the console during Setup.
@@ -1542,9 +1554,9 @@ Use the Ambari Cluster Install Wizard running in your browser to install, config
 
 ```ambari-server stop``` 
 
-**Note** 
-
-If you plan to use an existing database instance for Hive or for Oozie, you must prepare to use an existing database before installing your Hadoop cluster.
+>**Note** 
+>
+>If you plan to use an existing database instance for Hive or for Oozie, you must prepare to use an existing database before installing your Hadoop cluster.
 
 On Ambari Server start, Ambari runs a database consistency check looking for issues. If any issues are found, Ambari Server **start will abort** and display the following message: ```DB configs consistency check failed```. 
 
@@ -1593,9 +1605,9 @@ From the Ambari Welcome page, choose **Launch Install Wizard**.
 
 1. In Name your cluster, type a name for the cluster you want to create. Use no white spaces or special characters in the name. 
 
-**Note** 
-
-If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 characters or less), to accommodate the fact that Kerberos principals will be appended to the cluster name string and that some identity providers impose a limit on the total principal name length. 
+>**Note** 
+>
+>If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 characters or less), to accommodate the fact that Kerberos principals will be appended to the cluster name string and that some identity providers impose a limit on the total principal name length. 
 
 2. Choose **Next**. 
 
@@ -1619,9 +1631,9 @@ If you have a Version Definition File for a version that is not listed, you can 
 
 In addition, a **Default Version Definition** is also included in the list if you do not have Internet access or are not sure which specific version to install
 
-**Note** 
-
-In case your Ambari Server has access to the Internet but has to go through an Internet Proxy Server, be sure to setup the Ambari Server for an Internet Proxy. 
+>**Note** 
+>
+>In case your Ambari Server has access to the Internet but has to go through an Internet Proxy Server, be sure to setup the Ambari Server for an Internet Proxy. 
 
 
 For more information, see [Opensuse Documentation](https://doc.opensuse.org/projects/libzypp/12.1/group__ZyppConfig.html)
@@ -1657,9 +1669,9 @@ Many Ambari users use RedHat Satellite or Spacewalk to manage Operating System r
 
 4. Before starting a cluster install, update Ambari so it knows not to delegate repository management to Satellite or Spacewalk, and use the appropriate channel names when installing or upgrading packages. 
 
-**Note** 
-
-Please have the names of your channels on hand before proceeding. 
+>**Note** 
+>
+>Please have the names of your channels on hand before proceeding. 
 
 **Next Step** 
 
@@ -1756,9 +1768,9 @@ In order to build up the cluster, the Cluster Install wizard prompts you for gen
 
 1. In Target Hosts, enter your list of host names, one per line. You can use ranges inside brackets to indicate larger sets of hosts. For example, for host01.domain through host10.domain use ```host[01-10].domain```
 
-**Note** 
-
-If you are deploying on EC2, use the internal Private DNS host names. 
+>**Note** 
+>
+>If you are deploying on EC2, use the internal Private DNS host names. 
 
 2. If you want to let Ambari automatically install the Ambari Agent on all your hosts using SSH, select **Provide your SSH Private Key** and either use the **Choose File** button in the **Host Registration Information** section to find the private key file that matches the public key you installed earlier on all your hosts or cut and paste the key into the text box manually. 
 
@@ -1786,9 +1798,9 @@ At the bottom of the screen, you may notice a yellow box that indicates some war
 
 ```Rerun Checks```
 
-**Note**
-
-If Ambari Agents fail to register with Ambari Server during the Confirm Hosts step in the Cluster Install wizard. Click the Failed link on the Wizard page to display the Agent logs. The following log entry indicates the SSL connection between the Agent and Server failed during registration: 
+>**Note**
+>
+>If Ambari Agents fail to register with Ambari Server during the Confirm Hosts step in the Cluster Install wizard. Click the Failed link on the Wizard page to display the Agent logs. The following log entry indicates the SSL connection between the Agent and Server failed during registration: 
 ```
 INFO 2014-04-02 04:25:22,669 NetUtil.py:55 - Failed 
 to connect to https://<ambari-server>:8440/cert/ca due 
@@ -1871,21 +1883,21 @@ Ambari will group the commonly customized configuration elements together into f
 
 Passwords for administrator and database accounts are grouped together for easy input. Depending on the services chosen, you will be prompted to input the required passwords for each item, and have the option to change the username used for administrator accounts
 
-**Note** 
-
-Ranger and Atlas require strong passwords for your security. Hover over each property to see its password requirements. Passwords that do not meet these requirements will be highlighted on the **All Configurations** tab at the end of the **Customize Services** step.
+>**Note** 
+>
+>Ranger and Atlas require strong passwords for your security. Hover over each property to see its password requirements. Passwords that do not meet these requirements will be highlighted on the **All Configurations** tab at the end of the **Customize Services** step.
 
 **Databases** 
 
 Some services require a backing database to function. For each service that has been chosen for install that requires a database, you will be asked to select which database should be used and configure the connectivity details for the selected database. 
 
-**Note**
+>**Note**
+>
+>By default, Ambari installs a new MySQL instance for the Hive Metastore and installs a Derby instance for Oozie. If you plan to use existing databases for MySQL/MariaDB, Oracle or PostgreSQL, modify the database type and host before proceeding. For a quick example on creating external databases on MariaDB, see Example: Install MariaDB for use with multiple components, in Administering Ambari. 
 
-By default, Ambari installs a new MySQL instance for the Hive Metastore and installs a Derby instance for Oozie. If you plan to use existing databases for MySQL/MariaDB, Oracle or PostgreSQL, modify the database type and host before proceeding. For a quick example on creating external databases on MariaDB, see Example: Install MariaDB for use with multiple components, in Administering Ambari. 
-
-**Important** 
-
-Using the Microsoft SQL Server or SQL Anywhere database options are not supported. 
+>**Important** 
+>
+>Using the Microsoft SQL Server or SQL Anywhere database options are not supported. 
 
 **Directories** 
 
