@@ -340,9 +340,9 @@ GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'localhost' WITH GRANT OPTION; GRANT 
 
    c. You should now be able to reconnect to the database as rangerdba using the following command: 
 
-      ```
+      
        mysql -u rangerdba -prangerdba 
-       ```
+       
 
 After testing the ```rangerdba``` login, use the ```exit``` command to exit MySQL.      
 
