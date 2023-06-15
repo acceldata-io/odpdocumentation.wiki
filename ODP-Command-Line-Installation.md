@@ -267,77 +267,7 @@ For access to the Hive metastore, you must create hive_dbuser after Hive has bee
  
 ```ls -l /usr/share/java/postgresql-jdbc.jar```
 
-##### 1.1.5.2.2. Installing PostgreSQL on SUSE Linux Enterprise Server (SLES) 
-
-To install a new instance of PostgreSQL: 
-
-1. Connect to the host machine where you plan to deploy the PostgreSQL instance. At a terminal window, enter: 
-
-```zypper install postgresql-server```
- 
-2. Start the instance. 
-
-```/etc/init.d/postgresql start ```
-
-**Note** 
-
-For some newer versions of PostgreSQL, you might need to execute the command:
- 
-```/etc/init.d/postgresql initdb```
- 
-3. Reconfigure the PostgreSQL server: 
-
-* Edit the ```/var/lib/pgsql/data/postgresql.conf``` file. 
-
-  Change the value of ```#listen_addresses = 'localhost'``` to 
-  ```listen_addresses = '*'```
-
-* Edit the ```/var/lib/pgsql/data/postgresql.conf``` file.
- 
-Change the port setting ```#port = 5432``` to ```port = 5432``` 
-
-* Edit the ```/var/lib/pgsql/data/pg_hba.conf``` file. 
-
-Add the following: 
-
-```host all all 0.0.0.0/0 trust``` 
-
-* Optional: If you are using PostgreSQL v9.1 or later, add the following to the ```/var/ lib/pgsql/data/postgresql.conf``` file: 
-
-```standard_conforming_strings = off``` 
-
-4. Create users for PostgreSQL server. 
-Log in as the root and enter: 
-```
-echo "CREATE DATABASE $dbname;" | sudo -u $postgres psql -U postgres echo "CREATE USER $user WITH PASSWORD '$passwd';" | sudo -u $postgres psql - U postgres 
-echo "GRANT ALL PRIVILEGES ON DATABASE $dbname TO $user;" | sudo -u  $postgres psql -U postgres
-```
-
-Where: <br/>
-• $postgres is the postgres user <br/>
-• $user is the user you want to create <br/>
-• $dbname is the name of your PostgreSQL database <br/>
-
-**Note** 
-
-For access to the Hive metastore, create hive_dbuser after Hive has been installed, and for access to the Oozie metastore, create oozie_dbuser after 
-Oozie has been installed. 
-
-5. On the Hive Metastore host, install the connector.
- 
-```zypper install -y postgresql-jdbc``` 
-6. Copy the connector .jar file to the Java share directory. 
-
-```cp /usr/share/pgsql/postgresql-*.jdbc3.jar /usr/share/java/ postgresql-jdbc.jar```
- 
-7. Confirm that the .jar is in the Java share directory. 
-
-```ls /usr/share/java/postgresql-jdbc.jar``` 
-8. Change the access mode of the .jar file to 644. 
-
-```chmod 644 /usr/share/java/postgresql-jdbc.jar```
-
-##### 1.1.5.2.3. Installing PostgreSQL on Ubuntu 18/20
+##### 1.1.5.2.2. Installing PostgreSQL on Ubuntu 18/20
 
 To install a new instance of PostgreSQL: 
 
