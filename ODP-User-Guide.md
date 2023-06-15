@@ -1176,7 +1176,7 @@ Make sure that you are logged in to your MyAcceldata account.
 Follow the instructions in the section for the operating system that runs your installation host. 
 
 * [RHEL/CentOS 7](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#431-rhelcentos-7)
-* [Ubuntu 18/20](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#434-ubuntu-16)
+* [Ubuntu 18/20](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#432-ubuntu-1820)
 
 Use a command line editor to perform each instruction. 
 
