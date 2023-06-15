@@ -144,7 +144,8 @@ You can choose to manually install an Ambari Agent on each cluster host and regi
 ```
 .ssh/id_rsa <br/>
 
-.ssh/id_rsa.pub ```
+.ssh/id_rsa.pub 
+```
 
 3. Add the SSH Public Key to the authorized_keys file on your target hosts.
  
