@@ -14,9 +14,9 @@ This chapter describes how to prepare to install Open source Data Platform (ODP)
 10. [Allocating Adequate Log Space for ODP](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#112-allocating-adequate-log-space-for-odp)
 11. [Download ODP Maven Artifacts](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#113-downloading-the-odp-maven-artifacts)
 
-**Important**
-
-See the ODP Release Notes for the ODP 2.6.0.0 repo information.
+>**Important**
+>
+>See the ODP Release Notes for the ODP 2.6.0.0 repo information.
 
 ## 1.1. Meeting Minimum System Requirements
 
@@ -60,9 +60,9 @@ Your system must have the correct Java Development Kit (JDK) installed on all cl
 
 Refer to the Support Matrix for information regarding supported JDKs. 
 
-**Important** 
-
-Before enabling Kerberos in the cluster, you must deploy the Java Cryptography Extension (JCE) security policy files on all hosts in the cluster. See Installing the JCE for more information. 
+>**Important** 
+>
+>Before enabling Kerberos in the cluster, you must deploy the Java Cryptography Extension (JCE) security policy files on all hosts in the cluster. See Installing the JCE for more information. 
 
 The following sections describe how to install and configure the JDK.
 
@@ -200,9 +200,9 @@ The database administrator must create the following users and specify the follo
 * For Apache Hive: hive_dbname, hive_dbuser, and hive_dbpasswd. 
 * For Apache Oozie: oozie_dbname, oozie_dbuser, and oozie_dbpasswd.
 
-**Note** 
-
-By default, Hive uses the Derby database for the metastore. However, Derby is not supported for production systems.
+>**Note** 
+>
+>By default, Hive uses the Derby database for the metastore. However, Derby is not supported for production systems.
 
 * For Hue: Hue user name and Hue user password 
 * For Apache Ranger: RANGER_ADMIN_DB_NAME
@@ -211,10 +211,10 @@ By default, Hive uses the Derby database for the metastore. However, Derby is no
 
 The following instructions explain how to install PostgreSQL as the metastore database. See your third-party documentation for instructions on how to install other supported databases. 
 
-**Important**
-
-Prior to using PostgreSQL as your Hive metastore, consult with the offiical PostgreSQL documentation and ensure you are using a JDBC 4+ driver that 
-corresponds to your implementation of PostgreSQL. 
+>**Important**
+>
+>Prior to using PostgreSQL as your Hive metastore, consult with the offiical PostgreSQL documentation and ensure you are using a JDBC 4+ driver that 
+ corresponds to your implementation of PostgreSQL. 
 
 ##### 1.1.5.2.1. Installing PostgreSQL on RHEL, and CentOS
 
@@ -259,9 +259,9 @@ The previous syntax should have the following values: <br/>
 • $user is the user you want to create. <br/> 
 • $dbname is the name of your PostgreSQL database. <br/>
 
-**Note** 
-
-For access to the Hive metastore, you must create hive_dbuser after Hive has been installed, and for access to the Oozie metastore, you must create oozie_dbuser after Oozie has been installed. 
+>**Note** 
+>
+>For access to the Hive metastore, you must create hive_dbuser after Hive has been installed, and for access to the Oozie metastore, you must create oozie_dbuser after Oozie has been installed. 
 
 5. On the Hive metastore host, install the connector: 
 
@@ -281,9 +281,9 @@ To install a new instance of PostgreSQL:
 
 2. Start the instance. 
 
-**Note** 
-
-For some newer versions of PostgreSQL, you might need to execute the command: 
+>**Note** 
+>
+>For some newer versions of PostgreSQL, you might need to execute the command: 
 
 ```/etc/init.d/postgresql initdb```
 
@@ -317,9 +317,9 @@ echo "GRANT ALL PRIVILEGES ON DATABASE $dbname TO $user;" | sudo -u  $postgres p
 Where: 
 $postgres is the postgres user, $user is the user you want to create, and $dbname is the name of your PostgreSQL database.
 
-**Note** 
-
-For access to the Hive metastore, create hive_dbuser after Hive has been installed, and for access to the Oozie metastore, create oozie_dbuser after Oozie has been installed.
+>**Note** 
+>
+>For access to the Hive metastore, create hive_dbuser after Hive has been installed, and for access to the Oozie metastore, create oozie_dbuser after Oozie has been installed.
 
 5. On the Hive Metastore host, install the connector. 
 
@@ -345,9 +345,9 @@ For additional information regarding MariaDB, see MariaDB.
 
 ##### 1.1.5.3.1. Installing MariaDB on RHEL and CentOS
 
-**Important** 
-
-If you are installing on CentOS or RHEL, it is highly recommended that you install from a repository using yum. 
+>**Important** 
+>
+>If you are installing on CentOS or RHEL, it is highly recommended that you install from a repository using yum. 
 
 Follow these steps to install a new instance of MariaDB on RHEL and CentOS: 
 
@@ -397,9 +397,9 @@ No databases are removed when the ```MariaDB-Galera-server``` rpm package is rem
  
 This section describes how to install MySQL as the metastore database. For instructions on how to install other supported databases, see your third-party documentation. 
 
-**Important** 
-
-When you use MySQL as your Hive metastore, you must use ```mysql connector-java-5.1.35.zip``` or later JDBC driver.
+>**Important** 
+>
+>When you use MySQL as your Hive metastore, you must use ```mysql connector-java-5.1.35.zip``` or later JDBC driver.
 
 ##### 1.1.5.4.1. Installing MySQL on RHEL and CentOS 
 
@@ -622,14 +622,14 @@ See the Support Matrix for the list of supported operating systems for ODP.
 
 The standard ODP install fetches the software from a remote yum repository over the Internet. To use this option, you must set up access to the remote repository and have an available Internet connection for each of your hosts. To download the ODP maven artifacts and build your own repository, see Download the ODP Maven Artifacts.
  
-**Important** 
+>**Important** 
+>
+>See the ODP Release Notes and ODP 2.6 repo information. 
 
-See the ODP Release Notes and ODP 2.6 repo information. 
-
-**Note** 
-
-If your cluster does not have access to the Internet, or if you are creating a large cluster and you want to conserve bandwidth, you can instead provide 
-a local copy of the ODP repository that your hosts can access. 
+>**Note** 
+>
+>If your cluster does not have access to the Internet, or if you are creating a large cluster and you want to conserve bandwidth, you can instead 
+>provide a local copy of the ODP repository that your hosts can access. 
 
 * 6.x line of RHEL/CentOS 7
 
@@ -657,8 +657,9 @@ To deploy your ODP, you need the following information:
 
 * If you install Apache Hive, HCatalog, or Apache Oozie, you need the host name, database name, user name, and password for the metastore instance. 
 
-**Note** 
-If you are using an existing instance, the dbuser you create for ODP must be granted ALL PRIVILEGES permissions on that instance.
+>**Note** 
+>
+>If you are using an existing instance, the dbuser you create for ODP must be granted ALL PRIVILEGES permissions on that instance.
 
 ## 1.6. Prepare the Environment 
 To deploy your ODP instance, you must prepare your deployment environment: 
@@ -764,9 +765,9 @@ On Ubuntu 18/20 Host machines, execute the following command to disable iptables
 
 Restart iptables after your setup is complete. 
 
-**Important** 
-
-If you leave iptables enabled and do not set up the necessary ports, the cluster installation fails.
+>**Important** 
+>
+>If you leave iptables enabled and do not set up the necessary ports, the cluster installation fails.
 
 ## 1.7. Download Companion Files
  
@@ -779,9 +780,9 @@ wget http://public-repo-1.acceldata.com/ODP/tools/2.6.0.3/
 odp_manual_install_rpm_helper_files-2.6.0.3.8.tar.gz 
 tar zxvf odp_manual_install_rpm_helper_files-2.6.0.3.8.tar.gz
 ```
-**Important** 
-
-See the ODP Release Notes for the ODP 2.6.0.0 repo information.
+>**Important** 
+>
+>See the ODP Release Notes for the ODP 2.6.0.0 repo information.
 
 ## 1.8. Define Environment Parameters 
 
@@ -791,9 +792,9 @@ You must set up specific users and directories for your ODP installation by usin
 
 The following table describes the directories you need for installation, configuration, data storage, process IDs, and log information based on the Apache Hadoop Services you plan to install. Use this table to define what you are going to use to set up your environment.
 
-**Note**
-
-The scripts.zip file that you downloaded in the supplied companion files includes a script, directories.sh, for setting directory environment parameters. 
+>**Note**
+>
+>The scripts.zip file that you downloaded in the supplied companion files includes a script, directories.sh, for setting directory environment parameters. 
 
 You should edit and source (or copy the contents to your ~/.bash_profile) to set up these environment variables in your environment.
 
@@ -1111,8 +1112,9 @@ Option | Description
 </body>
 </html>
 
-**Notes** 
-Requires python26 to run. 
+>**Notes** 
+>
+>Requires python26 to run. 
 
 You can also use the -h or --help option to display a Help message that describes the options.
 
@@ -1237,9 +1239,9 @@ mapred-site.xml | yarn.app.mapreduce.am.command opts | = 0.8 * 2 * RAM-per-conta
 </body>
 </html>
 
-**Note**
-
-After installation, both yarn-site.xml and mapred-site.xml are located in the ```/etc/ hadoop/conf``` folder.
+>**Note**
+>
+>After installation, both yarn-site.xml and mapred-site.xml are located in the ```/etc/ hadoop/conf``` folder.
 
 **Examples** 
 Assume that your cluster nodes have 12 CPU cores, 48 GB RAM, and 12 disks: 
@@ -1298,13 +1300,13 @@ yarn.app.mapreduce.am.command-opts | = 0.8 * 2 * 2 = 3.2*1024 MB
 </body>
 </html>
 
-**Notes:**
-
-* Updating values for yarn.scheduler.minimum-allocation-mb without also changing yarn.nodemanager.resource.memory-mb, or changing 
-yarn.nodemanager.resource.memory-mb without also changing 
-yarn.scheduler.minimum-allocation-mb changes the number of containers per node. 
-* If your installation has a large amount of RAM but not many disks or cores, you can free RAM for other tasks by lowering both yarn.scheduler.minimum-allocation-mb and yarn.nodemanager.resource.memory-mb. 
-* With MapReduce on YARN, there are no longer preconfigured static slots for Map and Reduce tasks. 
+>**Notes:**
+>
+>* Updating values for yarn.scheduler.minimum-allocation-mb without also changing yarn.nodemanager.resource.memory-mb, or changing 
+>yarn.nodemanager.resource.memory-mb without also changing 
+>yarn.scheduler.minimum-allocation-mb changes the number of containers per node. 
+>* If your installation has a large amount of RAM but not many disks or cores, you can free RAM for other tasks by lowering both >yarn.scheduler.minimum-allocation-mb and yarn.nodemanager.resource.memory-mb. 
+>* With MapReduce on YARN, there are no longer preconfigured static slots for Map and Reduce tasks. 
 
 The entire cluster is available for dynamic resource allocation of Map and Reduce tasks as needed by each job. In the previous example cluster, with the previous configurations, YARN is able to allocate up to 10 Mappers (40/4) or 5 Reducers (40/8) on each node (or some other combination of Mappers and Reducers within the 40 GB per node limit).
 
@@ -1339,9 +1341,9 @@ Number of Files, in Millions | Total Java Heap (Xmx and Xms) | Young Generation 
 </body>
 </html>
 
-**Note**
-
-Acceldata recommends a maximum of 300 million files on the NameNode. You should also set -XX:PermSize to 128m and -XX:MaxPermSize to 256m.
+>**Note**
+>
+>Acceldata recommends a maximum of 300 million files on the NameNode. You should also set -XX:PermSize to 128m and -XX:MaxPermSize to 256m.
 
 Following are the recommended settings for HADOOP_NAMENODE_OPTS in the hadoop env.sh file (replacing the ##### placeholder for -XX:NewSize, -XX:MaxNewSize, -Xms, and - Xmx with the recommended values from the table):
 ```
@@ -1382,9 +1384,9 @@ If developers do not have access to their in-house maven repos, they can directl
 
 This section describes installing and testing Apache ZooKeeper, a centralized tool for providing services to highly distributed systems.
 
-**Note** 
-
-HDFS and YARN depend on ZooKeeper, so install ZooKeeper first.
+>**Note** 
+>
+>HDFS and YARN depend on ZooKeeper, so install ZooKeeper first.
 
 1. [Install the ZooKeeper Package](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#21-install-the-zookeeper-package) 
 2. [Securing ZooKeeper with Kerberos (optional)](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation#22-securing-zookeeper-with-kerberos-optional)
@@ -1395,9 +1397,9 @@ HDFS and YARN depend on ZooKeeper, so install ZooKeeper first.
 
 ## 2.1. Install the ZooKeeper Package
 
-**Note**
-
-In a production environment, Acceldata recommends installing ZooKeeper server on three (or a higher odd number) nodes to ensure that ZooKeeper 
+>**Note**
+>
+>In a production environment, Acceldata recommends installing ZooKeeper server on three (or a higher odd number) nodes to ensure that ZooKeeper 
 service is available. 
 
 On all nodes of the cluster that you have identified as ZooKeeper servers, type:
@@ -1410,18 +1412,17 @@ For Ubuntu 18/20:
 
 ```apt-get install zookeeper```
 
-**Note** 
-
-Grant the zookeeper user shell access on Ubuntu 18/20. 
+>**Note** 
+>
+>Grant the zookeeper user shell access on Ubuntu 18/20. 
 
 ```usermod -s /bin/bash zookeeper```
 
 ## 2.2. Securing ZooKeeper with Kerberos (optional)
 
-**Note**
-
-Before starting the following steps, refer to Setting up Security for Manual 
-Installs.
+>**Note**
+>
+>Before starting the following steps, refer to Setting up Security for Manual Installs.
 
 (Optional) To secure ZooKeeper with Kerberos, perform the following steps on the host that runs KDC (Kerberos Key Distribution Center):
 
@@ -1440,18 +1441,18 @@ Installs.
 
 4. Copy the keytab to all ZooKeeper nodes in the cluster. 
 
-**Note** 
-
-Verify that only the ZooKeeper and Storm operating system users can access the ZooKeeper keytab. 
+>**Note** 
+>
+>Verify that only the ZooKeeper and Storm operating system users can access the ZooKeeper keytab. 
 
 5. Administrators must add the following properties to the zoo.cfg configuration file located at /etc/zookeeper/conf: 
 ```
 authProvider.1 = org.apache.zookeeper.server.auth.SASLAuthenticationProvider kerberos.removeHostFromPrincipal = true 
 kerberos.removeRealmFromPrincipal = true 
 ```
-**Note**
- 
-Grant the zookeeper user shell access on Ubuntu 18/20. 
+>**Note**
+> 
+>Grant the zookeeper user shell access on Ubuntu 18/20. 
 
 ```usermod -s /bin/bash zookeeper```
 
@@ -1465,9 +1466,10 @@ The default value of yarn.resourcemanager.zk-acl allows anyone to have full acce
 
 ### 2.3.1. ZooKeeper Configuration 
 
-**Note** 
-
-The steps in this section only need to be performed once for the ODP cluster. If this task has been done to secure HBase for example, then there is no need to repeat these ZooKeeper steps if the YARN cluster uses the same ZooKeeper server. 
+>**Note** 
+>
+>The steps in this section only need to be performed once for the ODP cluster. If this task has been done to secure HBase for example, then there is no 
+ need to repeat these ZooKeeper steps if the YARN cluster uses the same ZooKeeper server. 
 
 1. Create a keytab for ZooKeeper called zookeeper.service.keytab and save it to / etc/security/keytabs. 
 ```
@@ -1509,9 +1511,9 @@ export SERVER_JVMFLAGS="-Xmx1024m
 ```
 ### 2.3.2. YARN Configuration 
 
-**Note** 
-
-The following steps must be performed on all nodes that launch the ResourceManager. 
+>**Note** 
+>
+>The following steps must be performed on all nodes that launch the ResourceManager. 
 
 1. Create a new configuration file called ```yarn_jaas.conf``` in the directory that contains the Hadoop Core configurations (typically, ```/etc/hadoop/conf```).
 ```
@@ -1533,9 +1535,11 @@ principal="rm/$HOST";
 <value>sasl:rm:rwcda</value> 
 </property>
 ```
-**Note** 
-Because ```yarn-resourcemanager.zk-acl``` is set to sasl, you do not need to set any value for ```yarn.resourcemanager.zk-auth```. 
-Setting the value to sasl also means that you cannot run the command ```addauth<scheme><auth>``` in the zkclient CLI.
+>**Note** 
+>
+>Because ```yarn-resourcemanager.zk-acl``` is set to sasl, you do not need to set any value for ```yarn.resourcemanager.zk-auth```.
+ 
+>Setting the value to sasl also means that you cannot run the command ```addauth<scheme><auth>``` in the zkclient CLI.
 
 3. Add a new YARN_OPTS to the yarn-env.sh file and make sure this YARN_OPTS is picked up when you start your ResourceManagers. 
 ```
@@ -1636,10 +1640,10 @@ chown -R $ZOOKEEPER_USER:$HADOOP_GROUP $ZOOKEEPER_CONF_DIR/../;
 chmod -R 755 $ZOOKEEPER_CONF_DIR/../
 ```
 
-**Note:** 
-
-* $ZOOKEEPER_CONF_DIR is the directory to store the ZooKeeper configuration files. For example, ```/etc/zookeeper/conf```. 
-* $ZOOKEEPER_USER is the user owning the ZooKeeper services. For example, zookeeper.
+>**Note:** 
+>
+>* $ZOOKEEPER_CONF_DIR is the directory to store the ZooKeeper configuration files. For example, ```/etc/zookeeper/conf```. 
+>* $ZOOKEEPER_USER is the user owning the ZooKeeper services. For example, zookeeper.
 
 ## 2.6. Start ZooKeeper 
 
@@ -1892,9 +1896,9 @@ This directory name is a combination of a directory and the $MAPRED_USER. For ex
 
 ### 3.4.5. Symlink Directories with odp-select 
 
-**Important**
- 
-ODP 2.6.0 installs odp-select automatically with the installation or upgrade of the first ODP component.
+>**Important**
+> 
+>ODP 2.6.0 installs odp-select automatically with the installation or upgrade of the first ODP component.
 
 To prevent version-specific directory issues for your scripts and updates, Acceldata provides odp-select, a script that symlinks directories to odp-current and modifies paths for configuration directories. 
 
@@ -1991,8 +1995,10 @@ Search for TODO in the files for the properties to replace. For further informat
  <description>The namenode secure http server address and port.</ description.> 
 </property>
 ```
-**Note** 
-The maximum value of the NameNode new generation size (- XX:MaxnewSize ) should be 1/8 of the maximum heap size (-Xmx). Ensure that you check the default setting for your environment.
+>**Note** 
+>
+>The maximum value of the NameNode new generation size (- XX:MaxnewSize ) should be 1/8 of the maximum heap size (-Xmx). Ensure that you check the 
+ default setting for your environment.
 
 * Edit yarn-site.xml and modify the following properties:
 ```
@@ -2228,9 +2234,9 @@ Where $HDFS_USER is the HDFS user, for example hdfs, and <odp_version> is the cu
 </property>
 ```
 
-**Note** 
-
-You do not need to modify ${odp.version}. 
+>**Note** 
+>
+>You do not need to modify ${odp.version}. 
 
 * Modify the following existing properties to include ${odp.version}: 
 ```
@@ -2249,9 +2255,9 @@ You do not need to modify ${odp.version}.
 <value>$PWD/mr-framework/hadoop/share/hadoop/mapreduce/*:$PWD/mr framework/hadoop/share/hadoop/mapreduce/lib/*:$PWD/mr-framework/hadoop/ share/hadoop/common/*:$PWD/mr-framework/hadoop/share/hadoop/common/lib/ *:$PWD/mr-framework/hadoop/share/hadoop/yarn/*:$PWD/mr-framework/hadoop/ share/hadoop/yarn/lib/*:$PWD/mr-framework/hadoop/share/hadoop/hdfs/*: $PWD/mr-framework/hadoop/share/hadoop/hdfs/lib/*:/usr/odp/${odp.version}/ hadoop/lib/hadoop-lzo-0.6.0.${odp.version}.jar:/etc/hadoop/conf/secure</ value> 
 </property>
 ```
-**Note** 
-
-You do not need to modify ${odp.version}.
+>**Note** 
+>
+>You do not need to modify ${odp.version}.
 
 3. Copy yarn-site.xml from the companion files and modify: 
 ```
@@ -2287,9 +2293,9 @@ chmod 6050 /usr/odp/${odp.version}/hadoop-yarn/bin/container-executor
 
 ## 5.4. Start YARN
  
-**Note** 
-
-To install and configure the Timeline Server see Configuring the Timeline Server. 1. As $YARN_USER, run the following command from the ResourceManager server: 
+>**Note** 
+>
+>To install and configure the Timeline Server see Configuring the Timeline Server. 1. As $YARN_USER, run the following command from the ResourceManager server: 
 
 ```su -l yarn -c "/usr/odp/current/hadoop-yarn-resourcemanager/sbin/yarn daemon.sh --config $HADOOP_CONF_DIR start resourcemanager"``` 
 
@@ -2305,8 +2311,9 @@ where: $HADOOP_CONF_DIR is the directory for storing the Hadoop configuration fi
 
 ```chown -R root:hadoop /usr/odp/current/hadoop-yarn*/bin/container-executor chmod -R 6050 /usr/odp/current/hadoop-yarn*/bin/container-executor``` 
 
-**Note** 
-If these permissions are not set, the healthcheck script returns an error stating that the DataNode is UNHEALTHY. 
+>**Note** 
+>
+>If these permissions are not set, the healthcheck script returns an error stating that the DataNode is UNHEALTHY. 
 
 2. Execute these commands from the JobHistory server to set up directories on HDFS: 
 ```
@@ -2377,9 +2384,9 @@ The solution for this is to either:
 * Create a local mirror repository inside your firewall hosted on a local mirror server inside your firewall; or 
 * Provide a trusted proxy server inside your firewall that can access the hosted repositories.
 
-**Note**
-
-Many of the descriptions in this section assume you are using RHEL/Centos 7.
+>**Note**
+>
+>Many of the descriptions in this section assume you are using RHEL/Centos 7.
 
 This document will cover these two options in detail, discuss the trade-offs, provide configuration guidelines, and will also provide recommendations for your deployment strategy. 
 
@@ -2419,10 +2426,10 @@ There are two options for creating a local mirror server. Each of these options 
 
 * Mirror server has temporary access to Internet: Temporarily configure a server to have Internet access, download a copy of the ODP Repository to this server using the reposync command, then reconfigure the server so that it is back behind the firewall. 
 
-**Note**
-
-Option I is probably the least effort, and in some respects, is the most secure 
-deployment option. 
+>**Note**
+>
+>Option I is probably the least effort, and in some respects, is the most secure 
+ deployment option. 
 
 Option III is best if you want to be able to update your Hadoop installation 
 periodically from the Acceldata Repositories.
@@ -2451,9 +2458,9 @@ This section provides information on the various components of the Apache Hadoop
  
 In many data centers, using a mirror for the ODP Repositories can be the best deployment strategy. The ODP Repositories are small and easily mirrored, allowing you secure control over the contents of the Hadoop packages accepted for use in your data center. 
 
-**Note** 
-
-The installer pulls many packages from the base OS repositories (repos). If you do not have a complete base OS available to all your machines at the time of installation, you may run into issues. If you encounter problems with base OS repos being unavailable, please contact your system administrator to arrange for these additional repos to be proxied or mirrored. 
+>**Note** 
+>
+>The installer pulls many packages from the base OS repositories (repos). If you do not have a complete base OS available to all your machines at the time of installation, you may run into issues. If you encounter problems with base OS repos being unavailable, please contact your system administrator to arrange for these additional repos to be proxied or mirrored. 
 
 ## 6.5. Detailed Instructions for Creating Mirrors and Proxies 
 
@@ -2468,9 +2475,9 @@ Select a mirror server host with the following characteristics:
 * The server OS is CentOS (7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
 * This server and the cluster nodes are all running the same OS.
 
-**Note** 
-
-To support repository mirroring for heterogeneous clusters requires a more complex procedure than the one documented here. 
+>**Note** 
+>
+>To support repository mirroring for heterogeneous clusters requires a more complex procedure than the one documented here. 
 
 * The firewall lets all cluster nodes (the servers on which you want to install ODP) access this serve.
 
@@ -2493,11 +2500,11 @@ b. Create an HTTP server. <br/>
 • Activate this web server. <br/>
 • Ensure that the firewall settings (if any) allow inbound HTTP access from your cluster nodes to your mirror server. <br/>
 
-**Note**
-
-If you are using EC2, make sure that SELinux is disabled. 
-
-If you are using EC2, make sure that SELinux is disabled. 
+>**Note**
+>
+>If you are using EC2, make sure that SELinux is disabled. 
+>
+>If you are using EC2, make sure that SELinux is disabled. 
 
 c. On your mirror server, create a directory for your web server.
 
@@ -2523,10 +2530,10 @@ To test this out, browse to the following location: http://$yourwebserver/odp/$o
 
 You should see directory listing for all the ODP components along with the RPMs at: $os/ODP-2.6.0.3. 
 
-**Note**
-
-If you are installing a 2.x.0 release, use: http://$yourwebserver /odp/ 
-$os /2.x/GA 
+>**Note**
+>
+>If you are installing a 2.x.0 release, use: http://$yourwebserver /odp/ 
+ $os /2.x/GA 
 
 If you are installing a 2.x.x release, use: http://$yourwebserver /odp/ 
 $os /2.x/updates 
@@ -2607,9 +2614,9 @@ Select a local mirror server host with the following characteristics:
 * The server OS is CentOS (7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
 * The local mirror server and the cluster nodes must have the same OS. If they are not running CentOS or RHEL, the mirror server must not be a member of the Hadoop cluster. 
 
-**Note** 
-
-To support repository mirroring for heterogeneous clusters requires a more complex procedure than the one documented here.
+>**Note** 
+>
+>To support repository mirroring for heterogeneous clusters requires a more complex procedure than the one documented here.
 
 * The firewall allows all cluster nodes (the servers on which you want to install ODP) to access this server. 
 * Ensure that the mirror server hasyum installed. 
@@ -2637,9 +2644,9 @@ Ubuntu 20| wget http://publicrepo-1.acceldata.com/ODP/ubuntu14/2.x/updates/2.6.0
   * Activate this web server. 
   * Ensure that the firewall settings (if any) allow inbound HTTP access from your cluster nodes to your mirror server.
 
-**Note** 
-
-If you are using EC2, make sure that SELinux is disabled.
+>**Note** 
+>
+>If you are using EC2, make sure that SELinux is disabled.
 
 Optional - If your mirror server uses SLES, modify the ```default-server.conf``` file to enable the docs root folder listing.
 ```
