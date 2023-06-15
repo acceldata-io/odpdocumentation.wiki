@@ -1132,13 +1132,20 @@ Table 3.1. ODP Repository URLs
 
 OS | Version Number | Repository Name | Format | URL
 --|--|--|--|--
-Redhat 7|ODP-3.2.2.0-1 |ODP |Base URL|https://archive.cloudera.com/p/ODP/centos7/3.x/updates/3.2.2.0-1/
-Redhat 7|ODP-3.2.2.0-1|ODP|Repo URL|https://archive.cloudera.com/p/ODP/centos7/3.x/updates/3.2.2.0-1/odp.rep
-Redhat 7|ODP-3.2.2.0-1|ODP|Tarball mdc, asc|https://archive.cloudera.com/ p/ODP/centos7/3.x/updates/3.2.2.0-1/ODP-3.2.2.0-1-centos7-rpm.tar.gz
+Redhat 7|ODP-3.2.2.0-1 |ODP |Base URL|
+Redhat 7|ODP-3.2.2.0-1|ODP|Repo URL|
+Redhat 7|ODP-3.2.2.0-1|ODP|Tarball mdc, asc|
 
-### 3.2.2. ODP 3.2.2.0 Repositories
+### 3.2.2. ODP 3.2.2 Repositories
 
-<<Missing Table>> 
+OS | Version Number | Repository Name | Format | URL
+--|--|--|--|--
+Redhat 7|ODP-3.2.2.0-1 |ODP |Base URL|
+Redhat 7|ODP-3.2.2.0-1|ODP|Repo URL|
+Redhat 7|ODP-3.2.2.0-1|ODP|Tarball mdc, asc|
+Ubuntu 16/Ubuntu 18|ODP-3.2.2.0-1|ODP|Tarball mdc, asc|
+
+ODP 3.1.5 Repositories 
 
 # 4. Installing Ambari 
 
@@ -1166,9 +1173,9 @@ Table 4.1. Ambari Repository URLs
 
 OS | Format | URL
 --|--|--
-RedHat 7/Cent OS/Oracle linux 7 | Base URL |  https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0
-RedHat 7/Cent OS/Oracle linux 7 | Repo URL |  https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0/ambari/repo
-RedHat 7/Cent OS/Oracle linux 7 | Tarball md5, asc |  https://archive.cloudera.com/ p/ambari/centos7/2.x/updates/2.7.6.0/ambari-2.7.6.0-centos7.tar.gz
+RedHat 7/Cent OS/Oracle linux 7 | Base URL |
+RedHat 7/Cent OS/Oracle linux 7 | Repo URL |
+RedHat 7/Cent OS/Oracle linux 7 | Tarball md5, asc |
 
 ## 4.2. Downloading your Software 
 
