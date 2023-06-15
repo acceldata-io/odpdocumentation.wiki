@@ -1,6 +1,6 @@
 # Open source Data Platform: Apache Ambari Installation
 
-The Open source Data Platform, powered by Apache Hadoop, is a massively scalable and 100% open source platform for storing, processing and analyzing large volumes of data. It is designed to deal with data from many sources and formats in a very quick, easy and cost-effective manner. The Open source Data Platform consists of the essential set of Apache Hadoop projects including MapReduce, Hadoop Distributed File System (HDFS), HCatalog, Hive, HBase, ZooKeeper and Ambari. These projects have been integrated and tested as part of the Open source Data Platform release process and installation and configuration tools have also been included. 
+The Open source Data Platform, powered by Apache Hadoop, is a massively scalable and 100% open source platform for storing, processing and analyzing large volumes of data. It is designed to deal with data from many sources and formats in a very quick, easy and cost-effective manner. The Open source Data Platform consists of the essential set of Apache Hadoop projects including MapReduce, Hadoop Distributed File System (odpS), HCatalog, Hive, HBase, ZooKeeper and Ambari. These projects have been integrated and tested as part of the Open source Data Platform release process and installation and configuration tools have also been included. 
 
 # 1. Getting Ready
  
@@ -30,7 +30,7 @@ Your system must meet the following minimum requirements: <br/><br/>
 On each of your hosts: 
 
 * ```yum``` and ```rpm``` (RHEL/CentOS/Rocky Linux)
-* ```apt``` (Debian/Ubuntu) 
+* ```apt``` (Ubuntu) 
 * ```scp```, ```curl```, ```unzip```, ```tar```, ```wget```, and ```gcc```* 
 * OpenSSL (v1.01, build 16 or later) 
 * Python 2.7.12 (with python-devel) 
@@ -177,23 +177,13 @@ To install the NTP service and ensure it's ensure it's started on boot, run the 
  ```yum install -y ntp```
 ```systemctl enable ntpd```
 
-* SLES 
- 
-``` zypper install ntp``` 
-
-```chkconfig ntp on ```
-
 * Ubuntu 
 
 ```apt-get install ntp``` 
 
 ```update-rc.d ntp defaults``` 
 
-* Debian 
 
-```apt-get install ntp``` 
-
-```update-rc.d ntp defaults```
 
 ### 1.4.4. Check DNS and NSCD 
 All hosts in your system must be configured for both forward and reverse DNS. 
@@ -252,9 +242,8 @@ For Ambari to communicate during setup with the hosts it deploys to and manages,
 
 OS | Command |
 -- | -- 
-RHEL/CentOS/Oracle/Amazon Linux | ```systemctl disable``` <br/>``` firewalld service```<br/> ```firewalld stop```
- Ubuntu   |```sudo ufw disable``` <br/> ```sudo iptables -X```<br/> ```sudo iptables -t nat -F```<br/> ```sudo iptables -t nat -X``` <br/>  ```sudo iptables -t mangle -F ```<br/> ```sudo iptables -t mangle -X``` <br/> ```sudo iptables -P INPUT ACCEPT``` <br/>```sudo iptables -P FORWARD ACCEPT``` <br/>```sudo iptables -P OUTPUT ACCEPT```
-Debian | ```sudo iptables -X```<br/> ```sudo iptables -t nat -F```<br/> ```sudo iptables -t nat -X```<br/> ```sudo iptables -t mangle -F```<br/> ```sudo iptables -t mangle -X```<br/> ```sudo iptables -P INPUT ACCEPT```<br/> ```sudo iptables -P FORWARD ACCEPT``` <br/>```sudo iptables -P OUTPUT ACCEPT```
+RHEL/CentOS | ```systemctl disable``` <br/>``` firewalld service```<br/> ```firewalld stop```
+Ubuntu   |```sudo ufw disable``` <br/> ```sudo iptables -X```<br/> ```sudo iptables -t nat -F```<br/> ```sudo iptables -t nat -X``` <br/>  ```sudo iptables -t mangle -F ```<br/> ```sudo iptables -t mangle -X``` <br/> ```sudo iptables -P INPUT ACCEPT``` <br/>```sudo iptables -P FORWARD ACCEPT``` <br/>```sudo iptables -P OUTPUT ACCEPT```
 
 You can restart iptables after setup is complete. If the security protocols in your environment prevent disabling iptables, you can proceed with iptables enabled, if all required ports are open and available.
 
@@ -280,12 +269,12 @@ To permanently disable SELinux set SELINUX=disabled in ```/etc/selinux/config```
 
 **Note** 
 
-PackageKit is not enabled by default on Debian, SLES, or Ubuntu systems. Unless you have specifically enabled PackageKit, you may skip this step for a 
-Debian, SLES, or Ubuntu installation host.
+PackageKit is not enabled by default on Ubuntu systems. Unless you have specifically enabled PackageKit, you may skip this step for a 
+Ubuntu installation host.
  
 3. UMASK (User Mask or User file creation MASK) sets the default permissions or base permissions granted when a new file or folder is created on a Linux machine. Most Linux distros set 022 as the default umask value. A umask value of 022 grants read, write, execute permissions of 755 for new files or folders. A umask value of 027 grants read, write, execute permissions of 750 for new files or folders. 
 
-Ambari, ODP, and HDF support umask values of 022 (0022 is functionally equivalent), 027 (0027 is functionally equivalent). These values must be set on all hosts. 
+Ambari, ODP, and odp support umask values of 022 (0022 is functionally equivalent), 027 (0027 is functionally equivalent). These values must be set on all hosts. 
 
 **UMASK Examples:**
 
@@ -303,20 +292,20 @@ Ambari, ODP, and HDF support umask values of 022 (0022 is functionally equivalen
 
 ### 1.4.7. Download and set up database connectors 
 
-Components like Druid, Hive, Ranger, Oozie, and Superset require an operational database. During installation, you have the option to use an existing database or have Ambari install a new instance, in the case of Hive. For Ambari to connect to the database of your choice, you must download the necessary database drivers and connectors directly from the database vendor before installing the component. To better prepare for your install or upgrade, set up the database connectors as you set up your environment. 
+Components like Druid, Hive, Ranger & Oozie require an operational database. During installation, you have the option to use an existing database or have Ambari install a new instance, in the case of Hive. For Ambari to connect to the database of your choice, you must download the necessary database drivers and connectors directly from the database vendor before installing the component. To better prepare for your install or upgrade, set up the database connectors as you set up your environment. 
 
 **More Information** <br/>
 Using an existing or installing a default database 
 
 #### 1.4.7.1. Configuring a Database Instance for Ranger 
 
-A MySQL, Oracle, PostgreSQL, or Amazon RDS database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: rangeradmin and rangerlogger) and two new databases (default names: ranger and ranger_audit). 
+A MySQL, Oracle, or PostgreSQL database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: rangeradmin and rangerlogger) and two new databases (default names: ranger and ranger_audit). 
 
 Choose from the following: 
 * [Configuring MySQL for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14711-configuring-mysql-for-ranger)
 * [Configuring PostgreSQL for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14712-configuring-postgresql-for-ranger)
 * [Configuring Oracle for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14713-configuring-oracle-for-ranger)
-* If you are using Amazon RDS, there are additional requirements:  [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements) 
+ 
 
 ##### 1.4.7.1.1. Configuring MySQL for Ranger 
 
@@ -326,7 +315,6 @@ When using MySQL, the storage engine used for the Ranger admin policy store tabl
 
 **Steps** 
 
-If you are using Amazon RDS, see [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements).
  
 1. The MySQL database administrator should be used to create the Ranger databases. 
 The following series of commands could be used to create the ```rangerdba``` user with password ```rangerdba```. 
@@ -354,13 +342,9 @@ GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'localhost' WITH GRANT OPTION; GRANT 
 
 If the file is not in the Java share directory, use the following command to install the MySQL connector .jar file. 
 
-* RHEL/CentOS/Oracle/Aamazon Linux 
+* RHEL/CentOS
 
 ```yum install mysql-connector-java* ```
-
-* SLES 
-
-```zypper install mysql-connector-java*```
  
 3. Use the following command format to set the ```jdbc/driver/path``` based on the location of the MySQL JDBC driver .jar file. This command must be run on the server where Ambari server is installed. 
 
@@ -370,16 +354,12 @@ For example:
 
 ```ambari-server setup --jdbc-db=mysql --jdbc-driver=/usr/share/java/mysql connector-java.jar```
 
-##### 1.4.7.1.2. Configuring PostgreSQL for Ranger 
-If you are using Amazon RDS, see [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements). 
+##### 1.4.7.1.2. Configuring PostgreSQL for Ranger  
 
-**RHEL/CentOS/Oracle/Aamazon Linux** 
+**RHEL/CentOS** 
 
 ```yum install postgresql-jdbc*``` 
 
-**SLES** 
-
-```zypper install -y postgresql-jdbc```
  
 2. Confirm that the .jar file is in the Java share directory. 
 
@@ -432,7 +412,6 @@ For example, if the ```pg_hba.conf``` file is located in the ```/var/lib/pgsql/d
 
 ##### 1.4.7.1.3. Configuring Oracle for Ranger 
 
-If you are using Amazon RDS, see [Amazon RDS Requirements](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14714-amazon-rds-requirements).
  
 1. On the Oracle host, install the appropriate JDBC .jar file. 
 
@@ -441,16 +420,16 @@ If you are using Amazon RDS, see [Amazon RDS Requirements](https://github.com/ac
 * For Oracle Database 11g: select Oracle Database 11g Release 2 drivers > ojdbc6.jar. 
 
 * For Oracle Database 12c: select Oracle Database 12c Release 1 driver > ojdbc7.jar. 
-
+* PUT ORACLE 19 LINE FROM AMBARI USER GUIDE
 * Copy the .jar file to the Java share directory. For example: 
 
-```cp ojdbc7.jar /usr/share/java/```
+```cp ojdbc*.jar /usr/share/java/```
 
 **Note** 
 
 Make sure the .jar file has the appropriate permissions. For example: 
 
-```chmod 644 /usr/share/java/ojdbc7.jar```
+```chmod 644 /usr/share/java/ojdbc*.jar```
 
 2. The Oracle database administrator should be used to create the Ranger databases. 
 
@@ -471,13 +450,6 @@ For example:
 
 ```ambari-server setup --jdbc-db=oracle --jdbc-driver=/usr/share/java/ojdbc6. jar```
 
-##### 1.4.7.1.4. Amazon RDS Requirements 
-
-Ranger requires a relational database as its policy store. There are additional prerequisites for Amazon RDS-based databases due to how Amazon RDS is set up and managed: 
-
-* [MySQL/MariaDB Prerequisites](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#147141-mysqlmariadb-prerequisite) 
-* [PostgreSQL Prerequisites](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#147142-postgresql-prerequisite) 
-* [Oracle Prerequisites](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#147143-oracle-prerequisite)
 
 ###### 1.4.7.1.4.1. MySQL/MariaDB Prerequisites 
 
@@ -492,34 +464,30 @@ From RDS Dashboard>Parameter group (on the left side of the page):
 ```log_bin_trust_function_creators``` to its original setting. The variable is only required to be set to 1 during Ranger installation. 
 
 For more information, see: 
-
-* Stratalux: Why You Should Always Use a Custom DB Parameter Group When Creating an RDS Instance 
-* AWS Documentation>Amazon RDS DB Instance Lifecycle » Working with DB Parameter Groups 
+  
 * MySQL 5.7 Reference Manual >Binary Logging of Stored Programs 
 
 ###### 1.4.7.1.4.2. PostgreSQL Prerequisites 
 
-The Ranger database user in Amazon RDS PostgreSQL Server should be created before installing Ranger and should be granted an existing role which must have the role CREATEDB. 
+The Ranger database user in PostgreSQL Server should be created before installing Ranger and should be granted an existing role which must have the role CREATEDB. 
 
-1. Using the master user account, log in to the Amazon RDS PostgreSQL Server from the master user account (created during RDS PostgreSQL instance creation) and execute the following commands: 
+1. Using the master user account, log in to the PostgreSQL Server from the master user account (created during PostgreSQL instance creation) and execute the following commands: 
 
    a. CREATE USER $rangerdbuser WITH LOGIN PASSWORD 'password'
    b. ```GRANT $rangerdbuser to $postgresroot ```
 
-Where ```$postgresroot``` is the RDS PostgreSQL master user account (for example: postgresroot) and ```$rangerdbuser``` is the Ranger database user name (for example: rangeradmin). 
+Where ```$postgresroot``` is the PostgreSQL master user account (for example: postgresroot) and ```$rangerdbuser``` is the Ranger database user name (for example: rangeradmin). 
 
 2. If you are using Ranger KMS, execute the following commands: 
   a. ```CREATE USER $rangerkmsuser WITH LOGIN PASSWORD 'password'``` 
   b. ```GRANT $rangerkmsuser to $postgresroot```
  
-     Where ```$postgresroot``` is the RDS PostgreSQL master user account (for example: postgresroot) and $rangerkmsuser is the Ranger KMS user name (for 
+     Where ```$postgresroot``` is the PostgreSQL master user account (for example: postgresroot) and $rangerkmsuser is the Ranger KMS user name (for 
      example: rangerkms). 
 
-###### 1.4.7.1.4.3. Oracle Prerequisites 
+###### 1.4.7.1.4.3. Oracle Prerequisites  
 
-Due to limitations in Amazon RDS, the Ranger database user and tablespace must be created manually and the required privileges must be manually granted to the Ranger database user. 
-
-1. Log in to the RDS Oracle Server from the master user account (created during RDS Oracle instance creation) and execute following commands: 
+1. Log in to the Oracle Server from the master user account (created during Oracle instance creation) and execute following commands: 
 ```
 create user $rangerdbuser identified by “password”; 
 GRANT CREATE SESSION,CREATE PROCEDURE,CREATE TABLE,CREATE VIEW,CREATE  SEQUENCE,CREATE PUBLIC SYNONYM,CREATE ANY SYNONYM,CREATE TRIGGER,UNLIMITED  Tablespace TO $rangerdbuser; 
@@ -537,9 +505,9 @@ alter user $rangerkmsuser DEFAULT Tablespace $rangerkmsdb;
 ```
 Where ```$rangerkmsdb``` is a actual Ranger database name (for example: rangerkms) and ```$rangerkmsuser``` is Ranger database username (for example: rangerkms). 
 
-#### 1.4.7.2. Install Databases for HDF services 
+#### 1.4.7.2. Install Databases for odp services 
 
-When installing Schema Registry, SAM, Druid, and Superset, you require a relational data store to store metadata. You can use either MySQL, Postgres, Oracle, or MariaDB. These topics describe how to install MySQL, Postgres, and Oracle and how create a databases for SAM and Schema Registry. If you are installing on an existing ODP cluster by using Superset, you can skip the installation instructions, because MySQL was installed with Druid. In this case, configure the databases.
+When installing Schema Registry, SAM, and Druid you require a relational data store to store metadata. You can use either MySQL, Postgres, Oracle, or MariaDB. These topics describe how to install MySQL, Postgres, and Oracle and how create a databases for SAM and Schema Registry.
 
 **Note** 
 
@@ -553,14 +521,14 @@ If you are installing Postgres, you must install Postgres 9.5 or later for SAM a
 
 * [Installing MySQL](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14721-installing-mysql) 
 * [Configuring SAM and Schema Registry Metadata Stores in MySQL](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14722-configuring-sam-and-schema-registry-metadata-stores-in-mysql-steps)
-* [Configuring Druid and Superset Metadata Stores in MySQL](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14723-configuring-druid-and-superset-metadata-stores-in-mysql)
+* [Configuring Druid Metadata Stores in MySQL](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14723-configuring-druid-and-superset-metadata-stores-in-mysql)
 
 **Installing and Configuring Postgres** 
 
 * [Install Postgres](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14724-install-postgres)
 * [Configure Postgres to Allow Remote Connections](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14725-configure-postgres-to-allow-remote-connections)
 * [Configure SAM and Schema Registry Metadata Stores in Postgres](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14726-configure-sam-and-schema-registry-metadata-stores-in-postgres) 
-* [Configure Druid and Superset Metadata Stores in Postgres](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14727-configure-druid-and-superset-metadata-stores-in-postgres)
+* [Configure Druid Metadata Stores in Postgres](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14727-configure-druid-and-superset-metadata-stores-in-postgres)
 
 **Using an Oracle Database** 
 
@@ -631,34 +599,31 @@ GRANT ALL PRIVILEGES ON registry.* TO 'registry'@'%' WITH GRANT OPTION ; GRANT A
  
 ```commit; ```
 
-##### 1.4.7.2.3. Configuring Druid and Superset Metadata Stores in MySQL 
+##### 1.4.7.2.3. Configuring Druid Metadata Stores in MySQL 
 
 **About This Task**
 
-Druid and Superset require a relational data store to store metadata. To use MySQL for this, install MySQL and create a database for the Druid metastore. 
+Druid requires a relational data store to store metadata. To use MySQL for this, install MySQL and create a database for the Druid metastore. 
 **Steps**
 
 1. Launch the MySQL monitor:
 
 ```mysql -u root -p```
 
-2. Create the database for the Druid and Superset metastore: 
+2. Create the database for the Druid metastore: 
 ```
-CREATE DATABASE druid DEFAULT CHARACTER SET utf8; 
-CREATE DATABASE superset DEFAULT CHARACTER SET utf8; 
+CREATE DATABASE druid DEFAULT CHARACTER SET utf8;  
 ```
 
-3. Create druid and superset user accounts, replacing the final IDENTIFIED BY string with your password: 
+3. Create druid user accounts, replacing the final IDENTIFIED BY string with your password: 
 
 ```
-CREATE USER 'druid'@'%' IDENTIFIED BY '9oNio)ex1ndL'; 
-CREATE USER 'superset'@'%' IDENTIFIED BY '9oNio)ex1ndL'; 
+CREATE USER 'druid'@'%' IDENTIFIED BY '9oNio)ex1ndL';  
 ```
 
 4. Assign privileges to the druid account: 
 ```
-GRANT ALL PRIVILEGES ON *.* TO 'druid'@'%' WITH GRANT OPTION; 
-GRANT ALL PRIVILEGES ON *.* TO 'superset'@'%' WITH GRANT OPTION; 
+GRANT ALL PRIVILEGES ON *.* TO 'druid'@'%' WITH GRANT OPTION;  
 ```
 
 5. Commit the operation: 
@@ -768,11 +733,11 @@ create database streamline;
 CREATE USER streamline WITH PASSWORD 'streamline'; 
 GRANT ALL PRIVILEGES ON DATABASE "streamline" to streamline; 
 ```
-##### 1.4.7.2.7. Configure Druid and Superset Metadata Stores in Postgres
+##### 1.4.7.2.7. Configure Druid Metadata Stores in Postgres
 
 **About This Task**
 
-Druid and Superset require a relational data store to store metadata. To use Postgres for this, install Postgres and create a database for the Druid metastore. If you have already created a data store using MySQL, you do not need to configure additional metadata stores in Postgres. 
+Druid requires a relational data store to store metadata. To use Postgres for this, install Postgres and create a database for the Druid metastore. If you have already created a data store using MySQL, you do not need to configure additional metadata stores in Postgres. 
 
 **Steps** 
 
@@ -787,13 +752,6 @@ psql
 create database druid; 
 CREATE USER druid WITH PASSWORD 'druid'; 
 GRANT ALL PRIVILEGES ON DATABASE "druid" to druid; 
-```
-
-3. Create a database, user, and password, each called superset, and assign database privileges to the user superset: 
-```
-create database superset; 
-CREATE USER superset WITH PASSWORD 'superset'; 
-GRANT ALL PRIVILEGES ON DATABASE "superset" to superset;
 ```
 
 ##### 1.4.7.2.8. Specifying an Oracle Database to Use with SAM and Schema Registry 
@@ -818,7 +776,7 @@ sudo ambari-server setup --jdbc-db=oracle --jdbc-driver=/usr/share/java/ ojdbc.j
 
 **About This Task** 
 
-If you want to use an Oracle database with SAM or Schema Registry after you have performed your initial HDF installation or upgrade, you can switch to an Oracle database. Oracle databases 12c and 11g Release 2 are supported 
+If you want to use an Oracle database with SAM or Schema Registry after you have performed your initial odp installation or upgrade, you can switch to an Oracle database. Oracle databases 12c and 11g Release 2 are supported 
 
 **Prerequisites** 
 
@@ -837,13 +795,13 @@ sudo ambari-server setup --jdbc-db=oracle --jdbc-driver=/usr/share/java/ ojdbc.j
 
 4. From the host where SAM or Schema Registry are installed, copy the JDBC jar to the following location, depending on which component you are updating. 
 ```
- cp ojdbc6.jar /usr/hdf/current/registry/bootstrap/lib/. 
- cp ojdbc6.jar /usr/hdf/current/streamline/bootstrap/lib/. 
+ cp ojdbc6.jar /usr/odp/current/registry/bootstrap/lib/. 
+ cp ojdbc6.jar /usr/odp/current/streamline/bootstrap/lib/. 
 ```
 5. From the host where SAM or Schema Registry are installed, run the following command to create the required schemas for SAM or Schema Registry. 
 ```
-export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/hdf/current/ streamline/conf/streamline-env.sh ; /usr/hdf/current/streamline/bootstrap/ bootstrap-storage.sh create 
-export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/hdf/current/registry/ conf/registry-env.sh ; /usr/hdf/current/registry/bootstrap/bootstrap storage.sh create 
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/odp/current/ streamline/conf/streamline-env.sh ; /usr/odp/current/streamline/bootstrap/ bootstrap-storage.sh create 
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/odp/current/registry/ conf/registry-env.sh ; /usr/odp/current/registry/bootstrap/bootstrap storage.sh create 
 ```
 
 **Note**
@@ -856,7 +814,7 @@ You only this command run once, from a single host, to prepare the database.
 
 8. If you are specifying an Oracle database for SAM, run the following command after you have restarted SAM. 
 ```
-export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/hdf/current/ streamline/conf/streamline-env.sh ; /usr/hdf/current/streamline/bootstrap/ bootstrap.sh 
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/odp/current/ streamline/conf/streamline-env.sh ; /usr/odp/current/streamline/bootstrap/ bootstrap.sh 
 ```
 
 9. Confirm that Sam or Schema Registry are available and turn off maintenance mode.
@@ -894,7 +852,7 @@ Before setting up your local repository, you must have met certain requirements.
 
 * Selected an existing server, in or accessible to the cluster, that runs a supported operating system. 
 * Enabled network access from all hosts in your cluster to the mirror server.
-* Ensured that the mirror server has a package manager installed such as yum (for RHEL, CentOS, Oracle, or Amazon Linux), zypper (for SLES), or apt-get (for Debian and Ubuntu). 
+* Ensured that the mirror server has a package manager installed such as yum (for RHEL, CentOS, Oracle, or Amazon Linux), or apt-get (forUbuntu). 
 
 **Optional**: 
 
@@ -923,9 +881,8 @@ If you are using Amazon EC2, make sure that SELinux is disabled.
 
 OS | Command
 -- |--
-For RHEL/CentOS/Oracle/Amazon Linux | ```mkdir -p /var/www/html/```
-For SLES | ```mkdir -p /srv/www/htdocs/rpms```
-For Debian/Ubuntu| ```mkdir -p /var/www/html/```
+For RHEL/CentOS | ```mkdir -p /var/www/html/```
+For Ubuntu| ```mkdir -p /var/www/html/```
 
 If you are using a symlink, enable the followsymlinks on your web server. 
 
@@ -953,8 +910,7 @@ To finish setting up your local repository, complete the following:
 OS | Command
 -- |--
 For RHEL/CentOS/Oracle/Amazon Linux | ```yum repolist```
-For SLES | ```zypper repos```
-For Debian/Ubuntu| ```dpkg-list```
+For Ubuntu| ```dpkg-list```
 
 3. Synchronize the repository contents to your mirror server: 
 
@@ -963,20 +919,18 @@ For Debian/Ubuntu| ```dpkg-list```
 OS | Command
 -- |--
 For RHEL/CentOS/Oracle/Amazon Linux | ```cd /var/www/html```
-For SLES | ```cd /srv/www/htdocs/rpms```
-For Debian/Ubuntu| ```cd /var/www/html```
+For Ubuntu| ```cd /var/www/html```
 
 * For Ambari, create the ambari directory and reposync: 
 ```
 mkdir -p ambari/<OS> 
 cd ambari/<OS> 
-reposync -r Updates-Ambari-2.7.5.0 
+reposync -r Updates-Ambari-2.7.6.0 
 ```
-In this syntax, the value of <OS> is amazonlinux2, centos7, sles12, ubuntu16, ubuntu18, or debian9. 
+In this syntax, the value of <OS> is amazonlinux2, centos7, Ubuntu16, or Ubuntu18. 
 
 **Important** 
-
-Due to a known issue in version 1.1.31-2 of the Debian 9 reposync, we advise using reposync version 11.3.1-3 or above when working on a Debian 9 host. 
+ 
 * For Open source Data Platform (ODP) stack repositories, create the odp directory and reposync: 
 
 ```
@@ -985,29 +939,29 @@ cd odp/<OS>
 reposync -r ODP-<latest.version> 
 reposync -r ODP-UTILS-<version>
 ```
-* For HDF Stack Repositories, create an hdf directory and reposync. 
+* For odp Stack Repositories, create an odp directory and reposync. 
 ```
- mkdir -p hdf/<OS> 
-cd hdf/<OS> 
-reposync -r HDF-<latest.version>
+ mkdir -p odp/<OS> 
+cd odp/<OS> 
+reposync -r odp-<latest.version>
 ```
 4. Generate the repository metadata:
 
 OS | Command
 -- |--
-For Ambari | ```createrepo <web.server.directory>/ambari/ <OS>/Updates-Ambari-2.7.5.0```
+For Ambari | ```createrepo <web.server.directory>/ambari/ <OS>/Updates-Ambari-2.7.6.0```
 For ODP Stack Repositories | ```createrepo <web.server.directory>/odp/<OS>/ ODP-<latest.version> createrepo <web.server.directory>/odp/<OS>/ ODP-UTILS-<version> ```
-For HDF Stack Repositories| ```createrepo <web.server.directory>/hdf/<OS>/ HDF-<latest.version>```
+For odp Stack Repositories| ```createrepo <web.server.directory>/odp/<OS>/ odp-<latest.version>```
 
 5. Confirm that you can browse to the newly created repository: 
 
-* Ambari Base URL http://<web.server>/ambari/<OS>/Updates-Ambari-2.7.5.0
-* HDF Base URL http://<web.server>/hdf/<OS>/HDF-<latest.version> 
+* Ambari Base URL http://<web.server>/ambari/<OS>/Updates-Ambari-2.7.6.0
+* odp Base URL http://<web.server>/odp/<OS>/odp-<latest.version> 
 * ODP Base URL http://<web.server>/odp/<OS>/ODP-<latest.version> 
 * ODP-UTILS Base URL http://<web.server>/odp/<OS>/ODP-UTILS-<version> Where: 
   * <web.server> – The FQDN of the web server host 
   * <version> – The Acceldata stack version number 
-  * <OS> – centos7, sles12, ubuntu16, ubuntu 18, or debian9
+  * <OS> – centos7, Ubuntu16, or Ubuntu 18.
 
 **Important** 
 
@@ -1045,20 +999,19 @@ To finish setting up your local repository, complete the following:
 OS | Command
 -- |--
 For RHEL/CentOS/Oracle/Amazon Linux | ```cd /var/www/html/```
-For SLES | ```cd /srv/www/htdocs/rpms```
-For Debian/Ubuntu| ```cd /var/www/html/```
+For Ubuntu| ```cd /var/www/html/```
 
    b. Untar the repository tarballs and move the files to the following locations, where <web.server>, <web.server.directory>, <OS>, <version>, and 
      <latest.version> represent the name, home directory, operating system type, version, and most recent release version, respectively: 
 
 * **Ambari Repository**: Untar under <web.server.directory>. 
-* **HDF Stack Repositories**: Create a directory and untar it under <web.server.directory>/hdf. 
+* **odp Stack Repositories**: Create a directory and untar it under <web.server.directory>/odp. 
 * **ODP Stack Repositories**: Create a directory and untar it under <web.server.directory>/odp. 
 
 3. Confirm that you can browse to the newly created local repositories, where <web.server>, <web.server.directory>, <OS>, <version>, and <latest.version> represent the name, home directory, operating system type, version, and most recent release version, respectively: 
 
-* **Ambari Base URL**: http://<web.server>/Ambari-2.7.5.0/<OS>
-* **HDF Base URL**: http://<web.server>/hdf/HDF/<OS>/3.x/updates/ <latest.version> 
+* **Ambari Base URL**: http://<web.server>/Ambari-2.7.6.0/<OS>
+* **odp Base URL**: http://<web.server>/odp/odp/<OS>/3.x/updates/ <latest.version> 
 * **ODP Base URL**: http://<web.server>/odp/ODP/<OS>/3.x/updates/ <latest.version> 
 * **ODP-UTILS Base URL**: http://<web.server>/odp/ODP-UTILS-<version>/repos/<OS> Important 
 
@@ -1086,12 +1039,12 @@ Obtaining Public Repositories
 ```
 https://username:password@archive.cloudera.com/p/ambari/<OS>/2.x/updates/2. 7.5.0/ambari.repo 
 ```
-<OS> – centos7, sles12, ubuntu16, ubuntu 18, or debian9 
+<OS> – centos7, Ubuntu16, or Ubuntu 18. 
 
 2. Edit the ```ambari.repo``` file and replace the Ambari Base URL ```baseurl``` obtained when setting up your local repository. 
 ```
-[Updates-Ambari-2.7.5.0] 
-name=Ambari-2.7.5.0-Updates 
+[Updates-Ambari-2.7.6.0] 
+name=Ambari-2.7.6.0-Updates 
 baseurl=INSERT-BASE-URL 
 gpgcheck=1 
 gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/RPM GPG-KEY/RPM-GPG-KEY-Jenkins
@@ -1105,19 +1058,18 @@ You can disable the GPG check by setting gpgcheck =0. Alternatively, you can kee
 
 **Base URL for a Local Repository** 
 
-* Built with Repository Tarball (No Internet Access) : ```http://<web.server>/ambari/<OS>/Updates Ambari-2.7.5.0```
-* Built with Repository File (Temporary Internet Access) : ```http://<web.server>/Ambari-2.7.5.0/<O```
+* Built with Repository Tarball (No Internet Access) : ```http://<web.server>/ambari/<OS>/Updates Ambari-2.7.6.0```
+* Built with Repository File (Temporary Internet Access) : ```http://<web.server>/Ambari-2.7.6.0/<O```
 
 
-where <web.server> = FQDN of the web server host, and <OS> is amazonlinux2, centos7, sles12, ubuntu16, ubuntu18, or debian9. 
+where <web.server> = FQDN of the web server host, and <OS> is amazonlinux2, centos7, Ubuntu16, or Ubuntu18.
 
 3. Place the ambari.repo file on the host you plan to use for the Ambari server:
 
 OS | Command
 -- |--
 For RHEL/CentOS/Oracle/Amazon Linux | ```/etc/yum.repos.d/ambari.repo```
-For SLES | ```/etc/zypp/repos.d/ambari.repo```
-For Debian/Ubuntu| ```/etc/apt/sources.list.d/ambari.list```
+For Ubuntu| ```/etc/apt/sources.list.d/ambari.list```
 
 4. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following values: 
 ```
@@ -1149,28 +1101,16 @@ Accessing Ambari repositories requires authentication. For more information, see
  
 Use the link appropriate for your OS family to download a repository file that contains the software for setting up Ambari. 
 
-**Ambari 2.7.5 Repositories**
+**Ambari 2.7.6 Repositories**
 
 OS | Format | URL
 --|--|--
-RedHat 7 | Base URL |https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0
-CentOS 7 | Repo File |https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0
-Oracle Linux 7 | Tarball md5, asc|https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0
-amazonlinux 2 |Base URL |https://archive.cloudera.com/p/ambari/amazonlinux2/2.x/updates/2.7.5.0
-amazonlinux 2 | Repo File  | https://archive.cloudera.com/p/ambari/amazonlinux2/2.x/updates/2.7.5.0/ambari.repo
-amazonlinux 2 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/amazonlinux2/2.x/updates/2.7.5.0/ ambari-2.7.5.0-amazonlinux2.tar.gz
-SLES12 |Base URL |https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.
-SLES12| Repo File  | https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.0/ambari.repo
-SLES12 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.0/ambari-2.7.5.0- sles12.tar.gz
-Ububtu 16 |Base URL |https://archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.5.0
-Ububtu 16| Repo File  | https://archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.5.0/ambari.list
-Ububtu 16 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.5.0/ambari-2.7.5.0- ubuntu16.tar.gz
-Ububtu 18 |Base URL |https://archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.5.0
-Ububtu 18| Repo File  | https://archive.cloudera.com/p/ambari/ubuntu18/2.x.updates/2.7.5.0/ambari.list
-Ububtu 18 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.5.0/ambari-2.7.5.0- ubuntu18.tar.gz
-Debian 9 |Base URL |https://archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0
-Debian 9| Repo File  | https://archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0/ambari.list
-Debian 9 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0/ambari-2.7.5.0- debian9.tar.gz
+RedHat 7 | Base URL |https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0
+CentOS 7 | Repo File |https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0
+Ububtu 18 |Base URL |https://archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.6.0
+Ububtu 18| Repo File  | https://archive.cloudera.com/p/ambari/ubuntu18/2.x.updates/2.7.6.0/ambari.list
+Ububtu 18 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.6.0/ambari-2.7.6.0- ubuntu18.tar.gz
+
 
 ## 3.2. ODP Stack Repositories 
 
@@ -1180,11 +1120,11 @@ Use the link appropriate for your OS family to download a repository file that c
 
 ### 3.2.1. Accessing ODP Repositories 
 
-Starting with the ODP 3.1.5 release, access to ODP repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
+Starting with the ODP 3.2.2.0 release, access to ODP repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
 
 Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal (https://my.cloudera.com) to obtain credentials. 
 
-Previously, ODP repositories were located on AWS S3. As of ODP 3.1.5 / Ambari 2.7.5, repositories have been moved to https://archive.cloudera.com 
+Previously, ODP repositories were located on AWS S3. As of ODP 3.2.2.0 / Ambari 2.7.6, repositories have been moved to https://archive.cloudera.com 
 
 When you obtain your authentication credentials, use them to form the URL where you can access the ODP repository in the ODP archive, as shown below. Insert your username and password at the front of the URL. 
 
@@ -1192,11 +1132,11 @@ Table 3.1. ODP Repository URLs
 
 OS | Version Number | Repository Name | Format | URL
 --|--|--|--|--
-Redhat 7|ODP-3.1.5.6091 |ODP |Base URL|https://archive.cloudera.com/p/ODP/centos7/3.x/updates/3.1.5.6091/
-Redhat 7|ODP-3.1.5.6091|ODP|Repo URL|https://archive.cloudera.com/p/ODP/centos7/3.x/updates/3.1.5.6091/odp.rep
-Redhat 7|ODP-3.1.5.6091|ODP|Tarball mdc, asc|https://archive.cloudera.com/ p/ODP/centos7/3.x/updates/3.1.5.6091/ODP-3.1.5.6091-centos7-rpm.tar.gz
+Redhat 7|ODP-3.2.2.0-1 |ODP |Base URL|https://archive.cloudera.com/p/ODP/centos7/3.x/updates/3.2.2.0-1/
+Redhat 7|ODP-3.2.2.0-1|ODP|Repo URL|https://archive.cloudera.com/p/ODP/centos7/3.x/updates/3.2.2.0-1/odp.rep
+Redhat 7|ODP-3.2.2.0-1|ODP|Tarball mdc, asc|https://archive.cloudera.com/ p/ODP/centos7/3.x/updates/3.2.2.0-1/ODP-3.2.2.0-1-centos7-rpm.tar.gz
 
-### 3.2.2. ODP 3.1.5 Repositories
+### 3.2.2. ODP 3.2.2.0 Repositories
 
 <<Missing Table>> 
 
@@ -1212,23 +1152,23 @@ To install Ambari server on a single host in your cluster, complete the followin
 
 ## 4.1. Accessing Ambari Repositories 
 
-Starting with the Ambari 2.7.5 release, access to Ambari repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
+Starting with the Ambari 2.7.6 release, access to Ambari repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
 
 Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal (https://my.cloudera.com) to obtain credentials. 
 
-Previously, Ambari repositories were located on AWS S3. As of ODP 3.1.5 / Ambari 2.7.5, repositories have been moved to https://archive.cloudera.com 
+Previously, Ambari repositories were located on AWS S3. As of ODP 3.2.2.0 / Ambari 2.7.6, repositories have been moved to https://archive.cloudera.com 
 
 When you obtain your authentication credentials, use them to form the URL where you can access the Ambari repository in the Ambari archive, as shown below. Insert your username and password at the front of the URL as shown. 
 
-For example, for Ambari 2.7.5 the complete Ambari repository URL looks
+For example, for Ambari 2.7.6 the complete Ambari repository URL looks
 
 Table 4.1. Ambari Repository URLs
 
 OS | Format | URL
 --|--|--
-RedHat 7/Cent OS/Oracle linux 7 | Base URL |  https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0
-RedHat 7/Cent OS/Oracle linux 7 | Repo URL |  https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0/ambari/repo
-RedHat 7/Cent OS/Oracle linux 7 | Tarball md5, asc |  https://archive.cloudera.com/ p/ambari/centos7/2.x/updates/2.7.5.0/ambari-2.7.5.0-centos7.tar.gz
+RedHat 7/Cent OS/Oracle linux 7 | Base URL |  https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0
+RedHat 7/Cent OS/Oracle linux 7 | Repo URL |  https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0/ambari/repo
+RedHat 7/Cent OS/Oracle linux 7 | Tarball md5, asc |  https://archive.cloudera.com/ p/ambari/centos7/2.x/updates/2.7.6.0/ambari-2.7.6.0-centos7.tar.gz
 
 ## 4.2. Downloading your Software 
 
@@ -1243,7 +1183,7 @@ Make sure that you are logged in to your MyAcceldata account at [https://www.clo
 1. Go to Acceldata ODP Downloads page.
 2. Choose **Automated (With Ambari)** from the **Choose Installation Type** drop-down menu.
 3. Click the **LET’S GO! ->** button. 
-4. Click **ODP 3.1.5 Automated (With Ambari 2.7.5.0)**. 
+4. Click **ODP 3.2.2.0 Automated (With Ambari 2.7.6.0)**. 
 
 ## 4.3. Download the Ambari Repository 
 
@@ -1251,9 +1191,7 @@ Follow the instructions in the section for the operating system that runs your i
 
 * [RHEL/CentOS/Oracle Linux 7](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#431-rhelcentosoracle-linux-7)
 * [Amazon Linux 2](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#432-amazon-linux-2)
-* [SLES 12](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#433-sles-12)
 * [Ubuntu 16](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#434-ubuntu-16)
-* [Debian 9](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#436-debian-9)
 
 Use a command line editor to perform each instruction. 
 
@@ -1266,7 +1204,7 @@ On a server host that has Internet access, use a command line editor to perform 
 1. Log in to your host as root. 
 2. Download the Ambari repository file to a directory on your installation host. 
 ```
-wget -nv https://username:password@archive.cloudera.com/p/ambari/centos7/2. x/updates/2.7.5.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
+wget -nv https://username:password@archive.cloudera.com/p/ambari/centos7/2. x/updates/2.7.6.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
 ```
 
 **Important** 
@@ -1281,7 +1219,7 @@ You should see values similar to the following for Ambari repositories in the li
 ```
 repo id repo name  
  status 
-ambari-2.7.5.0-72 ambari Version - ambari-2.7.5.0-72 12 epel/x86_64 Extra Packages for Enterprise Linux 7 - x86_64   11,387 
+ambari-2.7.6.0-72 ambari Version - ambari-2.7.6.0-72 12 epel/x86_64 Extra Packages for Enterprise Linux 7 - x86_64   11,387 
 ol7_UEKR4/x86_64 Latest Unbreakable Enterprise Kernel Release 4  for Oracle Linux 7Server (x86_64) 295 ol7_latest/x86_64 Oracle Linux 7Server Latest (x86_64)  
  18,642 
 puppetlabs-deps/x86_64 Puppet Labs Dependencies El 7 - x86_64   17 
@@ -1317,7 +1255,7 @@ On a server host that has Internet access, use a command line editor to perform 
 2. Download the Ambari repository file to a directory on your installation host. 
 ```
 wget -nv https://username:password@archive.cloudera.com/p/ambari/ 
-amazonlinux2/2.x/updates/2.7.5.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
+amazonlinux2/2.x/updates/2.7.6.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
 ```
 **Important**
 
@@ -1330,7 +1268,7 @@ You should see values similar to the following for Ambari repositories in the li
 ```
 repo id repo name  
  status 
-ambari-2.7.5.0-72 ambari Version - ambari-2.7.5.0-72 12 epel/x86_64 Extra Packages for Enterprise Linux 7 - x86_64   11,387 
+ambari-2.7.6.0-72 ambari Version - ambari-2.7.6.0-72 12 epel/x86_64 Extra Packages for Enterprise Linux 7 - x86_64   11,387 
 ol7_UEKR4/x86_64 Latest Unbreakable Enterprise Kernel Release 4  for Amazon Linux 2Server (x86_64) 295 ol7_latest/x86_64 Amazon Linux 2Server Latest (x86_64)  
  18,642 
 puppetlabs-deps/x86_64 Puppet Labs Dependencies El 7 - x86_64   17 
@@ -1356,57 +1294,9 @@ must be available for install. These packages are typically available as part of
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
-### 4.3.3. SLES 12 
 
-On a server host that has Internet access, use a command line editor to perform the following: 
 
-**Steps** 
-
-1. Log in to your host as root. 
-
-2. Download the Ambari repository file to a directory on your installation host. 
-
-```
-wget -nv https://username:password@archive.cloudera.com/p/ambari/sles12/2.x/ updates/2.7.5.0/ambari.repo -O /etc/zypp/repos.d/ambari.repo
-```
-
-**Important** 
-
-Do not modify the ambari.repo file name. This file is expected to be available on the Ambari Server host during Agent registration.
-
-3. Confirm the downloaded repository is configured by checking the repo list.
-
-```zypper repos```
-
-You must view the Ambari repositories in the list.
-
-```
-# | Alias | Name |  Enabled | Refresh 
---+------------------------- +-------------------------------------- +---------+-------- 
-1 | ambari-2.7.5.0-72 | ambari Version - ambari-2.7.5.0-72 | Yes |  No 
-2 | http-demeter.uni | SUSE-Linux-Enterprise-Software 
- -regensburg.de-c997c8f9 | -Development-Kit-12-SP1 12.1.1-1.57 | Yes   | Yes 
-3 | opensuse | OpenSuse | Yes   | Yes 
-```
-Version values vary, depending on the installation.
-
-**Note**
- 
-When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
-
-Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
-must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages.
-
-**Next Step** 
-
-* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server)
-* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
-
-**More Information** 
-
-[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
-
-### 4.3.4. Ubuntu 16
+### 4.3.3. Ubuntu 16
 
 On a server host that has Internet access, use a command line editor to perform the following: 
 
@@ -1415,7 +1305,7 @@ On a server host that has Internet access, use a command line editor to perform 
 1. Log in to your host as root.
 2. Download the Ambari list file to a directory on your installation host. 
 ```
-wget -O /etc/apt/sources.list.d/ambari.list https://username:password@archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.5. 0/ambari.list 
+wget -O /etc/apt/sources.list.d/ambari.list https://username:password@archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.6. 0/ambari.list 
 
 apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD
 
@@ -1449,7 +1339,7 @@ must be available for install. These packages are typically available as part of
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
-### 4.3.5. Ubuntu 18 
+### 4.3.4. Ubuntu 18 
 
 On a server host that has Internet access, use a command line editor to perform the following: 
 
@@ -1459,7 +1349,7 @@ On a server host that has Internet access, use a command line editor to perform 
 2. Download the Ambari list file to a directory on your installation host. 
 ```
 wget -O /etc/apt/sources.list.d/ambari.list https:// 
-username:password@archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.5. 0/ambari.list 
+username:password@archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.6. 0/ambari.list 
 apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD apt-get update
 ```
 **Important** 
@@ -1491,56 +1381,13 @@ must be available for install. These packages are typically available as part of
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
-### 4.3.6. Debian 9 
-
-On a server host that has Internet access, use a command line editor to perform the following: 
-
-**Steps** 
-
-1. Log in to your host as root.
-2. Download the Ambari list file to a directory on your installation host. 
-```
-wget -O /etc/apt/sources.list.d/ambari.list https:// 
-username:password@archive.cloudera.com/p/ambari/debian9/2.x/updates/2.7.5.0/ ambari.list 
-apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD apt-get update
-```
-**Important** 
-
-Do not modify the ambari.list file name. This file is expected to be available on the Ambari Server host during Agent registration.
-
-3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
-```
-apt-cache showpkg ambari-server 
-apt-cache showpkg ambari-agent 
-apt-cache showpkg ambari-metrics-assembly
-```
-You must view the Ambari packages in the list. 
-
-**Note** 
-
-When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
-
-Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
-must be available for installation. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
-
-**Next Step** 
-
-* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server)
-* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
-
-**More Information**
-
-[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
-
 ## 4.4. Install the Ambari Server 
 
 Follow the instructions in the section for the operating system that runs your installation host. 
 
 * [RHEL/CentOS/Oracle Linux 7](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#431-rhelcentosoracle-linux-7)
-* [SLES 12](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#433-sles-12)
 * [Ubuntu 16](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#434-ubuntu-16)
 * [Ubuntu 18](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#435-ubuntu-18)
-* [Debian 9](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#436-debian-9)
 
 Use a command line editor to perform each instruction.
 
@@ -1556,12 +1403,12 @@ On a server host that has Internet access, use a command line editor to perform 
 
 For example, the output displays the following: 
 ```
-#VERSION_NUMBER=2.7.5.0-72 
-[ambari-2.7.5.0] 
-#json.url = http://public-repo-1.acceldata.com/ODP/odp_urlinfo.json name=ambari Version - ambari-2.7.5.0 
-baseurl=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/ updates/2.7.5.0 
+#VERSION_NUMBER=2.7.6.0-72 
+[ambari-2.7.6.0] 
+#json.url = http://public-repo-1.acceldata.com/ODP/odp_urlinfo.json name=ambari Version - ambari-2.7.6.0 
+baseurl=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/ updates/2.7.6.0 
 gpgcheck=1 
-gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/ updates/2.7.5.0/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins 
+gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/ updates/2.7.6.0/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins 
 enabled=1 
 priority=1 
 ```
@@ -1575,13 +1422,13 @@ A successful installation displays output similar to the following:
 Installing : postgresql-libs-9.2.18-1.el7.x86_64 1/4 
 Installing : postgresql-9.2.18-1.el7.x86_64 2/4 
 Installing : postgresql-server-9.2.18-1.el7.x86_64 3/4 
-Installing : ambari-server-2.7.5.0-124.x86_64 4/4 
-Verifying : ambari-server-2.7.5.0-124.x86_64 1/4 
+Installing : ambari-server-2.7.6.0-124.x86_64 4/4 
+Verifying : ambari-server-2.7.6.0-124.x86_64 1/4 
 Verifying : postgresql-9.2.18-1.el7.x86_64 2/4 
 Verifying : postgresql-server-9.2.18-1.el7.x86_64 3/4 
 Verifying : postgresql-libs-9.2.18-1.el7.x86_64 4/4 
 Installed: 
- ambari-server.x86_64 0:2.7.5.0-72 
+ ambari-server.x86_64 0:2.7.6.0-72 
 Dependency Installed: 
  postgresql.x86_64 0:9.2.18-1.el7 
  postgresql-libs.x86_64 0:9.2.18-1.el7 
@@ -1594,7 +1441,7 @@ Complete!
 Accept the warning about trusting the Acceldata GPG Key. That key will be automatically downloaded and used to validate packages from 
 Acceldata. You will see the following message: 
 
-_Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) <jenkin@acceldata.com>" From : gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.5.0/RPM-GPG-KEY/RPM-GPG-KEY Jenkins_ 
+_Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) <jenkin@acceldata.com>" From : gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0/RPM-GPG-KEY/RPM-GPG-KEY Jenkins_ 
 
 **Note** 
 
@@ -1611,63 +1458,8 @@ must be available for installation. These packages are typically available as pa
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
-### 4.4.2. SLES 12 
 
-On a server host that has Internet access, use a command line editor to perform the following: 
-
-**Steps** 
-
-1. Before installing Ambari, you must update username and password in the ambari.repo file. Run the following command:  
-
-**vi /etc/zypp/repos.d/ambari.repo** 
-
-For example, the output displays the following: 
-```
-[ambari-2.7.5.0] 
-name=ambari Version - ambari-2.7.5.0 
-enabled=1 
-autorefresh=0 
-username=<username> 
-password=<password> 
-baseurl=https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.0 type=rpm-md 
-priority=1
-gpgcheck=0 
-gpgkey=https://archive.cloudera.com/p/ambari/sles12/2.x/updates/2.7.5.0/RPM GPG-KEY/RPM-GPG-KEY-Jenkins
-```
-
-2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```zypper install ambari-server```
-
-3. Enter y when prompted to confirm transaction and dependency checks. A successful installation displays output similar to the following:
-```
-Retrieving package postgresql-libs-8.3.5-1.12.x86_64 (1/4), 172.0 KiB (571.0  KiB unpacked) 
-Retrieving: postgresql-libs-8.3.5-1.12.x86_64.rpm [done (47.3 KiB/s)] Installing: postgresql-libs-8.3.5-1.12 [done] 
-Retrieving package postgresql-8.3.5-1.12.x86_64 (2/4), 1.0 MiB (4.2 MiB  unpacked) 
-Retrieving: postgresql-8.3.5-1.12.x86_64.rpm [done (148.8 KiB/s)] 
-Installing: postgresql-8.3.5-1.12 [done] 
-Retrieving package postgresql-server-8.3.5-1.12.x86_64 (3/4), 3.0 MiB (12.6  MiB unpacked) 
-Retrieving: postgresql-server-8.3.5-1.12.x86_64.rpm [done (452.5 KiB/s)] Installing: postgresql-server-8.3.5-1.12 [done] 
-Updating etc/sysconfig/postgresql... 
-Retrieving package ambari-server-2.7.4.0-118.noarch (4/4), 99.0 MiB (126.3  MiB unpacked) 
-Retrieving: ambari-server-2.7.4.0-118.noarch.rpm [done (3.0 MiB/s)] Installing: ambari-server-2.7.4.0-118 [done] 
-ambari-server 0:off 1:off 2:off 3:on 4:off 5:on 6:off
-```
-
-**Note** 
-
-When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
-
-Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
-must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages.
-
-**Next Step**
-
-[Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
-
-**More Information**
-
-[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
-
-### 4.4.3. Ubuntu 16 
+### 4.4.2. Ubuntu 16 
 
 On a server host that has Internet access, use a command line editor to perform the following: 
 
@@ -1683,7 +1475,7 @@ apt-get install apt-transport-https
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository) 
 
-### 4.4.4. Ubuntu 18 
+### 4.4.3. Ubuntu 18 
 
 On a server host that has Internet access, use a command line editor to perform the following: 
 
@@ -1696,9 +1488,9 @@ On a server host that has Internet access, use a command line editor to perform 
 For example, the output displays the following: 
 
 ```
-#VERSION_NUMBER=2.7.5.0-72
-#json.url = https://archive.cloudera.com/p/ambari/2.7.5.0-72//ubuntu18/ODP/ odpdev_urlinfo.json 
-deb https://username:password@archive.cloudera.com/p/ambari/2.7.5.0-72/ ubuntu16 Ambari main
+#VERSION_NUMBER=2.7.6.0-72
+#json.url = https://archive.cloudera.com/p/ambari/2.7.6.0-72//ubuntu18/ODP/ odpdev_urlinfo.json 
+deb https://username:password@archive.cloudera.com/p/ambari/2.7.6.0-72/ ubuntu16 Ambari main
 ```
 2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```apt-get install ambari-server```
 
@@ -1717,37 +1509,7 @@ must be available for install. These packages are typically available as part of
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository) 
 
-### 4.4.5. Debian 9
 
-On a server host that has Internet access, use a command line editor to perform the following: 
-
-**Steps** 
-
-1. Before installing Ambari, you must update ```username``` and ```password``` in the ```ambari.list``` file. Run the following command:  
-
-**vi /etc/apt/sources.list.d/ambari.list** 
-```
-For example, the output displays the following: 
-#VERSION_NUMBER=2.7.5.0-72 
-#json.url = http://public-repo-1.acceldata.com/ODP/odp_urlinfo.json deb https://username:password@archive.cloudera.com/p/ambari/debian9/2.x/ updates/2.7.5.0 Ambari main  
-```
-
-2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```apt-get install ambari-server```
-  
-**Note** 
-
-When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
-
-Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
-must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
-
-**Next Step** 
-
-[Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server) 
-
-**More Information** 
-
-[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
  
 
 ## 4.5. Set Up the Ambari Server 
@@ -1853,7 +1615,7 @@ Oracle Java License Terms
 
 # 5. Working with Management Packs
 
-Management packs allow you to deploy a range of services to your Ambari-managed cluster. You can use a management pack to deploy a specific component or service, or to deploy an entire platform, like HDF. 
+Management packs allow you to deploy a range of services to your Ambari-managed cluster. You can use a management pack to deploy a specific component or service, or to deploy an entire platform, like odp. 
 
 In general, when working with management packs, you perform the following tasks in this order: 
 
@@ -1979,7 +1741,7 @@ The available versions are shown in TABs. When you select a TAB, Ambari attempts
 
 If Ambari has access to the Internet, the specific Versions will be listed as options in the DROPDOWN. Once you select the version from the drop-down, the repository URLs will be displayed. In the repository URLs, you must include the ```username:password``` (credentials). 
 
-If you have a Version Definition File for a version that is not listed, you can click **Add Version…** and upload the VDF file. If you are uploading the VDF file, make sure to append the credentials to the base URL. If you are providing the VDF URL, you must include the ```username:password``` in the URL. For example: ```https:// username:password@archive.cloudera.com/p/ODP/ubuntu16/3.x/ updates/3.1.5.6091/ODP-3.1.5.6091-7.xml```
+If you have a Version Definition File for a version that is not listed, you can click **Add Version…** and upload the VDF file. If you are uploading the VDF file, make sure to append the credentials to the base URL. If you are providing the VDF URL, you must include the ```username:password``` in the URL. For example: ```https:// username:password@archive.cloudera.com/p/ODP/ubuntu16/3.x/ updates/3.2.2.0-1/ODP-3.2.2.0-1-7.xml```
 
 In addition, a **Default Version Definition** is also included in the list if you do not have Internet access or are not sure which specific version to install
 
@@ -1987,11 +1749,8 @@ In addition, a **Default Version Definition** is also included in the list if yo
 
 In case your Ambari Server has access to the Internet but has to go through an Internet Proxy Server, be sure to setup the Ambari Server for an Internet Proxy. 
 
-For SLES 12: Create the odp.cat file with your paywall credentials. The file is available here: /etc/zypp/credentials.d/odp.cat. This is the default location. If there is change in the location of the odp.cat file, then you must provide the changed location. You must update the username and password in the odp.cat file: ```username=<username> password=<password>```. 
 
-Add ```?credentials=odp.cat``` as a postfix to the end of BaseURL and gpgkey. For example, **https://archive.cloudera.com/p/ ODPDC/7.x/7.1.6.0/ambari.repo?credentials=odp.cat** 
-
-For more information, see https://doc.opensuse.org/projects/libzypp/12.1/ group__ZyppConfig.html
+For more information, see https://doc.opensuse.org/projects/libzypp/12.1/group__ZyppConfig.html
 
 **Choosing Repositories** 
 
@@ -1999,15 +1758,10 @@ Ambari gives you a choice to install the software from the Public Repositories (
 
 The UI displays repository Base URLs based on Operating System Family (OS Family). Be sure to set the correct OS Family based on the Operating System you are running. 
 
-**redhat7** Red Hat 7, CentOS 7, Oracle Linux 7, Amazon Linux 2 
+**redhat7** Red Hat 7, CentOS 7,
 
-**sles12** SUSE Linux Enterprise Server 12 
 
-**ubuntu16** Ubuntu 16
-
-**ubuntu18** Ubuntu 18 
-
-**debian9** Debian 9 
+**ubuntu20** Ubuntu 18/20 
 
 **Advanced Options** 
 
@@ -2045,30 +1799,30 @@ Configuring Ambari to use RedHat Satellite or Spacewalk
  
 The Ambari Server uses Version Definition Files (VDF) to understand which product and component versions are included in a release. In order for Ambari to work well with Satellite or Spacewalk, you must create a custom VDF file for the specific Operating System versions in your cluster that tells Ambari which RedHat Satellite or Spacewalk channel names to use when installing or upgrading the cluster.
 
-To create a custom VDF file, we recommend downloading an existing VDF from our ODP 3.1.5 Repositories table to your local desktop. Once downloaded, open the VDF file in your preferred editor and change the <repoid/> tags for each repository to match the Satellite or Spacewalk channel names previously configured. For this example, I’ve created the following channels in Satellite or Spacewalk:
+To create a custom VDF file, we recommend downloading an existing VDF from our ODP 3.2.2.0 Repositories table to your local desktop. Once downloaded, open the VDF file in your preferred editor and change the <repoid/> tags for each repository to match the Satellite or Spacewalk channel names previously configured. For this example, I’ve created the following channels in Satellite or Spacewalk:
 
 **Table 6.1. Example Channel Names for Acceldata Repositories** 
 
 Acceldata Repository | RedHat Satellite or Spacewalk Channel Name
 --|--
-ODP-3.1.5.6091|odp_3.1.5.6091
-ODP-3.1-GPL* |odp_3.1_gpl
+ODP-3.2.2.0-1|odp_3.2.2.0-1
+ODP-3.2-GPL* |odp_3.2_gpl
 ODP-UTILS-1.1.0.22|odp_utils_1.1.0.22
 
 * _If LZO compression is going to be used in your cluster, see Configuring LZO Compression for more information_
 ```
 <repository-info> 
  <os family="redhat7"> 
- <package-version>3_0_0_0_*</package-version> 
+ <package-version>3_2_2_0_*</package-version> 
  <repo> 
- <baseurl>http://public-repo-1.acceldata.com/ODP/centos7/3.x/updates/3.1.5. 6091</baseurl> 
- <repoid>odp_3.1.5.6091</repoid> 
+ <baseurl> </baseurl> 
+ <repoid>odp_3.2.2.0-1</repoid> 
  <reponame>ODP</reponame> 
  <unique>true</unique> 
  </repo> 
  <repo> 
- <baseurl>http://public-repo-1.acceldata.com/ODP-GPL/centos7/3.x/updates/3. 1.5.6091</baseurl> 
- <repoid>odp_3.1_gpl</repoid> 
+ <baseurl> </baseurl> 
+ <repoid>odp_3.2_gpl</repoid> 
  <reponame>ODP-GPL</reponame> 
  <unique>true</unique> 
  <tags> 
@@ -2076,7 +1830,7 @@ ODP-UTILS-1.1.0.22|odp_utils_1.1.0.22
  </tags> 
  </repo> 
  <repo> 
- <baseurl>http://public-repo-1.acceldata.com/ODP-UTILS-1.1.0.22/repos/ centos7</baseurl> 
+ <baseurl> </baseurl> 
  <repoid>odp_utils_1.1.0.22</repoid> 
  <reponame>ODP-UTILS</reponame> 
  <unique>false</unique> 
@@ -2286,7 +2040,7 @@ Using the Microsoft SQL Server or SQL Anywhere database options are not supporte
 
 **Directories** 
 
-Choosing the right directories for data and log storage is critical. Ambari chooses reasonable defaults based on the mount points available in your environment but you are strongly encouraged to review the default directory settings recommended by Ambari. In particular, confirm directories such as /tmp and /var are not being used for HDFS NameNode directories and DataNode directories under the HDFS tab. 
+Choosing the right directories for data and log storage is critical. Ambari chooses reasonable defaults based on the mount points available in your environment but you are strongly encouraged to review the default directory settings recommended by Ambari. In particular, confirm directories such as /tmp and /var are not being used for odpS NameNode directories and DataNode directories under the odpS tab. 
 
 **Accounts** 
 
