@@ -1,1 +1,1 @@
-Acceldata 
+2023, Acceldata Inc — All Rights Reserved.
