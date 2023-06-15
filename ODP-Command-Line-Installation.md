@@ -337,7 +337,7 @@ Oozie has been installed.
 
 ```chmod 644 /usr/share/java/postgresql-jdbc.jar```
 
-##### 1.1.5.2.3. Installing PostgreSQL on Ubuntu and Debian 
+##### 1.1.5.2.3. Installing PostgreSQL on Ubuntu 18/20
 
 To install a new instance of PostgreSQL: 
 
@@ -607,7 +607,7 @@ After testing the dbuser login, use the exit command to exit MySQL.
 
 ```zypper install mysql-connector-java*```
 
-##### 1.1.5.4.3. Ubuntu/Debian 
+##### 1.1.5.4.3. Ubuntu 18/20
 
 To install a new instance of MySQL: 
 
@@ -710,11 +710,6 @@ the ODP Reference Guide.
 ```
 apt-get update 
 wget http://public-repo-1.acceldata.com/ODP/ubuntu<version>/2.x/updates/2. 6.3.0/odp.list -O /etc/apt/sources.list.d/odp.list
-```
-Debian 
-```
-apt-get update 
-wget http://public-repo-1.acceldata.com/ODP/debian<version>/2.x/updates/2. 6.3.0/odp.list -O /etc/apt/sources.list.d/odp.list
 ```
 
 ## 1.4. Deciding on a Deployment Type 
@@ -830,7 +825,7 @@ Restart iptables after your setup is complete.
 
 Restart firewalld after your setup is complete.
 
-On Ubuntu and Debian host machines, execute the following command to disable iptables:
+On Ubuntu 18/20 Host machines, execute the following command to disable iptables:
 
 ```service ufw stop```
 
@@ -1484,7 +1479,7 @@ For Ubuntu 18/20:
 
 **Note** 
 
-Grant the zookeeper user shell access on Ubuntu and Debian. 
+Grant the zookeeper user shell access on Ubuntu 18/20. 
 
 ```usermod -s /bin/bash zookeeper```
 
@@ -1523,7 +1518,7 @@ kerberos.removeRealmFromPrincipal = true
 ```
 **Note**
  
-Grant the zookeeper user shell access on Ubuntu and Debian. 
+Grant the zookeeper user shell access on Ubuntu 18/20. 
 
 ```usermod -s /bin/bash zookeeper```
 
@@ -2537,7 +2532,7 @@ Complete the following instructions to set up a mirror server that has no access
 
 Select a mirror server host with the following characteristics:
 
-* The server OS is Debian 7, CentOS (6,7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
+* The server OS is CentOS (7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
 * This server and the cluster nodes are all running the same OS.
 
 **Note** 
@@ -2676,7 +2671,7 @@ Complete the following instructions to set up a mirror server that has temporary
 
 Select a local mirror server host with the following characteristics:
 
-* The server OS is Debian 7, CentOS (6,7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
+* The server OS is CentOS (7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
 * The local mirror server and the cluster nodes must have the same OS. If they are not running CentOS or RHEL, the mirror server must not be a member of the Hadoop cluster. 
 
 **Note** 
