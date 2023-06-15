@@ -1224,7 +1224,7 @@ Ambari Server by default uses an embedded PostgreSQL database. When you install 
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
-### 4.3.4. Ubuntu 18/20
+### 4.3.2. Ubuntu 18/20
 
 On a server host that has Internet access, use a command line editor to perform the following: 
 
