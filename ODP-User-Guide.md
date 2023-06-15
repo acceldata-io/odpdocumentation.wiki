@@ -43,7 +43,7 @@ To check the available memory on any host, run the following command.
 
 ```free -m```
 ```
-**Note**: 
+<b>Note</b>: 
 
 Use these values as guidelines. Be sure to test them for your specific environment.
 ```
