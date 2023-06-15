@@ -1425,8 +1425,11 @@ For Ubuntu 18/20:
 
 2. Create a principal for ZooKeeper: 
 
-```sudo kadmin.local -q 'addprinc zookeeper/``` 
-```<ZOOKEEPER_HOSTNAME>@STORM.EXAMPLE.COM'``` 
+```
+sudo kadmin.local -q 'addprinc zookeeper/
+
+<ZOOKEEPER_HOSTNAME>@STORM.EXAMPLE.COM'
+``` 
 
 3. Create a keytab for ZooKeeper: 
 
