@@ -1105,11 +1105,11 @@ Use the link appropriate for your OS family to download a repository file that c
 
 OS | Format | URL
 --|--|--
-RedHat 7 | Base URL |https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0
-CentOS 7 | Repo File |https://archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0
-Ububtu 18 |Base URL |https://archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.6.0
-Ububtu 18| Repo File  | https://archive.cloudera.com/p/ambari/ubuntu18/2.x.updates/2.7.6.0/ambari.list
-Ububtu 18 | Tarball md5, asc| https://archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.6.0/ambari-2.7.6.0- ubuntu18.tar.gz
+RedHat 7 | Base URL |
+CentOS 7 | Repo File |
+Ububtu 18 |Base URL |
+Ububtu 18| Repo File  |
+Ububtu 18 | Tarball md5, asc|
 
 
 ## 3.2. ODP Stack Repositories 
