@@ -250,9 +250,11 @@ This should return the <fully.qualified.domain.name> you just set.
 
 2. Modify the HOSTNAME property to set the fully qualified domain name. 
 
-```NETWORKING=yes ```
+```
+NETWORKING=yes
 
-```HOSTNAME=<fully.qualified.domain.name>```
+HOSTNAME=<fully.qualified.domain.name>
+```
 
 ### 1.4.5. Configuring iptables 
 
