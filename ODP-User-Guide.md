@@ -660,7 +660,7 @@ If you have already installed a MySQL database, you may skip these steps.
 You must install Postgres 9.5 or later for SAM and Schema Registry. Ambari does not install Postgres 9.5, so you must perform a manual Postgres 
 installation. 
 
-**Steps **
+**Steps**
 
 1. Install Red Hat Package Manager (RPM) according to the requirements of your operating system: 
 
