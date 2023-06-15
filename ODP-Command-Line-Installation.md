@@ -2575,7 +2575,7 @@ c. On your mirror server, create a directory for your web server.
 
 For example, from a shell window, type:
 
-* ForRHEL/CentOS/Oracle: 
+* ForRHEL/CentOS 7: 
 
 ```mkdir –p /var/www/html/odp/```
 
@@ -2724,7 +2724,7 @@ On your mirror server, create a directory for your web server.
 
 • For example, from a shell window, type: 
 
-• For RHEL/CentOS/Oracle: 
+• For RHEL/CentOS 7: 
 
 ```mkdir –p /var/www/html/odp/``` 
 
@@ -2738,7 +2738,7 @@ On your mirror server, create a directory for your web server.
 
 * Continuing the previous example, from a shell window, type:
 
-* For RHEL/CentOS/Oracle/Ubuntu: 
+* For RHEL/CentOS 7/Ubuntu 18/20: 
 
 ```cd/var/www/html/odp```
 
@@ -2841,7 +2841,7 @@ Ubuntu 18 /20 |
 
      ```yum install ambari-server```
 
-* If your cluster runs CentOS, Oracle, or RHEL and if you have multiple repositories configured in your environment, deploy the following plugin on all the nodes in your cluster. 
+* If your cluster runs CentOS 7, or RHEL and if you have multiple repositories configured in your environment, deploy the following plugin on all the nodes in your cluster. 
 
   * Install the plugin. 
 
