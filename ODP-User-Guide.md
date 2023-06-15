@@ -172,17 +172,19 @@ The clocks of all the nodes in your cluster and the machine that runs the browse
 
 To install the NTP service and ensure it's ensure it's started on boot, run the following commands on each host:
 
-* RHEL/CentOS/Rocky Linux 
+* RHEL/CentOS 7
 
- ```yum install -y ntp```
-```systemctl enable ntpd```
+ ```
+yum install -y ntp
+systemctl enable ntpd
+```
 
-* Ubuntu 
+* Ubuntu 18/20
 
-```apt-get install ntp``` 
-
-```update-rc.d ntp defaults``` 
-
+```
+apt-get install ntp 
+update-rc.d ntp defaults
+``` 
 
 
 ### 1.4.4. Check DNS and NSCD 
@@ -202,15 +204,19 @@ For example: ```vi /etc/hosts ```
 
 For example: 
 
-```1.2.3.4 <fully.qualified.domain.name> ```
+```
+1.2.3.4 <fully.qualified.domain.name> 
+```
 
 **Important** 
 
 Do not remove the following two lines from your hosts file. Removing or editing the following lines may cause various programs that require network functionality to fail. 
 
-```127.0.0.1 localhost.localdomain localhost ```
+```
+127.0.0.1 localhost.localdomain localhost 
 
-```::1 localhost6.localdomain6 localhost6 ```
+::1 localhost6.localdomain6 localhost6
+ ```
 
 #### 1.4.4.2. Set the Hostname 
 
@@ -242,8 +248,8 @@ For Ambari to communicate during setup with the hosts it deploys to and manages,
 
 OS | Command |
 -- | -- 
-RHEL/CentOS | ```systemctl disable``` <br/>``` firewalld service```<br/> ```firewalld stop```
-Ubuntu   |```sudo ufw disable``` <br/> ```sudo iptables -X```<br/> ```sudo iptables -t nat -F```<br/> ```sudo iptables -t nat -X``` <br/>  ```sudo iptables -t mangle -F ```<br/> ```sudo iptables -t mangle -X``` <br/> ```sudo iptables -P INPUT ACCEPT``` <br/>```sudo iptables -P FORWARD ACCEPT``` <br/>```sudo iptables -P OUTPUT ACCEPT```
+RHEL/CentOS 7| ```systemctl disable``` <br/>``` firewalld service```<br/> ```firewalld stop```
+Ubuntu 18/20 |```sudo ufw disable``` <br/> ```sudo iptables -X```<br/> ```sudo iptables -t nat -F```<br/> ```sudo iptables -t nat -X``` <br/>  ```sudo iptables -t mangle -F ```<br/> ```sudo iptables -t mangle -X``` <br/> ```sudo iptables -P INPUT ACCEPT``` <br/>```sudo iptables -P FORWARD ACCEPT``` <br/>```sudo iptables -P OUTPUT ACCEPT```
 
 You can restart iptables after setup is complete. If the security protocols in your environment prevent disabling iptables, you can proceed with iptables enabled, if all required ports are open and available.
 
@@ -335,7 +341,7 @@ GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'localhost' WITH GRANT OPTION; GRANT 
 
 If the file is not in the Java share directory, use the following command to install the MySQL connector .jar file. 
 
-* RHEL/CentOS
+* RHEL/CentOS 7
 
 ```yum install mysql-connector-java* ```
  
@@ -349,7 +355,7 @@ For example:
 
 ##### 1.4.7.1.2. Configuring PostgreSQL for Ranger  
 
-**RHEL/CentOS** 
+**RHEL/CentOS 7** 
 
 ```yum install postgresql-jdbc*``` 
 
@@ -467,8 +473,8 @@ The Ranger database user in PostgreSQL Server should be created before installin
 1. Using the master user account, log in to the PostgreSQL Server from the master user account (created during PostgreSQL instance creation) and execute the following commands:
 
 ```
-CREATE USER $rangerdbuser WITH LOGIN PASSWORD 'password'
-GRANT $rangerdbuser to $postgresroot
+CREATE USER $rangerdbuser WITH LOGIN PASSWORD 'password';
+GRANT $rangerdbuser to $postgresroot;
 ```
 
 Where ```$postgresroot``` is the PostgreSQL master user account (for example: postgresroot) and ```$rangerdbuser``` is the Ranger database user name (for example: rangeradmin). 
@@ -476,8 +482,8 @@ Where ```$postgresroot``` is the PostgreSQL master user account (for example: po
 2. If you are using Ranger KMS, execute the following commands:
 
 ```
-CREATE USER $rangerkmsuser WITH LOGIN PASSWORD 'password'
-GRANT $rangerkmsuser to $postgresroot
+CREATE USER $rangerkmsuser WITH LOGIN PASSWORD 'password';
+GRANT $rangerkmsuser to $postgresroot;
 ```
  
      Where ```$postgresroot``` is the PostgreSQL master user account (for example: postgresroot) and $rangerkmsuser is the Ranger KMS user name (for 
@@ -847,11 +853,11 @@ Before setting up your local repository, you must have met certain requirements.
 
 * Selected an existing server, in or accessible to the cluster, that runs a supported operating system. 
 * Enabled network access from all hosts in your cluster to the mirror server.
-* Ensured that the mirror server has a package manager installed such as yum (for RHEL, CentOS, Oracle, or Amazon Linux), or apt-get (forUbuntu). 
+* Ensured that the mirror server has a package manager installed such as yum (for RHEL, CentOS 7), or apt-get (forUbuntu). 
 
 **Optional**: 
 
-If your repository has temporary Internet access, and you are using RHEL, CentOS, Oracle, or Amazon Linux as your OS, installed yum utilities: 
+If your repository has temporary Internet access, and you are using RHEL, CentOS 7 as your OS, installed yum utilities: 
 ```
 yum install yum-utils createrepo 
 ```
