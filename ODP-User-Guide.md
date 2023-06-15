@@ -42,11 +42,11 @@ The Ambari host should have at least 1 GB RAM, with 500 MB free.
 To check the available memory on any host, run the following command. 
 
 ```free -m```
-```
-<b>Note</b>: 
 
-Use these values as guidelines. Be sure to test them for your specific environment.
-```
+>**Note**: 
+>
+>Use these values as guidelines. Be sure to test them for your specific environment.
+
 ### 1.2.3. Package Size and Inode Count Requirements
 
 <html>
