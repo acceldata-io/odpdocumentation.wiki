@@ -344,7 +344,7 @@ GRANT ALL PRIVILEGES ON *.* TO 'rangerdba'@'localhost' WITH GRANT OPTION; GRANT 
        mysql -u rangerdba -prangerdba 
        ```
 
-      After testing the ```rangerdba``` login, use the ```exit``` command to exit MySQL.
+After testing the ```rangerdba``` login, use the ```exit``` command to exit MySQL.      
 
 2. Use the following command to confirm that the mysql-connector-java.jar file is in the Java share directory. This command must be run on the server where Ambari server is installed.
 
