@@ -633,7 +633,7 @@ The standard ODP install fetches the software from a remote yum repository over 
 
 * 6.x line of RHEL/CentOS 7
 
-```wget -nv http://public-repo-1.acceldata.com/ODP/centos6/2.x/updates/2.6.3. 0/odp.repo -O /etc/yum.repos.d/odp.repo``` 
+```wget -nv http://public-repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.3. 0/odp.repo -O /etc/yum.repos.d/odp.repo``` 
   
 * 7.x line of RHEL/CentOS
  
@@ -2485,7 +2485,7 @@ Select a mirror server host with the following characteristics:
 
 Cluster OS | ODP Repository Tarballs
 -- | --
-RHEL/CentOS 7 | wget http://public repo-1.acceldata.com/ODP/centos6/2.x/updates/2.6.0.3/ODP-2.6.0.3-centos6-rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos6/ODPUTILS-1.1.0.21-centos6.tar.gz
+RHEL/CentOS 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.0.3/ODP-2.6.0.3-centos7-rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos7/ODPUTILS-1.1.0.21-centos7.tar.gz
 RHEL/CentOS 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.0.3/ODP-2.6.0.3-centos7-rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODPUTILS-1.1.0.21/repos/centos7/ODPUTILS-1.1.0.21-centos7.tar.gz
 Ubuntu 18 | wget http://publicrepo-1.acceldata.com/ODP/ubuntu14/2.x/updates/2.6.0.3/ODP-2.6.0.3-ubuntu14-deb.tar.gz <br/> wget http://publicrepo-1.acceldata.com/ODPUTILS-1.1.0.21/repos/ubuntu14/ODPUTILS-1.1.0.21-ubuntu14.tar.gz
 Ubuntu 20 | wget http://publicrepo-1.acceldata.com/ODP/ubuntu16/2.x/updates/2.6.0.3/ODP-2.6.0.3-ubuntu16-deb.tar.gz <br/> wget http://publicrepo-1.acceldata.com.s3.amazonaws.com/ODP-UTILS-1.1.0.21/repos/ubuntu16/ODPUTILS-1.1.0.21-ubuntu16.tar.gz
@@ -2546,8 +2546,8 @@ where
 
 Operating System | Value
 -- | --
-RHEL 6 | centos6
-RHEL 7 | centos7
+RHEL 6 | centos 7
+RHEL 7 | centos 7
 Ubuntu 18/20 |
 
 
@@ -2575,8 +2575,8 @@ where
 Operating System | Value
 -- | --
 
-RHEL 6 | centos6
-RHEL 7 | centos7
+RHEL 6 | centos 7
+RHEL 7 | centos 7
 Ubuntu 18/20 |
 
 </div><br /></b><!--EndFragment-->
@@ -2628,8 +2628,7 @@ Select a local mirror server host with the following characteristics:
 
 Cluster OS | ODP Repository Tarballs
 -- | --
-RHEL/CentOS/| wget http://public repo-1.acceldata.com/ODP/centos6/2.x/updates/2.6.0.3/odp.repo-O/etc/yum.repos.d/odp.repo
-RHEL/CentOS/| wget http://public repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.0.3/odp.repo-O/etc/zypp/repos.d/odp.repo
+RHEL/CentOS 7| wget http://public repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.0.3/odp.repo-O/etc/yum.repos.d/odp.repo
 Ubuntu 18| wget http://publicrepo-1.acceldata.com/ODP/ubuntu12/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list
 Ubuntu 20| wget http://publicrepo-1.acceldata.com/ODP/ubuntu14/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list
  
