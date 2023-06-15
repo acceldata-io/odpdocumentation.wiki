@@ -724,8 +724,8 @@ c. Start NTPD:
       # service iptables restart 
     ```
     c. Finally, configure clients to use the local NTP server. Edit the /etc/ntp.conf file and add the following line: 
-       
-       ```server $LOCAL_SERVER_IP OR HOSTNAME```
+     
+       server $LOCAL_SERVER_IP OR HOSTNAME
 
 ### 1.6.2. Disable SELinux 
 
