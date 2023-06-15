@@ -2577,7 +2577,7 @@ Operating System | Value
 
 RHEL 6 | centos 7
 RHEL 7 | centos 7
-Ubuntu 18/20 |
+Ubuntu 18/20 |a
 
 </div><br /></b><!--EndFragment-->
 </body>
