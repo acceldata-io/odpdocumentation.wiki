@@ -829,10 +829,10 @@ If your enterprise clusters have limited outbound Internet access, you should co
 
 Based on your Internet access, choose one of the following options:
  
-* **No Internet Access **
+* **No Internet Access**
 This option involves downloading the repository tarball, moving the tarball to the selected mirror server in your cluster, and extracting the tarball to create the repository.
 
-* **Temporary Internet Access **
+* **Temporary Internet Access**
 This option involves using your temporary Internet access to synchronize (using reposync) the software packages to your selected mirror server to create the repository. 
 
 Both options proceed in a similar, straightforward way. Setting up for each option presents some key differences, as described in the following sections: 
@@ -916,13 +916,13 @@ OS | Command
 For RHEL/CentOS 7 | ```cd /var/www/html```
 For Ubuntu 18/20 | ```cd /var/www/html```
 
-* For Ambari, create the ambari directory and reposync: 
+* For Ambari, create the Ambari directory and reposync: 
 ```
 mkdir -p ambari/<OS> 
 cd ambari/<OS> 
 reposync -r Updates-Ambari-2.7.6.0 
 ```
-In this syntax, the value of <OS> is amazonlinux2, centos7, Ubuntu16, or Ubuntu18. 
+In this syntax, the value of <OS> is centos7, Ubuntu 18, or Ubuntu 20. 
 
 **Important** 
  
@@ -945,8 +945,8 @@ reposync -r odp-<latest.version>
 OS | Command
 -- |--
 For Ambari | ```createrepo <web.server.directory>/ambari/ <OS>/Updates-Ambari-2.7.6.0```
-For ODP Stack Repositories | ```createrepo <web.server.directory>/odp/<OS>/ ODP-<latest.version> createrepo <web.server.directory>/odp/<OS>/ ODP-UTILS-<version> ```
-For odp Stack Repositories| ```createrepo <web.server.directory>/odp/<OS>/ odp-<latest.version>```
+For ODP Stack Repositories | ```createrepo <web.server.directory>/odp/<OS>/ODP-<latest.version>createrepo<web.server.directory>/odp/<OS>/ODP-UTILS-<version> ```
+For odp Stack Repositories| ```createrepo <web.server.directory>/odp/<OS>/odp-<latest.version>```
 
 5. Confirm that you can browse to the newly created repository: 
 
@@ -956,7 +956,7 @@ For odp Stack Repositories| ```createrepo <web.server.directory>/odp/<OS>/ odp-<
 * ODP-UTILS Base URL http://<web.server>/odp/<OS>/ODP-UTILS-<version> Where: 
   * <web.server> – The FQDN of the web server host 
   * <version> – The Acceldata stack version number 
-  * <OS> – centos7, Ubuntu16, or Ubuntu 18.
+  * <OS> – centos 7, Ubuntu 18, or Ubuntu 20.
 
 **Important** 
 
@@ -970,8 +970,10 @@ Be sure to record these Base URLs. You will need them when installing Ambari and
 
    b. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following: 
    
-      ```enabled=1``` 
-      ```gpgcheck=0```
+      ```
+      enabled=1
+      gpgcheck=0
+      ```
 
 ### 2.1.3. Setting Up a Local Repository with No Internet Access 
 
