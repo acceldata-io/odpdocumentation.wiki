@@ -1019,7 +1019,7 @@ Ambari and the cluster.
 
 1. Download the ambari.repo file from the public repository: 
 ```
-https://username:password@archive.cloudera.com/p/ambari/<OS>/2.x/updates/2. 7.5.0/ambari.repo 
+https://username:password@archive.cloudera.com/p/ambari/<OS>/2.x/updates/2.7.6.0/ambari.repo 
 ```
 <OS> – centos7, Ubuntu16, or Ubuntu 18. 
 
@@ -1190,7 +1190,7 @@ On a server host that has Internet access, use a command line editor to perform 
 1. Log in to your host as root. 
 2. Download the Ambari repository file to a directory on your installation host. 
 ```
-wget -nv https://username:password@archive.cloudera.com/p/ambari/centos7/2. x/updates/2.7.6.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
+wget -nv https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0/ambari.repo-O/etc/yum.repos.d/ambari.repo 
 ```
 
 **Important** 
@@ -1289,7 +1289,7 @@ On a server host that has Internet access, use a command line editor to perform 
 1. Log in to your host as root.
 2. Download the Ambari list file to a directory on your installation host. 
 ```
-wget -O /etc/apt/sources.list.d/ambari.list https://username:password@archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.6. 0/ambari.list 
+wget-O/etc/apt/sources.list.d/ambari.list https://username:password@archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.6.0/ambari.list 
 
 apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD
 
@@ -1473,8 +1473,8 @@ For example, the output displays the following:
 
 ```
 #VERSION_NUMBER=2.7.6.0-72
-#json.url = https://archive.cloudera.com/p/ambari/2.7.6.0-72//ubuntu18/ODP/ odpdev_urlinfo.json 
-deb https://username:password@archive.cloudera.com/p/ambari/2.7.6.0-72/ ubuntu16 Ambari main
+#json.url = https://archive.cloudera.com/p/ambari/2.7.6.0-72//ubuntu18/ODP/odpdev_urlinfo.json 
+deb https://username:password@archive.cloudera.com/p/ambari/2.7.6.0-72/ubuntu16Ambarimain
 ```
 2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```apt-get install ambari-server```
 
