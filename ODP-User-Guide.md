@@ -1128,7 +1128,7 @@ Previously, ODP repositories were located on AWS S3. As of ODP 3.2.2.0 / Ambari 
 
 When you obtain your authentication credentials, use them to form the URL where you can access the ODP repository in the ODP archive, as shown below. Insert your username and password at the front of the URL. 
 
-Table 3.1. ODP Repository URLs 
+**Table 3.1. ODP Repository URLs** 
 
 OS | Version Number | Repository Name | Format | URL
 --|--|--|--|--
@@ -1143,9 +1143,7 @@ OS | Version Number | Repository Name | Format | URL
 Redhat 7|ODP-3.2.2.0-1 |ODP |Base URL|
 Redhat 7|ODP-3.2.2.0-1|ODP|Repo URL|
 Redhat 7|ODP-3.2.2.0-1|ODP|Tarball mdc, asc|
-Ubuntu 16/Ubuntu 18|ODP-3.2.2.0-1|ODP|Tarball mdc, asc|
-
-ODP 3.1.5 Repositories 
+Ubuntu 16/Ubuntu 18|ODP-3.2.2.0-1|ODP|Tarball mdc, asc| 
 
 # 4. Installing Ambari 
 
