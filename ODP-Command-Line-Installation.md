@@ -840,17 +840,6 @@ WebHCat | WEBHCAT_CONF_DIR | Directory to store the WebHCat configuration files.
 WebHCat | WEBHCAT_LOG_DIR | Directory to store the WebHCat logs. For example, var/log/webhcat.
 WebHCat | WEBHCAT_PID_DIR | Directory to store the WebHCat process ID. For example, /var/run/ webhcat.
 HBase | HBASE_CONF_DIR | Directory to store the Apache HBase configuration files. For example, /etc/ hbase/conf.
-
-</div></b><!--EndFragment-->
-</body>
-</html>
-
-<html>
-<body>
-<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-6b08d5ee-7fff-b23d-331f-f62f33451143"><p dir="ltr" style="line-height:1.2;margin-right: 2.47650146484375pt;text-align: right;margin-top:0pt;margin-bottom:0pt;"><span style="font-size:10.5pt;font-family:Arial;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"></span></p><div dir="ltr" style="margin-left:79.69805526733398pt;" align="left">
-
-Hadoop Service | Parameter | Definition
--- | -- | --
 HBase | HBASE_LOG_DIR | Directory to store the HBase logs. For example, /var/log/hbase.
 HBase | HBASE_PID_DIR | Directory to store the HBase process ID. For example, /var/run/hbase.
 ZooKeeper | ZOOKEEPER_DATA_DIR | Directory where Apache ZooKeeper stores data. For example, /grid/ hadoop/zookeeper/data
