@@ -13,5 +13,7 @@
     4. [Set up Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/Set-Up-the-Ambari-Server)
     5. [Work with Management Packs](https://github.com/acceldata-io/odpdocumentation/wiki/Work-with-Management-Packs)
 4. [ODP Cluster Installation](https://github.com/acceldata-io/odpdocumentation/wiki/Setup-ODP-Cluster) 
-    1. [Customize Services](https://github.com/acceldata-io/odpdocumentation/wiki/Customize-Services)   
+    1. [Customize Services](https://github.com/acceldata-io/odpdocumentation/wiki/Customize-Services)
+    2. [ODP User Guide](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide)   
+    3. [ODP Command Line Installation](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-Command-Line-Installation)
     
