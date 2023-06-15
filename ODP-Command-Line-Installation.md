@@ -24,7 +24,7 @@ To run Open Source Data Platform, your system must meet minimum requirements.
 
 ### 1.1.1. Hardware Recommendations
 
-Although there is no single hardware requirement for installing ODP, there are some basic guidelines. A complete installation of ODP 2.6.0 consumes about 6.5 GB of disk space. For more information about ODP hardware recommendations, see the _ODP Cluster Planning Guide_.
+Although there is no single hardware requirement for installing ODP, there are some basic guidelines. A complete installation of ODP 2.6.0 consumes about 6.5 GB of disk space.
 
 ### 1.1.2. Operating System Requirements
 
@@ -119,8 +119,10 @@ OpenJDK7 on ODP 2.6.0 does not work if you are using SLES as your OS. Use the fo
 
 2. If the JDK version is earlier than 7, uninstall it, as in the following example using Centos:
 
-``` rpm -qa | grep java ```
-```yum remove {java-1.*}```
+``` 
+rpm -qa | grep java 
+yum remove {java-1.*}
+```
 
 3. If you followed Step 2, verify that Java is uninstalled: 
 
@@ -136,11 +138,11 @@ Ubuntu 18/20:
  
 5. (Optional) Create symbolic links (symlinks) to the JDK: 
 
-```mkdir /usr/java```
- 
-```ln -s /usr/odp/current/jvm/java-1.7.0-openjdk-1.7.0.51.x86_64 / usr/java/default ```
-
-```ln -s /usr/java/default/bin/java /usr/bin/java```
+```
+mkdir /usr/java
+ln -s /usr/odp/current/jvm/java-1.7.0-openjdk-1.7.0.51.x86_64 / usr/java/default
+ln -s /usr/java/default/bin/java /usr/bin/java
+```
  
 6. (Optional) Set your environment to define JAVA_HOME to put the Java Virtual Machine and the Java compiler on your path:
 ``` 
@@ -178,8 +180,10 @@ Unless you are using OpenJDK with unlimited-strength JCE, you must manually inst
 
 For example, run the following command to extract the policy jars into the JDK installed on your host: 
 
-```unzip -o -j -q jce_policy-8.zip -d ```<br/>
-```/usr/jdk64/jdk1.8.0_60/jre/lib/security/```
+```
+unzip -o -j -q jce_policy-8.zip -d
+/usr/jdk64/jdk1.8.0_60/jre/lib/security/
+```
 
 ### 1.1.5. Metastore Database Requirements
 
@@ -273,7 +277,7 @@ To install a new instance of PostgreSQL:
 
 1. Connect to the host machine where you plan to deploy PostgreSQL instance. At a terminal window, enter:
  
-```apt-get install postgresql-server ```
+```apt-get install postgresql-server```
 
 2. Start the instance. 
 
@@ -407,9 +411,9 @@ To install a new instance of MySQL:
 
 From a terminal window, enter: 
 
-```yum install mysql-server``` (for CentOS6) 
+```yum install mysql-community-release``` 
 
-```yum install mysql-community-release``` For CentOS7, install MySQL server from the ODP-Utils repository. 
+For CentOS7, install MySQL server from the ODP-Utils repository. 
 
 3. Start the instance. 
 
@@ -612,7 +616,7 @@ You can select Oracle as the metastore database. For instructions on how to inst
 
 Open source Data Platform (ODP) is certified and supported when running on virtual or cloud platforms (for example, VMware vSphere or Amazon Web Services EC2) if the respective guest operating system is supported by ODP and any issues detected on these platforms are reproducible on the same supported operating system installed elsewhere. 
 
-See Support Matrix for the list of supported operating systems for ODP.
+See the Support Matrix for the list of supported operating systems for ODP.
 
 ## 1.3. Configuring Remote Repositories 
 
@@ -625,8 +629,7 @@ See the ODP Release Notes and ODP 2.6 repo information.
 **Note** 
 
 If your cluster does not have access to the Internet, or if you are creating a large cluster and you want to conserve bandwidth, you can instead provide 
-a local copy of the ODP repository that your hosts can access. For more information, see Deploying ODP in Production Data Centers with Firewalls in 
-the ODP Reference Guide. 
+a local copy of the ODP repository that your hosts can access. 
 
 * 6.x line of RHEL/CentOS 7
 
@@ -739,7 +742,7 @@ If the command returns "disabled" or "permissive" as the response, no further ac
 
 ### 1.6.3. Disable IPTables 
 
-Because certain ports must be open and available during installation, you should temporarily disable iptables. If the security protocols at your installation do not allow you to disable iptables, you can proceed with them on if all of the relevant ports are open and available; otherwise, cluster installation fails. See "Configuring Ports" in the ODP Reference Guide for more information. 
+Because certain ports must be open and available during installation, you should temporarily disable iptables. If the security protocols at your installation do not allow you to disable iptables, you can proceed with them on if all of the relevant ports are open and available; otherwise, cluster installation fails.
 
 * On all RHEL/CentOS 6 host machines, execute the following commands to disable iptables: 
 ```
