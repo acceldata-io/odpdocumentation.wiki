@@ -1462,8 +1462,6 @@ Alternatively, you can enter 2 to download a Custom JDK. If you choose Custom JD
 >**Important** 
 >
 >You must prepare an existing database instance, before running setup and entering advanced database configuration. 
-
->**Important**
 >
 >Using the Microsoft SQL Server or SQL Anywhere database options are not supported.
 >
