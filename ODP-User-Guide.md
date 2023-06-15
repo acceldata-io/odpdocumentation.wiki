@@ -610,7 +610,8 @@ CREATE USER 'streamline'@'%' IDENTIFIED BY 'R12$%34qw';
 
 4. Assign privileges to the user account: 
 ```
-GRANT ALL PRIVILEGES ON registry.* TO 'registry'@'%' WITH GRANT OPTION ; GRANT ALL PRIVILEGES ON streamline.* TO 'streamline'@'%' WITH GRANT OPTION ;
+GRANT ALL PRIVILEGES ON registry.* TO 'registry'@'%' WITH GRANT OPTION ; 
+GRANT ALL PRIVILEGES ON streamline.* TO 'streamline'@'%' WITH GRANT OPTION ;
 ```
  
 5. Commit the operation:
