@@ -425,7 +425,7 @@ For example, if the ```pg_hba.conf``` file is located in the ```/var/lib/pgsql/d
  
 1. On the Oracle host, install the appropriate JDBC .jar file. 
 
-* Download the Oracle JDBC (OJDBC) driver from http://www.oracle.com/ technetwork/database/features/jdbc/index-091264.html. 
+* Download the Oracle JDBC (OJDBC) driver from http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html. 
 
 * For Oracle Database 11g: select Oracle Database 11g Release 2 drivers > ojdbc6.jar. 
 
