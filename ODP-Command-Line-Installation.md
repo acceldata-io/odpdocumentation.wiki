@@ -127,7 +127,7 @@ OpenJDK7 on ODP 2.6.0 does not work if you are using SLES as your OS. Use the fo
 
 ```which java```
 
-4. (Optional) Download OpenJDK 1.7 RPMs from the appropriate command line: RedHat, CentOS, or Oracle Linux: 
+4. (Optional) Download OpenJDK 1.7 RPMs from the appropriate command line: RedHat, or CentOS 7
 
 ```yum install java-1.7.0-openjdk java-1.7.0-openjdk-devel ```
 
@@ -213,7 +213,7 @@ The following instructions explain how to install PostgreSQL as the metastore da
 Prior to using PostgreSQL as your Hive metastore, consult with the offiical PostgreSQL documentation and ensure you are using a JDBC 4+ driver that 
 corresponds to your implementation of PostgreSQL. 
 
-##### 1.1.5.2.1. Installing PostgreSQL on RHEL, CentOS, and Oracle Linux 
+##### 1.1.5.2.1. Installing PostgreSQL on RHEL, and CentOS
 
 Use the following instructions to install a new instance of PostgreSQL: 
 
@@ -699,11 +699,11 @@ If your cluster does not have access to the Internet, or if you are creating a l
 a local copy of the ODP repository that your hosts can access. For more information, see Deploying ODP in Production Data Centers with Firewalls in 
 the ODP Reference Guide. 
 
-* 6.x line of RHEL/CentOS/Oracle Linux 
+* 6.x line of RHEL/CentOS 7
 
 ```wget -nv http://public-repo-1.acceldata.com/ODP/centos6/2.x/updates/2.6.3. 0/odp.repo -O /etc/yum.repos.d/odp.repo``` 
   
-* 7.x line of RHEL/CentOS/Oracle Linux
+* 7.x line of RHEL/CentOS
  
 ```wget -nv http://public-repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.3. 0/odp.repo```
 
@@ -751,11 +751,11 @@ The clocks of all the nodes in your cluster must be synchronized. If your system
 Use the following instructions to enable NTP for your cluster: 
 1. Configure NTP clients by executing the following command on each node in your cluster: 
 
-* For RHEL/CentOS/Oracle Linux 6: 
+* For RHEL/CentOS/: 
 
 ```yum install ntp```
 
-For RHEL/CentOS/Oracle Linux 7: 
+For RHEL/CentOS/
 
 a. Configure the NTP clients: 
 
@@ -779,7 +779,7 @@ c. Start NTPD:
 
 2. Enable the service by executing the following command on each node in your cluster:
 
- * For RHEL/CentOS/Oracle Linux: 
+ * For RHEL/CentOS 
 
 ```chkconfig ntpd on``` 
 
@@ -787,7 +787,7 @@ c. Start NTPD:
 
 ```chkconfig ntp on``` 
 
-3. Start the NTP. Execute the following command on all the nodes in your cluster. • For RHEL/CentOS/Oracle Linux: 
+3. Start the NTP. Execute the following command on all the nodes in your cluster. • For RHEL/CentOS 7:
 
 ```/etc/init.d/ntpd start``` 
 
@@ -1491,7 +1491,7 @@ service is available.
 
 On all nodes of the cluster that you have identified as ZooKeeper servers, type:
 
- * For RHEL/CentOS/Oracle Linux
+ * For RHEL/CentOS 7
 
 ```yum install zookeeper-server```
 
@@ -1774,7 +1774,7 @@ Ensure that the umask is set for all terminal sessions that you use during insta
 
 Execute the following command on all cluster nodes. 
 
-* For RHEL/CentOS/Oracle Linux: 
+* For RHEL/CentOS 7 
 
 ```yum install hadoop hadoop-hdfs hadoop-libhdfs hadoop-yarn hadoop mapreduce hadoop-client openssl```
  
@@ -1794,7 +1794,7 @@ Make the following compression libraries available on all the cluster nodes.
 
 Install Snappy on all the nodes in your cluster. At each node:
 
-* For RHEL/CentOS/Oracle Linux: 
+* For RHEL/CentOS 7
 
 ```yum install snappy snappy-devel``` 
 
@@ -1810,7 +1810,7 @@ Install Snappy on all the nodes in your cluster. At each node:
 
 Execute the following command at all the nodes in your cluster:
  
-* RHEL/CentOS/Oracle Linux: 
+* RHEL/CentOS 7 
 
 ```yum install lzo lzo-devel hadooplzo hadooplzo-native``` 
 
@@ -2484,7 +2484,7 @@ The solution for this is to either:
 
 **Note**
 
-Many of the descriptions in this section assume you are using RHEL/Centos/Oracle Linux. If you are using SLES, please adjust the commands and 
+Many of the descriptions in this section assume you are using RHEL/Centos 7. If you are using SLES, please adjust the commands and 
 directories accordingly. 
 
 This document will cover these two options in detail, discuss the trade-offs, provide configuration guidelines, and will also provide recommendations for your deployment strategy. 
@@ -2571,7 +2571,7 @@ Complete the following instructions to set up a mirror server that has no access
 
 Select a mirror server host with the following characteristics:
 
-* The server OS is Debian 7, CentOS (6,7), RHEL (6,7), Oracle Linux(6,7), SLES (11,12), or Ubuntu (12,14,16), and has several GB of storage available. 
+* The server OS is Debian 7, CentOS (6,7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
 * This server and the cluster nodes are all running the same OS.
 
 **Note** 
@@ -2714,7 +2714,7 @@ Complete the following instructions to set up a mirror server that has temporary
 
 Select a local mirror server host with the following characteristics:
 
-* The server OS is Debian 7, CentOS (6,7), RHEL (6,7), Oracle Linux(6,7), SLES (11,12), or Ubuntu (12,14,16), and has several GB of storage available. 
+* The server OS is Debian 7, CentOS (6,7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
 * The local mirror server and the cluster nodes must have the same OS. If they are not running CentOS or RHEL, the mirror server must not be a member of the Hadoop cluster. 
 
 **Note** 
@@ -2874,7 +2874,7 @@ Ubuntu 18 /20 |
 
 * Copy the yum/zypper client configuration file to all nodes in your cluster. 
 
-  * RHEL/CentOS/Oracle Linux:
+  * RHEL/CentOS 7:
 
     Use scp or pdsh to copy the client yum configuration file to _/etc/yum.repos.d/_ directory on every node in the cluster. 
 
@@ -2926,7 +2926,7 @@ Complete the following instructions to set up a trusted proxy server:
 
 Select a mirror server host with the following characteristics: 
 
-* This server runs on either CentOS/RHEL/Oracle Linux (5.x or 6.x), SLES 11, or Ubuntu 12, and has several GB of storage available. 
+* This server runs on either CentOS 7/RHEL or Ubuntu 18/20, and has several GB of storage available. 
 
 * The firewall allows all cluster nodes (the servers on which you want to install ODP) to access this server, and allows this server to access the Internet (at least those Internet servers for the repositories to be proxied)Install the Repos 
 
