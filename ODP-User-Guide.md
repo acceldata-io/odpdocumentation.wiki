@@ -87,7 +87,8 @@ The recommended maximum number of open file descriptors is 10000, or more. To ch
 ```
 ulimit -Sn
 <br/>
-ulimit -Hn```
+ulimit -Hn
+```
 
 If the output is not greater than 10000, run the following command to set it to a suitable default: 
 
@@ -160,11 +161,13 @@ chmod 600 ~/.ssh/authorized_keys
 
 ```ssh root@<remote.target.host> ```
 
-where ```<remote.target.host>``` has the value of each host name in your cluster. 
+where ```<remote.target.host>``` has the value of each hostname in your cluster. 
 
-6. If the following warning message displays during your first connection: ```Are you sure you want to continue connecting (yes/no)?``` Enter **Yes**.
+6. If the following warning message displays during your first connection: 
+
+```Are you sure you want to continue connecting (yes/no)? Enter **Yes**```.
  
-7. Retain a copy of the SSH Private Key on the machine from which you will run the web based Ambari Install Wizard.
+7. Retain a copy of the SSH Private Key on the machine from which you will run the web-based Ambari Install Wizard.
 
 **Note**: It is possible to use a non-root SSH account, if that account can execute sudo without entering a password.
 
