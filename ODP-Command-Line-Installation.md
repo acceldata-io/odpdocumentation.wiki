@@ -729,7 +729,9 @@ c. Start NTPD:
 
 ### 1.6.2. Disable SELinux 
 
-The Security-Enhanced (SE) Linux feature should be disabled during the installation process. 1. Check the state of SELinux. On all the host machines, execute the following command: ```getenforce```
+The Security-Enhanced (SE) Linux feature should be disabled during the installation process. 1. Check the state of SELinux. On all the host machines, execute the following command:
+
+ ```getenforce```
  
 If the command returns "disabled" or "permissive" as the response, no further actions are required. If the result is ```enabled```, proceed to Step 2. 
 
