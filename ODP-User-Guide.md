@@ -1019,7 +1019,7 @@ Ambari and the cluster.
 
 1. Download the ambari.repo file from the public repository: 
 ```
-https://username:password@archive.cloudera.com/p/ambari/<OS>/2.x/updates/2.7.6.0/ambari.repo 
+ 
 ```
 <OS> – centos7, Ubuntu16, or Ubuntu 18. 
 
@@ -1029,7 +1029,7 @@ https://username:password@archive.cloudera.com/p/ambari/<OS>/2.x/updates/2.7.6.0
 name=Ambari-2.7.6.0-Updates 
 baseurl=INSERT-BASE-URL 
 gpgcheck=1 
-gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/RPM GPG-KEY/RPM-GPG-KEY-Jenkins
+gpgkey=
 enabled=1 
 priority=1
 ```
@@ -1190,7 +1190,7 @@ On a server host that has Internet access, use a command line editor to perform 
 1. Log in to your host as root. 
 2. Download the Ambari repository file to a directory on your installation host. 
 ```
-wget -nv https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0/ambari.repo-O/etc/yum.repos.d/ambari.repo 
+wget -nv  
 ```
 
 **Important** 
@@ -1289,7 +1289,7 @@ On a server host that has Internet access, use a command line editor to perform 
 1. Log in to your host as root.
 2. Download the Ambari list file to a directory on your installation host. 
 ```
-wget-O/etc/apt/sources.list.d/ambari.list https://username:password@archive.cloudera.com/p/ambari/ubuntu16/2.x/updates/2.7.6.0/ambari.list 
+wget-O/etc/apt/sources.list.d/ambari.list  
 
 apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD
 
@@ -1332,8 +1332,7 @@ On a server host that has Internet access, use a command line editor to perform 
 1. Log in to your host as root.
 2. Download the Ambari list file to a directory on your installation host. 
 ```
-wget -O /etc/apt/sources.list.d/ambari.list https:// 
-username:password@archive.cloudera.com/p/ambari/ubuntu18/2.x/updates/2.7.6. 0/ambari.list 
+wget -O /etc/apt/sources.list.d/ambari.list  
 apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD apt-get update
 ```
 **Important** 
@@ -1390,9 +1389,9 @@ For example, the output displays the following:
 #VERSION_NUMBER=2.7.6.0-72 
 [ambari-2.7.6.0] 
 #json.url = http://public-repo-1.acceldata.com/ODP/odp_urlinfo.json name=ambari Version - ambari-2.7.6.0 
-baseurl=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/ updates/2.7.6.0 
+baseurl= 
 gpgcheck=1 
-gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/ updates/2.7.6.0/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins 
+gpgkey= 
 enabled=1 
 priority=1 
 ```
@@ -1425,7 +1424,7 @@ Complete!
 Accept the warning about trusting the Acceldata GPG Key. That key will be automatically downloaded and used to validate packages from 
 Acceldata. You will see the following message: 
 
-_Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) <jenkin@acceldata.com>" From : gpgkey=https://username:password@archive.cloudera.com/p/ambari/centos7/2.x/updates/2.7.6.0/RPM-GPG-KEY/RPM-GPG-KEY Jenkins_ 
+_Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) <jenkin@acceldata.com>" From : gpgkey= 
 
 **Note** 
 
@@ -1473,8 +1472,8 @@ For example, the output displays the following:
 
 ```
 #VERSION_NUMBER=2.7.6.0-72
-#json.url = https://archive.cloudera.com/p/ambari/2.7.6.0-72//ubuntu18/ODP/odpdev_urlinfo.json 
-deb https://username:password@archive.cloudera.com/p/ambari/2.7.6.0-72/ubuntu16Ambarimain
+#json.url = 
+deb 
 ```
 2. Next, install the Ambari bits. This also installs the default PostgreSQL Ambari database. ```apt-get install ambari-server```
 
@@ -1694,7 +1693,7 @@ The available versions are shown in TABs. When you select a TAB, Ambari attempts
 
 If Ambari has access to the Internet, the specific Versions will be listed as options in the DROPDOWN. Once you select the version from the drop-down, the repository URLs will be displayed. In the repository URLs, you must include the ```username:password``` (credentials). 
 
-If you have a Version Definition File for a version that is not listed, you can click **Add Version…** and upload the VDF file. If you are uploading the VDF file, make sure to append the credentials to the base URL. If you are providing the VDF URL, you must include the ```username:password``` in the URL. For example: ```https:// username:password@archive.cloudera.com/p/ODP/ubuntu16/3.x/ updates/3.2.2.0-1/ODP-3.2.2.0-1-7.xml```
+If you have a Version Definition File for a version that is not listed, you can click **Add Version…** and upload the VDF file. If you are uploading the VDF file, make sure to append the credentials to the base URL. If you are providing the VDF URL, you must include the ```username:password``` in the URL. For example: ``````
 
 In addition, a **Default Version Definition** is also included in the list if you do not have Internet access or are not sure which specific version to install
 
