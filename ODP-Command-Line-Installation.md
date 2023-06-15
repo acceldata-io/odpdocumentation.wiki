@@ -2425,10 +2425,10 @@ There are two options for creating a local mirror server. Each of these options 
 >**Note**
 >
 >Option I is probably the least effort, and in some respects, is the most secure 
- deployment option. 
-
-Option III is best if you want to be able to update your Hadoop installation 
-periodically from the Acceldata Repositories.
+> deployment option. 
+>
+>Option III is best if you want to be able to update your Hadoop installation 
+>periodically from the Acceldata Repositories.
 
 **Trusted proxy server**: Proxying a repository involves setting up a standard HTTP proxy on a local server to forward repository access requests to the remote repository server and route responses back to the original requestor. Effectively, the proxy server makes the repository server accessible to all clients, by acting as an intermediary. 
 
