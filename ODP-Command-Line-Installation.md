@@ -34,20 +34,19 @@ Refer to the Acceldata Support Matrix for information regarding supported operat
 
 You must install the following software on each of your hosts: 
 
-* ```apt-get``` (for Ubuntu and Debian) 
-* ```chkconfig``` (Ubuntu and Debian)
-* ```curl``` 
-* ```php_curl``` (for SLES) 
-* ```reposync``` (might not be installed by default on all SLES hosts) 
-* ```rpm``` (for RHEL, CentOS, or SLES) 
+* ```apt-get``` (for Ubuntu 18/20) 
+* ```chkconfig``` (Ubuntu 18/20)
+* ```curl```  
+* ```reposync``` 
+* ```rpm``` (for RHEL, CentOS 7) 
 * ```scp``` 
 * ```tar``` 
 * ```unzip``` 
 * ```wget``` 
 * ```yum``` (for RHEL or CentOS) 
-* ```zypper``` (for SLES) 
+ 
 
-In addition, if you are creating local mirror repositories as part of the installation process and you are using RHEL, CentOS, or SLES, you need the following utilities on the mirror repo server:
+In addition, if you are creating local mirror repositories as part of the installation process and you are using RHEL, CentOS 7, you need the following utilities on the mirror repo server:
 
 * ```createrepo``` 
 * ```reposync``` 
@@ -131,7 +130,7 @@ OpenJDK7 on ODP 2.6.0 does not work if you are using SLES as your OS. Use the fo
 
 ```yum install java-1.7.0-openjdk java-1.7.0-openjdk-devel ```
 
-Ubuntu or Debian: 
+Ubuntu 18/20: 
 
 ```apt-get install openjdk-7-jdk```
  
@@ -707,11 +706,7 @@ the ODP Reference Guide.
  
 ```wget -nv http://public-repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.3. 0/odp.repo```
 
-* SLES 
-
-```wget -nv http://public-repo-1.acceldata.com/ODP/suse11sp3/2.x/updates/2.6. 3.0/odp.repo``` 
-
-* Ubuntu 
+* Ubuntu 18/20
 ```
 apt-get update 
 wget http://public-repo-1.acceldata.com/ODP/ubuntu<version>/2.x/updates/2. 6.3.0/odp.list -O /etc/apt/sources.list.d/odp.list
@@ -769,21 +764,13 @@ c. Start NTPD:
 
 ```systemctl start ntpd``` 
 
-* For SLES: 
-
-```zypper install ntp``` 
-
-* For Ubuntu and Debian: 
-
-```apt-get install ntp```
-
 2. Enable the service by executing the following command on each node in your cluster:
 
  * For RHEL/CentOS 
 
 ```chkconfig ntpd on``` 
 
-* For SLES, Ubuntu, and Debian: 
+* For Ubuntu 18/20: 
 
 ```chkconfig ntp on``` 
 
@@ -791,11 +778,7 @@ c. Start NTPD:
 
 ```/etc/init.d/ntpd start``` 
 
-* For SLES: 
-
-```/etc/init.d/ntp start``` 
-
-* For Ubuntu and Debian: 
+* For Ubuntu 18/20 
 
 ```/etc/init.d/ntp start``` 
 
@@ -1495,11 +1478,7 @@ On all nodes of the cluster that you have identified as ZooKeeper servers, type:
 
 ```yum install zookeeper-server```
 
-* For SLES
- 
-```zypper install zookeeper```
-
-For Ubuntu and Debian:
+For Ubuntu 18/20:
 
 ```apt-get install zookeeper```
 
@@ -1777,12 +1756,8 @@ Execute the following command on all cluster nodes.
 * For RHEL/CentOS 7 
 
 ```yum install hadoop hadoop-hdfs hadoop-libhdfs hadoop-yarn hadoop mapreduce hadoop-client openssl```
- 
-For SLES: 
 
-```zypper install hadoop hadoop-hdfs hadoop-libhdfs hadoop-yarn hadoop- mapreduce hadoop-client openssl```
-
-* For Ubuntu/Debian: 
+* For Ubuntu 18/20: 
 
 ```apt-get install hadoop hadoop-hdfs libhdfs0 hadoop-yarn hadoop mapreduce hadoop-client openssl```
 
@@ -1796,13 +1771,9 @@ Install Snappy on all the nodes in your cluster. At each node:
 
 * For RHEL/CentOS 7
 
-```yum install snappy snappy-devel``` 
+```yum install snappy snappy-devel```  
 
-* For SLES: 
-
-```zypper install snappy snappy-devel``` 
-
-* For Ubuntu/Debian: 
+* For Ubuntu 18/20: 
 
 ```apt-get install libsnappy1 libsnappy-dev```
 
@@ -1814,11 +1785,7 @@ Execute the following command at all the nodes in your cluster:
 
 ```yum install lzo lzo-devel hadooplzo hadooplzo-native``` 
 
-* For SLES: 
-
-```zypper install lzo lzo-devel hadooplzo hadooplzo-native``` 
-
-• For Ubuntu/Debian: 
+• For Ubuntu 18/20: 
 
 ```apt-get install liblzo2-2 liblzo2-dev hadooplzo``` 
 
@@ -2484,8 +2451,7 @@ The solution for this is to either:
 
 **Note**
 
-Many of the descriptions in this section assume you are using RHEL/Centos 7. If you are using SLES, please adjust the commands and 
-directories accordingly. 
+Many of the descriptions in this section assume you are using RHEL/Centos 7.
 
 This document will cover these two options in detail, discuss the trade-offs, provide configuration guidelines, and will also provide recommendations for your deployment strategy. 
 
@@ -2613,11 +2579,7 @@ For example, from a shell window, type:
 
 ```mkdir –p /var/www/html/odp/```
 
-* For SLES: 
-
-```mkdir –p /srv/www/htdocs/rpms``` 
-
-For Ubuntu:
+For Ubuntu 18/20:
  
 ```mkdir –p /var/www/html/odp/```
 
@@ -2643,7 +2605,7 @@ $os /2.x/updates
 
 where
 
-* ```$os``` can be debian7, centos6, centos7, suse11sp3, sles12, ubuntu12, ubuntu14, or ubuntu16. Use the following options table for $osparameter:
+* ```$os``` can be Centos7, suse11sp3, Ubuntu 18/20. Use the following options table for $osparameter:
 
 **Table 6.3. ODP Component Options**
 
@@ -2671,7 +2633,7 @@ f. Configure the yum clients on all the nodes in your cluster.
 where 
 
 * ```$yourwebserver``` is the FQDN of your local mirror server. 
-* ```$os``` can be centos6, centos7, suse11sp3, sles12, ubuntu12, ubuntu14, or ubuntu16. Use the following options table for ```$os``` parameter: 
+* ```$os``` can be Centos7, suse11sp3, Ubuntu 18/20. Use the following options table for ```$os``` parameter: 
 
 **Table 6.4. Yum Client Options**
 
@@ -2766,11 +2728,7 @@ On your mirror server, create a directory for your web server.
 
 ```mkdir –p /var/www/html/odp/``` 
 
-• For SLES: 
-
-```mkdir –p /srv/www/htdocs/rpms``` 
-
-• For Ubuntu and Debian: 
+• For Ubuntu 18/20: 
 
 ```mkdir –p /var/www/html/odp/``` 
 
@@ -2784,10 +2742,6 @@ On your mirror server, create a directory for your web server.
 
 ```cd/var/www/html/odp```
 
-* For SLES: 
-
-```cd /srv/www/htdocs/rpms```
-
 Then for all hosts, type: 
 
 * ODP Repository 
@@ -2800,13 +2754,9 @@ You should see both an ODP-2.6.0.3 directory and an ODP-UTILS-1.1.0.21 directory
 
 This step defines each directory as a yum repository. From a shell window, type:
 
-* For RHEL/CentOS/Oracle:
+* For RHEL/CentOS 7:
 
   * ODP Repository: ```createrepo /var/www/html/odp/ODP-2.6.0.3 createrepo /var/www/html/ odp/ODP-UTILS-1.1.0.21```
-
-* For SLES: 
-
-  * ODP Repository: ```createrepo /srv/www/htdocs/rpms/odp/ODP```
 
 You should see a new folder called repodata inside both ODP directories.
 
@@ -2851,7 +2801,7 @@ priority=1
 where
 
 * ```$yourwebserver``` is the FQDN of your local mirror server. 
-* ```$os``` can be centos6, centos7, suse11sp3, sles12, ubuntu12, ubuntu14, or ubuntu16. Use the following options table for ```$os``` parameter:
+* ```$os``` can be Centos7, suse11sp3, Ubuntu 18/20. Use the following options table for ```$os``` parameter:
 
 **Table 6.6. $OS Parameter Values**
 
@@ -2861,11 +2811,8 @@ where
 
 Operating System | Value
 -- | --
-Debian 7 | debian7
-RHEL 6 | centos6
+RHEL 6 | centos7
 RHEL 7 | centos7
-SLES 11 SP3/SP4 | suse11sp3
-SLES 12 | sles12
 Ubuntu 18 /20 |
 
 </div></b><!--EndFragment-->
@@ -2878,22 +2825,16 @@ Ubuntu 18 /20 |
 
     Use scp or pdsh to copy the client yum configuration file to _/etc/yum.repos.d/_ directory on every node in the cluster. 
 
-  * For SLES:
-    On every node, invoke the following command:
-
-  * **ODP Repository**: 
-```
-zypper addrepo -r http://$yourwebserver/odp/ODP/suse11/2.x/ 
-updates/2.6.0.3/odp.repo
-```
-* For Ubuntu: 
+* For Ubuntu 18/20: 
 
   On every node, invoke the following command: 
 
   * **ODP Repository**:
+
       ```sudo add-apt-repository deb http://$yourwebserver/odp/ODP/ubuntu12/2.x/odp.list```
 
   * Optional - Ambari Repository
+
       ```sudo add-apt-repository deb http://$yourwebserver/odp/ambari/ubuntu12/1.x/updates/1.7.0/ambari.list```
 
   * If using Ambari, verify the configuration by deploying an Ambari server on one of the cluster nodes.
