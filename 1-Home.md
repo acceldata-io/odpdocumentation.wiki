@@ -58,20 +58,6 @@ Official Apache component versions for ODP.
 |Kudu  |1.16.0  |TBD  |
 |Ozone  |1.3.0  |Q3-2023  |
 
-# ODP Repositories
-
-This section describes the process to obtain the ODP repositories.
-
-| OS | Version Number | Repository Name | Format | URL |
-| --------------- | --------------- | --------------- | --------------- | --------------- |
-|Redhat Linux  |  |ODP  |  |  |
-|Cent OS  | |ODP  |  |  |
-|Ubuntu  |  |ODP  |  |  |
-|Debian  |  |ODP  |  |  |
-|Amazon Linux 2  |  |ODP  |  |  |
-|SLES 12  |  |ODP  |  |  |
-
-
 # ODP Process Methodology
 ![](https://github.com/acceldata-io/odpdocumentation/blob/main/ODP%20process%20management.drawio%20(2).png)
 
