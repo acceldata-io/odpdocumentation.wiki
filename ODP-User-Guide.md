@@ -1943,7 +1943,7 @@ When you are satisfied with your choices, choose **Deploy**.
 
 [install, Start, and Test](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#613-install-start-and-test)
 
-## 6.13. Install, Start and Test 
+## 6.13. Install, Start, and Test 
 
 The progress of the install displays on the screen. Ambari installs, starts, and runs a simple test on each component. Overall status of the process displays in progress bar at the top of the screen and host-by-host status displays in the main section. Do not refresh your browser during this process. Refreshing the browser may interrupt the progress indicators. 
 
@@ -1957,7 +1957,7 @@ When Successfully installed and started the services appears, choose **Next**.
 
 ## 6.14. Complete 
 
-The Summary page provides you a summary list of the accomplished tasks. Choose Complete. Ambari Web opens in your web browser.
+The Summary page provides you with a summary list of the accomplished tasks. Choose Complete. Ambari Web opens in your web browser.
 
 
 
