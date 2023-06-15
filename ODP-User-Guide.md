@@ -413,16 +413,20 @@ For example, if the ```pg_hba.conf``` file is located in the ```/var/lib/pgsql/d
 * For Oracle Database 11g: select Oracle Database 11g Release 2 drivers > ojdbc6.jar. 
 
 * For Oracle Database 12c: select Oracle Database 12c Release 1 driver > ojdbc7.jar. 
-* PUT ORACLE 19 LINE FROM AMBARI USER GUIDE
+* For Oracle Database 19c: select Oracle Database 19c JDBC Driver & UCP Downloads - Long Term Release > Oracle JDBC Driver > ojdbc8.jar.
 * Copy the .jar file to the Java share directory. For example: 
 
-```cp ojdbc*.jar /usr/share/java/```
+```
+cp ojdbc*.jar /usr/share/java/
+```
 
 **Note** 
 
 Make sure the .jar file has the appropriate permissions. For example: 
 
-```chmod 644 /usr/share/java/ojdbc*.jar```
+```
+chmod 644 /usr/share/java/ojdbc*.jar
+```
 
 2. The Oracle database administrator should be used to create the Ranger databases. 
 
@@ -460,16 +464,21 @@ From RDS Dashboard>Parameter group (on the left side of the page):
 
 The Ranger database user in PostgreSQL Server should be created before installing Ranger and should be granted an existing role which must have the role CREATEDB. 
 
-1. Using the master user account, log in to the PostgreSQL Server from the master user account (created during PostgreSQL instance creation) and execute the following commands: 
+1. Using the master user account, log in to the PostgreSQL Server from the master user account (created during PostgreSQL instance creation) and execute the following commands:
 
-   a. CREATE USER $rangerdbuser WITH LOGIN PASSWORD 'password'
-   b. ```GRANT $rangerdbuser to $postgresroot ```
+```
+CREATE USER $rangerdbuser WITH LOGIN PASSWORD 'password'
+GRANT $rangerdbuser to $postgresroot
+```
 
 Where ```$postgresroot``` is the PostgreSQL master user account (for example: postgresroot) and ```$rangerdbuser``` is the Ranger database user name (for example: rangeradmin). 
 
-2. If you are using Ranger KMS, execute the following commands: 
-  a. ```CREATE USER $rangerkmsuser WITH LOGIN PASSWORD 'password'``` 
-  b. ```GRANT $rangerkmsuser to $postgresroot```
+2. If you are using Ranger KMS, execute the following commands:
+
+```
+CREATE USER $rangerkmsuser WITH LOGIN PASSWORD 'password'
+GRANT $rangerkmsuser to $postgresroot
+```
  
      Where ```$postgresroot``` is the PostgreSQL master user account (for example: postgresroot) and $rangerkmsuser is the Ranger KMS user name (for 
      example: rangerkms). 
@@ -647,9 +656,6 @@ installation.
 
 ```/usr/pgsql-9.6/bin/postgresql96-setup initdb ```
 
-* For CentOS 6, use the following syntax: 
-
-```sudo service postgresql initdb ```
 
 4. Start Postgres.
 
@@ -784,8 +790,8 @@ sudo ambari-server setup --jdbc-db=oracle --jdbc-driver=/usr/share/java/ ojdbc.j
 
 4. From the host where SAM or Schema Registry are installed, copy the JDBC jar to the following location, depending on which component you are updating. 
 ```
- cp ojdbc6.jar /usr/odp/current/registry/bootstrap/lib/. 
- cp ojdbc6.jar /usr/odp/current/streamline/bootstrap/lib/. 
+cp ojdbc*.jar /usr/odp/current/registry/bootstrap/lib/. 
+cp ojdbc*.jar /usr/odp/current/streamline/bootstrap/lib/. 
 ```
 5. From the host where SAM or Schema Registry are installed, run the following command to create the required schemas for SAM or Schema Registry. 
 ```
@@ -870,8 +876,8 @@ If you are using Amazon EC2, make sure that SELinux is disabled.
 
 OS | Command
 -- |--
-For RHEL/CentOS | ```mkdir -p /var/www/html/```
-For Ubuntu| ```mkdir -p /var/www/html/```
+For RHEL/CentOS 7 | ```mkdir -p /var/www/html/```
+For Ubuntu 18/20 | ```mkdir -p /var/www/html/```
 
 If you are using a symlink, enable the followsymlinks on your web server. 
 
@@ -898,8 +904,8 @@ To finish setting up your local repository, complete the following:
 
 OS | Command
 -- |--
-For RHEL/CentOS/Oracle/Amazon Linux | ```yum repolist```
-For Ubuntu| ```dpkg-list```
+For RHEL/CentOS 7 | ```yum repolist```
+For Ubuntu 18/20 | ```dpkg-list```
 
 3. Synchronize the repository contents to your mirror server: 
 
@@ -907,8 +913,8 @@ For Ubuntu| ```dpkg-list```
 
 OS | Command
 -- |--
-For RHEL/CentOS/Oracle/Amazon Linux | ```cd /var/www/html```
-For Ubuntu| ```cd /var/www/html```
+For RHEL/CentOS 7 | ```cd /var/www/html```
+For Ubuntu 18/20 | ```cd /var/www/html```
 
 * For Ambari, create the ambari directory and reposync: 
 ```
@@ -930,7 +936,7 @@ reposync -r ODP-UTILS-<version>
 ```
 * For odp Stack Repositories, create an odp directory and reposync. 
 ```
- mkdir -p odp/<OS> 
+mkdir -p odp/<OS> 
 cd odp/<OS> 
 reposync -r odp-<latest.version>
 ```
@@ -1008,9 +1014,9 @@ Ambari and the cluster.
    a. For RHEL/CentOS/Oracle 7: ```yum install yum-plugin-priorities``` 
    b. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following values: 
 ```
-    [main] 
-    enabled=1 
-    gpgcheck=0 
+[main] 
+enabled=1 
+gpgcheck=0 
 ```
 
 ## 2.2. Preparing the Ambari Repository Configuration File to Use the Local Repository
@@ -1021,7 +1027,7 @@ Ambari and the cluster.
 ```
  
 ```
-<OS> – centos7, Ubuntu16, or Ubuntu 18. 
+<OS> – centos7, Ubuntu18, or Ubuntu 20. 
 
 2. Edit the ```ambari.repo``` file and replace the Ambari Base URL ```baseurl``` obtained when setting up your local repository. 
 ```
@@ -1029,7 +1035,7 @@ Ambari and the cluster.
 name=Ambari-2.7.6.0-Updates 
 baseurl=INSERT-BASE-URL 
 gpgcheck=1 
-gpgkey=
+gpgkey=INSERT-KEY-URL 
 enabled=1 
 priority=1
 ```
@@ -1051,7 +1057,7 @@ where <web.server> = FQDN of the web server host, and <OS> is amazonlinux2, cent
 OS | Command
 -- |--
 For RHEL/CentOS/Oracle/Amazon Linux | ```/etc/yum.repos.d/ambari.repo```
-For Ubuntu| ```/etc/apt/sources.list.d/ambari.list```
+For Ubuntu 18/20 | ```/etc/apt/sources.list.d/ambari.list```
 
 4. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following values: 
 ```
@@ -1087,11 +1093,12 @@ Use the link appropriate for your OS family to download a repository file that c
 
 OS | Format | URL
 --|--|--
-RedHat 7 | Base URL |
-CentOS 7 | Repo File |
-Ububtu 18 |Base URL |
-Ububtu 18| Repo File  |
-Ububtu 18 | Tarball md5, asc|
+RedHat 7/Cent OS 7 | Base URL |
+RedHat 7/Cent OS 7 | Repo URL |
+RedHat 7/Cent OS 7 | Tarball md5, asc |
+Ubuntu 18/20 | Base URL |
+Ubuntu 18/20 | Repo URL |
+Ubuntu 18/20 | Tarball md5, asc |
 
 
 ## 3.2. ODP Stack Repositories 
@@ -1102,12 +1109,7 @@ Use the link appropriate for your OS family to download a repository file that c
 
 ### 3.2.1. Accessing ODP Repositories 
 
-Starting with the ODP 3.2.2.0 release, access to ODP repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
-
-Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal to obtain credentials. 
-
-Previously, ODP repositories were located on AWS S3. As of ODP 3.2.2.0.
-When you obtain your authentication credentials, use them to form the URL where you can access the ODP repository in the ODP archive, as shown below. Insert your username and password at the front of the URL. 
+The ODP repositories can be accessed via the URLs listed below :
 
 **Table 3.1. ODP Repository URLs** 
 
@@ -1116,15 +1118,10 @@ OS | Version Number | Repository Name | Format | URL
 Redhat 7|ODP-3.2.2.0-1 |ODP |Base URL|
 Redhat 7|ODP-3.2.2.0-1|ODP|Repo URL|
 Redhat 7|ODP-3.2.2.0-1|ODP|Tarball mdc, asc|
+Ubuntu 18/20|ODP-3.2.2.0-1 |ODP |Base URL|
+Ubuntu 18/20|ODP-3.2.2.0-1|ODP|Repo URL|
+Ubuntu 18/20|ODP-3.2.2.0-1|ODP|Tarball mdc, asc| 
 
-### 3.2.2. ODP 3.2.2 Repositories
-
-OS | Version Number | Repository Name | Format | URL
---|--|--|--|--
-Redhat 7|ODP-3.2.2.0-1 |ODP |Base URL|
-Redhat 7|ODP-3.2.2.0-1|ODP|Repo URL|
-Redhat 7|ODP-3.2.2.0-1|ODP|Tarball mdc, asc|
-Ubuntu 16/Ubuntu 18|ODP-3.2.2.0-1|ODP|Tarball mdc, asc| 
 
 # 4. Installing Ambari 
 
@@ -1138,23 +1135,18 @@ To install Ambari server on a single host in your cluster, complete the followin
 
 ## 4.1. Accessing Ambari Repositories 
 
-Starting with the Ambari 2.7.6 release, access to Ambari repositories requires authentication. To access the binaries, you must first have the required authentication credentials (username and password). 
-
-Authentication credentials for new customers and partners are provided in an email sent from Acceldata to registered support contacts. Existing users can file a non-technical case within the support portal to obtain credentials. 
-
-Previously, Ambari repositories were located on AWS S3. As of ODP 3.2.2.0 / Ambari 2.7.6. 
-
-When you obtain your authentication credentials, use them to form the URL where you can access the Ambari repository in the Ambari archive, as shown below. Insert your username and password at the front of the URL as shown. 
-
-For example, for Ambari 2.7.6 the complete Ambari repository URL looks
+The ambari repositories can be accessed via the URLs listed below :
 
 Table 4.1. Ambari Repository URLs
 
 OS | Format | URL
 --|--|--
-RedHat 7/Cent OS/Oracle linux 7 | Base URL |
-RedHat 7/Cent OS/Oracle linux 7 | Repo URL |
-RedHat 7/Cent OS/Oracle linux 7 | Tarball md5, asc |
+RedHat 7/Cent OS 7 | Base URL |
+RedHat 7/Cent OS 7 | Repo URL |
+RedHat 7/Cent OS 7 | Tarball md5, asc |
+Ubuntu 18/20 | Base URL |
+Ubuntu 18/20 | Repo URL |
+Ubuntu 18/20 | Tarball md5, asc |
 
 ## 4.2. Downloading your Software 
 
@@ -1175,13 +1167,12 @@ Make sure that you are logged in to your MyAcceldata account.
 
 Follow the instructions in the section for the operating system that runs your installation host. 
 
-* [RHEL/CentOS/Oracle Linux 7](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#431-rhelcentosoracle-linux-7)
-* [Amazon Linux 2](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#432-amazon-linux-2)
-* [Ubuntu 16](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#434-ubuntu-16)
+* [RHEL/CentOS 7](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#431-rhelcentosoracle-linux-7)
+* [Ubuntu 18/20](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#434-ubuntu-16)
 
 Use a command line editor to perform each instruction. 
 
-### 4.3.1. RHEL/CentOS/Oracle Linux 7 
+### 4.3.1. RHEL/CentOS 7 
 
 On a server host that has Internet access, use a command line editor to perform the following 
 
@@ -1203,14 +1194,8 @@ Do not modify the ```ambari.repo``` file name. This file is expected to be avail
 
 You should see values similar to the following for Ambari repositories in the list.
 ```
-repo id repo name  
- status 
-ambari-2.7.6.0-72 ambari Version - ambari-2.7.6.0-72 12 epel/x86_64 Extra Packages for Enterprise Linux 7 - x86_64   11,387 
-ol7_UEKR4/x86_64 Latest Unbreakable Enterprise Kernel Release 4  for Oracle Linux 7Server (x86_64) 295 ol7_latest/x86_64 Oracle Linux 7Server Latest (x86_64)  
- 18,642 
-puppetlabs-deps/x86_64 Puppet Labs Dependencies El 7 - x86_64   17 
-puppetlabs-products/x86_64 Puppet Labs Products El 7 - x86_64  
- 225 
+repo id           repo              name                                                                           status 
+ambari-2.7.6.0-0 ambari Version - ambari-2.7.6.0-0 12 epel/x86_64 Extra Packages for Enterprise Linux 7 - x86_64   11,387 
  repolist: 30,578 
 ```
 
@@ -1231,99 +1216,7 @@ Ambari Server by default uses an embedded PostgreSQL database. When you install 
 
 [Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
 
-### 4.3.2. Amazon Linux 2 
-
-On a server host that has Internet access, use a command line editor to perform the following 
-
-**Steps**
-
-1. Log in to your host as root. 
-2. Download the Ambari repository file to a directory on your installation host. 
-``` 
-amazonlinux2/2.x/updates/2.7.6.0/ambari.repo -O /etc/yum.repos.d/ambari.repo 
-```
-**Important**
-
-Do not modify the ambari.repo file name. This file is expected to be available on the Ambari Server host during Agent registration.
-
-3. Confirm that the repository is configured by checking the repo list. 
-   ```yum repolist```
-
-You should see values similar to the following for Ambari repositories in the list. 
-```
-repo id repo name  
- status 
-ambari-2.7.6.0-72 ambari Version - ambari-2.7.6.0-72 12 epel/x86_64 Extra Packages for Enterprise Linux 7 - x86_64   11,387 
-ol7_UEKR4/x86_64 Latest Unbreakable Enterprise Kernel Release 4  for Amazon Linux 2Server (x86_64) 295 ol7_latest/x86_64 Amazon Linux 2Server Latest (x86_64)  
- 18,642 
-puppetlabs-deps/x86_64 Puppet Labs Dependencies El 7 - x86_64   17 
-puppetlabs-products/x86_64 Puppet Labs Products El 7 - x86_64  
- 225 
- repolist: 30,578
-```
-Version values vary, depending on the installation.
-
-**Note** 
-
-When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
-
-Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
-must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
-
-**Next Steps** 
-
-* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server) 
-* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
-
-**More Information** 
-
-[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
-
-
-### 4.3.3. Ubuntu 16
-
-On a server host that has Internet access, use a command line editor to perform the following: 
-
-**Steps** 
-
-1. Log in to your host as root.
-2. Download the Ambari list file to a directory on your installation host. 
-```
-wget-O/etc/apt/sources.list.d/ambari.list  
-
-apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD
-
-apt-get update 
-```
-**Important** 
-
-Do not modify the ambari.list file name. This file is expected to be available on the Ambari Server host during Agent registration. 
-
-3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
-```
-apt-cache showpkg ambari-server 
-apt-cache showpkg ambari-agent 
-apt-cache showpkg ambari-metrics-assembly 
-```
-You should see the Ambari packages in the list.
-
-**Note** 
-
-When deploying a cluster having limited or no Internet access, you should provide access to the bits using an alternative method. 
-
-Ambari Server by default uses an embedded PostgreSQL database. When you install the Ambari Server, the PostgreSQL packages and dependencies 
-must be available for install. These packages are typically available as part of your Operating System repositories. Please confirm you have the appropriate repositories available for the postgresql-server packages. 
-
-**Next Step** 
-
-* [Install the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#44-install-the-ambari-server)
-* [Set Up the Ambari Server](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#45-set-up-the-ambari-server)
-
-**More Information** 
-
-[Using a Local Repository](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#2-using-a-local-repository)
-
-### 4.3.4. Ubuntu 18 
+### 4.3.4. Ubuntu 18/20
 
 On a server host that has Internet access, use a command line editor to perform the following: 
 
@@ -1333,7 +1226,8 @@ On a server host that has Internet access, use a command line editor to perform 
 2. Download the Ambari list file to a directory on your installation host. 
 ```
 wget -O /etc/apt/sources.list.d/ambari.list  
-apt-key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD apt-get update
+apt-key adv --recv-keys --keyserver keyserver.ubuntu.com <insert_key> 
+apt-get update
 ```
 **Important** 
 
@@ -1368,13 +1262,13 @@ must be available for install. These packages are typically available as part of
 
 Follow the instructions in the section for the operating system that runs your installation host. 
 
-* [RHEL/CentOS/Oracle Linux 7](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#431-rhelcentosoracle-linux-7)
+* [RHEL/CentOS 7](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#431-rhelcentosoracle-linux-7)
 * [Ubuntu 16](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#434-ubuntu-16)
 * [Ubuntu 18](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#435-ubuntu-18)
 
 Use a command line editor to perform each instruction.
 
-### 4.4.1. RHEL/CentOS/Oracle Linux 7 
+### 4.4.1. RHEL/CentOS 7 
 
 On a server host that has Internet access, use a command line editor to perform the following.
  
@@ -1382,13 +1276,15 @@ On a server host that has Internet access, use a command line editor to perform 
 
 1. Before installing Ambari, you must update username and password in the ambari.repo file. Run the following command:  
 
-**vi /etc/yum.repos.d/ambari.repo** 
+```
+vi /etc/yum.repos.d/ambari.repo
+```
 
 For example, the output displays the following: 
 ```
-#VERSION_NUMBER=2.7.6.0-72 
+#VERSION_NUMBER=2.7.6.0-0 
 [ambari-2.7.6.0] 
-#json.url = http://public-repo-1.acceldata.com/ODP/odp_urlinfo.json name=ambari Version - ambari-2.7.6.0 
+name=ambari Version - ambari-2.7.6.0 
 baseurl= 
 gpgcheck=1 
 gpgkey= 
@@ -1411,7 +1307,7 @@ Verifying : postgresql-9.2.18-1.el7.x86_64 2/4
 Verifying : postgresql-server-9.2.18-1.el7.x86_64 3/4 
 Verifying : postgresql-libs-9.2.18-1.el7.x86_64 4/4 
 Installed: 
- ambari-server.x86_64 0:2.7.6.0-72 
+ ambari-server.x86_64 0:2.7.6.0-0 
 Dependency Installed: 
  postgresql.x86_64 0:9.2.18-1.el7 
  postgresql-libs.x86_64 0:9.2.18-1.el7 
@@ -1471,7 +1367,7 @@ On a server host that has Internet access, use a command line editor to perform 
 For example, the output displays the following: 
 
 ```
-#VERSION_NUMBER=2.7.6.0-72
+#VERSION_NUMBER=2.7.6.0-0
 #json.url = 
 deb 
 ```
