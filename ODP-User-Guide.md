@@ -1118,7 +1118,7 @@ These sections describe how to obtain:
 
 >**Note**
 >
->Accessing Ambari repositories requires authentication. For more information, see [Accessing Ambari Repositories](Accessing Ambari Repositories)
+>Accessing Ambari repositories requires authentication. For more information, see [Accessing Ambari Repositories](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#41-accessing-ambari-repositories)
 
 ## 3.1. Ambari Repositories
  
