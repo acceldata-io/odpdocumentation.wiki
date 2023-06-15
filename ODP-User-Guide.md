@@ -292,7 +292,7 @@ Components like Druid, Hive, Ranger & Oozie require an operational database. Dur
 
 #### 1.4.7.1. Configuring a Database Instance for Ranger 
 
-A MySQL, Oracle, or PostgreSQL database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: rangeradmin and rangerlogger) and two new databases (default names: ranger and ranger_audit). 
+A MySQL or PostgreSQL database instance must be running and available to be used by Ranger. The Ranger installation will create two new users (default names: rangeradmin and rangerlogger) and two new databases (default names: ranger and ranger_audit). 
 
 Choose from the following: 
 * [Configuring MySQL for Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#14711-configuring-mysql-for-ranger)
@@ -966,7 +966,7 @@ Be sure to record these Base URLs. You will need them when installing Ambari and
 
    a. Install the plug-in. 
 
-   For RHEL/CentOS/Oracle 7: ```yum install yum-plugin-priorities```
+   For RHEL/CentOS/: ```yum install yum-plugin-priorities```
 
    b. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following: 
    
@@ -991,8 +991,8 @@ To finish setting up your local repository, complete the following:
 
 OS | Command
 -- |--
-For RHEL/CentOS/Oracle/Amazon Linux | ```cd /var/www/html/```
-For Ubuntu| ```cd /var/www/html/```
+For RHEL/CentOS 7| ```cd /var/www/html/```
+For Ubuntu 18/20| ```cd /var/www/html/```
 
    b. Untar the repository tarballs and move the files to the following locations, where <web.server>, <web.server.directory>, <OS>, <version>, and 
      <latest.version> represent the name, home directory, operating system type, version, and most recent release version, respectively: 
@@ -1013,7 +1013,7 @@ Ambari and the cluster.
 
 4. Optional: If you have multiple repositories configured in your environment, deploy the following plug-in on all the nodes in your cluster. 
 
-   a. For RHEL/CentOS/Oracle 7: ```yum install yum-plugin-priorities``` 
+   a. For RHEL/CentOS 7: ```yum install yum-plugin-priorities``` 
    b. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following values: 
 ```
 [main] 
@@ -1058,7 +1058,7 @@ where <web.server> = FQDN of the web server host, and <OS> is amazonlinux2, cent
 
 OS | Command
 -- |--
-For RHEL/CentOS/Oracle/Amazon Linux | ```/etc/yum.repos.d/ambari.repo```
+For RHEL/CentOS 7 | ```/etc/yum.repos.d/ambari.repo```
 For Ubuntu 18/20 | ```/etc/apt/sources.list.d/ambari.list```
 
 4. Edit the ```/etc/yum/pluginconf.d/priorities.conf``` file to add the following values: 
