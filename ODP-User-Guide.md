@@ -821,8 +821,10 @@ cp ojdbc*.jar /usr/odp/current/streamline/bootstrap/lib/.
 ```
 5. From the host where SAM or Schema Registry are installed, run the following command to create the required schemas for SAM or Schema Registry. 
 ```
-export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/odp/current/ streamline/conf/streamline-env.sh ; /usr/odp/current/streamline/bootstrap/ bootstrap-storage.sh create 
-export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/odp/current/registry/ conf/registry-env.sh ; /usr/odp/current/registry/bootstrap/bootstrap storage.sh create 
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/odp/current/ streamline/conf/streamline-env.sh ; 
+/usr/odp/current/streamline/bootstrap/ bootstrap-storage.sh create 
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_112 ; source /usr/odp/current/registry/ conf/registry-env.sh ; 
+/usr/odp/current/registry/bootstrap/bootstrap storage.sh create 
 ```
 
 >**Note**
