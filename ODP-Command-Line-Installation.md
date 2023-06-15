@@ -821,7 +821,7 @@ MapReduce|MAPRED_LOG_DIR|Directory for storing the JobHistory Server logs. For e
 **Table 1.2. Directories Needed to Install Ecosystem Components**
 <html>
 <body>
-<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-939c3d2c-7fff-f8af-98ec-193c2a5c1734"><p dir="ltr" style="line-height:1.2;margin-right: 71.12149047851562pt;text-align: right;margin-top:0pt;margin-bottom:0pt;"><span style="font-size:12pt;font-family:Arial;color:#3fae2a;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Table 1.2. Directories Needed to Install Ecosystem Components</span></p><div dir="ltr" style="margin-left:79.69805526733398pt;" align="left">
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-939c3d2c-7fff-f8af-98ec-193c2a5c1734"><p dir="ltr" style="line-height:1.2;margin-right: 71.12149047851562pt;text-align: right;margin-top:0pt;margin-bottom:0pt;"><span style="font-size:12pt;font-family:Arial;color:#3fae2a;background-color:transparent;font-weight:700;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;"></span></p><div dir="ltr" style="margin-left:79.69805526733398pt;" align="left">
 
 Hadoop Service | Parameter | Definition
 -- | -- | --
