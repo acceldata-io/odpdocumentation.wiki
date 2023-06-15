@@ -1106,6 +1106,7 @@ Proceed to [Installing Ambari](https://github.com/acceldata-io/odpdocumentation/
 **More Information** 
 
 [Setting Up a Local Repository with No Internet Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#213-setting-up-a-local-repository-with-no-internet-access-prerequisites) 
+
 [Setting Up a Local Repository with Temporary Internet Access](https://github.com/acceldata-io/odpdocumentation/wiki/ODP-User-Guide#212-setting-up-a-local-repository-with-temporary-internet-access)
 
 # 3. Accessing Acceldata Repositories
