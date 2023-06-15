@@ -1466,7 +1466,7 @@ Alternatively, you can enter 2 to download a Custom JDK. If you choose Custom JD
 >Using the Microsoft SQL Server or SQL Anywhere database options are not supported.
 >
 >* To use an existing Oracle instance, and select your own database name, user name, and password for that database, enter 2. 
-
+>
 >Select the database you want to use and provide any information requested at the prompts, including host name, port, Service Name or SID, user name, 
  and password.
 >
