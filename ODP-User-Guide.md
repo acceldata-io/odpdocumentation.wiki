@@ -31,7 +31,7 @@ On each of your hosts:
 
 * ```yum``` and ```rpm``` (RHEL/CentOS/Rocky Linux)
 * ```apt``` (Ubuntu) 
-* ```scp```, ```curl```, ```unzip```, ```tar```, ```wget```, and ```gcc```* 
+* ```scp```, ```curl```, ```unzip```, ```tar```, ```wget```, and ```gcc*``` 
 * OpenSSL (v1.01, build 16 or later) 
 * Python 2.7.12 (with python-devel) 
 
@@ -45,7 +45,7 @@ To check the available memory on any host, run the following command.
 
 >**Note**: 
 >
->Use these values as guidelines. Be sure to test them for your specific environment.
+>>Use these values as guidelines. Be sure to test them for your specific environment.
 
 ### 1.2.3. Package Size and Inode Count Requirements
 
@@ -84,8 +84,10 @@ Size and Inode values are approximate.
 
 The recommended maximum number of open file descriptors is 10000, or more. To check the current value set for the maximum number of open file descriptors, execute the following shell commands on each host: 
 
-```ulimit -Sn```<br/>
-```ulimit -Hn```
+```
+ulimit -Sn
+<br/>
+ulimit -Hn```
 
 If the output is not greater than 10000, run the following command to set it to a suitable default: 
 
@@ -138,9 +140,10 @@ You can choose to manually install an Ambari Agent on each cluster host and regi
 
 2. Copy the SSH Public Key (id_rsa.pub) to the root account on your target hosts. 
 
-```.ssh/id_rsa```
+```
+.ssh/id_rsa <br/>
 
-```.ssh/id_rsa.pub ```
+.ssh/id_rsa.pub ```
 
 3. Add the SSH Public Key to the authorized_keys file on your target hosts.
  
@@ -148,8 +151,10 @@ You can choose to manually install an Ambari Agent on each cluster host and regi
 
 4. Depending on your version of SSH, you may need to set permissions on the .ssh directory (to 700) and the authorized_keys file in that directory (to 600) on the target hosts. 
 
-```chmod 700 ~/.ssh ```<br/>
-```chmod 600 ~/.ssh/authorized_keys ```
+```
+chmod 700 ~/.ssh <br/>
+chmod 600 ~/.ssh/authorized_keys 
+```
 
 5. From the Ambari Server, make sure you can connect to each host in the cluster using SSH, without having to enter a password. 
 
@@ -601,13 +606,16 @@ GRANT ALL PRIVILEGES ON registry.* TO 'registry'@'%' WITH GRANT OPTION ; GRANT A
  
 5. Commit the operation:
  
-```commit; ```
+```
+commit;
+```
 
 ##### 1.4.7.2.3. Configuring Druid Metadata Stores in MySQL 
 
 **About This Task**
 
 Druid requires a relational data store to store metadata. To use MySQL for this, install MySQL and create a database for the Druid metastore. 
+
 **Steps**
 
 1. Launch the MySQL monitor:
@@ -667,7 +675,8 @@ installation.
 
 For example, if you are using CentOS 7, use the following syntax: 
 
-```systemctl enable postgresql-9.6.service 
+```
+systemctl enable postgresql-9.6.service
 systemctl start postgresql-9.6.service  
 ```
 
@@ -766,6 +775,7 @@ You may use an Oracle database with SAM and Schema Registry. Oracle databases 12
 You have an Oracle database installed and configured. 
 
 **Steps**
+
 1. Register the Oracle JDBC driver jar.
 ```
 sudo ambari-server setup --jdbc-db=oracle --jdbc-driver=/usr/share/java/ ojdbc.jar 
@@ -836,6 +846,7 @@ If your enterprise clusters have limited outbound Internet access, you should co
 Based on your Internet access, choose one of the following options:
  
 * **No Internet Access**
+
 This option involves downloading the repository tarball, moving the tarball to the selected mirror server in your cluster, and extracting the tarball to create the repository.
 
 * **Temporary Internet Access**
