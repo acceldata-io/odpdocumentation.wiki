@@ -16,7 +16,7 @@ This chapter describes how to prepare to install Open source Data Platform (ODP)
 
 >**Important**
 >
->See the ODP Release Notes for the ODP 2.6.0.0 repo information.
+>See the ODP Release Notes for the ODP 3.2.2.0-1 repo information.
 
 ## 1.1. Meeting Minimum System Requirements
 
@@ -66,31 +66,29 @@ Refer to the Support Matrix for information regarding supported JDKs.
 
 The following sections describe how to install and configure the JDK.
 
-#### 1.1.4.1. Manually Installing Oracle JDK 1.7 or 1.8
+#### 1.1.4.1. Manually Installing Oracle JDK 1.8
 
-Use the following instructions to manually install JDK 1.7 or JDK 1.8: 
+Use the following instructions to manually install JDK 1.8: 
 
 1. If you do not have a ```/usr/java``` directory, create one:
  
    ```mkdir /usr/java``` 
 
-2. Download the Oracle 64-bit JDK (```jdk-7u67-linux-x64.tar.gz``` or ```jdk-8u51- linux-x64.tar.gz```) from the Oracle download site.
+2. Download the Oracle 64-bit JDK (```jdk-8u202-linux-x64.tar.gz```) from the Oracle download site.
 
-3. Open a web browser and navigate to [https://www.oracle.com/java/technologies/javase/javase7-archive-downloads.html](https://www.oracle.com/java/technologies/javase/javase7-archive-downloads.html) or [http://www.oracle.com/ technetwork/java/javase/downloads/jdk8-downloads-2133151.html](http://www.oracle.com/ technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+3. Open a web browser and navigate to [http://www.oracle.com/ technetwork/java/javase/downloads/jdk8-downloads-2133151.html](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
 
 4. Copy the downloaded ```jdk.tar.gz``` file to the ```/usr/java``` directory.
 
 5. Navigate to the ```/usr/java``` directory and extract the ```jdk.tar.gz``` file: 
-   ```cd /usr/java && tar zxvf jdk-7u67-linux-x64.tar.gz``` 
-    or 
-   ```cd /usr/java tar zxvf jdk-8u51-linux-x64.tar.gz```
 
-   The JDK files are extracted into a ```/usr/java/jdk1.7.0_67``` directory or a ```/usr/ java/jdk1.8.0_51``` directory.
+   ```cd /usr/java tar zxvf jdk-8u202-linux-x64.tar.gz```
+
+   The JDK files are extracted into a ```/usr/ java/jdk1.8.0_202``` directory.
 
 6. Create a symbolic link (symlink) to the JDK: 
-   ```ln -s /usr/java/jdk1.7.0_67 /usr/java/default``` 
-    or 
-   ```ln -s /usr/java/jdk1.8.0_51 /usr/java/default```
+
+   ```ln -s /usr/java/jdk1.8.0_202 /usr/java/default```
 
 7. Set the ```JAVA_HOME``` and ```PATH``` environment variables: 
    ```
@@ -105,62 +103,12 @@ Use the following instructions to manually install JDK 1.7 or JDK 1.8:
 You should see output similar to the following: 
 
 ```
-java version "1.7.0_67" 
-Java(TM) SE Runtime Environment (build 1.7.0_67-b01) 
+java version "1.8.0_202" 
+Java(TM) SE Runtime Environment (build 1.8.0_202-b01) 
 Java HotSpot(TM) 64-Bit Server VM (build 24.67-b01, mixed mode)
 ```
-#### 1.1.4.2. Manually Installing OpenJDK 1.7 
 
-OpenJDK7 on ODP 2.6.0 does not work if you are using SLES as your OS. Use the following instructions to manually install OpenJDK 1.7 on a Linux OS other than SLES: 
-
-1. Check your currently installed version from a terminal window: 
-
-```java -version```
-
-2. If the JDK version is earlier than 7, uninstall it, as in the following example using Centos:
-
-``` 
-rpm -qa | grep java 
-yum remove {java-1.*}
-```
-
-3. If you followed Step 2, verify that Java is uninstalled: 
-
-```which java```
-
-4. (Optional) Download OpenJDK 1.7 RPMs from the appropriate command line: RedHat, or CentOS 7
-
-```yum install java-1.7.0-openjdk java-1.7.0-openjdk-devel ```
-
-Ubuntu 18/20: 
-
-```apt-get install openjdk-7-jdk```
- 
-5. (Optional) Create symbolic links (symlinks) to the JDK: 
-
-```
-mkdir /usr/java
-ln -s /usr/odp/current/jvm/java-1.7.0-openjdk-1.7.0.51.x86_64 / usr/java/default
-ln -s /usr/java/default/bin/java /usr/bin/java
-```
- 
-6. (Optional) Set your environment to define JAVA_HOME to put the Java Virtual Machine and the Java compiler on your path:
-``` 
-export JAVA_HOME=/usr/java/default 
-export PATH=$JAVA_HOME/bin:$PATH 
-```
-
-7. (Optional) Verify that Java is installed in your environment by running the following command from the command-line console: 
-
-```java -version```
- 
-You should see output similar to the following: 
-```
-openjdk version "1.7.0" 
-OpenJDK Runtime Environment (build 1.7.0) 
-OpenJDK Client VM (build 20.6-b01, mixed mode)
-```
-#### 1.1.4.3. Manually Installing the JCE 
+#### 1.1.4.2. Manually Installing the JCE 
 
 Unless you are using OpenJDK with unlimited-strength JCE, you must manually install the Java Cryptography Extension (JCE) security policy files on all hosts in the cluster: 
 
@@ -170,19 +118,14 @@ Unless you are using OpenJDK with unlimited-strength JCE, you must manually inst
 
 [https://www.oracle.com/java/technologies/javase-jce8-downloads.html](https://www.oracle.com/java/technologies/javase-jce8-downloads.html) 
 
-• Oracle JDK 1.7 
-
-[https://www.oracle.com/java/technologies/javase-jce8-downloads.html](https://www.oracle.com/java/technologies/javase-jce8-downloads.html)
-
 2. Save the policy file archive in a temporary location. 
 
-3. On each host in the cluster, add the unlimited security policy JCE jars to ```$JAVA_HOME/ jre/lib/security/```.
+3. On each host in the cluster, add the unlimited security policy JCE jars to ```$JAVA_HOME/jre/lib/security/```.
 
 For example, run the following command to extract the policy jars into the JDK installed on your host: 
 
 ```
-unzip -o -j -q jce_policy-8.zip -d
-/usr/jdk64/jdk1.8.0_60/jre/lib/security/
+unzip -o -j -q jce_policy-8.zip -d /usr/jdk64/jdk1.8.0_202/jre/lib/security/
 ```
 
 ### 1.1.5. Metastore Database Requirements
@@ -228,7 +171,7 @@ Use the following instructions to install a new instance of PostgreSQL:
 
 ```/etc/init.d/postgresql start ```
 
-For some newer versions of PostgreSQL, you might need to execute the command ```/ etc/init.d/postgresql initdb```. 
+For some newer versions of PostgreSQL, you might need to execute the command ```/etc/init.d/postgresql initdb```. 
 
 3. Reconfigure PostgreSQL server: 
 
@@ -244,13 +187,13 @@ Remove comments from the "port = " line and specify the port number (default 543
 
 ```host all all 0.0.0.0/0 trust``` 
 
-* If you are using PostgreSQL v9.1 or later, add the following to the ```/var/lib/ pgsql/data/postgresql.conf``` file: 
+* If you are using PostgreSQL v9.1 or later, add the following to the ```/var/lib/pgsql/data/postgresql.conf``` file: 
 
 ```standard_conforming_strings = off``` 
 
 4. Create users for PostgreSQL server by logging in as the root user and entering the following syntax: 
 ```
-echo "CREATE DATABASE $dbname;" | sudo -u $postgres psql -U postgres echo "CREATE USER $user WITH PASSWORD '$passwd';" | sudo -u $postgres psql - U postgres 
+echo "CREATE DATABASE $dbname;" | sudo -u $postgres psql -U postgres echo "CREATE USER $user WITH PASSWORD '$passwd';" | sudo -u $postgres psql -U postgres 
 echo "GRANT ALL PRIVILEGES ON DATABASE $dbname TO $user;" | sudo -u  $postgres psql -U postgres 
 ```
 
@@ -303,7 +246,7 @@ Add the following:
 
 ```host all all 0.0.0.0/0 trust```
  
-* Optional: If you are using PostgreSQL v9.1 or later, add the following to the ```/var/lib/ pgsql/data/postgresql.conf``` file: 
+* Optional: If you are using PostgreSQL v9.1 or later, add the following to the ```/var/lib/pgsql/data/postgresql.conf``` file: 
 
 ```standard_conforming_strings = off```
 
@@ -351,7 +294,7 @@ For additional information regarding MariaDB, see MariaDB.
 
 Follow these steps to install a new instance of MariaDB on RHEL and CentOS: 
 
-1. There are YUM repositories for several YUM-based Linux distributions. Use the Maria DB Downloads page to generate the YUM repopository.
+1. There are YUM repositories for several YUM-based Linux distributions. Use the Maria DB Downloads page to generate the YUM repository.
  
 2. Move the MariaDB repo file to the directory ```/etc/yum.repos.d/```. 
 
@@ -381,7 +324,7 @@ If you want to fix the version to an older version, follow the instructions on A
 
 No databases are removed when the ```MariaDB-Galera-server``` rpm package is removed, though with any upgrade, it is best to have backups.
 
-6. Install TokuDB with YUM by following the directions at Enabling TokuDB.
+6. Install MariaDB with YUM by following the directions at Enabling MariaDB.
 
 7. Use one of the following commands to start MariaDB:
 
@@ -429,11 +372,11 @@ For example, use the following command to set the password to "root":
 
 5. Remove unnecessary information from log and STDOUT:
 
-```mysqladmin -u root 2>&1 >/dev/null```
+```mysqladmin -u root 2>&1> /dev/null```
 
 6. Log in to MySQL as the root user: 
 
-```mysql -u root -proot``` 
+```mysql -u root -p root``` 
 
 In this syntax, "root" is the root user password. 
 
@@ -446,8 +389,10 @@ Server version: 5.1.73 Source distribution
 Copyright (c) 2000, 2013, Oracle and/or its affiliates. All rights reserved. 
 Oracle is a registered trademark of Oracle Corporation and/or its affiliates. Other names may be trademarks of their respective owners. 
 Type 'help;' or '\h' for help. Type '\c' to clear the current input  statement. 
-mysql> CREATE USER 'dbuser'@'localhost' IDENTIFIED BY 'dbuser'; Query OK, 0 rows affected (0.00 sec) 
-mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost'; Query OK, 0 rows affected (0.00 sec) 
+mysql> CREATE USER 'dbuser'@'localhost' IDENTIFIED BY 'dbuser';
+Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost';
+Query OK, 0 rows affected (0.00 sec) 
 mysql> CREATE USER 'dbuser'@'%' IDENTIFIED BY 'dbuser'; 
 Query OK, 0 rows affected (0.00 sec) 
 mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%'; 
@@ -456,14 +401,15 @@ mysql> FLUSH PRIVILEGES;
 Query OK, 0 rows affected (0.00 sec) 
 mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost' WITH GRANT  OPTION; 
 Query OK, 0 rows affected (0.00 sec) 
-mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%' WITH GRANT OPTION; Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%' WITH GRANT OPTION;
+Query OK, 0 rows affected (0.00 sec) 
 mysql>
 ```
 8. Use the **exit** command to exit MySQL. 
 
 9. You should now be able to reconnect to the database as "dbuser" by using the following command: 
 
-```mysql -u dbuser -pdbuser``` 
+```mysql -u dbuser -p dbuser``` 
 
 After testing the dbuser login, use the **exit** command to exit MySQL.
 
@@ -471,77 +417,8 @@ After testing the dbuser login, use the **exit** command to exit MySQL.
 
 ```yum install mysql-connector-java*```
 
-##### 1.1.5.4.2. SUSE Linux Enterprise Server (SLES) 
 
-To install a new instance of MySQL: 
-
-1. Connect to the host machine you plan to use for Hive and HCatalog. 
-
-2. Install MySQL server. 
-
-From a terminal window, enter:
- 
-```zypper install mysql-server``` 
-
-3. Start the instance: 
-
-```/etc/init.d/mysqld start``` 
-
-4. Set the root user password by using the following command format: 
-
-```mysqladmin -u root password $mysqlpassword``` 
-
-For example, to set the password to "root", use the following command: 
-
-```mysqladmin -u root password root``` 
-
-5. Remove unnecessary information from log and STDOUT: 
-
-```mysqladmin -u root 2>&1 >/dev/null``` 
-
-6. Log in to MySQL as the root user: 
-
-```mysql -u root -proot``` 
-
-7. Log in as the root user, create dbuser, and grant dbuser adequate privileges: 
-```
-[root@c6402 /]# mysql -u root -proot 
-Welcome to the MySQL monitor. Commands end with ; or \g. 
-Your MySQL connection id is 11 
-Server version: 5.1.73 Source distribution 
-Copyright (c) 2000, 2013, Oracle and/or its affiliates. All rights reserved. 
-Oracle is a registered trademark of Oracle Corporation and/or its 
-affiliates. Other names may be trademarks of their respective 
-owners. 
-Type 'help;' or '\h' for help. Type '\c' to clear the current input  statement. 
-mysql> CREATE USER 'dbuser'@'localhost' IDENTIFIED BY 'dbuser'; 
-Query OK, 0 rows affected (0.00 sec)
-mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost'; 
-Query OK, 0 rows affected (0.00 sec) 
-mysql> CREATE USER 'dbuser'@'%' IDENTIFIED BY 'dbuser'; 
-Query OK, 0 rows affected (0.00 sec) 
-mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%'; 
-Query OK, 0 rows affected (0.00 sec) 
-mysql> FLUSH PRIVILEGES; 
-Query OK, 0 rows affected (0.00 sec) 
-mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost' WITH GRANT  OPTION; 
-Query OK, 0 rows affected (0.00 sec) 
-mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%' WITH GRANT OPTION; Query OK, 0 rows affected (0.00 sec) 
-mysql>
-```
-8. Use the **exit** command to exit MySQL. 
-
-9. You should now be able to reconnect to the database as dbuser by using the following command: 
-
-```mysql -u dbuser -pdbuser``` 
-
-After testing the dbuser login, use the exit command to exit MySQL. 
-
-10. Install the MySQL connector .jar file: 
-
-```zypper install mysql-connector-java*```
-
-##### 1.1.5.4.3. Ubuntu 18/20
+##### 1.1.5.4.2. Ubuntu 18/20
 
 To install a new instance of MySQL: 
 
@@ -567,11 +444,11 @@ For example, to set the password to "root":
 
 5. Remove unnecessary information from log and STDOUT. 
 
-```mysqladmin -u root 2>&1 >/dev/null```
+```mysqladmin -u root 2>&1> /dev/null```
 
 6. Log in to MySQL as the root user: 
 
-```mysql -u root -proot```
+```mysql -u root -p root```
 
 7. Log in as the root user, create the dbuser, and grant it adequate privileges. 
 This user provides access to the Hive metastore. Use the following series of commands (shown here with the returned responses) to create dbuser with password dbuser. 
@@ -593,14 +470,15 @@ mysql> FLUSH PRIVILEGES;
 Query OK, 0 rows affected (0.00 sec) 
 mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'localhost' WITH GRANT  OPTION; 
 Query OK, 0 rows affected (0.00 sec) 
-mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%' WITH GRANT OPTION; Query OK, 0 rows affected (0.00 sec) 
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbuser'@'%' WITH GRANT OPTION; 
+Query OK, 0 rows affected (0.00 sec) 
 mysql> 
 ```
 8. Use the **exit** command to exit MySQL. 
 
 9. You should now be able to reconnect to the database as dbuser, using the following command: 
 
-```mysql -u dbuser -pdbuser```
+```mysql -u dbuser -p dbuser```
 
 After testing the dbuser login, use the exit command to exit MySQL. 
 
@@ -612,7 +490,7 @@ After testing the dbuser login, use the exit command to exit MySQL.
 
 You can select Oracle as the metastore database. For instructions on how to install the databases, see your third-party documentation. To configure Oracle as the Hive Metastore, install ODP and Hive, and then follow the instructions in "Set up Oracle DB for use with Hive Metastore" in this guide.
 
-## 1.2. Virtualization and Cloud Platforms 
+## 1.2. Virtualisation and Cloud Platforms 
 
 Open source Data Platform (ODP) is certified and supported when running on virtual or cloud platforms (for example, VMware vSphere or Amazon Web Services EC2) if the respective guest operating system is supported by ODP and any issues detected on these platforms are reproducible on the same supported operating system installed elsewhere. 
 
@@ -633,16 +511,16 @@ The standard ODP install fetches the software from a remote yum repository over 
 
 * 6.x line of RHEL/CentOS 7
 
-```wget -nv http://public-repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.3. 0/odp.repo -O /etc/yum.repos.d/odp.repo``` 
+```wget -nv http://public-repo-1.acceldata.com/ODP/centos7/3.2.2.0-1/odp.repo -O /etc/yum.repos.d/odp.repo``` 
   
 * 7.x line of RHEL/CentOS
  
-```wget -nv http://public-repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.3. 0/odp.repo```
+```wget -nv http://public-repo-1.acceldata.com/ODP/centos7/3.2.2.0-1/odp.repo```
 
 * Ubuntu 18/20
 ```
 apt-get update 
-wget http://public-repo-1.acceldata.com/ODP/ubuntu<version>/2.x/updates/2. 6.3.0/odp.list -O /etc/apt/sources.list.d/odp.list
+wget http://public-repo-1.acceldata.com/ODP/ubuntu<version>/3.2.2.0-1/odp.list -O /etc/apt/sources.list.d/odp.list
 ```
 
 ## 1.4. Deciding on a Deployment Type 
@@ -676,10 +554,6 @@ Use the following instructions to enable NTP for your cluster:
 1. Configure NTP clients by executing the following command on each node in your cluster: 
 
 * For RHEL/CentOS/: 
-
-```yum install ntp```
-
-For RHEL/CentOS/
 
 a. Configure the NTP clients: 
 
@@ -780,13 +654,13 @@ You can download and extract a set of companion files, including script files an
 To download and extract the files:
 
 ```
-wget http://public-repo-1.acceldata.com/ODP/tools/2.6.0.3/ 
-odp_manual_install_rpm_helper_files-2.6.0.3.8.tar.gz 
-tar zxvf odp_manual_install_rpm_helper_files-2.6.0.3.8.tar.gz
+wget http://public-repo-1.acceldata.com/ODP/tools/3.2.2.0-1/ 
+odp_manual_install_rpm_helper_files-3.2.2.0.1.tar.gz 
+tar zxvf odp_manual_install_rpm_helper_files-3.2.2.0.1.tar.gz
 ```
 >**Important** 
 >
->See the ODP Release Notes for the ODP 2.6.0.0 repo information.
+>See the ODP Release Notes for the ODP 3.2.2.0 repo information.
 
 ## 1.8. Define Environment Parameters 
 
@@ -806,17 +680,17 @@ You should edit and source (or copy the contents to your ~/.bash_profile) to set
 
 Hadoop Service | Parameter | Definition
 --|--|--
-HDFS|DFS_NAME_DIR|Space separated list of directories to which NameNode should store the file system image: for example, ```/ grid/hadoop/hdfs/nn /grid1/ hadoop/hdfs/nn```.
-HDFS|DFS_DATA_DIR|Space separated list of directories where DataNodes should store the blocks. For example, ```/grid/ hadoop/hdfs/dn /grid1/ hadoop/hdfs/dn /grid2/ hadoop/hdfs/dn```
-HDFS |FS_CHECKPOINT_DIR|Space separated list of directories where SecondaryNameNode should store the checkpoint image. For example, ```/grid/hadoop/hdfs/ snn /grid1/hadoop/hdfs/ snn /grid2/hadoop/hdfs/snn```
-HDFS|HDFS_LOG_DIR|Directory for storing the HDFS logs. This directory name is a combination of a directory and the $HDFS_USER. For example, ```/var/log/hadoop/ hdfs, where hdfs is the $HDFS_USER```
-HDFS|HDFS_PID_DIR|Directory for storing the HDFS process ID. This directory name is a combination of a directory and the $HDFS_USER. For example, ```/var/ run/hadoop/hdfs, where hdfs is the $HDFS_USER```
-HDFS|HADOOP_CONF_DIR|Directory for storing the Hadoop configuration files. For example, ```/etc/ hadoop/conf```
-YARN|YARN_LOCAL_DIR|Space-separated list of directories where YARN should store temporary data. For example, ```/grid/hadoop/ yarn /grid1/hadoop/yarn / grid2/hadoop/yarn```
-YARN|YARN_LOG_DIR|Directory for storing the YARN logs. For example, ```/var/log/hadoop/ yarn```. This directory name is a combination of a directory and the $YARN_USER. In the example yarn is the $YARN_USER.
-YARN | YARN_LOCAL_LOG_DIR| Space-separated list of directories where YARN stores container log data. For example, ```/grid/hadoop/```yarn/logs /grid1/hadoop/ yarn/log```.
-YARN|YARN_PID_DI|Directory for storing the YARN process ID. For example, ```/var/run/ hadoop/yarn```. This directory name is a combination of a directory and the $YARN_USER. In the example, yarn is the $YARN_USER
-MapReduce|MAPRED_LOG_DIR|Directory for storing the JobHistory Server logs. For example, ```/var/log/ hadoop/mapred```. This directory name is a combination of a directory and the $MAPRED_USER. In the example, mapred is the $MAPRED_USER
+HDFS|DFS_NAME_DIR|Space separated list of directories to which NameNode should store the file system image: for example, ```/ grid/hadoop/hdfs/nn /grid1/hadoop/hdfs/nn```.
+HDFS|DFS_DATA_DIR|Space separated list of directories where DataNodes should store the blocks. For example, ```/grid/hadoop/hdfs/dn, /grid1/ hadoop/hdfs/dn /grid2/hadoop/hdfs/dn```
+HDFS |FS_CHECKPOINT_DIR|Space separated list of directories where SecondaryNameNode should store the checkpoint image. For example, ```/grid/hadoop/hdfs/snn /grid1/hadoop/hdfs/snn /grid2/hadoop/hdfs/snn```
+HDFS|HDFS_LOG_DIR|Directory for storing the HDFS logs. This directory name is a combination of a directory and the $HDFS_USER. For example, ```/var/log/hadoop/hdfs, where hdfs is the $HDFS_USER```
+HDFS|HDFS_PID_DIR|Directory for storing the HDFS process ID. This directory name is a combination of a directory and the $HDFS_USER. For example, ```/var/run/hadoop/hdfs, where hdfs is the $HDFS_USER```
+HDFS|HADOOP_CONF_DIR|Directory for storing the Hadoop configuration files. For example, ```/etc/hadoop/conf```
+YARN|YARN_LOCAL_DIR|Space-separated list of directories where YARN should store temporary data. For example, ```/grid/hadoop/yarn /grid1/hadoop/yarn /grid2/hadoop/yarn```
+YARN|YARN_LOG_DIR|Directory for storing the YARN logs. For example, ```/var/log/hadoop/yarn```. This directory name is a combination of a directory and the $YARN_USER. In the example yarn is the $YARN_USER.
+YARN | YARN_LOCAL_LOG_DIR| Space-separated list of directories where YARN stores container log data. For example, ```/grid/hadoop/yarn/logs /grid1/hadoop/yarn/log```.
+YARN|YARN_PID_DI|Directory for storing the YARN process ID. For example, ```/var/run/hadoop/yarn```. This directory name is a combination of a directory and the $YARN_USER. In the example, yarn is the $YARN_USER
+MapReduce|MAPRED_LOG_DIR|Directory for storing the JobHistory Server logs. For example, ```/var/log/hadoop/mapred```. This directory name is a combination of a directory and the $MAPRED_USER. In the example, mapred is the $MAPRED_USER
 
 **Table 1.2. Directories Needed to Install Ecosystem Components**
 <html>
@@ -825,28 +699,25 @@ MapReduce|MAPRED_LOG_DIR|Directory for storing the JobHistory Server logs. For e
 
 Hadoop Service | Parameter | Definition
 -- | -- | --
-Pig | PIG_CONF_DIR | Directory in which to store the Apache Pig configuration files: for example, /etc/pig/conf.
-Pig | PIG_LOG_DIR | Directory to store the Pig logs. For example, /var/log/pig.
-Pig | PIG_PID_DIR | Directory to store the Pig process ID. For example, /var/run/pig.
-Oozie | OOZIE_CONF_DIR | Directory to store the Oozie configuration files. For example, /etc/ oozie/conf.
+Oozie | OOZIE_CONF_DIR | Directory to store the Oozie configuration files. For example, /etc/oozie/conf.
 Oozie | OOZIE_DATA | Directory to store the Oozie data. For example, /var/db/oozie.
 Oozie | OOZIE_LOG_DIR | Directory to store the Oozie logs. For example, /var/log/oozie.
 Oozie | OOZIE_PID_DIR | Directory to store the Oozie process ID. For example, /var/run/oozie.
-Oozie | OOZIE_TMP_DIR | Directory to store the Oozie temporary files. For example, /var/ tmp/oozie.
-Hive | HIVE_CONF_DIR | Directory to store the Hive configuration files. For example, /etc/ hive/conf.
+Oozie | OOZIE_TMP_DIR | Directory to store the Oozie temporary files. For example, /var/tmp/oozie.
+Hive | HIVE_CONF_DIR | Directory to store the Hive configuration files. For example, /etc/hive/conf.
 Hive | HIVE_LOG_DIR | Directory to store the Hive logs. For example, /var/log/hive.
 Hive | HIVE_PID_DIR | Directory to store the Hive process ID. For example, /var/run/hive.
-WebHCat | WEBHCAT_CONF_DIR | Directory to store the WebHCat configuration files. For example, /etc/ hcatalog/conf/webhcat.
-WebHCat | WEBHCAT_LOG_DIR | Directory to store the WebHCat logs. For example, var/log/webhcat.
-WebHCat | WEBHCAT_PID_DIR | Directory to store the WebHCat process ID. For example, /var/run/ webhcat.
-HBase | HBASE_CONF_DIR | Directory to store the Apache HBase configuration files. For example, /etc/ hbase/conf.
+WebHCat | WEBHCAT_CONF_DIR | Directory to store the WebHCat configuration files. For example, /etc/hcatalog/conf/webhcat.
+WebHCat | WEBHCAT_LOG_DIR | Directory to store the WebHCat logs. For example, /var/log/webhcat.
+WebHCat | WEBHCAT_PID_DIR | Directory to store the WebHCat process ID. For example, /var/run/webhcat.
+HBase | HBASE_CONF_DIR | Directory to store the Apache HBase configuration files. For example, /etc/hbase/conf.
 HBase | HBASE_LOG_DIR | Directory to store the HBase logs. For example, /var/log/hbase.
 HBase | HBASE_PID_DIR | Directory to store the HBase process ID. For example, /var/run/hbase.
-ZooKeeper | ZOOKEEPER_DATA_DIR | Directory where Apache ZooKeeper stores data. For example, /grid/ hadoop/zookeeper/data
-ZooKeeper | ZOOKEEPER_CONF_DIR | Directory to store the ZooKeeper configuration files. For example, /etc/ zookeeper/conf.
+ZooKeeper | ZOOKEEPER_DATA_DIR | Directory where Apache ZooKeeper stores data. For example, /grid/hadoop/zookeeper/data
+ZooKeeper | ZOOKEEPER_CONF_DIR | Directory to store the ZooKeeper configuration files. For example, /etc/zookeeper/conf.
 ZooKeeper | ZOOKEEPER_LOG_DIR | Directory to store the ZooKeeper logs. For example, /var/log/zookeeper.
-ZooKeeper | ZOOKEEPER_PID_DIR | Directory to store the ZooKeeper process ID. For example, /var/run/ zookeeper.
-Sqoop | SQOOP_CONF_DIR | Directory to store the Apache Sqoop configuration files. For example, /etc/ sqoop/conf.
+ZooKeeper | ZOOKEEPER_PID_DIR | Directory to store the ZooKeeper process ID. For example, /var/run/zookeeper.
+Sqoop | SQOOP_CONF_DIR | Directory to store the Apache Sqoop configuration files. For example, /etc/sqoop/conf.
 
 </div></b><!--EndFragment-->
 </body>
@@ -889,7 +760,7 @@ HADOOP_CONF_DIR="/etc/hadoop/conf";
 # Hadoop Service - YARN 
 # 
 
-# Space separated list of directories where YARN stores temporary data. For  example, /grid/hadoop/yarn/local /grid1/hadoop/yarn/local /grid2/hadoop/ yarn/local 
+# Space separated list of directories where YARN stores temporary data. For  example, /grid/hadoop/yarn/local /grid1/hadoop/yarn/local /grid2/hadoop/yarn/local 
 YARN_LOCAL_DIR="TODO-LIST-OF-YARN-LOCAL-DIRS"; 
 
 # Directory to store the YARN logs. 
@@ -963,19 +834,6 @@ ZOOKEEPER_LOG_DIR="/var/log/zookeeper";
 ZOOKEEPER_PID_DIR="/var/run/zookeeper"; 
 
 # 
-# Hadoop Service - Pig 
-# 
-
-# Directory to store the Pig configuration files. 
-PIG_CONF_DIR="/etc/pig/conf"; 
-
-# Directory to store the Pig logs. 
-PIG_LOG_DIR="/var/log/pig"; 
-
-# Directory to store the Pig process ID. 
-PIG_PID_DIR="/var/run/pig"; 
-
-# 
 # Hadoop Service - Oozie 
 # 
 
@@ -999,11 +857,6 @@ OOZIE_TMP_DIR="/var/tmp/oozie"
 # 
 SQOOP_CONF_DIR="/etc/sqoop/conf" 
 
-# 
-# Hadoop Service - Accumulo 
-# 
-ACCUMULO_CONF_DIR="/etc/accumulo/conf"; 
-ACCUMULO_LOG_DIR="/var/log/accumulo"
 
 ```
 2. The following table describes system user account and groups. Use this table to define what you are going to use in setting up your environment. These users and groups should reflect the accounts you create in Create System Users and Groups. The ```scripts.zip``` file you downloaded includes a script, usersAndGroups.sh, for setting user and group environment parameters. 
@@ -1022,15 +875,11 @@ ZOOKEEPER_USER | User that owns the ZooKeeper services. For example, zookeeper.
 HIVE_USER | User that owns the Hive services. For example, hive.
 WEBHCAT_USER | User that owns the WebHCat services. For example, hcat.
 HBASE_USER | User that owns the HBase services. For example, hbase.
-FALCON_USER | User that owns the Apache Falcon services. For example, falcon.
 SQOOP_USER | User owning the Sqoop services. For example, sqoop.
 KAFKA_USER | User owning the Apache Kafka services. For example, kafka.
 OOZIE_USER | User owning the Oozie services. For example oozie.
-STORM_USER | User owning the Storm Services. For example, storm.
 HADOOP_GROUP | A common group shared by services. For example, hadoop.
-ACCUMULO_USER | User that owns the Accumulo services. For example, accumulo.
 KNOX_USER | User that owns the Knox Gateway services. For example, knox.
-NAGIOS_USER | User that owns the Nagios services. For example, nagios.
 
 </div></b><!--EndFragment-->
 </body>
@@ -1062,12 +911,10 @@ MapReduce | mapred | hadoop, mapred
 Hive | hive | hadoop
 HCatalog/WebHCatalog | hcat | hadoop
 HBase | hbase | hadoop
-Falcon | falcon | hadoop
 Sqoop | sqoop | hadoop
 ZooKeeper | zookeeper | hadoop
 Oozie | oozie | hadoop
 Knox Gateway | knox | hadoop
-Nagios | nagios | nagios
 
 </div></b><!--EndFragment-->
 </body>
@@ -1112,7 +959,7 @@ Option | Description
 You can also use the -h or --help option to display a Help message that describes the options.
 
 Example 
-Running the following command from the odp_manual_install_rpm_helper_files-2.6.0.0. $BUILD directory:
+Running the following command from the odp_manual_install_rpm_helper_files-3.2.2.0. $BUILD directory:
 
 ```python yarn-utils.py -c 16 -m 64 -d 4 -k True```
 
@@ -1497,13 +1344,12 @@ useTicketCache=false
 keyTab="$PATH_TO_ZOOKEEPER_KEYTAB" 
 (such as"/etc/security/keytabs/zookeeper.service.keytab") 
 principal="zookeeper/$HOST"; 
-(such as "zookeeper/xuan-sec-yarn-ha-2.novalocal@SCL42.HORTONWORKS.COM";) };
+(such as "zookeeper/example@Shost1.ACCELDATA.COM";) };
  ```
 5. Add the following information to zookeeper-env-sh: 
 ```
-export CLIENT_JVMFLAGS="-Djava.security.auth.login.config=/etc/zookeeper/ conf/zookeeper_client_jaas.conf" 
-export SERVER_JVMFLAGS="-Xmx1024m 
--Djava.security.auth.login.config=/etc/zookeeper/conf/zookeeper_jaas.conf"
+export CLIENT_JVMFLAGS="-Djava.security.auth.login.config=/etc/zookeeper/conf/zookeeper_client_jaas.conf" 
+export SERVER_JVMFLAGS="-Xmx1024m -Djava.security.auth.login.config=/etc/zookeeper/conf/zookeeper_jaas.conf"
 ```
 ### 2.3.2. YARN Configuration 
 
@@ -1521,7 +1367,7 @@ useTicketCache=false
 keyTab="$PATH_TO_RM_KEYTAB" 
 (such as "/etc/security/keytabs/rm.service.keytab") 
 principal="rm/$HOST"; 
-(such as "rm/xuan-sec-yarn-ha-1.novalocal@EXAMPLE.COM";) 
+(such as "rm/examplehostname@EXAMPLE.COM";) 
 }; 
 ```
 2. Add a new property to the ```yarn-site.xml``` file.
@@ -1607,7 +1453,7 @@ In the respective temporary directories, locate the ```zookeeper-env.sh``` file 
 
 See below for an example configuration: 
 ```
-export JAVA_HOME=/usr/jdk64/jdk1.8.0_40 
+export JAVA_HOME=/usr/jdk64/jdk1.8.0_202 
 export ZOOKEEPER_HOME=/usr/odp/current/zookeeper-server 
 export ZOOKEEPER_LOG_DIR=/var/log/zookeeper 
 export ZOOKEEPER_PID_DIR=/var/run/zookeeper/zookeeper_server.pid 
@@ -1793,9 +1639,7 @@ chmod -R 755 $YARN_LOCAL_LOG_DIR;
 ```
 where: 
 
-* $YARN_LOCAL_LOG_DIR is the space-separated list of directories where YARN should store temporary data. For example, ```/grid/hadoop/yarn/logs 
-  /grid1/hadoop/``` 
-* yarn/logs /grid2/hadoop/yarn/logs. 
+* $YARN_LOCAL_LOG_DIR is the space-separated list of directories where YARN should store temporary data. For example, ```/grid/hadoop/yarn/logs /grid1/hadoop/yarn/logs /grid2/hadoop/yarn/logs``` 
 * $YARN_USER is the user owning the YARN services. For example, yarn. 
 * $HADOOP_GROUP is a common group shared by services. For example, hadoop. 
 
@@ -1894,23 +1738,23 @@ This directory name is a combination of a directory and the $MAPRED_USER. For ex
 
 >**Important**
 > 
->ODP 2.6.0 installs odp-select automatically with the installation or upgrade of the first ODP component.
+>ODP 3.2.2.0 installs odp-select automatically with the installation or upgrade of the first ODP component.
 
 To prevent version-specific directory issues for your scripts and updates, Acceldata provides odp-select, a script that symlinks directories to odp-current and modifies paths for configuration directories. 
 
 Determine the version number of the odp-select installed package: 
 ```
-yum list | grep odp (on Cent OS6) 
-rpm –q -a | grep odp (on Cent OS7) 
+yum list | grep odp (on CentOS 7) 
+rpm –q -a | grep odp (on CentOS 7) 
 dpkg -l | grep odp (on Ubuntu)
 ```
 For example: 
 
-```/usr/bin/odp-select set all 2.6.0.0-<$BUILD>```
+```/usr/bin/odp-select set all 3.2.2.0-<$BUILD>```
 
 Run odp-select set all on the NameNode and on all DataNodes. If YARN is deployed separately, also run odp-select on the Resource Manager and all Node Managers. 
 
-```odp-select set all 2.6.0.0-<$BUILD>```
+```odp-select set all 3.2.2.0-<$BUILD>```
 
 # 4. Setting Up the Hadoop Configuration
 
@@ -2094,7 +1938,7 @@ To enable Snappy compression for MapReduce jobs, edit core-site.xml and mapred s
 
 <property> 
  <name>mapreduce.admin.reduce.child.java.opts</name> 
- <value>-server -XX:NewRatio=8 -Djava.library.path=/usr/odp/current/ hadoop/lib/native/ -Djava.net.preferIPv4Stack=true</value>  <final>true</final> 
+ <value>-server -XX:NewRatio=8 -Djava.library.path=/usr/odp/current/hadoop/lib/native/ -Djava.net.preferIPv4Stack=true</value>  <final>true</final> 
 </property>
 ```
 * Add the SnappyCodec to the codecs list in core-site.xml:
@@ -2137,7 +1981,7 @@ where:
 
 8. Set the Concurrent Mark-Sweep (CMS) Garbage Collector (GC) parameters.
 
-On the NameNode host, open the ```etc/hadoop/conf/hadoop-env.sh``` file. Locate ```export HADOOP_NAMENODE_OPTS=<parameters>``` and add the following parameters:
+On the NameNode host, open the ```/etc/hadoop/conf/hadoop-env.sh``` file. Locate ```export HADOOP_NAMENODE_OPTS=<parameters>``` and add the following parameters:
 ```
 -XX:+UseCMSInitiatingOccupancyOnly 
 -XX:CMSInitiatingOccupancyFraction=70
@@ -2178,7 +2022,7 @@ su - $HDFS_USER
 4. Execute the following commands on all DataNodes: 
 ```
 su - $HDFS_USER 
-/usr/odp/current/hadoop-hdfs-datanode/../hadoop/sbin/hadoop-daemon.sh -- config $HADOOP_CONF_DIR start datanode 
+/usr/odp/current/hadoop-hdfs-datanode/../hadoop/sbin/hadoop-daemon.sh --config $HADOOP_CONF_DIR start datanode 
 ```
 Where $HADOOP_CONF_DIR is the directory for storing the Hadoop configuration files. For example, ```/etc/hadoop/conf```. 
 
@@ -2211,13 +2055,13 @@ After you install Hadoop, modify your configs.
 ```
 su - $HDFS_USER 
 hdfs dfs -mkdir -p /odp/apps/<odp_version>/mapreduce/ 
-hdfs dfs -put /usr/odp/current/hadoop-client/mapreduce.tar.gz /odp/apps/ <odp_version>/mapreduce/ 
+hdfs dfs -put /usr/odp/current/hadoop-client/mapreduce.tar.gz /odp/apps/<odp_version>/mapreduce/ 
 hdfs dfs -chown -R hdfs:hadoop /odp 
 hdfs dfs -chmod -R 555 /odp/apps/<odp_version>/mapreduce 
 hdfs dfs -chmod 444 /odp/apps/<odp_version>/mapreduce/mapreduce.tar.gz
 ```
 
-Where $HDFS_USER is the HDFS user, for example hdfs, and <odp_version> is the current ODP version, for example 2.6.0.0.
+Where $HDFS_USER is the HDFS user, for example hdfs, and <odp_version> is the current ODP version, for example 3.2.2.0.
 
 2. Copy mapred-site.xml from the companion files and make the following changes to mapred-site.xml: 
 
@@ -2225,7 +2069,7 @@ Where $HDFS_USER is the HDFS user, for example hdfs, and <odp_version> is the cu
 ```
 <property> 
  <name>mapreduce.admin.map.child.java.opts</name> 
- <value>-server -Djava.net.preferIPv4Stack=true -Dodp.version=${odp. version}</value> 
+ <value>-server -Djava.net.preferIPv4Stack=true -Dodp.version=${odp.version}</value> 
  <final>true</final> 
 </property>
 ```
@@ -2342,8 +2186,7 @@ $HADOOP_GROUP: hadoop
 
 ```
 su -l $YARN_USER -c 
-"/usr/odp/current/hadoop-mapreduce-historyserver/sbin/
- mr-jobhistory-daemon.sh --config $HADOOP_CONF_DIR start historyserver" 
+"/usr/odp/current/hadoop-mapreduce-historyserver/sbin/mr-jobhistory-daemon.sh --config $HADOOP_CONF_DIR start historyserver" 
 ```
 $HADOOP_CONF_DIR is the directory for storing the Hadoop configuration files. For example, ```/etc/hadoop/conf```. 
 
@@ -2368,8 +2211,8 @@ hdfs dfs -chmod -R 755 /user/$CLIENT_USER
 4. Run the smoke test as the $CLIENT_USER. Using Terasort, sort 10GB of data. 
 ```
 su - $CLIENT_USER 
-/usr/odp/current/hadoop-client/bin/hadoop jar /usr/odp/current/hadoop mapreduce-client/hadoop-mapreduce-examples-*.jar teragen 10000 tmp/ teragenout 
-/usr/odp/current/hadoop-client/bin/hadoop jar /usr/odp/current/hadoop mapreduce-client/hadoop-mapreduce-examples-*.jar terasort tmp/teragenout  tmp/terasortout
+/usr/odp/current/hadoop-client/bin/hadoop jar /usr/odp/current/hadoop-mapreduce-client/hadoop-mapreduce-examples-*.jar teragen 10000 tmp/ teragenout 
+/usr/odp/current/hadoop-client/bin/hadoop jar /usr/odp/current/hadoop-mapreduce-client/hadoop-mapreduce-examples-*.jar terasort tmp/teragenout  tmp/terasortout
 ```
 
 # 6. Deploying ODP In Production Data Centers With Firewalls
@@ -2452,7 +2295,7 @@ However, each of the above approaches are also known to have the following disad
 
 This section provides information on the various components of the Apache Hadoop ecosystem.
  
-In many data centers, using a mirror for the ODP Repositories can be the best deployment strategy. The ODP Repositories are small and easily mirrored, allowing you secure control over the contents of the Hadoop packages accepted for use in your data center. 
+In many datacenters, using a mirror for the ODP Repositories can be the best deployment strategy. The ODP Repositories are small and easily mirrored, allowing you secure control over the contents of the Hadoop packages accepted for use in your data center. 
 
 >**Note** 
 >
@@ -2468,7 +2311,7 @@ Complete the following instructions to set up a mirror server that has no access
 
 Select a mirror server host with the following characteristics:
 
-* The server OS is CentOS (7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
+* The server OS is CentOS (7), RHEL (7), or Ubuntu (18,20), and has several GB of storage available. 
 * This server and the cluster nodes are all running the same OS.
 
 >**Note** 
@@ -2485,10 +2328,10 @@ Select a mirror server host with the following characteristics:
 
 Cluster OS | ODP Repository Tarballs
 -- | --
-RHEL/CentOS 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.0.3/ODP-2.6.0.3-centos7-rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODP UTILS-1.1.0.21/repos/centos7/ODPUTILS-1.1.0.21-centos7.tar.gz
-RHEL/CentOS 7 | wget http://public repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.0.3/ODP-2.6.0.3-centos7-rpm.tar.gz <br/> wget http://public repo-1.acceldata.com/ODPUTILS-1.1.0.21/repos/centos7/ODPUTILS-1.1.0.21-centos7.tar.gz
-Ubuntu 18 | wget http://publicrepo-1.acceldata.com/ODP/ubuntu14/2.x/updates/2.6.0.3/ODP-2.6.0.3-ubuntu14-deb.tar.gz <br/> wget http://publicrepo-1.acceldata.com/ODPUTILS-1.1.0.21/repos/ubuntu14/ODPUTILS-1.1.0.21-ubuntu14.tar.gz
-Ubuntu 20 | wget http://publicrepo-1.acceldata.com/ODP/ubuntu16/2.x/updates/2.6.0.3/ODP-2.6.0.3-ubuntu16-deb.tar.gz <br/> wget http://publicrepo-1.acceldata.com.s3.amazonaws.com/ODP-UTILS-1.1.0.21/repos/ubuntu16/ODPUTILS-1.1.0.21-ubuntu16.tar.gz
+RHEL/CentOS 7 | wget [INSERT_URL]
+RHEL/CentOS 7 | wget [INSERT_URL]
+Ubuntu 18 | wget [INSERT_URL] <br/> wget [INSERT_URL]
+Ubuntu 20 | wget [INSERT_URL] <br/> wget [INSERT_URL]
 
 
 b. Create an HTTP server. <br/>
@@ -2506,7 +2349,7 @@ c. On your mirror server, create a directory for your web server.
 
 For example, from a shell window, type:
 
-* ForRHEL/CentOS 7: 
+* For RHEL/CentOS 7: 
 
 ```mkdir –p /var/www/html/odp/```
 
@@ -2514,7 +2357,7 @@ For Ubuntu 18/20:
  
 ```mkdir –p /var/www/html/odp/```
 
-If you are using a symlink, enable thefollowsymlinks on your web server.
+If you are using a symlink, enable the following symlinks on your web server.
 
 d. Copy the ODP Repository Tarball to the directory created in step 3, and untar it. 
 
@@ -2522,21 +2365,13 @@ e. Verify the configuration.
 
 * The configuration is successful, if you can access the above directory through your web browser. 
 
-To test this out, browse to the following location: http://$yourwebserver/odp/$os/ ODP-2.6.0.3/. 
+To test this out, browse to the following location: http://$yourwebserver/odp/$os/ODP-3.2.2.0-1/. 
 
-You should see directory listing for all the ODP components along with the RPMs at: $os/ODP-2.6.0.3. 
+You should see directory listing for all the ODP components along with the RPMs at: $os/ODP-3.2.2.0-1. 
 
 >**Note**
 >
->If you are installing a 2.x.0 release, use: http://$yourwebserver /odp/ 
- $os /2.x/GA 
-
-If you are installing a 2.x.x release, use: http://$yourwebserver /odp/ 
-$os /2.x/updates 
-
-where
-
-* ```$os``` can be Centos7, suse11sp3, Ubuntu 18/20. Use the following options table for $osparameter:
+> ```$os``` can be Centos7, Ubuntu 18/20. Use the following options table for $osparameter:
 
 **Table 6.3. ODP Component Options**
 
@@ -2546,9 +2381,10 @@ where
 
 Operating System | Value
 -- | --
-RHEL 6 | centos 7
 RHEL 7 | centos 7
-Ubuntu 18/20 |
+CentOs 7 | centos7
+Ubuntu 18 | ubuntu18
+Ubuntu 20 | ubuntu20
 
 
 </div></b><!--EndFragment-->
@@ -2564,7 +2400,7 @@ f. Configure the yum clients on all the nodes in your cluster.
 where 
 
 * ```$yourwebserver``` is the FQDN of your local mirror server. 
-* ```$os``` can be Centos7, suse11sp3, Ubuntu 18/20. Use the following options table for ```$os``` parameter: 
+* ```$os``` can be RHEL 7, Centos7 or Ubuntu 18/20. Use the following options table for ```$os``` parameter: 
 
 **Table 6.4. Yum Client Options**
 
@@ -2575,8 +2411,9 @@ where
 Operating System | Value
 -- | --
 RHEL 7 | centos7
-Ubuntu 18 | Ubuntu 18
-Ubuntu 20 | Ubuntu 20
+CentOs 7 | centos7
+Ubuntu 18 | Ubuntu18
+Ubuntu 20 | Ubuntu20
 
 </div></b><!--EndFragment-->
 </body>
@@ -2606,7 +2443,7 @@ Complete the following instructions to set up a mirror server that has temporary
 
 Select a local mirror server host with the following characteristics:
 
-* The server OS is CentOS (7), RHEL (6,7), or Ubuntu (18,20), and has several GB of storage available. 
+* The server OS is CentOS (7), RHEL (7), or Ubuntu (18,20), and has several GB of storage available. 
 * The local mirror server and the cluster nodes must have the same OS. If they are not running CentOS or RHEL, the mirror server must not be a member of the Hadoop cluster. 
 
 >**Note** 
@@ -2627,9 +2464,9 @@ Select a local mirror server host with the following characteristics:
 
 Cluster OS | ODP Repository Tarballs
 -- | --
-RHEL/CentOS 7| wget http://public repo-1.acceldata.com/ODP/centos7/2.x/updates/2.6.0.3/odp.repo-O/etc/yum.repos.d/odp.repo
-Ubuntu 18| wget http://publicrepo-1.acceldata.com/ODP/ubuntu12/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list
-Ubuntu 20| wget http://publicrepo-1.acceldata.com/ODP/ubuntu14/2.x/updates/2.6.0.3/odp.list-O/etc/apt/sources.list.d/odp.list
+RHEL/CentOS 7| wget [INSERT_URL]
+Ubuntu 18| wget [INSERT_URL]
+Ubuntu 20| wget [INSERT_URL]
  
 
 
@@ -2644,8 +2481,7 @@ Ubuntu 20| wget http://publicrepo-1.acceldata.com/ODP/ubuntu14/2.x/updates/2.6.0
 
 Optional - If your mirror server uses SLES, modify the ```default-server.conf``` file to enable the docs root folder listing.
 ```
-sed -e s/Options None/Options Indexes MultiViews/ig /etc/apache2/ 
-default-server.conf /tmp/tempfile.tmp 
+sed -e s/Options None/Options Indexes MultiViews/ig /etc/apache2/default-server.conf /tmp/tempfile.tmp 
 mv /tmp/tempfile.tmp /etc/apache2/default-server.conf
 ```
 
@@ -2675,9 +2511,13 @@ Then for all hosts, type:
 
 * ODP Repository 
 
-```reposync -r ODP reposync -r ODP-2.6.0.3 reposync -r ODP-UTILS-1.1.0. 21``` 
+```
+reposync -r ODP 
+reposync -r ODP-3.2.2.0-1 
+reposync -r ODP-UTILS-1.1.0.21
+``` 
 
-You should see both an ODP-2.6.0.3 directory and an ODP-UTILS-1.1.0.21 directory, each with several subdirectories. 
+You should see both an ODP-3.2.2.0-1 directory and an ODP-UTILS-1.1.0.21 directory, each with several subdirectories. 
 
 * Generate appropriate metadata. 
 
@@ -2685,7 +2525,11 @@ This step defines each directory as a yum repository. From a shell window, type:
 
 * For RHEL/CentOS 7:
 
-  * ODP Repository: ```createrepo /var/www/html/odp/ODP-2.6.0.3 createrepo /var/www/html/ odp/ODP-UTILS-1.1.0.21```
+  * ODP Repository: 
+```
+createrepo /var/www/html/odp/ODP-3.2.2.0-1
+createrepo /var/www/html/odp/ODP-UTILS-1.1.0.21
+```
 
 You should see a new folder called repodata inside both ODP directories.
 
@@ -2695,7 +2539,7 @@ You should see a new folder called repodata inside both ODP directories.
 
 To test this out, browse to the following location: 
 
-* ```ODP:http://$yourwebserver/odp/ODP-2.6.0.3/```
+* ```ODP:http://$yourwebserver/odp/ODP-3.2.2.0-1/```
 
 * You should now see directory listing for all the ODP components.
 
@@ -2707,21 +2551,25 @@ To test this out, browse to the following location:
 
 * Edit the /etc/yum.repos.d/odp.repo file, changing the value of the baseurl property to point to your local repositories based on your cluster OS. 
 ```
-[ODP-2.x] 
-name=Open source Data Platform Version - ODP-2.x baseurl=http://  $yourwebserver /ODP/ $os /2.x/GA 
+[ODP-3.x] 
+name=Open source Data Platform Version - ODP-3.x 
+baseurl=http://$yourwebserver/ODP/$os/3.x/GA 
 gpgcheck=1 
 gpgkey=http://public-repo-1.acceldata.com/ODP/$os/RPM-GPG-KEY/RPM GPG-KEY-Jenkins 
 enabled=1 
 priority=1 
 
 [ODP-UTILS-1.1.0.21] 
-name=Open source Data Platform Utils Version - ODP-UTILS-1.1.0.21  baseurl=http:// $yourwebserver /ODP-UTILS-1.1.0.21/repos/ $os gpgcheck=1 
+name=Open source Data Platform Utils Version - ODP-UTILS-1.1.0.21
+baseurl=http://$yourwebserver/ODP-UTILS-1.1.0.21/repos/$os 
+gpgcheck=1 
 gpgkey=http://public-repo-1.acceldata.com/ODP/$os/RPM-GPG-KEY/RPM GPG-KEY-Jenkins 
 enabled=1 
 priority=1 
 
 [ODP-2.6.0.3] 
-name=Open source Data Platform ODP-2.6.0.3 baseurl=http://  $yourwebserver /ODP/ $os /2.x/updates/2.6.0.3 
+name=Open source Data Platform ODP-3.2.2.0-1 
+baseurl=http://$yourwebserver/ODP/$os/3.x/updates/3.2.2.0-1 
 gpgcheck=1 
 gpgkey=http://public-repo-1.acceldata.com/ODP/$os/RPM-GPG-KEY/RPM GPG-KEY-Jenkins 
 enabled=1 
@@ -2740,9 +2588,10 @@ where
 
 Operating System | Value
 -- | --
-RHEL 6 | centos7
 RHEL 7 | centos7
-Ubuntu 18 /20 |
+CentOs 7 | centos7
+Ubuntu 18 | ubuntu18
+Ubuntu 20 | ubuntu20
 
 </div></b><!--EndFragment-->
 </body>
@@ -2760,11 +2609,11 @@ Ubuntu 18 /20 |
 
   * **ODP Repository**:
 
-      ```sudo add-apt-repository deb http://$yourwebserver/odp/ODP/ubuntu12/2.x/odp.list```
+      ```sudo add-apt-repository deb [INSERT_URL]```
 
   * Optional - Ambari Repository
 
-      ```sudo add-apt-repository deb http://$yourwebserver/odp/ambari/ubuntu12/1.x/updates/1.7.0/ambari.list```
+      ```sudo add-apt-repository deb [INSERT_URL]```
 
   * If using Ambari, verify the configuration by deploying an Ambari server on one of the cluster nodes.
 
@@ -2774,11 +2623,7 @@ Ubuntu 18 /20 |
 
   * Install the plugin. 
 
-    * For RHEL and CentOs v5.x
-
-      ```yum install yum-priorities```
-
-    * For RHEL and CentOs v6.x
+    * For RHEL and CentOs v7.x
 
       ```yum install yum-plugin-priorities```
 
