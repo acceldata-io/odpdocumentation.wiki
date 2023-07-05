@@ -197,7 +197,6 @@ Explains the basic Ranger console/GUI.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/4b6afba9-7aac-4583-9864-2f7eb56f21b5)
 
-
 Clicking Access Manager in the top menu opens the Service Manager for Resource Based Policies page, and also
 displays a submenu with links to Resource Based Policies, Tag Based Policies, and Reports (this submenu is also
 displayed when you pass the mouse over the Access Manager link).
@@ -251,286 +250,207 @@ services for Hadoop resources (HDFS, HBase, Hive, etc.) and add access policies 
 
 How to add an HBase service.
 
-Procedure
-```
-1. On the Service Manager page, click the Add icon
+**Procedure**
 
-##### ( )
+1. On the Service Manager page, click the Add icon( ) next to HBase.
 
-```
-next to HBase.
 The Create Service page appears.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
 2. Enter the following information on the Create Service page:
 
-```
 Table 1: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
-Active Status Enabled or Disabled.
+
+Active Status Enabled or Disabled
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to HBase.
-```
-```
+
 Table 2: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 Username The end system username that can be used for connection.
-```
+
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Field name Description
-```
-```
+
 Password The password for the username entered above.
-```
-```
+
 hadoop.security.authorization The complete connection URL, including port and database name.
 (Default port: 10000.) For example, on the sandbox, jdbc:hive2://
 sandbox:10000/.
-```
-```
+
 hbase.master.kerberos.principal The Kerberos principal for the HBase Master. (Required only if
 Kerberos authentication is enabled.)
-```
-```
+
 hbase.security.authentication As noted in the hadoop configuration file hbase-site.xml.
-```
-```
+
 hbase.zookeeper.property.clientPort As noted in the hadoop configuration file hbase-site.xml.
-```
-```
+
 hbase.zookeeper.quorum As noted in the hadoop configuration file hbase-site.xml.
-```
-```
+
 zookeeper.znode.parent As noted in the hadoop configuration file hbase-site.xml.
-```
-```
+
 Common Name for Certificate The name of the certificate.
 This field is interchangeably named Common Name For
 Certificate and Ranger Plugin SSL CName in Create Service
 pages.
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
+
 3. Click Test Connection.
 4. Click Add.
 
-#### Configure a Resource-based Service: HDFS.........................................................................................
+### Configure a Resource-based Service: HDFS
 
-```
 How to add an HDFS service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to HDFS.
+1. On the Service Manager page, click the Add icon( )next to HDFS.
+
 The Create Service page appears.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
+
 
 2. Enter the following information on the Create Service page:
 
-```
 Table 3: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
-```
-```
+
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to HDFS.
-```
-```
+
 Table 4: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 Username The end system username that can be used for connection.
-```
+
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Field name Description
-```
-```
+
 Password The password for the username entered above.
-```
-```
+
 NameNode URL hdfs://NAMENODE_FQDN:
 The location of the Hadoop HDFS service, as noted in the hadoop
 configuration file core-site.xml OR (if this is a HA environment) the
 path for the primary NameNode.
 This field was formerly named fs.defaultFS.
-```
-```
+
 Authorization Enabled Authorization involves restricting access to resources. If enabled,
 user need authorization credentials.
-```
-```
+
 Authentication Type The type of authorization in use, as noted in the hadoop
 configuration file core-site.xml; either simple or Kerberos. (Required
 only if authorization is enabled).
 This field was formerly named hadoop.security.authorization.
-```
-```
+
 hadoop.security.auth_to_local Maps the login credential to a username with Hadoop; use the value
 noted in the hadoop configuration file, core-site.xml.
-```
-```
+
 dfs.datanode.kerberos.principal The principal associated with the datanode where the service resides,
 as noted in the hadoop configuration file hdfs-site.xml. (Required
 only if Kerberos authentication is enabled).
-```
-```
+
 dfs.namenode.kerberos.principal The principal associated with the NameNode where the service
 resides, as noted in the hadoop configuration file hdfs-site.xml.
 (Required only if Kerberos authentication is enabled).
-```
-```
+
 dfs.secondary.namenode.kerberos.principal The principal associated with the secondary NameNode where
 the service resides, as noted in the hadoop configuration file hdfs-
 site.xml. (Required only if Kerberos authentication is enabled).
-```
-```
+
 RPC Protection Type Only authorised user can view, use, and contribute to a dataset. A
 list of protection values for secured SASL connections. Values:
 Authentication, Integrity, Privacy
-```
-```
+
 Common Name For Certificate The name of the certificate.
 This field is interchangeably named Common Name For
 Certificate and Ranger Plugin SSL CName in Create Service
 pages.
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
+
 3. Click Test Connection.
 4. Click Add.
 
-#### Configure a Resource-based Service: Hive............................................................................................
+###Configure a Resource-based Service: Hive
 
-```
 How to add a Hive service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to Hive.
+1. On the Service Manager page, click the Add icon( )nnext to Hive.
+
 The Create Service page appears.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
+
 
 2. Enter the following information on the Create Service page:
 
-```
 Table 5: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
-```
-```
+
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to Hive.
-```
-```
+
 Table 6: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
-Username The end system username that can be used for connection.
-```
-```
+
+
 Password The password for the username entered above.
-```
-```
+
 jdbc.driver ClassName The full classname of the driver used for Hive connections. Default:
 org.apache.hive.jdbc.HiveDriver
-```
-```
+
 jdbc.url The complete connection URL, including port and database name.
 (Default port: 10000.) For example, on the sandbox, jdbc:hive2://
 sandbox:10000/.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
-```
-Field name Description
-```
-```
 Common Name For Certificate The name of the certificate.
 This field is interchangeably named Common Name For
 Certificate and Ranger Plugin SSL CName in Create Service
 pages.
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
+
 3. Click Test Connection.
 4. Click Add.
 
-```
 What to do next
+
 Usually, the Ranger Hive service definition uses the HiveServer2 (HS2) JDBC driver to fetch Hive database/table
 info for resource lookup and testing the connection. Alternatively, you can configure the service definition to use
 Hive metastore libraries connecting to the Hive metastore database directly. This is recommended when it is difficult
 to set up HiveServer2 on your cluster, such as when using HDCloud for AWS.
-```
+
 1. Under Ambari>Hive>Configs>Advanced, edit Hive properties:
 2. Add the below properties to custom ranger-hive-plugin-properties:
     ranger.service.config.param.enable.hive.metastore.lookup = true
@@ -542,494 +462,335 @@ HDP Ranger Authorization Resource-Based Services and Policies
 
 4. To test the configuration is successful, create a new Hive service and specify the jdbc.url as "none", then run Test
 
-```
+
 Connection.
-```
-#### Configure a Resource-based Service: Kafka..........................................................................................
 
-```
+### Configure a Resource-based Service: Kafka
+
 How to add a Kafka service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to Kafka.
+1. On the Service Manager page, click the Add icon( ) next to Kafka.
 The Create Service page appears.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
 2. Enter the following information on the Create Service page:
 
-```
 Table 7: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to Kafka.
-```
-```
+
 Table 8: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 Username The end system username that can be used for connection.
-```
-```
+
 Password The password for the username entered above.
-```
-```
+
 ZooKeeper Connect String Defaults to localhost:2181 (Provide FQDN of zookeeper host :
 2181).
-```
-```
+
 Ranger Plugin SSL CName Provide common.name.for.certificate which is registered with
 Ranger (in Wire Encryption environment).
 This field is interchangeably named Common Name For
 Certificate and Ranger Plugin SSL CName in Create Service
 pages.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Field name Description
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
-3. Click Test Connection.
-4. Click Add.
 
-#### Configure a Resource-based Service: Knox..........................................................................................
+3. Click **Test Connection**.
+4. Click **Add**.
 
-```
+### Configure a Resource-based Service: Knox
+
 How to add a Knox service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to Knox.
+1. On the Service Manager page, click the Add icon( ) next to Knox.
+
 The Create Service page appears.
-```
+
 2. Enter the following information on the Create Service page:
 
-```
 Table 9: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
-```
+
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Field name Description
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to Knox.
-```
-```
+
 Table 10: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 Username The end system username that can be used for connection.
-```
-```
+
 Password The password for the username entered above.
-```
-```
+
 knox.url The Gateway URL for Knox.
-```
-```
+
 Common Name For Certificate The name of the certificate.
 This field is interchangeably named Common Name For
 Certificate and Ranger Plugin SSL CName in Create Service
 pages.
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
-3. Click Test Connection.
-4. Click Add.
 
-#### Configure a Resource-based Service: Solr.............................................................................................
+3. Click **Test Connection**.
+4. Click **Add**.
 
-```
+### Configure a Resource-based Service: Solr
+
 How to add a Solr service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to Solr.
+1. On the Service Manager page, click the Add icon ( ) next to Solr.
+
 The Create Service page appears.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
 2. Enter the following information on the Create Service page:
 
-```
 Table 11: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
-```
-```
+
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to Solr.
-```
-```
+
 Table 12: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 Username The end system username that can be used for connection.
-```
-```
+
 Password The password for the username entered above.
-```
-```
+
 Solr URL For HDP Search's Solr Instance: http://Solr_host:8983
 For Ambari Infra's Solr Instance: http://Solr_host:8886
-```
-```
+
 Ranger Plugin SSL CName Provide common.name.for.certificate which is registered with
 Ranger (in Wire Encryption environment).
 This field is interchangeably named Common Name For
 Certificate and Ranger Plugin SSL CName in Create Service
 pages.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Field name Description
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
-3. Click Test Connection.
-4. Click Add.
 
-#### Configure a Resource-based Service: Storm..........................................................................................
+3. Click **Test Connection**.
+4. Click **Add**.
 
-```
+### Configure a Resource-based Service: Storm
+
 How to add a Storm service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to Storm.
+1. On the Service Manager page, click the Add icon( ) next to Storm.
+
 The Create Service page appears.
-```
+
 2. Enter the following information on the Create Service page:
 
-```
 Table 13: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 Field name Description
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to Storm.
-```
-```
+
 Table 14: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 Username The end system username that can be used for connection.
-```
-```
+
 Password The password for the username entered above.
-```
-```
+
 Nimbus URL Host name of nimbus format, in the form: http://ipaddress:8080.
 This field was formerly named nimbus.url.
-```
-```
+
 Common Name For Certificate The name of the certificate.
 This field is interchangeably named Common Name For
 Certificate and Ranger Plugin SSL CName in Create Service
 pages.
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
-3. Click Test Connection.
-4. Click Add.
 
-#### Configure a Resource-based Service: YARN........................................................................................
+3. Click **Test Connection**.
+4. Click** Add**.
 
-```
+### Configure a Resource-based Service: YARN
+
 How to add a YARN service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to YARN.
+1. On the Service Manager page, click the Add icon( ) next to YARN.
+
 The Create Service page appears.
-```
-
-HDP Ranger Authorization Resource-Based Services and Policies
 
 2. Enter the following information on the Create Service page:
 
-```
 Table 15: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to YARN.
-```
-```
+
 Table 16: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 Username The end system username that can be used for connection.
-```
-```
+
 Password The password for the username entered above.
-```
-```
+
 YARN REST URL Http or https://RESOURCEMANAGER_FQDN:8088.
-```
-```
+
 Authentication Type The type of authorization in use, as noted in the hadoop
 configuration file core-site.xml; either simple or Kerberos. (Required
 only if authorization is enabled).
 This field was formerly named hadoop.security.authorization.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Field name Description
-```
-```
+
 Common Name For Certificate The name of the certificate.
 This field is interchangeably named Common Name For
 Certificate and Ranger Plugin SSL CName in Create Service
 pages.
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
-3. Click Test Connection.
-4. Click Add.
 
-#### Configure a Resource-based Service: Atlas...........................................................................................
+3. Click **Test Connection**.
+4. Click **Add**.
 
-```
+### Configure a Resource-based Service: Atlas
+
 How to add an Atlas service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to Storm.
+1. On the Service Manager page, click the Add icon( ) next to Storm.
+
 The Create Service page appears.
-```
+
 2. Enter the following information on the Create Service page:
 
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 Table 17: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
-```
-```
+
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to Atlas.
-```
-```
+
 Table 18: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 Username The end system username that can be used for connection.
-```
-```
+
 Password The password for the username entered above.
-```
-```
+
 atlas.rest.address Atlas host and port: : http://atlas_host_FQDN:21000.
-```
-```
+
 Common Name For Certificate The name of the certificate.
 This field is interchangeably named Common Name For
 Certificate and Ranger Plugin SSL CName in Create Service
 pages.
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
-3. Click Test Connection.
-4. Click Add.
 
-#### Configure a Resource-based Service: NiFi............................................................................................
+3. Click **Test Connection.**
+4. Click **Add**.
 
-```
+### Configure a Resource-based Service: NiFi
+
 How to add a NiFi service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to NiFi.
+1. On the Service Manager page, click the Add icon( ) next to NiFi.
 The Create Service page appears.
-```
-
-HDP Ranger Authorization Resource-Based Services and Policies
 
 2. Enter the following information on the Create Service page:
 
-```
 Table 19: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to NiFi.
-```
-```
+
 Table 20: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 NiFi URL The complete NiFi host URL
-```
-```
+
 Authentication Type None or SSL
 Keystore Type The keystore type (JKS or PKCS12).
 Keystore Password The keystore password.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 Field name Description
 Truststore The truststore to use when Ranger makes an https connection
 to NiFi. This truststore contains the public key of the certificate
@@ -1039,67 +800,49 @@ Truststore Password The truststore password.
 Keystore The keystore to use when Ranger makes an https connection to NiFi.
 This keystore contains the certificate that represents the Ranger
 server.
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
-3. Click Test Connection.
-4. Click Add.
 
-#### Configure a Resource-based Service: NiFi Registry.............................................................................
+3. Click** Test Connection**.
+4. Click **Add**.
 
-```
+### Configure a Resource-based Service: NiFi Registry
+
 How to add a NiFi Registry service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to NiFi Registry.
+1. On the Service Manager page, click the Add icon( ) next to NiFi Registry.
+
 The Create Service page appears.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
 2. Enter the following information on the Create Service page:
 
-```
 Table 21: Service Details
-```
-```
+
 Field name Description
-```
-```
+
 Service Name The name of the service; required when configuring agents.
-```
-```
+
 Description A description of the service.
-```
-```
+
 Active Status Enabled or Disabled.
 Select Tag Service Select a tag-based service to apply the service and its tag-based
 policies to NiFi.
-```
-```
+
 Table 22: Configuration Properties
-```
-```
+
 Field name Description
-```
-```
+
 NiFi Registry URL The complete NiFi Registry URL
 Authentication Type None or SSL
 Keystore Type The keystore type (JKS or PKCS12).
 Keystore Password The keystore password.
-```
+
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Field name Description
 Truststore The truststore to use when Ranger makes an https connection to
 the NiFi Registry. This truststore contains the public key of the
@@ -1109,59 +852,37 @@ Truststore Password The truststore password.
 Keystore The keystore to use when Ranger makes an https connection to the
 NiFi Registry. This keystore contains the certificate that represents
 the Ranger server.
-```
-```
+
 Add New Configurations Add any other new configuration(s).
-```
+
 3. Click Test Connection.
 4. Click Add.
 
-### Configuring Resource-Based Policies................................................................................................................
+## Configuring Resource-Based Policies
 
-```
 To view the policies associated with a service, click the service name on the Resource Based Policies Service
 Manager page. The policies for that service will be displayed in a list, along with a search box.
-```
+
 - To add a new resource-based policy to the service, click Add New Policy.
-- To edit a resource-based policy, click the Edit icon
+- To edit a resource-based policy, click the Edit icon( ) at the right of the entry for that service. Edit the policy settings, then click Save to save your changes.
+- To delete a resource-based policy, click the Delete icon( ) at the right of the entry for that service.
 
-##### ( )
-
-```
-at the right of the entry for that service. Edit the policy settings, then click Save to save your changes.
-```
-- To delete a resource-based policy, click the Delete icon
-
-##### ( )
-
-```
-at the right of the entry for that service.
-```
-```
-Related Information
+**Related Information** <br/>
 Importing and Exporting Resource-Based Policies
-```
-#### Configure a Resource-based Policy: HBase..........................................................................................
 
-```
+### Configure a Resource-based Policy: HBase
+
 How to add a new policy to an existing HBase service.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
-Procedure
-```
+**Procedure**
 1. On the Service Manager page, select an existing HBase service.
     The List of Policies page appears.
 2. Click Add New Policy.
     The Create Policy page appears.
 3. Complete the Create Policy page as follows:
 
-```
 Table 23: Policy Details
-```
-```
+
 Label Description
 Policy Name Enter an appropriate policy name. This name cannot be duplicated
 across the system. This field is mandatory.
@@ -1181,29 +902,22 @@ Audit Logging Specify whether this policy is audited. (De-select to disable
 auditing).
 Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Label Description
 Add Validity Period Specify a start and end time for the policy.
-```
-```
+
 Table 24: Allow Conditions
-```
-```
+
 Label Description
-```
-```
+
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
-```
+
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
@@ -1214,12 +928,11 @@ Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add.
+5. Click **Add**.
 
-```
 What to do next
 Provide User Access to HBase Database Tables from the Command Line
 HBase provides the means to manage user access to HBase database tables directly from the command line. The most
@@ -1262,40 +975,31 @@ Unlike Hive, HBase has no specific revoke commands for each user privilege.
 Related Information
 Wildcards and Variables in Resource-based Policies
 ```
-#### Configure a Resource-based Policy: HDFS...........................................................................................
+### Configure a Resource-based Policy: HDFS
 
-```
 How to add a new policy to an existing HDFS service.
-```
-```
+
 About this task
 Through configuration, Apache Ranger enables both Ranger policies and HDFS permissions to be checked for a user
 request. When the NameNode receives a user request, the Ranger plugin checks for policies set through the Ranger
 Service Manager. If there are no policies, the Ranger plugin checks for permissions set in HDFS.
 We recommend that permissions be created at the Ranger Service Manager, and to have restrictive permissions at the
 HDFS level.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, select an existing HDFS service.
     The List of Policies page appears.
 2. Click Add New Policy.
     The Create Policy page appears.
 3. Complete the Create Policy page as follows:
 
-```
 Table 25: Policy Details
-```
-```
+
 Field Description
 Policy Name Enter a unique name for this policy. The name cannot be duplicated
 anywhere in the system.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 Field Description
 normal/override Enables you to specify an override policy. When override is selected,
 the access permissions in the policy override the access permissions
@@ -1311,11 +1015,9 @@ auditing).
 Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
 Add Validity Period Specify a start and end time for the policy.
-```
-```
+
 Table 26: Allow Conditions
-```
-```
+
 Label Description
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
@@ -1323,48 +1025,42 @@ check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
-```
+
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
-```
-```
+
 Permissions Add or edit permissions: Read, Write, Execute, Select/Deselect All.
 Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add.
-Related Information
+5. Click **Add**.
+
+**Related Information** <br/>
 Wildcards and Variables in Resource-based Policies
 
-#### Configure a Resource-based Policy: Hive.............................................................................................
+### Configure a Resource-based Policy: Hive
 
-```
 How to add a new policy to an existing Hive service.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, select an existing Hive service.
     The List of Policies page appears.
 2. Click Add New Policy.
+
     The Create Policy page appears.
 
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
 3. Complete the Create Policy page as follows:
 
-```
 Table 27: Policy Details
-```
-```
+
 Field Description
 Policy Name Enter an appropriate policy name. This name cannot be duplicated
 across the system. This field is mandatory. The policy is enabled by
@@ -1384,11 +1080,7 @@ The autocomplete feature displays available tables based on the
 entered text.
 Include is selected by default to allow access. Select Exclude to deny
 access.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 Field Description
 Hive Column Type in the applicable Hive column name. The autocomplete feature
 displays available columns based on the entered text.
@@ -1427,8 +1119,7 @@ expected: in Ambari>Hive, under ranger-hive-security.xml, enter:
 xasecure.hive.describetable.showcolumns.authorization.option=show-
 all. Failure to set this parameter will result in the error message
 HiveAccessControlException.
-```
-```
+
 Hive Service Name hiveservice is used only in conjunction with Permissions=Service
 Admin. Enables a user who has Service Admin permission in Ranger
 to run the kill query API: kill query <queryID>. Supported value: *.
@@ -1438,14 +1129,9 @@ auditing).
 Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
 Add Validity Period Specify a start and end time for the policy.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 Table 28: Allow Conditions
-```
-```
+
 Label Description
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
@@ -1453,14 +1139,12 @@ check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
-```
+
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
-```
-```
+
 Permissions Add or edit permissions: Select, Update, Create, Drop, Alter, Index,
 Lock, All, ReplAdmin, Service Admin, Select/Deselect All.
 If using the Ranger Hive plugin with HiveServer2 or HiveServer2-
@@ -1479,12 +1163,11 @@ Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add.
+5. Click **Add**.
 
-```
 What to do next
 Provide User Access to Hive Database Tables from the Command Line
 Hive provides the means to manage user access to Hive database tables directly from the command line. The most
@@ -1530,24 +1213,20 @@ rights.
 Related Information
 Wildcards and Variables in Resource-based Policies
 ```
-#### Configure a Resource-based Policy: Kafka...........................................................................................
+### Configure a Resource-based Policy: Kafka
 
-```
 How to add a new policy to an existing Kafka service.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, select an existing Kafka service.
     The List of Policies page appears.
 2. Click Add New Policy.
     The Create Policy page appears.
 3. Complete the Create Policy page as follows:
 
-```
 Table 29: Policy Details
-```
-```
+
 Field Description
 Policy Name Enter an appropriate policy name. This name cannot be duplicated
 across the system. This field is mandatory.
@@ -1556,11 +1235,7 @@ the access permissions in the policy override the access permissions
 in existing policies. This feature can be used with Add Validity
 Period to create temporary access policies that override existing
 policies.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 Field Description
 Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
@@ -1575,11 +1250,9 @@ Audit Logging Specify whether this policy is audited. (De-select to disable
 auditing).
 Add Validity Period Specify a start and end time for the policy.
 Policy Conditions (applied at the policy level) Click the + icon, then specify an IP address range.
-```
-```
+
 Table 30: Allow Conditions
-```
-```
+
 Label Description
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
@@ -1598,35 +1271,30 @@ Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
 5. Click Add.
 Related Information
 Wildcards and Variables in Resource-based Policies
 
-#### Configure a Resource-based Policy: Knox............................................................................................
+### Configure a Resource-based Policy: Knox
 
-```
 How to add a new policy to an existing Knox service.
-```
-```
+
 Procedure
-```
+
 1. On the Service Manager page, select an existing Knox service.
     The List of Policies page appears.
 2. Click Add New Policy.
     The Create Policy page appears.
 
-
 HDP Ranger Authorization Resource-Based Services and Policies
 
 3. Complete the Create Policy page as follows:
 
-```
 Table 31: Policy Details
-```
-```
+
 Field Description
 Policy Name Enter an appropriate policy name. This name cannot be duplicated
 across the system. This field is mandatory.
@@ -1644,14 +1312,12 @@ Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
 Add Validity Period Specify a start and end time for the policy.
 Policy Conditions (applied at the policy level) Click the + icon, then specify an IP address range.
-```
+
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Table 32: Allow Conditions
-```
-```
+
 Label Description
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
@@ -1659,53 +1325,50 @@ check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
-```
+
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
-```
-```
+
 Policy Conditions (applied at the item level) Specify an IP address range.
 Permissions Add or edit permissions: Allow
 Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
-```
+
 Since Knox does not provide a command line methodology for assigning privileges or roles to users, the User and
 Group Permissions portion of the Knox Create Policy form is especially important.
-```
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add.
-Related Information
+5. Click **Add**.
+
+Related Information <br/>
 Wildcards and Variables in Resource-based Policies
 
-#### Configure a Resource-based Policy: Solr..............................................................................................
+### Configure a Resource-based Policy: Solr
 
-```
 How to add a new policy to an existing Solr service.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, select an existing Solr service.
     The List of Policies page appears.
 2. Click Add New Policy.
+
     The Create Policy page appears.
 
 
-HDP Ranger Authorization Resource-Based Services and Policies
+
 
 3. Complete the Create Policy page as follows:
 
-```
+
 Table 33: Policy Details
-```
-```
+
+
 Field Description
 Policy Name Enter an appropriate policy name. This name cannot be duplicated
 across the system. This field is mandatory.
@@ -1723,14 +1386,15 @@ Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
 Add Validity Period Specify a start and end time for the policy.
 Policy Conditions (applied at the policy level) Click the + icon, then specify an IP address range.
-```
+
+
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
-```
+
 Table 34: Allow Conditions
-```
-```
+
+
 Label Description
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
@@ -1738,14 +1402,14 @@ check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
-```
+
+
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
-```
-```
+
+
 Policy Conditions (applied at the item level) Specify an IP address range.
 Permissions Add or edit permissions: Query, Update, Others, Solr Admin, Select/
 Deselect All.
@@ -1753,35 +1417,29 @@ Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
+
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
 5. Click Add.
 Related Information
 Wildcards and Variables in Resource-based Policies
 
-#### Configure a Resource-based Policy: Storm...........................................................................................
+### Configure a Resource-based Policy: Storm
 
-```
 How to add a new policy to an existing Storm service.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, select an existing Storm service.
     The List of Policies page appears.
 2. Click Add New Policy.
     The Create Policy page appears.
 
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
 3. Complete the Create Policy page as follows:
 
-```
 Table 35: Policy Details
-```
-```
+
 Label Description
 Policy Name Enter an appropriate policy name. This name is cannot be duplicated
 across the system. This field is mandatory.
@@ -1797,11 +1455,9 @@ auditing).
 Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
 Add Validity Period Specify a start and end time for the policy.
-```
-```
+
 Table 36: Allow Conditions
-```
-```
+
 Label Description
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
@@ -1809,32 +1465,24 @@ check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 Label Description
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
-```
-```
+
 Storm User and Group Permissions* Add or edit permissions. See the table below.
 Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
-```
+
 Because Storm does not provide a command line methodology for assigning privileges or roles to users, the User
 and Group Permissions portion of the Storm Create Policy form is especially important.
-```
-```
-Table 37: * Storm User and Group Permissions
-```
-```
+
+Table 37:  Storm User and Group Permissions
+
 Actions Description
 Submit Topology Allows a user to submit a topology.
 File upload Allows a user to upload files.
@@ -1849,35 +1497,30 @@ Get User Topology Allows a user to access a user topology.
 Get Topology Info Allows a user to access topology information.
 Upload New Credential Allows a user to upload a new credential.
 Select/Deselect All Select or deselect all permissions.
-```
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add.
-Related Information
+5. Click** Add**.
+
+**Related Information** <br/>
 Wildcards and Variables in Resource-based Policies
 
-#### Configure a Resource-based Policy: YARN..........................................................................................
+### Configure a Resource-based Policy: YARN
 
-```
 How to add a new policy to an existing YARN service.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, select an existing YARN service.
     The List of Policies page appears.
 2. Click Add New Policy.
+
     The Create Policy page appears.
-
-
-HDP Ranger Authorization Resource-Based Services and Policies
 
 3. Complete the Create Policy page as follows:
 
-```
 Table 38: Policy Details
-```
-```
+
 Field Description
 Policy Name Enter an appropriate policy name. This name cannot be duplicated
 across the system. This field is mandatory.
@@ -1894,64 +1537,51 @@ Audit Logging Specify whether this policy is audited. (Deselect to disable audit
 Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
 Add Validity Period Specify a start and end time for the policy.
-```
-```
+
 Table 39: Allow Conditions
-```
-```
+
 Label Description
-```
-```
+
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
-```
+
 Label Description
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
-```
-```
+
 Permissions Add or edit permissions: submit-app, admin-queue, Select/Deselect
 All.
 Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
-4. Click Add.
+
+4. Click **Add**.
 Related Information
 Wildcards and Variables in Resource-based Policies
 
-#### Configure a Resource-based Policy: Atlas.............................................................................................
+### Configure a Resource-based Policy: Atlas
 
-```
 How to add a new policy to an existing Atlas service.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, select an existing Atlas service.
     The List of Policies page appears.
 2. Click Add New Policy.
     The Create Policy page appears.
 3. Complete the Create Policy page as follows:
 
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 Table 40: Policy Details
-```
-```
+
 Field Description
 Policy Name Enter an appropriate policy name. This name cannot be duplicated
 across the system. This field is mandatory.
@@ -1967,11 +1597,9 @@ auditing).
 Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
 Add Validity Period Specify a start and end time for the policy.
-```
-```
+
 Table 41: Allow Conditions
-```
-```
+
 Label Description
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
@@ -1979,51 +1607,42 @@ check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
-```
+
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
-```
-```
+
 Permissions Add or edit permissions: Create Type, Update Type, Delete Type,
 Select/Deselect All.
 Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add.
-Related Information
+5. Click **Add**.
+
+**Related Information** <br/>
 Wildcards and Variables in Resource-based Policies
 
-#### Configure a Resource-based Policy: NiFi..............................................................................................
+### Configure a Resource-based Policy: NiFi
 
-```
 How to add a new policy to an existing Atlas service.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, select an existing NiFi service.
     The List of Policies page appears.
-2. Click Add New Policy.
+2. Click **Add New Policy**.
 
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 The Create Policy page appears.
-```
+
 3. Complete the Create Policy page as follows:
 
-```
 Table 42: Policy Details
-```
-```
+
 Field Description
 Policy Name Enter an appropriate policy name. This name cannot be duplicated
 across the system. This field is mandatory.
@@ -2043,14 +1662,10 @@ auditing).
 Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
 Add Validity Period Specify a start and end time for the policy.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
-```
 Table 43: Allow Conditions
-```
-```
+
 Label Description
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
@@ -2058,50 +1673,48 @@ check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
-```
+
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
-```
-```
+
 Permissions Add or edit permissions: Read, Write, Select/Deselect All.
 Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add.
-Related Information
+5. Click **Add**.
+
+**Related Information** <br/>
 NiFi Ranger based policy descriptions
+
 What policy in Ranger should be used for connections in Nifi?
 
-#### Configure a Resource-based Policy: NiFi Registry...............................................................................
+### Configure a Resource-based Policy: NiFi Registry
 
-```
 How to add a new policy to an existing Atlas service.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, select an existing NiFi Registry service.
     The List of Policies page appears.
 2. Click Add New Policy.
+
     The Create Policy page appears.
 
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
 3. Complete the Create Policy page as follows:
 
-```
+
 Table 44: Policy Details
-```
-```
+
+
 Field Description
+
 Policy Name Enter an appropriate policy name. This name cannot be duplicated
 across the system. This field is mandatory.
 normal/override Enables you to specify an override policy. When override is selected,
@@ -2120,14 +1733,14 @@ auditing).
 Policy Label Specify a label for this policy. You can search reports and filter
 policies based on these labels.
 Add Validity Period Specify a start and end time for the policy.
-```
+
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
 ```
 Table 45: Allow Conditions
-```
-```
+
+
 Label Description
 Select Group Specify the groups to which this policy applies.
 To designate a group as an Administrator, select the Delegate Admin
@@ -2135,8 +1748,8 @@ check box. Administrators can edit or delete the policy, and can also
 create child policies based on the original policy.
 The public group contains all users, so granting access to the public
 group grants access to all users.
-```
-```
+
+
 Select User Specify the users to which this policy applies.
 To designate a user as an Administrator, select the Delegate Admin
 check box. Administrators can edit or delete the policy, and can also
@@ -2148,7 +1761,8 @@ Delegate Admin You can use Delegate Admin to assign administrator privileges to
 the users or groups specified in the policy. Administrators can edit
 or delete the policy, and can also create child policies based on the
 original policy.
-```
+
+
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
 5. Click Add.
@@ -2158,11 +1772,10 @@ What policy in Ranger should be used for connections in Nifi?
 
 #### Wildcards and Variables in Resource-based Policies............................................................................
 
-```
 Reference for wildcards and variables in resource-based policies.
 Ranger Authorization Resource Policy Wildcard Characters
 Wildcard characters can be included in the resource path, the database name, the table name, or the column name:
-```
+
 - * indicates zero or more occurrences of characters
 -? indicates a single character
 Ranger Authorization Resource Policy {USER} Variable
