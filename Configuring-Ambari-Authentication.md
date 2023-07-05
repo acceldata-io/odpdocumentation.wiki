@@ -313,7 +313,6 @@ Table 3: Service Details
 
 Field name | Description
 -- | --
-
 Service Name | The name of the service; required when configuring agents.
 
 Description | A description of the service.
@@ -326,7 +325,6 @@ Table 4: Configuration Properties
 
 Field name | Description
 -- | --
-
 Username | The end system username that can be used for connection.
 Password | The password for the username entered above.
 NameNode URL | hdfs://NAMENODE_FQDN:8020 <br/> The location of the Hadoop HDFS service, as noted in the hadoop configuration file core-site.xml OR (if this is a HA environment) the path for the primary NameNode. <br/> This field was formerly named fs.defaultFS.
