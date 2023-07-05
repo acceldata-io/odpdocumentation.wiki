@@ -290,8 +290,7 @@ hbase.security.authentication | As noted in the hadoop configuration file hbase-
 hbase.zookeeper.property.clientPort |As noted in the hadoop configuration file hbase-site.xml.
 hbase.zookeeper.quorum | As noted in the hadoop configuration file hbase-site.xml.
 zookeeper.znode.parent | As noted in the hadoop configuration file hbase-site.xml.
-Common Name for Certificate | The name of the certificate. This field is interchangeably named **Common Name For**
-**Certificate and Ranger Plugin SSL CName** in Create Service pages.
+Common Name for Certificate | The name of the certificate. This field is interchangeably named **Common Name For Certificate and Ranger Plugin SSL CName** in Create Service pages.
 Add New Configurations | Add any other new configuration(s).
 
 3. Click Test Connection.
