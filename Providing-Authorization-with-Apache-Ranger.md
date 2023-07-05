@@ -240,9 +240,9 @@ The Service Manager for Resource Based Policies page is displayed when you log i
 can also access this page by selecting Access Manager > Resource Based Policies. You can use this page to create
 services for Hadoop resources (HDFS, HBase, Hive, etc.) and add access policies to those resources.
 
-- To add a new resource-based service, click the Add icon(<img width="25" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) in the applicable box on the Service Manager page. Enter the required configuration settings, then click **Add**.
-- To edit a resource-based service, click the Edit icon(<img width="29" alt="image"src="https://github.com/acceldataio/odpdocumentation/assets/129827620/79a38298-f645-40ce-ac3a-bce5053b71d4">) at the right of the service. Edit the service settings, then click Save to save your changes.
-- To delete a resource-based service, click the Delete icon(<img width="26" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/7994f4bc-1415-4de4-88db-603686473832">)at the right of the service. Deleting a service also deletes all of the policies for that service.
+- To add a new resource-based service, click the Add icon (<img width="25" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) in the applicable box on the Service Manager page. Enter the required configuration settings, then click **Add**.
+- To edit a resource-based service, click the Edit icon (<img width="26" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/82dad1ef-dc84-491e-aeb6-ce0bfe609fd1">) at the right of the service. Edit the service settings, then click Save to save your changes.
+- To delete a resource-based service, click the Delete icon (<img width="26" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/7994f4bc-1415-4de4-88db-603686473832">) at the right of the service. Deleting a service also deletes all of the policies for that service.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ea01619c-0c6e-44b9-8086-e4f3b4917e0d)
 
