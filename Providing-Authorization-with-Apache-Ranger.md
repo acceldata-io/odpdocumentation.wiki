@@ -1,4 +1,4 @@
-# Providing Authorization with Apache Ranger
+# Using Ranger to Provide Authorization in Hadoop
 
 Ranger manages access control through a user interface that ensures consistent policy administration across Hadoop
 data access components. Security administrators can define security policies at the database, table, column, and file
