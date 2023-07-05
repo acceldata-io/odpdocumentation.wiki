@@ -279,63 +279,29 @@ Active Status | Enabled or Disabled.
 Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to HBase.
 
 Table 2: Configuration Properties
-```
-```
-Field name Description
-```
-```
-Username The end system username that can be used for connection.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
+Field name | Description
+-- | --
+Username | The end system username that can be used for connection.
+Password | The password for the username entered above.
+hadoop.security.authorization | The complete connection URL, including port and database name. (Default port: 10000.) For example, on the sandbox, jdbc:hive2://sandbox:10000/.
+hbase.master.kerberos.principal | The Kerberos principal for the HBase Master. (Required only if Kerberos authentication is enabled.)
+hbase.security.authentication | As noted in the hadoop configuration file hbase-site.xml.
+hbase.zookeeper.property.clientPort |As noted in the hadoop configuration file hbase-site.xml.
+hbase.zookeeper.quorum | As noted in the hadoop configuration file hbase-site.xml.
+zookeeper.znode.parent | As noted in the hadoop configuration file hbase-site.xml.
+Common Name for Certificate | The name of the certificate. This field is interchangeably named **Common Name For**
+**Certificate and Ranger Plugin SSL CName** in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
-```
-Field name Description
-```
-```
-Password The password for the username entered above.
-```
-```
-hadoop.security.authorization The complete connection URL, including port and database name.
-(Default port: 10000.) For example, on the sandbox, jdbc:hive2://
-sandbox:10000/.
-```
-```
-hbase.master.kerberos.principal The Kerberos principal for the HBase Master. (Required only if
-Kerberos authentication is enabled.)
-```
-```
-hbase.security.authentication As noted in the hadoop configuration file hbase-site.xml.
-```
-```
-hbase.zookeeper.property.clientPort As noted in the hadoop configuration file hbase-site.xml.
-```
-```
-hbase.zookeeper.quorum As noted in the hadoop configuration file hbase-site.xml.
-```
-```
-zookeeper.znode.parent As noted in the hadoop configuration file hbase-site.xml.
-```
-```
-Common Name for Certificate The name of the certificate.
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-```
-```
-Add New Configurations Add any other new configuration(s).
-```
 3. Click Test Connection.
 4. Click Add.
 
-#### Configure a Resource-based Service: HDFS.........................................................................................
+### Configure a Resource-based Service: HDFS
 
-```
 How to add an HDFS service.
-```
-```
-Procedure
-```
+
+**Procedure**
 1. On the Service Manager page, click the Add icon
 
 ##### ( )
