@@ -252,28 +252,27 @@ How to add an HBase service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( ) next to HBase.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image" src="https://github.com/acceldataio/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c"> ) next to HBase.
 
 The Create Service page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/aaf8fa13-c3f2-4edd-88f5-807329d4b19d)
 
 2. Enter the following information on the Create Service page:
 
 Table 1: Service Details
 
-Field name Description
-
-Service Name The name of the service; required when configuring agents.
-
-Description A description of the service.
-
-Active Status Enabled or Disabled
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to HBase.
+Field name| Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled
+Select Tag Service |Select a tag-based service to apply the service and its tag-based policies to HBase.
 
 Table 2: Configuration Properties
 
-Field name Description
+Field name| Description
+--|--
 
 Username The end system username that can be used for connection.
 
