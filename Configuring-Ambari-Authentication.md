@@ -271,10 +271,6 @@ The Create Service page appears.
 
 Table 1: Service Details
 
-<html>
-<body>
-<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-46a46ce8-7fff-59b1-0b77-16cc8d78f61b"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
-
 Field name | Description
 -- | --
 Service Name | The name of the service; required when configuring agents.
