@@ -260,7 +260,7 @@ The Create Service page appears.
 
 2. Enter the following information on the Create Service page:
 
-Table 1: Service Details
+**Table 1: Service Details**
 
 Field name| Description
 --|--
@@ -269,44 +269,23 @@ Description | A description of the service.
 Active Status | Enabled or Disabled
 Select Tag Service |Select a tag-based service to apply the service and its tag-based policies to HBase.
 
-Table 2: Configuration Properties
+**Table 2: Configuration Properties**
 
 Field name| Description
 --|--
-
-Username The end system username that can be used for connection.
-
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-Field name Description
-
-Password The password for the username entered above.
-
-hadoop.security.authorization The complete connection URL, including port and database name.
-(Default port: 10000.) For example, on the sandbox, jdbc:hive2://
-sandbox:10000/.
-
-hbase.master.kerberos.principal The Kerberos principal for the HBase Master. (Required only if
-Kerberos authentication is enabled.)
-
-hbase.security.authentication As noted in the hadoop configuration file hbase-site.xml.
-
+Username | The end system username that can be used for connection.
+Password | The password for the username entered above.
+hadoop.security.authorization | The complete connection URL, including port and database name. (Default port: 10000.) For example, on the sandbox, jdbc:hive2://sandbox:10000/.
+hbase.master.kerberos.principal | The Kerberos principal for the HBase Master. (Required only if Kerberos authentication is enabled.)
+hbase.security.authentication | As noted in the hadoop configuration file hbase-site.xml.
 hbase.zookeeper.property.clientPort As noted in the hadoop configuration file hbase-site.xml.
+hbase.zookeeper.quorum | As noted in the hadoop configuration file hbase-site.xml.
+zookeeper.znode.parent | As noted in the hadoop configuration file hbase-site.xml.
+Common Name for Certificate | The name of the certificate. <br/> This field is interchangeably named Common Name For Certificate and Ranger Plugin SSL CName in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
-hbase.zookeeper.quorum As noted in the hadoop configuration file hbase-site.xml.
-
-zookeeper.znode.parent As noted in the hadoop configuration file hbase-site.xml.
-
-Common Name for Certificate The name of the certificate.
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-
-Add New Configurations Add any other new configuration(s).
-
-3. Click Test Connection.
-4. Click Add.
+3. Click **Test Connection**.
+4. Click **Add**.
 
 ### Configure a Resource-based Service: HDFS
 
@@ -314,134 +293,80 @@ How to add an HDFS service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( )next to HDFS.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image" src="https://github.com/acceldataio/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to HDFS.
 
 The Create Service page appears.
 
-
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/deb9b67b-6777-4072-8732-e6c0a5fb08b4)
 
 2. Enter the following information on the Create Service page:
 
-Table 3: Service Details
+**Table 3: Service Details**
 
-Field name Description
-
-Service Name The name of the service; required when configuring agents.
-
-Description A description of the service.
-
-Active Status Enabled or Disabled.
-
-Select Tag Service Select a tag-based service to apply the service and its tag-based
+Field name| Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based
 policies to HDFS.
 
-Table 4: Configuration Properties
+**Table 4: Configuration Properties**
 
-Field name Description
+Field name| Description
+--|--
+Username | The end system username that can be used for connection.
+Password | The password for the username entered above.
+NameNode URL | hdfs://NAMENODE_FQDN: <br/> The location of the Hadoop HDFS service, as noted in the hadoop configuration file core-site.xml OR (if this is a HA environment) the path for the primary NameNode. <br/> This field was formerly named fs.defaultFS.
+Authorization Enabled | Authorization involves restricting access to resources. If enabled, user need authorization credentials.
+Authentication Type | The type of authorization in use, as noted in the hadoop configuration file core-site.xml; either simple or Kerberos. (Required
+only if authorization is enabled). <br/>This field was formerly named hadoop.security.authorization.
+hadoop.security.auth_to_local | Maps the login credential to a username with Hadoop; use the value noted in the hadoop configuration file, core site.xml.
+dfs.datanode.kerberos.principal | The principal associated with the datanode where the service resides, as noted in the hadoop configuration file hdfs-site.xml. (Requiredonly if Kerberos authentication is enabled).
+dfs.namenode.kerberos.principal | The principal associated with the NameNode where the service resides, as noted in the hadoop configuration file hdfs-site.xml. (Required only if Kerberos authentication is enabled).
+dfs.secondary.namenode.kerberos.principal | The principal associated with the secondary NameNode where the service resides, as noted in the hadoop configuration file hdfs-site.xml. (Required only if Kerberos authentication is enabled).
+RPC Protection Type | Only authorised user can view, use, and contribute to a dataset. A list of protection values for secured SASL connections. Values: Authentication, Integrity, Privacy
+Common Name For Certificate | The name of the certificate. This field is interchangeably named Common Name For Certificate and Ranger Plugin SSL CName in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
-Username The end system username that can be used for connection.
+3. Click **Test Connection**.
+4. Click **Add**.
 
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-Field name Description
-
-Password The password for the username entered above.
-
-NameNode URL hdfs://NAMENODE_FQDN:
-The location of the Hadoop HDFS service, as noted in the hadoop
-configuration file core-site.xml OR (if this is a HA environment) the
-path for the primary NameNode.
-This field was formerly named fs.defaultFS.
-
-Authorization Enabled Authorization involves restricting access to resources. If enabled,
-user need authorization credentials.
-
-Authentication Type The type of authorization in use, as noted in the hadoop
-configuration file core-site.xml; either simple or Kerberos. (Required
-only if authorization is enabled).
-This field was formerly named hadoop.security.authorization.
-
-hadoop.security.auth_to_local Maps the login credential to a username with Hadoop; use the value
-noted in the hadoop configuration file, core-site.xml.
-
-dfs.datanode.kerberos.principal The principal associated with the datanode where the service resides,
-as noted in the hadoop configuration file hdfs-site.xml. (Required
-only if Kerberos authentication is enabled).
-
-dfs.namenode.kerberos.principal The principal associated with the NameNode where the service
-resides, as noted in the hadoop configuration file hdfs-site.xml.
-(Required only if Kerberos authentication is enabled).
-
-dfs.secondary.namenode.kerberos.principal The principal associated with the secondary NameNode where
-the service resides, as noted in the hadoop configuration file hdfs-
-site.xml. (Required only if Kerberos authentication is enabled).
-
-RPC Protection Type Only authorised user can view, use, and contribute to a dataset. A
-list of protection values for secured SASL connections. Values:
-Authentication, Integrity, Privacy
-
-Common Name For Certificate The name of the certificate.
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-
-Add New Configurations Add any other new configuration(s).
-
-3. Click Test Connection.
-4. Click Add.
-
-###Configure a Resource-based Service: Hive
+### Configure a Resource-based Service: Hive
 
 How to add a Hive service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( )nnext to Hive.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image"src="https://github.com/acceldata io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to Hive.
 
 The Create Service page appears.
 
-
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/71d961dd-aaba-4561-93df-1232da1ef527)
 
 2. Enter the following information on the Create Service page:
 
-Table 5: Service Details
+**Table 5: Service Details**
 
-Field name Description
+Field name | Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to Hive.
 
-Service Name The name of the service; required when configuring agents.
+**Table 6: Configuration Properties**
 
-Description A description of the service.
+Field name | Description
+--|--
+Password | The password for the username entered above.
+jdbc.driver ClassName | The full classname of the driver used for Hive connections. Default: org.apache.hive.jdbc.HiveDriver
+jdbc.url | The complete connection URL, including port and database name. (Default port: 10000.) For example, on the sandbox, jdbc:hive2:// sandbox:10000/.
+Common Name For Certificate | The name of the certificate. <br/> This field is interchangeably named Common Name For Certificate and Ranger Plugin SSL CName in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
-Active Status Enabled or Disabled.
-
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to Hive.
-
-Table 6: Configuration Properties
-
-Field name Description
-
-
-Password The password for the username entered above.
-
-jdbc.driver ClassName The full classname of the driver used for Hive connections. Default:
-org.apache.hive.jdbc.HiveDriver
-
-jdbc.url The complete connection URL, including port and database name.
-(Default port: 10000.) For example, on the sandbox, jdbc:hive2://
-sandbox:10000/.
-
-
-Common Name For Certificate The name of the certificate.
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-
-Add New Configurations Add any other new configuration(s).
-
-3. Click Test Connection.
-4. Click Add.
+3. Click **Test Connection**.
+4. Click **Add**.
 
 What to do next
 
@@ -451,18 +376,23 @@ Hive metastore libraries connecting to the Hive metastore database directly. Thi
 to set up HiveServer2 on your cluster, such as when using HDCloud for AWS.
 
 1. Under Ambari>Hive>Configs>Advanced, edit Hive properties:
-2. Add the below properties to custom ranger-hive-plugin-properties:
+2. Add the below properties to custom ranger-hive-plugin-properties: 
+
     ranger.service.config.param.enable.hive.metastore.lookup = true
+
     ranger.service.config.param.hive.site.file.path = /etc/hive/conf/hive-site.xml
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/2a7a3173-a273-4010-bb72-77e81d377299)
+
 3. Save and restart required components.
 
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
-4. To test the configuration is successful, create a new Hive service and specify the jdbc.url as "none", then run Test
+4. To test the configuration is successful, create a new Hive service and specify the jdbc.url as "none", then run **Test Connection**.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/091c9029-b785-484e-a8a1-199054d3e578)
 
-Connection.
 
 ### Configure a Resource-based Service: Kafka
 
@@ -470,45 +400,33 @@ How to add a Kafka service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( ) next to Kafka.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to Kafka.
+
 The Create Service page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ebf74705-3f7a-4c40-b9b5-effff8b98350)
 
 2. Enter the following information on the Create Service page:
 
-Table 7: Service Details
+**Table 7: Service Details**
 
-Field name Description
+Field name| Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag | Service Select a tag-based service to apply the service and its tag-basedpolicies to Kafka.
 
-Service Name The name of the service; required when configuring agents.
+**Table 8: Configuration Properties**
 
-Description A description of the service.
-
-Active Status Enabled or Disabled.
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to Kafka.
-
-Table 8: Configuration Properties
-
-Field name Description
-
-Username The end system username that can be used for connection.
-
-Password The password for the username entered above.
-
-ZooKeeper Connect String Defaults to localhost:2181 (Provide FQDN of zookeeper host :
+Field name| Description
+--|--
+Username | The end system username that can be used for connection.
+Password | The password for the username entered above.
+ZooKeeper Connect String | Defaults to localhost:2181 (Provide FQDN of zookeeper host :
 2181).
-
-Ranger Plugin SSL CName Provide common.name.for.certificate which is registered with
-Ranger (in Wire Encryption environment).
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-
-
-Field name Description
-
-Add New Configurations Add any other new configuration(s).
+Ranger Plugin SSL CName | Provide common.name.for.certificate which is registered with Ranger (in Wire Encryption environment). <br/> This field is interchangeably named Common Name For Certificate and Ranger Plugin SSL CName in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
 3. Click **Test Connection**.
 4. Click **Add**.
@@ -519,45 +437,31 @@ How to add a Knox service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( ) next to Knox.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to Knox.
 
 The Create Service page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/feff9f82-c881-4ea8-9bd8-dd896b91aff3)
+
 2. Enter the following information on the Create Service page:
 
-Table 9: Service Details
+**Table 9: Service Details**
 
-Field name Description
+Field name| Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description |A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to Knox.
 
-Service Name The name of the service; required when configuring agents.
+**Table 10: Configuration Properties**
 
-Description A description of the service.
-
-Active Status Enabled or Disabled.
-
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-Field name Description
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to Knox.
-
-Table 10: Configuration Properties
-
-Field name Description
-
-Username The end system username that can be used for connection.
-
-Password The password for the username entered above.
-
-knox.url The Gateway URL for Knox.
-
-Common Name For Certificate The name of the certificate.
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-
-Add New Configurations Add any other new configuration(s).
+Field name | Description
+--|--
+Username | The end system username that can be used for connection.
+Password | The password for the username entered above. knox.url The Gateway URL for Knox.
+Common Name For Certificate | The name of the certificate. <br/> This field is interchangeably named **Common Name For Certificate and Ranger Plugin SSL CName** in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
 3. Click **Test Connection**.
 4. Click **Add**.
@@ -568,47 +472,30 @@ How to add a Solr service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon ( ) next to Solr.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to Solr.
 
 The Create Service page appears.
 
-
 2. Enter the following information on the Create Service page:
 
-Table 11: Service Details
+**Table 11: Service Details**
 
-Field name Description
+Field name | Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to Solr.
 
-Service Name The name of the service; required when configuring agents.
+**Table 12: Configuration Properties**
 
-Description A description of the service.
-
-Active Status Enabled or Disabled.
-
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to Solr.
-
-Table 12: Configuration Properties
-
-Field name Description
-
-Username The end system username that can be used for connection.
-
-Password The password for the username entered above.
-
-Solr URL For HDP Search's Solr Instance: http://Solr_host:8983
-For Ambari Infra's Solr Instance: http://Solr_host:8886
-
-Ranger Plugin SSL CName Provide common.name.for.certificate which is registered with
-Ranger (in Wire Encryption environment).
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-
-
-Field name Description
-
-Add New Configurations Add any other new configuration(s).
+Field name | Description
+--|--
+Username | The end system username that can be used for connection.
+Password | The password for the username entered above.
+Solr URL For HDP Search's | Solr Instance: http://Solr_host:8983. <br/> For Ambari Infra's Solr Instance: http://Solr_host:8886
+Ranger Plugin SSL CName Provide common.name.for.certificate which is registered with Ranger (in Wire Encryption environment). <br/>This field is interchangeably named Common Name For Certificate and Ranger Plugin SSL CName in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
 3. Click **Test Connection**.
 4. Click **Add**.
@@ -619,43 +506,32 @@ How to add a Storm service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( ) next to Storm.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to Storm.
 
 The Create Service page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/397a1624-8333-40a8-b415-e13b1dde14f4)
+
 2. Enter the following information on the Create Service page:
 
-Table 13: Service Details
+**Table 13: Service Details**
 
-Field name Description
+Field name | Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to Storm.
 
-Service Name The name of the service; required when configuring agents.
+**Table 14: Configuration Properties**
 
-Description A description of the service.
-
-Active Status Enabled or Disabled.
-
-Field name Description
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to Storm.
-
-Table 14: Configuration Properties
-
-Field name Description
-
-Username The end system username that can be used for connection.
-
-Password The password for the username entered above.
-
-Nimbus URL Host name of nimbus format, in the form: http://ipaddress:8080.
-This field was formerly named nimbus.url.
-
-Common Name For Certificate The name of the certificate.
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-
-Add New Configurations Add any other new configuration(s).
+Field name | Description
+--|--
+Username | The end system username that can be used for connection.
+Password | The password for the username entered above.
+Nimbus URL | Host name of nimbus format, in the form: http://ipaddress:8080. <br/> This field was formerly named nimbus.url.
+Common Name For Certificate | The name of the certificate. <br/> This field is interchangeably named **Common Name For Certificate and Ranger Plugin SSL CName** in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
 3. Click **Test Connection**.
 4. Click** Add**.
@@ -666,48 +542,34 @@ How to add a YARN service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( ) next to YARN.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image"src="https://github.com/acceldata io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c"> ) next to YARN.
 
 The Create Service page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5b28dc03-3f3e-45dc-b3fe-ca36150ad8f8)
+
 2. Enter the following information on the Create Service page:
 
-Table 15: Service Details
+**Table 15: Service Details**
 
-Field name Description
+Field name | Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to YARN.
 
-Service Name The name of the service; required when configuring agents.
+**Table 16: Configuration Properties**
 
-Description A description of the service.
-
-Active Status Enabled or Disabled.
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to YARN.
-
-Table 16: Configuration Properties
-
-Field name Description
-
-Username The end system username that can be used for connection.
-
-Password The password for the username entered above.
-
-YARN REST URL Http or https://RESOURCEMANAGER_FQDN:8088.
-
-Authentication Type The type of authorization in use, as noted in the hadoop
-configuration file core-site.xml; either simple or Kerberos. (Required
-only if authorization is enabled).
-This field was formerly named hadoop.security.authorization.
-
-
-Field name Description
-
-Common Name For Certificate The name of the certificate.
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-
-Add New Configurations Add any other new configuration(s).
+Field name | Description
+--|--
+Username | The end system username that can be used for connection.
+Password | The password for the username entered above.
+YARN REST URL | Http or https://RESOURCEMANAGER_FQDN:8088.
+Authentication Type | The type of authorization in use, as noted in the hadoop configuration file core-site.xml; either simple or Kerberos. (Required
+only if authorization is enabled). <br/> This field was formerly named hadoop.security.authorization.
+Common Name For Certificate | The name of the certificate. <br/> This field is interchangeably named **Common Name For Certificate and Ranger Plugin SSL CName** in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
 3. Click **Test Connection**.
 4. Click **Add**.
@@ -718,7 +580,7 @@ How to add an Atlas service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( ) next to Storm.
+1. On the Service Manager page, click the Add icon ( ) next to Storm.
 
 The Create Service page appears.
 
