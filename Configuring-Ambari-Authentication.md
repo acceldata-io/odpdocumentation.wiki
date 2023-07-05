@@ -46,53 +46,53 @@ for the resource.
 
 - Tag details are stored in a tag store. Ranger TagSync can be used to synchronize the tag store with an external metadata service such as Apache Atlas.
 
+### Tag Store
 
-HDP Ranger Authorization Ranger Policies Overview
-
-```
-Tag Store
 Details of tags associated with resources are stored in a tag store. Apache Ranger plugins retrieve the tag details
 from the tag store for use during policy evaluation. To minimize the performance impact during policy evaluation (in
 finding tags for resources), Apache Ranger plugins cache the tags and periodically poll the tag store for any changes.
 When a change is detected, the plugins update the cache. In addition, the plugins store the tag details in a local cache
 file – just as the policies are stored in a local cache file. On component restart, the plugins will use the tag data from
 the local cache file if the tag store is not reachable.
+
 Apache Ranger plugins download the tag details from the store managed by Ranger Admin. Ranger Admin persists
 the tag details in its policy store and provides a REST interface for the plugins to download the tag details.
-```
-```
-Tags
+
+### Tags
+
 Ranger Tags can have attributes. Tag attribute values can be used in Ranger tag-based policies to influence the
 authorization decision.
+
 For example, to deny access to a resource after a specific date:
-```
+
 1. Add the EXPIRES_ON tag to the resource.
 2. Add an exipry_date tag attribute and set its value to the expiry date.
 3. Create a Ranger policy for the EXPIRES_ON tag.
 4. Add a condition in this policy to deny access when the date specified the in expiry_date tag attribute is later than
     the current date.
-Note that the EXPIRES_ON tag policy is created as the default policy in tag service instances.
+>**Note**: 
+>
+>The **EXPIRES_ON** tag policy is created as the default policy in tag service instances.
 
-```
-TagSync
+
+### TagSync
+
 Ranger TagSync is used to synchronize the tag store with an external metadata service such as Apache Atlas.
 TagSync is a daemon process similar to the Ranger UserSync process.
+
 Ranger TagSync receives tag details from Apache Atlas via change notifications. As tags are added to, updated, or
 deleted from resources in Apache Atlas, Ranger TagSync receives notifications and updates the tag store.
-```
-### Tags and Policy Evaluation..................................................................................................................................
 
-```
+## Tags and Policy Evaluation
+
 When authorizing an access request, an Apache Ranger plugin evaluates applicable Ranger policies for the resource
 being accessed. The following diagram shows the details of the policy evaluation flow. More details on the steps in
 this workflow are provided in the subsequent sections.
-```
 
-HDP Ranger Authorization Ranger Policies Overview
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/149d76f3-f695-4a17-a568-b30f8dd94418)
 
-```
 Apache Ranger Policy Evaluation Flow with Tags
-```
+
 ```
 Finding Tags
 Apache Ranger supports a service to register context enrichers, which are used to update context data to the access
