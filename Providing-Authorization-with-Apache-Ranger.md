@@ -1,6 +1,5 @@
-## Using Ranger to Provide Authorization in Hadoop.............................................. Contents
+# Using Ranger to Provide Authorization in Hadoop
 
-```
 Ranger manages access control through a user interface that ensures consistent policy administration across Hadoop
 data access components. Security administrators can define security policies at the database, table, column, and file
 levels, and can administer permissions for specific LDAP-based groups or individual users. Rules based on dynamic
@@ -15,31 +14,24 @@ tag-based policies enables you to control access to resources across multiple Ha
 separate services and policies in each component. You can also use Ranger TagSync to synchronize the Ranger tag
 store with an external metadata service such as Apache Atlas.
 For more information on Ranger authorization, see the “HDP Security Features” Authorization overview.
-Related Information
-HDP Security Features
-```
-## Ranger Policies Overview........................................................................................
 
-```
+# Ranger Policies Overview
+
 Ranger has two types of policies: resource-based and tag-based.
-```
-```
-Resource-based policies
+
+**Resource-based policies**
 Ranger enables you to configure resource-based services (HDFS, HBase, Hive, etc.) and add access policies to those
 services.
-```
-```
-Tag-based policies
-Ranger enables you to create tag-based services and add access policies to those services.
-```
-### Ranger Tag-Based Policies...................................................................................................................................
 
-```
+**Tag-based policies**
 Ranger enables you to create tag-based services and add access policies to those services.
-```
-```
-Tag-Based Policies Overview
-```
+
+## Ranger Tag-Based Policies
+
+Ranger enables you to create tag-based services and add access policies to those services.
+
+### Tag-Based Policies Overview
+
 - An important feature of Ranger tag-based authorization is the separation of resource-classification from access-
     authorization. For example, resources (HDFS file/directory, Hive database/table/column etc.) containing sensitive
     data such as social security numbers, credit card numbers, or sensitive health care data can be tagged with PII/
@@ -51,169 +43,167 @@ Tag-Based Policies Overview
 - Tag details are stored in a tag store. Ranger TagSync can be used to synchronize the tag store with an external
     metadata service such as Apache Atlas.
 
+### Tag Store
 
-HDP Ranger Authorization Ranger Policies Overview
-
-```
-Tag Store
 Details of tags associated with resources are stored in a tag store. Apache Ranger plugins retrieve the tag details
 from the tag store for use during policy evaluation. To minimize the performance impact during policy evaluation (in
 finding tags for resources), Apache Ranger plugins cache the tags and periodically poll the tag store for any changes.
 When a change is detected, the plugins update the cache. In addition, the plugins store the tag details in a local cache
 file – just as the policies are stored in a local cache file. On component restart, the plugins will use the tag data from
 the local cache file if the tag store is not reachable.
+
 Apache Ranger plugins download the tag details from the store managed by Ranger Admin. Ranger Admin persists
 the tag details in its policy store and provides a REST interface for the plugins to download the tag details.
-```
-```
-Tags
+
+### Tags
+
 Ranger Tags can have attributes. Tag attribute values can be used in Ranger tag-based policies to influence the
 authorization decision.
 For example, to deny access to a resource after a specific date:
-```
+
 1. Add the EXPIRES_ON tag to the resource.
 2. Add an exipry_date tag attribute and set its value to the expiry date.
 3. Create a Ranger policy for the EXPIRES_ON tag.
 4. Add a condition in this policy to deny access when the date specified the in expiry_date tag attribute is later than
     the current date.
-Note that the EXPIRES_ON tag policy is created as the default policy in tag service instances.
 
-```
-TagSync
+>**Note**: 
+>
+> The **EXPIRES_ON** tag policy is created as the default policy in tag service instances.
+
+### TagSync
+
 Ranger TagSync is used to synchronize the tag store with an external metadata service such as Apache Atlas.
 TagSync is a daemon process similar to the Ranger UserSync process.
+
 Ranger TagSync receives tag details from Apache Atlas via change notifications. As tags are added to, updated, or
 deleted from resources in Apache Atlas, Ranger TagSync receives notifications and updates the tag store.
-```
-### Tags and Policy Evaluation..................................................................................................................................
 
-```
+## Tags and Policy Evaluation
+
 When authorizing an access request, an Apache Ranger plugin evaluates applicable Ranger policies for the resource
 being accessed. The following diagram shows the details of the policy evaluation flow. More details on the steps in
 this workflow are provided in the subsequent sections.
-```
 
-HDP Ranger Authorization Ranger Policies Overview
+**Apache Ranger Policy Evaluation Flow with Tags**
 
-```
-Apache Ranger Policy Evaluation Flow with Tags
-```
-```
-Finding Tags
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/df741c1f-67a2-4cdb-8a53-744eb7932029)
+
+### Finding Tags
+
 Apache Ranger supports a service to register context enrichers, which are used to update context data to the access
 request.
+
 The Ranger Tag service, which is part of the tag-based policies feature, adds a context enricher named
 RangerTagEnricher. This context enricher is responsible for finding tags for the requested resource and adding the
 tag details to the request context. This context enricher keeps a cache of the available tags; while processing an access
 request, it finds the tags applicable for the requested resource and adds the tags to the request context. The context
 enricher keeps the cache updated by periodically polling Ranger Admin for changes.
-```
-```
-Evaluating Tag-Based Policies
+
+### Evaluating Tag-Based Policies
+
 Once the list of tags for the requested resource is found, the Apache Ranger policy engine evaluates the tag-based
 policies applicable to the tags. If a policy for one of these tag results in a deny, access will be denied. If none of
 the tags are denied, and if a policy allows for one of the tags, access will be allowed. If there is no result for any
 tag, or if there are no tags for the resource, the policy engine will evaluate the resource-based policies to make the
 authorization decision.
-```
-```
-Using Tags in Conditions
+
+### Using Tags in Conditions
+
 Apache Ranger allows the use of custom conditions while evaluating authorization policies. The Apache Ranger
 policy engine makes various request details – such as user, groups, resource, and context – available to the conditions.
 Tags in the request context, which are added by the enricher, are available to the conditions and can be used to
 influence the authorization decision.
+
 The default policy in tag service instances, the EXPIRES_ON tag, uses such condition to check to see if the request
 date is later than the value specified in tag attribute expiry_date. This default policy does not work unless an
 EXPIRES_ON tag has been created in Atlas.
-```
 
-HDP Ranger Authorization Ranger Policies Overview
 
-```
-Related Information
-Apache Ranger Wiki> Context Enrichers
-```
-### Apache Ranger Access Conditions......................................................................................................................
+**Related Information**
+[Apache Ranger Wiki> Context Enrichers](https://cwiki.apache.org/confluence/display/RANGER/Dynamic+Policy+Hooks+in+Ranger+-+Configure+and+Use#DynamicPolicyHooksinRangerConfigureandUse-contextenricherContextEnricher)
 
-```
+## Apache Ranger Access Conditions
+
 The Apache Ranger access policy model consists of two major components: specification of the resources a policy is
 applied to, such as HDFS files and directories, Hive databases. tables. and columns, HBase tables, column-families,
 and columns, and so on; and the specification of access conditions for specific users and groups
-```
-```
-Allow Deny and Exclude Conditions
+
+### Allow Deny and Exclude Conditions
+
 Apache Ranger supports the following access conditions:
-```
+
 - Allow
 - Exclude from Allow
 - Deny
 - Exclude from Deny
+
 These access conditions enable you to set up fine-grained access control policies.
+
 For example, you can allow access to a "finance" database to all users in the "finance" group, but deny access to all
 users in the "interns" group. Let's say that one of the members of the "interns" group, "scott", needs to work on an
 assignment that requires access to the "finance" database. In that case, you can add an Exclude from Deny condition
 that will allow user "scott" to access the "finance" database. The following image shows how this policy would be set
 up in Apache Ranger:
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d642458d-08d4-410b-a96f-8b1ea3fc7bf5)
 
-HDP Ranger Authorization Ranger Policies Overview
 
-```
-Enable Deny Conditions for Policies
+### Enable Deny Conditions for Policies
+
 The deny condition in policies is disabled by default and must be enabled for use.
-```
+
 1. From Ambari>Ranger>Configs>Advanced>Custom ranger-admin-site, add
     ranger.servicedef.enableDenyAndExceptionsInPolicies=true.
 2. Restart Ranger.
 
-```
-Policy Evaluation of Access Conditions
+### Policy Evaluation of Access Conditions
+
 Apache Ranger policies are evaluated in a specific order to ensure predictable results (if there is no access policy that
 allows access, the authorization request will typically be denied). The following diagram shows the policy evaluation
 work-flow:
-```
 
-HDP Ranger Authorization Using the Ranger Console
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/972f5f7e-c86e-4513-a2c0-6ced059bfe38)
 
-## Using the Ranger Console.......................................................................................
 
-```
-This chapter contains an overview of the Ranger console.
-```
+# Using the Ranger Console
 
-HDP Ranger Authorization Using the Ranger Console
+This section contains an overview of the Ranger console.
 
-### Opening and Closing the Ranger Console.........................................................................................................
+## Opening and Closing the Ranger Console
 
-```
 Overview of how to open and close the Ranger console.
+
 To open the Ranger Console, log in to the Ranger portal at http://<your_ranger_server_address>:6080. To log in,
 enter your user name and password, then click Sign In.
-```
-```
-Ranger Console Home Page
-```
-```
-Ranger Login Console
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8f2a3e59-9ebf-4ae7-80a8-f9ff0b81a749)
+
+**Ranger Console Home Page**
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/dda1dab5-5c32-4444-8757-ea07807fb1b5)
+
+**Ranger Login Console**
+
 After you log in, your user name is displayed at the top right of the Ranger Console.
-```
 
-HDP Ranger Authorization Using the Ranger Console
+## Ranger Console Navigation
 
-### Ranger Console Navigation................................................................................................................................
-
-```
 Explains the basic Ranger console/GUI.
-```
+
 - The Service Manager for Resource Based Policies page is displayed when you log in to the Ranger Console. You
     can use this page to create services for Hadoop resources (HDFS, HBase, Hive, etc.) and add access policies to
     those resources.
 
-```
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/4b6afba9-7aac-4583-9864-2f7eb56f21b5)
+
+
 Clicking Access Manager in the top menu opens the Service Manager for Resource Based Policies page, and also
 displays a submenu with links to Resource Based Policies, Tag Based Policies, and Reports (this submenu is also
 displayed when you pass the mouse over the Access Manager link).
-```
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ba2f370e-e140-486c-b304-9139e9d5726e)
+
 - Access Manager > Resource Based Policies -- Opens the Service Manager for Resource Based Policies page.
     You can use this page to create services for resources (HDFS, HBase, Hive, etc.) and add access policies to those
     services.
@@ -221,68 +211,46 @@ displayed when you pass the mouse over the Access Manager link).
     this page to create tag-based services and add access policies to those services. Using tag-based policies enables
     you to control access to resources across multiple components without creating separate services and policies in
     each component.
-
-
-HDP Ranger Authorization Using the Ranger Console
-
 - Access Manager > Reports -- Opens the Reports page. You can use this page to generate user access reports for
     resource and tag-based policies based on search criteria such as policy name, resource, group, and user name.
 - Audit -- You can use the Audit page to monitor user activity at the resource level, and also to set up conditional
     auditing based on users, groups, or time. The Audit page includes the Access, Admin, Login Sessions, Plugins,
     Plugin Status, and User Sync tabs.
--
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9755621f-ae99-40ab-8280-6baf32f2db3f)
+
 - Security Zone -- Lets you organize resource and tag-based services and policies into separate security zones. You
     can assign one or more administrators for each security zone. Security zone administrators can then create and
     update policies for their security zone.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3f7cfbdd-223d-4168-9077-ddd233a01afe)
+
 - Settings -- Enables you to manage and assign policy permissions to users and groups. Clicking or passing the
     mouse over Settings displays a submenu with links to the Users/Groups and Permissions pages.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3e974870-da83-435f-923b-c260ee8d0898)
 
-HDP Ranger Authorization Resource-Based Services and Policies
+# Resource-Based Services and Policies
 
-## Resource-Based Services and Policies..................................................................
-
-```
 Ranger enables you to configure resource-based services for Hadoop components (e.g. HBase, Kafka, Storm, etc.)
 and add access policies to those services.
-```
-### Configuring Resource-Based Services...............................................................................................................
 
-```
+## Configuring Resource-Based Services
+
 The Service Manager for Resource Based Policies page is displayed when you log in to the Ranger Console. You
 can also access this page by selecting Access Manager > Resource Based Policies. You can use this page to create
 services for Hadoop resources (HDFS, HBase, Hive, etc.) and add access policies to those resources.
-```
-- To add a new resource-based service, click the Add icon
 
-##### ( )
+- To add a new resource-based service, click the Add icon( ) in the applicable box on the Service Manager page. Enter the required configuration settings, then click **Add**.
+- To edit a resource-based service, click the Edit icon( ) at the right of the service. Edit the service settings, then click Save to save your changes.
+- To delete a resource-based service, click the Delete icon( )at the right of the service. Deleting a service also deletes all of the policies for that service.
 
-```
-in the applicable box on the Service Manager page. Enter the required configuration settings, then click Add.
-```
-- To edit a resource-based service, click the Edit icon
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ea01619c-0c6e-44b9-8086-e4f3b4917e0d)
 
-##### ( )
+### Configure a Resource-based Service: HBase
 
-```
-at the right of the service. Edit the service settings, then click Save to save your changes.
-```
-- To delete a resource-based service, click the Delete icon
-
-##### ( )
-
-```
-at the right of the service. Deleting a service also deletes all of the policies for that service.
-```
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-#### Configure a Resource-based Service: HBase.........................................................................................
-
-```
 How to add an HBase service.
-```
-```
+
 Procedure
 ```
 1. On the Service Manager page, click the Add icon
