@@ -246,69 +246,42 @@ The Service Manager for Resource Based Policies page is displayed when you log i
 can also access this page by selecting Access Manager > Resource Based Policies. You can use this page to create
 services for Hadoop resources (HDFS, HBase, Hive, etc.) and add access policies to those resources.
 
-- To add a new resource-based service, click the Add icon
+- To add a new resource-based service, click the Add icon (<img width="14" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/25d23fa3-4579-4e7d-b1fe-c99db1190fc3">) in the applicable box on the Service Manager page. Enter the required configuration settings, then click **Add**.
 
-##### ( )
+- To edit a resource-based service, click the Edit icon (<img width="19" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/2e61ae7c-5264-4dc4-b9ae-5be0f567c064">) at the right of the service. Edit the service settings, then click Save to save your changes.
 
-```
-in the applicable box on the Service Manager page. Enter the required configuration settings, then click Add.
-```
-- To edit a resource-based service, click the Edit icon
+- To delete a resource-based service, click the Delete icon (<img width="19" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/4249ef96-ebe5-4de0-818c-367fd980f1ed">) at the right of the service. Deleting a service also deletes all of the policies for that service.
 
-##### ( )
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9eaae779-e351-4310-83fd-57081dd3e3e7)
 
-```
-at the right of the service. Edit the service settings, then click Save to save your changes.
-```
-- To delete a resource-based service, click the Delete icon
+### Configure a Resource-based Service: HBase
 
-##### ( )
-
-```
-at the right of the service. Deleting a service also deletes all of the policies for that service.
-```
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-#### Configure a Resource-based Service: HBase.........................................................................................
-
-```
 How to add an HBase service.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click the Add icon
 
-##### ( )
+**Procedure**
 
-```
-next to HBase.
+1. On the Service Manager page, click the Add icon (<img width="14" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/25d23fa3-4579-4e7d-b1fe-c99db1190fc3"> ) next to HBase.
+
 The Create Service page appears.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/220e3574-4d04-4a31-9c38-9963a5014602)
+
 
 2. Enter the following information on the Create Service page:
 
-```
 Table 1: Service Details
-```
-```
-Field name Description
-```
-```
-Service Name The name of the service; required when configuring agents.
-```
-```
-Description A description of the service.
-```
-```
-Active Status Enabled or Disabled.
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to HBase.
-```
-```
+
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-46a46ce8-7fff-59b1-0b77-16cc8d78f61b"><div dir="ltr" style="margin-left:67.09804916381836pt;" align="left">
+
+Field name | Description
+-- | --
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to HBase.
+
 Table 2: Configuration Properties
 ```
 ```
