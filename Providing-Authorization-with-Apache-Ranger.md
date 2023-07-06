@@ -1749,15 +1749,7 @@ Select User | Specify one or more users to which this policy applies.
 Access Types | Currently select is the only available access type. This will be use in conjunction with the WHERE clause specified in the Row Level
 Filter field.
 Select Masking Type | To create a row filter for the specified users and groups, click Select
-Masking Option, then select a masking type: • Redact – mask all alphabetic characters with "x" and all numeric characters with "n". <br/> - Partial mask: show last 4 – Show only the last four characters. <br/> - Partial mask: show first 4 – Show only the first four characters.
-• Hash – Replace all characters with a hash of entire cell value.
-• Nullify – Replace all characters with a NULL value.
-• Unmasked (retain original value) – No masking is applied.
-• Date: show only year – Show only the year portion of a date
-string and default the month and day to 01/01
-• Custom – Specify a custom masked value or expression. Custom
-masking can use any valid Hive UDF (Hive that returns the
-same data type as the data type in the column being masked).
+Masking Option, then select a masking type: * Redact – mask all alphabetic characters with "x" and all numeric characters with "n". <br/> * Partial mask: show last 4 – Show only the last four characters. <br/> * Partial mask: show first 4 – Show only the first four characters. <br/>* Hash – Replace all characters with a hash of entire cell value.<br/>* Nullify – Replace all characters with a NULL value.<br/>* Unmasked (retain original value) – No masking is applied.<br/>* Date: show only year – Show only the year portion of a date string and default the month and day to 01/01<br/>* Custom – Specify a custom masked value or expression. Custom masking can use any valid Hive UDF (Hive that returns the same data type as the data type in the column being masked). <br/><br/>Masking conditions are evaluated in the order listed in the policy. The condition at the top of the Masking Conditions list is applied first, then the second, then the third, and so on.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/690e0ddb-d2ea-47c5-8afa-32466baf8909)
 
