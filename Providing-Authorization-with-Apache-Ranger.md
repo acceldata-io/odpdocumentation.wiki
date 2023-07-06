@@ -580,41 +580,32 @@ How to add an Atlas service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon ( ) next to Storm.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image"src="https://github.com/acceldata io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to Storm.
 
 The Create Service page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f471470a-8d58-4db8-9ce7-9fee8af1e3aa)
+
 2. Enter the following information on the Create Service page:
 
-Table 17: Service Details
+**Table 17: Service Details**
 
-Field name Description
+Field name | Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to Atlas.
 
-Service Name The name of the service; required when configuring agents.
+**Table 18: Configuration Properties**
 
-Description A description of the service.
-
-Active Status Enabled or Disabled.
-
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to Atlas.
-
-Table 18: Configuration Properties
-
-Field name Description
-
-Username The end system username that can be used for connection.
-
-Password The password for the username entered above.
-
-atlas.rest.address Atlas host and port: : http://atlas_host_FQDN:21000.
-
-Common Name For Certificate The name of the certificate.
-This field is interchangeably named Common Name For
-Certificate and Ranger Plugin SSL CName in Create Service
-pages.
-
-Add New Configurations Add any other new configuration(s).
+Field name | Description
+--|--
+Username | The end system username that can be used for connection.
+Password | The password for the username entered above.
+atlas.rest.address | Atlas host and port: : http://atlas_host_FQDN:21000..
+Common Name For Certificate | The name of the certificate. <br/> This field is interchangeably named Common Name For Certificate and Ranger Plugin SSL CName in Create Service pages.
+Add New Configurations | Add any other new configuration(s).
 
 3. Click **Test Connection.**
 4. Click **Add**.
@@ -625,44 +616,36 @@ How to add a NiFi service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( ) next to NiFi.
+1. On the Service Manager page, click the Add icon (<img width="25" alt="image"src="https://github.com/acceldata io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to NiFi.
+
 The Create Service page appears.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5a34c2bc-c036-45de-91d6-6bd229a01b8e)
 
 2. Enter the following information on the Create Service page:
 
-Table 19: Service Details
+**Table 19: Service Details**
 
-Field name Description
+Field name | Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to NiFi.
 
-Service Name The name of the service; required when configuring agents.
+**Table 20: Configuration Properties**
 
-Description A description of the service.
-
-Active Status Enabled or Disabled.
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to NiFi.
-
-Table 20: Configuration Properties
-
-Field name Description
-
-NiFi URL The complete NiFi host URL
-
-Authentication Type None or SSL
-Keystore Type The keystore type (JKS or PKCS12).
-Keystore Password The keystore password.
-
-Field name Description
-Truststore The truststore to use when Ranger makes an https connection
-to NiFi. This truststore contains the public key of the certificate
-authority that signed the NiFi server certificates.
-Truststore Type The truststore type (JKS or PKCS12).
-Truststore Password The truststore password.
-Keystore The keystore to use when Ranger makes an https connection to NiFi.
-This keystore contains the certificate that represents the Ranger
-server.
-
-Add New Configurations Add any other new configuration(s).
+Field name | Description
+--|--
+NiFi URL | The complete NiFi host URL.
+Authentication Type | None or SSL
+Keystore Type | The keystore type (JKS or PKCS12).
+Keystore Password | The keystore password.
+Truststore | The truststore to use when Ranger makes an https connection to NiFi. This truststore contains the public key of the certificate authority that signed the NiFi server certificates.
+Truststore Type | The truststore type (JKS or PKCS12).
+Truststore Password | The truststore password.
+Keystore | The keystore to use when Ranger makes an https connection to NiFi. This keystore contains the certificate that represents the Ranger server.
+Add New Configurations | Add any other new configuration(s).
 
 3. Click** Test Connection**.
 4. Click **Add**.
@@ -673,51 +656,39 @@ How to add a NiFi Registry service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon( ) next to NiFi Registry.
+1. On the Service Manager page, click the Add icon(<img width="25" alt="image"src="https://github.com/acceldata io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to NiFi Registry.
 
 The Create Service page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/c6dddec6-20f9-4d45-9596-8b4de17e2446)
 
 2. Enter the following information on the Create Service page:
 
-Table 21: Service Details
+**Table 21: Service Details**
 
-Field name Description
+Field name | Description
+--|--
+Service Name | The name of the service; required when configuring agents.
+Description | A description of the service.
+Active Status | Enabled or Disabled.
+Select Tag Service | Select a tag-based service to apply the service and its tag-based policies to NiFi.
 
-Service Name The name of the service; required when configuring agents.
+**Table 22: Configuration Properties**
 
-Description A description of the service.
+Field name | Description
+--|--
+NiFi Registry URL | The complete NiFi Registry host URL.
+Authentication Type | None or SSL
+Keystore Type | The keystore type (JKS or PKCS12).
+Keystore Password | The keystore password.
+Truststore | The truststore to use when Ranger makes an https connection to NiFi. This truststore contains the public key of the certificate authority that signed the NiFi server certificates.
+Truststore Type | The truststore type (JKS or PKCS12).
+Truststore Password | The truststore password.
+Keystore | The keystore to use when Ranger makes an https connection to NiFi. This keystore contains the certificate that represents the Ranger server.
+Add New Configurations | Add any other new configuration(s).
 
-Active Status Enabled or Disabled.
-Select Tag Service Select a tag-based service to apply the service and its tag-based
-policies to NiFi.
-
-Table 22: Configuration Properties
-
-Field name Description
-
-NiFi Registry URL The complete NiFi Registry URL
-Authentication Type None or SSL
-Keystore Type The keystore type (JKS or PKCS12).
-Keystore Password The keystore password.
-
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-Field name Description
-Truststore The truststore to use when Ranger makes an https connection to
-the NiFi Registry. This truststore contains the public key of the
-certificate authority that signed the NiFi server certificates.
-Truststore Type The truststore type (JKS or PKCS12).
-Truststore Password The truststore password.
-Keystore The keystore to use when Ranger makes an https connection to the
-NiFi Registry. This keystore contains the certificate that represents
-the Ranger server.
-
-Add New Configurations Add any other new configuration(s).
-
-3. Click Test Connection.
-4. Click Add.
+3. Click **Test Connection**.
+4. Click **Add**.
 
 ## Configuring Resource-Based Policies
 
@@ -725,8 +696,12 @@ To view the policies associated with a service, click the service name on the Re
 Manager page. The policies for that service will be displayed in a list, along with a search box.
 
 - To add a new resource-based policy to the service, click Add New Policy.
-- To edit a resource-based policy, click the Edit icon( ) at the right of the entry for that service. Edit the policy settings, then click Save to save your changes.
-- To delete a resource-based policy, click the Delete icon( ) at the right of the entry for that service.
+- To edit a resource-based policy, click the Edit icon(
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3a127eba-818e-4fc0-881e-8f20e23c1623)) at the right of the entry for that service. Edit the policy settings, then click Save to save your changes.
+- To delete a resource-based policy, click the Delete icon(
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/1b2e9b97-62bc-4c77-9d05-36cc2ca1e8c1)) at the right of the entry for that service.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d1a4a160-cbb8-4edb-becc-9adfeab03125)
 
 **Related Information** <br/>
 Importing and Exporting Resource-Based Policies
@@ -736,114 +711,103 @@ Importing and Exporting Resource-Based Policies
 How to add a new policy to an existing HBase service.
 
 **Procedure**
+
 1. On the Service Manager page, select an existing HBase service.
+
     The List of Policies page appears.
-2. Click Add New Policy.
+
+2. Click **Add New Policy**.
+
     The Create Policy page appears.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9a68e183-e090-48fd-b980-fd6669681d66)
+
 3. Complete the Create Policy page as follows:
 
-Table 23: Policy Details
+**Table 23: Policy Details**
 
-Label Description
-Policy Name Enter an appropriate policy name. This name cannot be duplicated
-across the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
+Label | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing
 policies.
-HBase Table Select the appropriate database. Multiple databases can be selected
-for a particular policy. This field is mandatory.
-HBase Column-family For the selected table, specify the column families to which the
-policy applies.
-HBase Column For the selected table and column families, specify the columns to
-which the policy applies.
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
+HBase Table | Select the appropriate database. Multiple databases can be selected for a particular policy. This field is mandatory.
+HBase Column-family | For the selected table, specify the column families to which the policy applies.
+HBase Column | For the selected table and column families, specify the columns to which the policy applies.
+Description | (Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
 
+**Table 24: Allow Conditions**
 
-Label Description
-Add Validity Period Specify a start and end time for the policy.
-
-Table 24: Allow Conditions
-
-Label Description
-
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-Permissions Add or edit permissions: Read, Write, Create, Admin, Select/
-Deselect All.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
+Label | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/> To designate a group as an Administrator, select the Delegate Admin
+check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/> The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Permissions | Add or edit permissions: Read, Write, Create, Admin, Select/Deselect All.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
 5. Click **Add**.
 
-What to do next
+**What to do next**
+
 Provide User Access to HBase Database Tables from the Command Line
 HBase provides the means to manage user access to HBase database tables directly from the command line. The most
 commonly-used commands are:
-```
+
 - GRANT
     Syntax:
 
 ```
 grant '<user-or-group>','<permissions>','<table>
 ```
-```
 For example, to create a policy that grants user1 read/write permission on the table usertable, the command would
 be:
-```
+
 ```
 grant 'user1','RW','usertable'
 ```
-```
+
 The syntax is the same for granting CREATE and ADMIN rights.
-```
+
 - REVOKE
     Syntax:
 
 ```
 revoke '<user-or-group>','<usertable>'
 ```
-```
+
 For example, to revoke the read/write access of user1 to the table usertable, the command would be:
-```
+
 ```
 revoke 'user1','usertable'
 ```
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
-```
-Note:
-Unlike Hive, HBase has no specific revoke commands for each user privilege.
-Related Information
+
+>**Note**: 
+>
+>Unlike Hive, HBase has no specific revoke commands for each user privilege.
+
+**Related Information**<br/>
 Wildcards and Variables in Resource-based Policies
-```
+
 ### Configure a Resource-based Policy: HDFS
 
 How to add a new policy to an existing HDFS service.
 
-About this task
+**About this task**
+
 Through configuration, Apache Ranger enables both Ranger policies and HDFS permissions to be checked for a user
 request. When the NameNode receives a user request, the Ranger plugin checks for policies set through the Ranger
 Service Manager. If there are no policies, the Ranger plugin checks for permissions set in HDFS.
+
 We recommend that permissions be created at the Ranger Service Manager, and to have restrictive permissions at the
 HDFS level.
 
@@ -851,52 +815,35 @@ HDFS level.
 
 1. On the Service Manager page, select an existing HDFS service.
     The List of Policies page appears.
-2. Click Add New Policy.
+2. Click **Add New Policy**.
     The Create Policy page appears.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/00fae0f3-f4b6-42d4-90ff-f7d4559c7988)
+
 3. Complete the Create Policy page as follows:
 
-Table 25: Policy Details
+**Table 25: Policy Details**
 
-Field Description
-Policy Name Enter a unique name for this policy. The name cannot be duplicated
-anywhere in the system.
+Label | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+Resource Path | Define the resource path for the policy folder/file. The default recursive setting specifies that the resource path is recursive; you can also specify a non-recursive path.
+Description | (Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
 
-Field Description
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-Resource Path Define the resource path for the policy folder/file. The default
-recursive setting specifies that the resource path is recursive; you can
-also specify a non-recursive path.
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
+**Table 26: Allow Conditions**
 
-Table 26: Allow Conditions
-
-Label Description
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-
-Permissions Add or edit permissions: Read, Write, Execute, Select/Deselect All.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
+Label | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/> To designate a group as an Administrator, select the Delegate Admin
+check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/> The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Permissions | Add or edit permissions: Read, Write, Create, Admin, Select/Deselect All.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
@@ -913,167 +860,98 @@ How to add a new policy to an existing Hive service.
 
 1. On the Service Manager page, select an existing Hive service.
     The List of Policies page appears.
-2. Click Add New Policy.
+
+2. Click **Add New Policy**.
 
     The Create Policy page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/2a34f1d8-d96d-4edb-a48a-37c7f79f644f)
 
 3. Complete the Create Policy page as follows:
 
-Table 27: Policy Details
+**Table 27: Policy Details**
 
-Field Description
-Policy Name Enter an appropriate policy name. This name cannot be duplicated
-across the system. This field is mandatory. The policy is enabled by
-default.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-Database Type in the applicable database name. The autocomplete feature
-displays available databases based on the entered text.
-Include is selected by default to allow access. Select Exclude to deny
-access..
-table/udf Specifies a table-based or UDF-based policy.
-Select table or udf, then type in the applicable table or UDF name.
-The autocomplete feature displays available tables based on the
-entered text.
-Include is selected by default to allow access. Select Exclude to deny
-access.
+Field | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory. The policy is enabled by default.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+Database | Type in the applicable database name. The autocomplete feature displays available databases based on the entered text. <br/> Include is selected by default to allow access. Select Exclude to deny access.
+table/udf | Specifies a table-based or UDF-based policy. <br/>Select table or udf, then type in the applicable table or UDF name. The autocomplete feature displays available tables based on the entered text. <br/>Include is selected by default to allow access. Select Exclude to deny access.
+Hive Column | Type in the applicable Hive column name. The autocomplete feature displays available columns based on the entered text. <br/> Include is selected by default to allow access. Select Exclude to deny access. <br/>If using the Ranger Hive plugin with HiveServer2 or HiveServer2-
+LLAP, where column or description permissions include all, you must set a parameter for Hive columns to display as expected: in Ambari>Hive, under ranger-hive-security.xml, enter:xasecure.hive.describetable.showcolumns.authorization.option=show-all. Failure to set this parameter will result in the error message HiveAccessControlException.
+URL | Specify the cloud storage path (for example s3a://dev-admin/demo/campaigns.txt) where the end-user permission is needed to read/write the Hive data from/to a cloud storage path. <br/>Permissions: READ operation on the URL permits the user to perform HiveServer2 operations which use S3 as data source for Hive tables. WRITE operation on the URL permits the user to perform HiveServer2 operations which write data to the specified S3
+location. <br/>This feature is a Technical Preview: it is not ready for production deployment.
+URI | Hive INSERT OVERWRITE queries require a Ranger URI policy to allow write operations, even if the user has write privilege granted through HDFS policy.<br/> Failure to specify this field will result in the following error: Error while compiling statement: FAILED: HiveAccessControlException
+Permission denied: user [jdoe] does not have [WRITE] privilege on[/tmp/*] (state=42000,code=40000) <br/>Example value: /tmp/*
+Description (Optional) | Describe the purpose of the policy. If using the Ranger Hive plugin with HiveServer2 or HiveServer2-LLAP, where column or description permissions include all, you must set a parameter for Hive columns to display as expected: in Ambari>Hive, under ranger-hive-security.xml, enter:xasecure.hive.describetable.showcolumns.authorization.option=show-all. Failure to set this parameter will result in the error message HiveAccessControlException.
+Hive Service Name | hiveservice is used only in conjunction with Permissions=Service Admin. Enables a user who has Service Admin permission in Ranger
+to run the kill query API: kill query <queryID>. Supported value: *.(Required)
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
 
-Field Description
-Hive Column Type in the applicable Hive column name. The autocomplete feature
-displays available columns based on the entered text.
-Include is selected by default to allow access. Select Exclude to deny
-access.
-If using the Ranger Hive plugin with HiveServer2 or HiveServer2-
-LLAP, where column or description permissions include
-all, you must set a parameter for Hive columns to display as
-expected: in Ambari>Hive, under ranger-hive-security.xml, enter:
-xasecure.hive.describetable.showcolumns.authorization.option=show-
-all. Failure to set this parameter will result in the error message
-HiveAccessControlException.
-URL Specify the cloud storage path (for example s3a://dev-admin/demo/
-campaigns.txt) where the end-user permission is needed to read/write
-the Hive data from/to a cloud storage path.
-Permissions: READ operation on the URL permits the user to
-perform HiveServer2 operations which use S3 as data source for
-Hive tables. WRITE operation on the URL permits the user to
-perform HiveServer2 operations which write data to the specified S3
-location.
-This feature is a Technical Preview: it is not ready for production
-deployment.
-URI Hive INSERT OVERWRITE queries require a Ranger URI policy
-to allow write operations, even if the user has write privilege granted
-through HDFS policy.
-Failure to specify this field will result in the following error: Error
-while compiling statement: FAILED: HiveAccessControlException
-Permission denied: user [jdoe] does not have [WRITE] privilege on
-[/tmp/*] (state=42000,code=40000)
-Example value: /tmp/*
-Description (Optional) Describe the purpose of the policy.
-If using the Ranger Hive plugin with HiveServer2 or HiveServer2-
-LLAP, where column or description permissions include
-all, you must set a parameter for Hive columns to display as
-expected: in Ambari>Hive, under ranger-hive-security.xml, enter:
-xasecure.hive.describetable.showcolumns.authorization.option=show-
-all. Failure to set this parameter will result in the error message
-HiveAccessControlException.
+**Table 28: Allow Conditions**
 
-Hive Service Name hiveservice is used only in conjunction with Permissions=Service
-Admin. Enables a user who has Service Admin permission in Ranger
-to run the kill query API: kill query <queryID>. Supported value: *.
-(Required)
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
-
-Table 28: Allow Conditions
-
-Label Description
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-
-Permissions Add or edit permissions: Select, Update, Create, Drop, Alter, Index,
-Lock, All, ReplAdmin, Service Admin, Select/Deselect All.
-If using the Ranger Hive plugin with HiveServer2 or HiveServer2-
-LLAP, where column or description permissions include
-all, you must set a parameter for Hive columns to display as
-expected: in Ambari>Hive, under ranger-hive-security.xml, enter:
-xasecure.hive.describetable.showcolumns.authorization.option=show-
-all. Failure to set this parameter will result in the error message
-HiveAccessControlException.
-In order to execute repl dump, repl load, or repl status commands,
-you must set a parameter: in Ambari>Hive, under hive-site.xml,
-enter: hive.distcp.privileged.doAs=hive.
-Service Admin is used in conjunction with Hive Service Name and
-the kill query API: kill query <queryID>.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
+Label | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/> To designate a group as an Administrator, select the Delegate Admin
+check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/> The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. <br/> To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Permissions | Add or edit permissions: Select, Update, Create, Drop, Alter, Index, Lock, All, ReplAdmin, Service Admin, Select/Deselect All. <br/>If using the Ranger Hive plugin with HiveServer2 or HiveServer2-LLAP, where column or description permissions include all, you must set a parameter for Hive columns to display as expected: in Ambari>Hive, under ranger-hive-security.xml, enter: xasecure.hive.describetable.showcolumns.authorization.option=showall. Failure to set this parameter will result in the error message HiveAccessControlException.<br/> In order to execute repl dump, repl load, or repl status commands, you must set a parameter: in Ambari>Hive, under hive-site.xml, enter: hive.distcp.privileged.doAs=hive. <br/>Service Admin is used in conjunction with Hive Service Name and the kill query API: kill query <queryID> .
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
 5. Click **Add**.
 
-What to do next
+**What to do next**
+
 Provide User Access to Hive Database Tables from the Command Line
 Hive provides the means to manage user access to Hive database tables directly from the command line. The most
 commonly-used commands are:
-```
+
 - GRANT
     Syntax:
 
 ```
 grant <permissions> on table <table> to user <user or group>;
 ```
-```
+
 For example, to create a policy that grants user1 SELECT permission on the table default-hivesmoke22074, the
 command would be:
-```
+
 ```
 grant select on table default.hivesmoke22074 to user user1;
 ```
-```
+
 The syntax is the same for granting UPDATE, CREATE, DROP, ALTER, INDEX, LOCK, ALL, and ADMIN
 rights.
-```
+
 - REVOKE
 
 
 HDP Ranger Authorization Resource-Based Services and Policies
 
-```
+
 Syntax:
-```
+
 ```
 revoke <permissions> on table <table> from user <user or group>;
 ```
-```
+
 For example, to revoke the SELECT rights of user1 to the table default.hivesmoke22074, the command would be:
-```
+
 ```
 revoke select on table default.hivesmoke22074 from user user1;
 ```
-```
+
 The syntax is the same for revoking UPDATE, CREATE, DROP, ALTER, INDEX, LOCK, ALL, and ADMIN
 rights.
-Related Information
+
+**Related Information**<br/>
 Wildcards and Variables in Resource-based Policies
-```
+
 ### Configure a Resource-based Policy: Kafka
 
 How to add a new policy to an existing Kafka service.
@@ -1081,129 +959,96 @@ How to add a new policy to an existing Kafka service.
 **Procedure**
 
 1. On the Service Manager page, select an existing Kafka service.
+
     The List of Policies page appears.
-2. Click Add New Policy.
+
+2. Click **Add New Policy**.
+
     The Create Policy page appears.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/0fab92f6-d4e6-4254-a785-cb2f6f970de1)
+
 3. Complete the Create Policy page as follows:
 
-Table 29: Policy Details
+**Table 29: Policy Details**
 
-Field Description
-Policy Name Enter an appropriate policy name. This name cannot be duplicated
-across the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
+Field | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing
 policies.
+Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
+Topic | Kafka resource type. A topic is a category or feed name to which messages are published.
+Transactional ID | Kafka resource type, uniquely identifies producers in a persistent way.
+Cluster |Kafka resource type.
+Delegation |Token Kafka resource type for authentication.
+Description |(Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Add Validity Period | Specify a start and end time for the policy.
+Policy Conditions (applied at the policy level) | Click the + icon, then specify an IP address range.
 
-Field Description
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Topic Kafka resource type. A topic is a category or feed name to which
-messages are published.
-Transactional ID Kafka resource type, uniquely identifies producers in a persistent
-way.
-Cluster Kafka resource type.
-Delegation Token Kafka resource type for authentication.
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Add Validity Period Specify a start and end time for the policy.
-Policy Conditions (applied at the policy level) Click the + icon, then specify an IP address range.
+**Table 30: Allow Conditions**
 
-Table 30: Allow Conditions
-
-Label Description
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-Policy Conditions (applied at the item level) Specify an IP address range.
-Permissions Add or edit permissions: Publish, Consume,Configure,Describe,
-Create, Delete, Describe Configs, Alter Configs, Select/Deselect All.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Policy Conditions (applied at the item level) | Specify an IP address range. 
+Permissions | Add or edit permissions: Publish, Consume,Configure,Describe, Create, Delete, Describe Configs, Alter Configs, Select/Deselect All. Delegate Admin |You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add.
-Related Information
+
+5. Click **Add**.
+
+**Related Information**<br/>
 Wildcards and Variables in Resource-based Policies
 
 ### Configure a Resource-based Policy: Knox
 
 How to add a new policy to an existing Knox service.
 
-Procedure
+**Procedure**
 
 1. On the Service Manager page, select an existing Knox service.
     The List of Policies page appears.
-2. Click Add New Policy.
+
+2. Click **Add New Policy**.
     The Create Policy page appears.
 
-HDP Ranger Authorization Resource-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/96de73b2-8e33-42b5-ab15-e6b8acdffb2d)
 
 3. Complete the Create Policy page as follows:
 
-Table 31: Policy Details
+**Table 31: Policy Details**
 
-Field Description
-Policy Name Enter an appropriate policy name. This name cannot be duplicated
-across the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
+Field | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing
 policies.
-Knox Topology Enter an appropriate Topology Name.
-Knox Service Enter an appropriate Service Name.
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
-Policy Conditions (applied at the policy level) Click the + icon, then specify an IP address range.
+Knox Topology | Enter an appropriate Topology Name.
+Knox Service | Enter an appropriate Service Name.
+Description | (Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Add Validity Period | Specify a start and end time for the policy.
+Policy Conditions (applied at the policy level) | Click the + icon, then specify an IP address range.
 
+**Table 32: Allow Conditions**
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-Table 32: Allow Conditions
-
-Label Description
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-
-Policy Conditions (applied at the item level) Specify an IP address range.
-Permissions Add or edit permissions: Allow
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
-
-Since Knox does not provide a command line methodology for assigning privileges or roles to users, the User and
-Group Permissions portion of the Knox Create Policy form is especially important.
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Policy Conditions (applied at the item level) | Specify an IP address range. 
+Permissions | Add or edit permissions: Allow.
+Delegate Admin |You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
+
 5. Click **Add**.
 
 Related Information <br/>
@@ -1217,73 +1062,48 @@ How to add a new policy to an existing Solr service.
 
 1. On the Service Manager page, select an existing Solr service.
     The List of Policies page appears.
-2. Click Add New Policy.
+
+2. Click **Add New Policy**.
 
     The Create Policy page appears.
 
-
-
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f246103b-985d-4ca4-b0f8-c88ebcaaf91c)
 
 3. Complete the Create Policy page as follows:
 
 
-Table 33: Policy Details
+**Table 33: Policy Details**
 
-
-Field Description
-Policy Name Enter an appropriate policy name. This name cannot be duplicated
-across the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-Solr Collection For HDP Search's Solr Instance: http:host_ip:8983/solr
+Field | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+Solr Collection | For HDP Search's Solr Instance: http:host_ip:8983/solr
 For Ambari Infra's Solr Instance: http:host_ip:8886/solr
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
-Policy Conditions (applied at the policy level) Click the + icon, then specify an IP address range.
+Description |(Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
+Policy Conditions (applied at the policy level) | Click the + icon, then specify an IP address range.
 
 
+**Table 34: Allow Conditions**
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-
-Table 34: Allow Conditions
-
-
-Label Description
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-
-
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-
-
-Policy Conditions (applied at the item level) Specify an IP address range.
-Permissions Add or edit permissions: Query, Update, Others, Solr Admin, Select/
-Deselect All.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
-
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Policy Conditions (applied at the item level) | Specify an IP address range. 
+Permissions | Add or edit permissions: Query, Update, Others, Solr Admin, Select/Deselect All.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
+
 5. Click Add.
-Related Information
+
+**Related Information** <br/>
 Wildcards and Variables in Resource-based Policies
 
 ### Configure a Resource-based Policy: Storm
@@ -1294,74 +1114,57 @@ How to add a new policy to an existing Storm service.
 
 1. On the Service Manager page, select an existing Storm service.
     The List of Policies page appears.
-2. Click Add New Policy.
+
+2. Click **Add New Policy**.
     The Create Policy page appears.
 
 3. Complete the Create Policy page as follows:
 
-Table 35: Policy Details
+**Table 35: Policy Details**
 
-Label Description
-Policy Name Enter an appropriate policy name. This name is cannot be duplicated
-across the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-Storm Topology Enter an appropriate Topology Name.
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
+Field | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+Storm Topology | Enter an appropriate Topology Name.
+Description |(Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
 
-Table 36: Allow Conditions
+**Table 36: Allow Conditions**
 
-Label Description
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Policy Conditions (applied at the item level) | Specify an IP address range. 
+Permissions | Add or edit permissions. See the table below.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
-Label Description
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
+**Table 37:  Storm User and Group Permissions**
 
-Storm User and Group Permissions* Add or edit permissions. See the table below.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
-
-Because Storm does not provide a command line methodology for assigning privileges or roles to users, the User
-and Group Permissions portion of the Storm Create Policy form is especially important.
-
-Table 37:  Storm User and Group Permissions
-
-Actions Description
-Submit Topology Allows a user to submit a topology.
-File upload Allows a user to upload files.
-File Download Allows a user to download files.
-Kill Topology Allows a user to kill the topology.
-Rebalance Allows a user to rebalance topologies.
-Activate Allows a user to activate a topology.
-Deactivate Allows a user to deactivate a topology.
-Get Topology Conf Allows a user to access a topology configuration.
-Get Topology Allows a user to access a topology.
-Get User Topology Allows a user to access a user topology.
-Get Topology Info Allows a user to access topology information.
-Upload New Credential Allows a user to upload a new credential.
-Select/Deselect All Select or deselect all permissions.
+Actions | Description
+--|--
+Submit Topology | Allows a user to submit a topology.
+File upload | Allows a user to upload files.
+File Download | Allows a user to download files.
+Kill Topology | Allows a user to kill the topology.
+Rebalance | Allows a user to rebalance topologies.
+Activate | Allows a user to activate a topology.
+Deactivate | Allows a user to deactivate a topology.
+Get Topology Conf | Allows a user to access a topology configuration.
+Get Topology | Allows a user to access a topology.
+Get User Topology | Allows a user to access a user topology.
+Get Topology Info | Allows a user to access topology information.
+Upload New Credential | Allows a user to upload a new credential.
+Select/Deselect All | Select or deselect all permissions.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click** Add**.
+
+5. Click **Add**.
 
 **Related Information** <br/>
 Wildcards and Variables in Resource-based Policies
@@ -1374,59 +1177,41 @@ How to add a new policy to an existing YARN service.
 
 1. On the Service Manager page, select an existing YARN service.
     The List of Policies page appears.
+
 2. Click Add New Policy.
 
     The Create Policy page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ec50ae33-13fa-4eb4-b3d3-5a3e58d2ae0c)
+
 3. Complete the Create Policy page as follows:
 
-Table 38: Policy Details
+**Table 38: Policy Details**
 
-Field Description
-Policy Name Enter an appropriate policy name. This name cannot be duplicated
-across the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-Queue The YARN queue to which the policy applies.
-Recursive The default recursive setting specifies that the policy will also be
-applied to all sub-queues; you can also specify a non-recursive path.
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (Deselect to disable auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
+Field | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+Queue | The YARN queue to which the policy applies.
+Recursive | The default recursive setting specifies that the policy is also applied to all sub-queues; you can also specify a non-recursive path.
+Description |(Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label |  Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
 
-Table 39: Allow Conditions
+**Table 39: Allow Conditions**
 
-Label Description
-
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-
-
-
-Label Description
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-
-Permissions Add or edit permissions: submit-app, admin-queue, Select/Deselect
-All.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Permissions | Add or edit permissions: submit-app, admin-queue, Select/Deselect All.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 4. Click **Add**.
-Related Information
+
+**Related Information**<br/>
 Wildcards and Variables in Resource-based Policies
 
 ### Configure a Resource-based Policy: Atlas
@@ -1437,52 +1222,39 @@ How to add a new policy to an existing Atlas service.
 
 1. On the Service Manager page, select an existing Atlas service.
     The List of Policies page appears.
-2. Click Add New Policy.
+
+2. Click **Add New Policy**.
     The Create Policy page appears.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ec19b31b-5b5e-4091-86df-1f0b5733b4e0)
+
 3. Complete the Create Policy page as follows:
 
 Table 40: Policy Details
 
-Field Description
-Policy Name Enter an appropriate policy name. This name cannot be duplicated
-across the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-type-category Select type-category, entity-type, atlas-service, or relationship-type.
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
+Field | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+type-category | Select type-category, entity-type, atlas-service, or relationship-type.
+Description |(Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label |  Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
 
-Table 41: Allow Conditions
+**Table 41: Allow Conditions**
 
-Label Description
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-
-Permissions Add or edit permissions: Create Type, Update Type, Delete Type,
-Select/Deselect All.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Permissions | Add or edit permissions: Create Type, Update Type, Delete Type, Select/Deselect All.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
+
 5. Click **Add**.
 
 **Related Information** <br/>
@@ -1496,63 +1268,46 @@ How to add a new policy to an existing Atlas service.
 
 1. On the Service Manager page, select an existing NiFi service.
     The List of Policies page appears.
+
 2. Click **Add New Policy**.
 
 The Create Policy page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e76a564c-c5cb-4f4e-8837-d9908c463948)
+
 3. Complete the Create Policy page as follows:
 
-Table 42: Policy Details
+**Table 42: Policy Details**
 
-Field Description
-Policy Name Enter an appropriate policy name. This name cannot be duplicated
-across the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-NiFi Resource Identifier In a NiFi cluster, all nodes must be granted the ability to view and
-modify component data in order for user to list or empty queues in
-processor component outbound connections. With Ranger this can be
-accomplished by using a wildcard to grant all of the NiFi nodes read
+Field | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+NiFi Resource Identifier | In a NiFi cluster, all nodes must be granted the ability to view and modify component data in order for user to list or empty queues in processor component outbound connections. With Ranger this can be accomplished by using a wildcard to grant all of the NiFi nodes read
 and write acces to the /data/* NiFi resource.
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
+Description |(Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label |  Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
 
 
 Table 43: Allow Conditions
 
-Label Description
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-
-Permissions Add or edit permissions: Read, Write, Select/Deselect All.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Permissions | Add or edit permissions: Read, Write, Select/Deselect All.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
+
 5. Click **Add**.
 
 **Related Information** <br/>
-NiFi Ranger based policy descriptions
-
+NiFi Ranger based policy descriptions <br/>
 What policy in Ranger should be used for connections in Nifi?
 
 ### Configure a Resource-based Policy: NiFi Registry
@@ -1562,76 +1317,49 @@ How to add a new policy to an existing Atlas service.
 **Procedure**
 
 1. On the Service Manager page, select an existing NiFi Registry service.
-    The List of Policies page appears.
+   The List of Policies page appears.
+
 2. Click Add New Policy.
+   The Create Policy page appears.
 
-    The Create Policy page appears.
-
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/0184d724-179d-4ae2-bd2f-7dec2b1f6448)
 
 3. Complete the Create Policy page as follows:
 
 
-Table 44: Policy Details
+**Table 44: Policy Details**
 
+Field | Description
+--|--
+Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+NiFi Registry Resource Identifier | In a NiFi cluster, all nodes must be granted the ability to view and modify component data in order for user to list or empty queues in processor component outbound connections. With Ranger this can be accomplished by using a wildcard to grant all of the NiFi nodes read and write acces to the /data/* NiFi resource.
+Description |(Optional) Describe the purpose of the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label |  Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
 
-Field Description
+**Table 45: Allow Conditions**
 
-Policy Name Enter an appropriate policy name. This name cannot be duplicated
-across the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-NiFi Registry Resource Identifier In a NiFi cluster, all nodes must be granted the ability to view and
-modify component data in order for user to list or empty queues in
-processor component outbound connections. With Ranger this can be
-accomplished by using a wildcard to grant all of the NiFi nodes read
-and write acces to the /data/* NiFi resource.
-Description (Optional) Describe the purpose of the policy.
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
-
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
-Table 45: Allow Conditions
-
-
-Label Description
-Select Group Specify the groups to which this policy applies.
-To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-
-
-Select User Specify the users to which this policy applies.
-To designate a user as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also
-create child policies based on the original policy.
-```
-```
-Permissions Add or edit permissions: Read, Write, Delete, Select/Deselect All.
-Delegate Admin You can use Delegate Admin to assign administrator privileges to
-the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the
-original policy.
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
+Permissions | Add or edit permissions: Read, Write, Delete, Select/Deselect All.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
+or delete the policy, and can also create child policies based on the original policy.
 
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add.
-Related Information
-NiFi Ranger based policy descriptions
+
+5. Click **Add**.
+
+**Related Information** <br/>
+NiFi Ranger based policy descriptions <br/>
 What policy in Ranger should be used for connections in Nifi?
 
-#### Wildcards and Variables in Resource-based Policies............................................................................
+### Wildcards and Variables in Resource-based Policies
 
 Reference for wildcards and variables in resource-based policies.
 Ranger Authorization Resource Policy Wildcard Characters
@@ -1639,28 +1367,29 @@ Wildcard characters can be included in the resource path, the database name, the
 
 - * indicates zero or more occurrences of characters
 -? indicates a single character
+
 Ranger Authorization Resource Policy {USER} Variable
+
 The variable {USER} can be used to autofill the accessing user, for example:
-In Select User, choose {USER}.
-In Resource Path, enter data_{USER}.
+
+In **Select User**, choose **{USER}**.
+
+In **Resource Path**, enter data_{USER}.
 Ranger Authorization Resource Policy {USER} Variable Recommended Practices and Customizability
+
 Ranger requires that string '{USER}' is used to represent accessing user as the user in the policy-item in a Ranger
 policy. However, Ranger provides flexible way of customizing the string that is used as shorthand to represent the
 accessing user's name in the policy resource specification. By default, Ranger policy resource specification expects
 characters '{' and '}' as delimiters for string 'USER', however, ranger supports customizable way of specifying
 delimiter characters, escaping those delimiters, and the string 'USER' itself by prefixing it with another, user-specified
 string on a per resource-level basis in the service definition of each component supported by Ranger.
+
 For example, if for a certain HDFS installation, if the path names may contain '{' or '}' as valid characters, but not '%'
 character, then the service-definition for HDFS can be specified as:
 
 ```
 "resources": [
 {
-```
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 "itemId": 1,
 "name": "path",
 "type": "path",
@@ -1684,17 +1413,16 @@ path"
 }
 ]
 ```
-```
 Corresponding ranger policy for the use case for HDFS will be written as follow:
-```
+
 ```
 resource: path=/home/%rangerToken:USER%
 user: {USER}
 permissions: all, delegateAdmin=true
 ```
-```
+
 The following customizable matcherOptions are available for this feature:
-```
+
 - replaceTokens: true if short-hand for user in resource-spec needs to be replaced at run-time with current-user's
     name; false if the resource-spec needs to be interpreted as it is. Default value: true.
 - tokenDelimiterStart: Identifies start character of short-hand for current-user in resource specification. Default
@@ -1706,85 +1434,88 @@ The following customizable matcherOptions are available for this feature:
 - tokenDelimiterPrefix: Identifies special prefix which together with string 'USER' makes up short-hand for current-
     user's name in the resource specification. Default value:.
 
-### Importing and Exporting Resource-Based Policies...........................................................................................
+## Importing and Exporting Resource-Based Policies
 
-```
 You can export and import policies from the Ranger Admin UI for cluster resiliency (backups), during recovery
 operations, or when moving policies from test clusters to production clusters. You can export/import a specific subset
 of policies (such as those that pertain to specific resources or user/groups) or clone the entire repository (or multiple
 repositories) via Ranger Admin UI.
+
 Interfaces
+
 You can import and export policies from the Service Manager page:
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e4db4998-d169-4399-b1d5-99dd2196a05c)
 
-```
 You can also export policies from the Reports page:
-```
-```
-Table 46: Export Policy Options
-```
-```
-Service Manager Page Reports Page
-Formats JSON JSON
-Excel
-CSV
-Filtering Supported No Yes
-Specific Service Export Yes Via filtering
-```
-```
-Filtering
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/33d1c74c-5047-4f02-94e0-99b6a35a169e)
 
-```
+**Table 46: Export Policy Options**
+
+|Service Manager Page |Reports Page
+--|--|--
+Formats| JSON |JSON <br/>Excel <br/>CSV
+Filtering Supported | No |Yes
+Specific Service Export |Yes| Via filtering
+
+**Filtering**
+
 When exporting from the Reports page, you can apply filters before saving the file.
-Export Formats
+Export Formats.
+
 You can export policies in the following formats:
-```
+
 - Excel
 - JSON
 - CSV
-    Note: CSV format is not supported for importing policies.
+
+>**Note**: 
+>
+>CSV format is not supported for importing policies.
+
 When you export policies from the Service Manager page, the policies are automatically downloaded in JSON
 format. If you wish to export in Excel or CSV format, export the policies from the Reports page dropdown menu.
-Required User Roles
+
+**Required User Roles**
+
 The Ranger admin user can import and export only Resource & Tag based policies. The credentials for this user are
 set in Ranger Configs > Advanced ranger-env in the fields labeled admin_username (default: admin/admin).
+
 The Ranger KMS keyadmin user can import and export only KMS policies. The default credentials for this user are
 keyadmin/keyadmin.
-Limitations
+
+**Limitations**
+
 To successfully import policies, use the following database versions:
 - MariaDB: 10.1.16+
 - MySQL: 5.6.x+
 - Oracle: 11gR2+
 - PostgreSQL: 8.4+
 - MS SQL: 2008 R2+
+
 Partial import is not supported.
-Related Information
-Configuring Resource-Based Policies
+
+**Related Information** <br/>
+Configuring Resource-Based Policies <br/>
 Importing and Exporting Tag-Based Policies
 
-#### Import Resource-Based Policies for a Specific Service........................................................................
+### Import Resource-Based Policies for a Specific Service
 
-```
 How to import the policies for a specific service (HBase, YARN, etc).
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, click the Import icon for the service:
 
-```
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ef768306-d0c7-409d-b5f2-1142b88e5542)
+
 The Import Policy page appears.
-```
-2. Select the file to import.
-    You can only import policies in JSON format.
 
+2. Select the file to import. <br/>
+   You can only import policies in JSON format.
 
-HDP Ranger Authorization Resource-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8c6eb147-16c2-4b07-a2e1-a476a6d671d8)
 
 3. (Optional) Configure the import operation:
     a) The Override Policy option deletes all policies of the destination repositories.
@@ -1793,383 +1524,261 @@ HDP Ranger Authorization Resource-Based Services and Policies
     c) Service Mapping maps the downloaded file repository, i.e. source repository to destination repository. You can
        use the red x symbols to remove services from the import. Scroll down to view all service mappings.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f482bc30-ebc1-41fe-9938-ff656e59affe)
 
-HDP Ranger Authorization Resource-Based Services and Policies
+4. Click **Import**.<br/>
+   A confirmation message appears after the file is imported.
 
-4. Click Import.
-    A confirmation message appears after the file is imported.
-Related Information
+### Import Resource-Based Policies for All Services
 
-#### Import Resource-Based Policies for All Services..................................................................................
-
-#### Import Resource-Based Policies for All Services
-
-```
 How to import policies for all services.
-```
-```
-Procedure
-```
-1. On the Service Manager page, click Import.
 
+**Procedure**
 
-HDP Ranger Authorization Resource-Based Services and Policies
+1. On the Service Manager page, click **Import**.
 
-```
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/16db3b98-9ede-4040-8418-b8e6ee3eda4c)
+
 The Import Policy page appears.
-```
 
-HDP Ranger Authorization Resource-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f3e3964d-f175-4ecc-8e35-9955b22c9bd7)
 
-2. Select the file to import.
-    You can only import policies in JSON format.
-3. (Optional) Configure the import operation:
-    a) The Override Policy option deletes all policies of the destination repositories.
+2. Select the file to import. <br/>
+   You can only import policies in JSON format.
+
+3. (Optional) Configure the import operation:<br/>
+    a) The Override Policy option deletes all policies of the destination repositories.<br/>
     b) Zone Mapping – when no destination is selected, all services are imported. When a destination is selected,
        only the services associated with that security zone are imported.
-    c) Service Mapping maps the downloaded file repository, i.e. source repository to destination repository. You can
+    c) Service Mapping maps the downloaded file repository, i.e. source repository to destination repository. You can <br/>
        use the red x symbols to remove services from the import. Scroll down to view all service mappings.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/41c511d4-32d9-4427-9f79-d5ebc360d46b)
 
-HDP Ranger Authorization Resource-Based Services and Policies
+4. Click **Import**. <br/>
+   A confirmation message appears after the file is imported.
 
-4. Click Import.
-    A confirmation message appears after the file is imported.
-Related Information
+**Related Information**<br/>
 Import Resource-Based Policies for a Specific Service
 
-#### Export Resource-Based Policies for a Specific Service........................................................................
+### Export Resource-Based Policies for a Specific Service
 
-```
 How to export the policies for a specific service (HBase, YARN, etc).
-```
-```
-About this task
+
+**About this task**
+
 If you wish to export in Excel or CSV format, export the policies from the Reports page dropdown menu.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Service Manager page, click the Export icon for the service:
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3b3a31cf-32d6-4198-8bc1-0989956f7a3d)
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 The Export Policy page appears.
-```
-2. Click the Export button.
 
-```
+2. Click the **Export** button.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f94ea1a4-8e96-4da2-95c2-e6acac24fd89)
+
 The file downloads in your browser as a JSON file.
-Related Information
-```
-#### Export All Resource-Based Policies for All Services...........................................................................
 
-#### Export All Resource-Based Policies for All Services
+### Export All Resource-Based Policies for All Services
 
-```
 How to export the policies for all service.
-```
-```
-About this task
+
+**About this task**
+
 If you would like to export in Excel or CSV format, export the policies from the Reports page dropdown menu.
-```
-```
-Procedure
-```
-- From the Service Manager page:
+
+**Procedure**
+
+- From the Service Manager page: <br/>
     a) Click Export:
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/cb60c0fc-e49e-4ee6-8c4b-48e3c01b82e9)
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
 The Export Policy page appears.
+
 b) Remove components or specific services, then click Export.
-```
-```
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/de6adf9b-c4c9-4dd6-a173-8955147f8215)
+
 The file downloads in your browser as a JSON file.
-```
-- From the Reports page:
-    a) Apply filters before exporting the file.
+
+- From the Reports page:<br/>
+    a) Apply filters before exporting the file. <br/>
     b) Open the Export drop-down menu:
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/bcd6b0a9-4aaf-47d8-8941-c801bab7cb28)
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
-```
-c) Select the file format.
-The file downloads in your browser.
-Related Information
-Export Resource-Based Policies for a Specific Service
-```
-### Row-level Filtering and Column Masking in Hive...........................................................................................
+     c) Select the file format. <br/>
+        The file downloads in your browser.
 
-```
+## Row-level Filtering and Column Masking in Hive
+
 You can use Apache Ranger row-level filters to set access policies for rows in Hive tables. You can also use Ranger
 column masking to set policies that mask data in Hive columns, for example to show only the first or last four
 characters of column data.
-```
-#### Row-level Filtering in Hive with Ranger Policies.................................................................................
 
-```
+### Row-level Filtering in Hive with Ranger Policies
+
 Row-level filtering helps simplify Hive queries. By moving the access restriction logic down into the Hive layer, Hive
 applies the access restrictions every time data access is attempted. This helps simplify authoring of the Hive query,
 and provides seamless behind-the-scenes enforcement of row-level segmentation without having to add this logic to
 the predicate of the query.
-```
-```
-About this task
+
+**About this task**
+
 Row-level filtering also improves the reliability and robustness of Hadoop. By providing row-level security to
 Hive tables and reducing the security surface area, Hive data access can be restricted to specific rows based on user
 characteristics (such as group membership) and the runtime context in which this request is issued.
+
 Typical use cases where row-level filtering can be beneficial include:
-```
+
 - A hospital can create a security policy that allows doctors to view data rows only for their own patients, and that
     allows insurance claims administrators to view only specific rows for their specific site.
 - A bank can create a policy to restrict access to rows of financial data based on the employee's business division,
     locale, or based on the employee's role (for example: only employees in the finance department are allowed to see
     customer invoices, payments, and accrual data; only European HR employees can see European employee data).
-
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
 - A multi-tenant application can create logical separation of each tenant's data so that each tenant can see only their
     own data rows.
-You can use Apache Ranger row-level filters to set access policies for rows in Hive tables. Row-level filter policies
-are similar to other Ranger access policies. You can set filters for specific users, groups, and conditions.
-The following conditions apply when using row-level filters:
-- The filter expression must be a valid WHERE clause for the table or view.
-- Each table or view should have its own row-level filter policy.
-- Wildcard matching is not supported on database or table names.
-- Filters are evaluated in the order listed in the policy.
-- An audit log entry is generated each time a row-level filter is applied to a table or view.
 
-```
-Procedure
-```
+You can use Apache Ranger row-level filters to set access policies for rows in Hive tables. Row-level filter policies are similar to other Ranger access policies. You can set filters for specific users, groups, and conditions.
+
+The following conditions apply when using row-level filters:
+
+- The filter expression must be a valid WHERE clause for the table or view. <br/>
+- Each table or view should have its own row-level filter policy. <br/>
+- Wildcard matching is not supported on database or table names. <br/>
+- Filters are evaluated in the order listed in the policy. <br/>
+- An audit log entry is generated each time a row-level filter is applied to a table or view. <br/>
+
+**Procedure**
+
 1. On the Service Manager page, select an existing Hive Service.
 2. Select the Row Level Filter tab, then click Add New Policy.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/b968fe85-4a6f-4d59-a431-8110dc3baca9)
+
 3. On the Create Policy page, add the following information for the row-level filter:
 
-```
-Table 47: Policy Details
-```
-```
-Field Description
-```
-```
-Policy Name
-(required)
-```
-```
-Enter an appropriate policy name. This name cannot be duplicated
-across the system. The policy is enabled by default.
-```
-```
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-Hive Database
-(required)
-```
-```
-Type in the applicable database name. The auto-complete feature
-displays available databases based on the entered text.
-```
-```
-Hive Table
-(required)
-```
-```
-Type in the applicable table name. The auto-complete feature
-displays available tables based on the entered text.
-```
-```
-Audit Logging Audit Logging is set to Yes by default. Select No to turn off audit
-logging.
-Description Enter an optional description for the policy.
-Add Validity Period Specify a start and end time for the policy.
-```
+**Table 47: Policy Details**
 
-HDP Ranger Authorization Resource-Based Services and Policies
+Field | Description
+--|--
+Policy Name (required)| Enter an appropriate policy name. This name cannot be duplicated across the system. The policy is enabled by default.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+Hive Database (required)|Type in the applicable database name. The auto-complete feature displays available databases based on the entered text
+Hive Table (required) | Type in the applicable table name. The auto-complete feature displays available tables based on the entered text.
+Audit Logging | Audit Logging is set to Yes by default. Select No to turn off audit logging.
+Description | Enter an optional description for the policy.
+Add Validity Period | Specify a start and end time for the policy.
 
-```
-Table 48: Row Filter Conditions
-```
-```
-Label Description
-Select Group Specify the groups to which this policy applies.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-Select User Specify one or more users to which this policy applies.
-Access Types Currently select is the only available access type. This will be used
-in conjunction with the WHERE clause specified in the Row Level
+**Table 48: Row Filter Conditions**
+
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify one or more users to which this policy applies.
+Access Types | Currently select is the only available access type. This will be use in conjunction with the WHERE clause specified in the Row Level
 Filter field.
-Add Row Filter • To create a row filter for the specified users and groups, Click
-Add Row Filter, then type a valid WHERE clause in the Enter
-filter expression box.
-```
-- To allow Select access for the specified users and groups
-    without row-level restrictions, do not add a row filter (leave the
-    setting as "Add Row Filter").
-- Filters are evaluated in the order listed in the policy. The filter at
-    the top of the Row Filter Conditions list is applied first, then the
-    second, then the third, and so on.
+Add Row Filter | - To create a row filter for the specified users and groups, Click Add Row Filter, then type a valid WHERE clause in the Enter filter expression box. <br/> - To allow Select access for the specified users and groups without row-level restrictions, do not add a row filter (leave the
+setting as "Add Row Filter"). <br/> - Filters are evaluated in the order listed in the policy. The filter at the top of the Row Filter Conditions list is applied first, then the second, then the third, and so on.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/256c524c-a804-42ab-aed2-f5d8705b6111)
+
 4. To move a condition in the Row Filter Conditions list (and therefore change the order in which it is evaluated),
 click the dotted rows icon at the left of the condition row, then drag the condition to a new position in the list.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e9179ed9-2197-4ea1-ac96-4ce448f62782)
 
-HDP Ranger Authorization Resource-Based Services and Policies
 
-5. Click Add to add the new row-level filter policy.
+5. Click **Add** to add the new row-level filter policy.
 
-#### Dynamic Resource-Based Column Masking in Hive with Ranger Policies..........................................
+### Dynamic Resource-Based Column Masking in Hive with Ranger Policies
 
-```
 You can use Apache Ranger dynamic resource-based column masking capabilities to protect sensitive data in Hive
 in near real-time. You can set policies that mask or anonymize sensitive data columns (such as PII, PCI, and PHI)
 dynamically from Hive query output. For example, you can mask sensitive data within a column to show only the first
 or last four characters.
-```
-```
-About this task
+
+**About this task**
+
 Dynamic column masking policies are similar to other Ranger access policies for Hive. You can set filters for specific
 users, groups, and conditions. With dynamic column-level masking, sensitive information never leaves Hive, and
 no changes are required at the consuming application or the Hive layer. There is also no need to produce additional
 protected duplicate versions of datasets.
+
 The following conditions apply when using Ranger column masking policies to mask data returned in Hive query
 results:
-```
+
 - A variety of masking types are available, such as show last 4 characters, show first 4 characters, Hash, Nullify,
     and date masks (show only year).
 - You can specify a masking type for specific users, groups, and conditions.
 - Wildcard matching is not supported.
 - Each column should have its own masking policy.
-
-
-HDP Ranger Authorization Resource-Based Services and Policies
-
 - Masks are evaluated in the order listed in the policy.
 - An audit log entry is generated each time a masking policy is applied to a column.
 
-```
-Procedure
-```
+**Procedure**
 1. On the Service Manager page, select an existing Hive Service.
 2. Select the Masking tab, then click Add New Policy.
 3. On the Create Policy page, add the following information for the column-masking filter:
 
-```
-Table 49: Policy Details
-```
-```
-Field Description
-Policy Name
-(required)
-```
-```
-Enter an appropriate policy name. This name cannot be duplicated
-across the system. The policy is enabled by default.
-```
-```
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-```
-```
-Hive Database
-(required)
-```
-```
-Type in the applicable database name. The auto-complete feature
-displays available databases based on the entered text.
-```
-```
-Hive Table
-(required)
-```
-```
-Type in the applicable table name. The auto-complete feature
-displays available tables based on the entered text.
-```
-```
-Hive Column
-(required)
-```
-```
-Type in the applicable column name. The auto-complete feature
-displays available columns based on the entered text.
-```
-```
-Audit Logging Audit Logging is set to Yes by default. Select No to turn off audit
-logging.
-Description Enter an optional description for the policy.
-Add Validity Period Specify a start and end time for the policy.
-```
-```
-Table 50: Mask Conditions
-```
-```
-Label Description
-Select Group Specify the groups to which this policy applies.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-```
+**Table 49: Policy Details**
 
-HDP Ranger Authorization Resource-Based Services and Policies
+Field | Description
+--|--
+Policy Name (required)| Enter an appropriate policy name. This name cannot be duplicated across the system. The policy is enabled by default.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+Hive Database (required)|Type in the applicable database name. The auto-complete feature displays available databases based on the entered text
+Hive Table (required) | Type in the applicable table name. The auto-complete feature displays available tables based on the entered text.
+Hive Column (required) | Type in the applicable column name. The auto-complete feature displays available columns based on the entered text.
+Audit Logging | Audit Logging is set to Yes by default. Select No to turn off audit logging.
+Description | Enter an optional description for the policy.
+Add Validity Period | Specify a start and end time for the policy.
 
-```
-Label Description
-Select User Specify one or more users to which this policy applies.
-Access Types Currently select is the only available access type.
-Select Masking Type To create a row filter for the specified users and groups, click Select
-Masking Option, then select a masking type:
-```
-- Redact – mask all alphabetic characters with "x" and all numeric
-    characters with "n".
-- Partial mask: show last 4 – Show only the last four characters.
-- Partial mask: show first 4 – Show only the first four characters.
-- Hash – Replace all characters with a hash of entire cell value.
-- Nullify – Replace all characters with a NULL value.
-- Unmasked (retain original value) – No masking is applied.
-- Date: show only year – Show only the year portion of a date
-    string and default the month and day to 01/01
-- Custom – Specify a custom masked value or expression. Custom
-    masking can use any valid Hive UDF (Hive that returns the
-    same data type as the data type in the column being masked).
-Masking conditions are evaluated in the order listed in the policy.
-The condition at the top of the Masking Conditions list is applied
-first, then the second, then the third, and so on.
+**Table 50: Mask Conditions**
 
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify one or more users to which this policy applies.
+Access Types | Currently select is the only available access type. This will be use in conjunction with the WHERE clause specified in the Row Level
+Filter field.
+Select Masking Type | To create a row filter for the specified users and groups, click Select
+Masking Option, then select a masking type: • Redact – mask all alphabetic characters with "x" and all numeric characters with "n". <br/> - Partial mask: show last 4 – Show only the last four characters. <br/> - Partial mask: show first 4 – Show only the first four characters.
+• Hash – Replace all characters with a hash of entire cell value.
+• Nullify – Replace all characters with a NULL value.
+• Unmasked (retain original value) – No masking is applied.
+• Date: show only year – Show only the year portion of a date
+string and default the month and day to 01/01
+• Custom – Specify a custom masked value or expression. Custom
+masking can use any valid Hive UDF (Hive that returns the
+same data type as the data type in the column being masked).
 
-HDP Ranger Authorization Resource-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/690e0ddb-d2ea-47c5-8afa-32466baf8909)
 
 4. To move a condition in the Mask Conditions list (and therefore change the order in which it is evaluated), click
     the dotted rows icon at the left of the condition row, then drag the condition to a new position in the list.
 
-
-HDP Ranger Authorization Resource-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8b921b1c-056b-44e2-984a-d8bed47e0e41)
 
 5. Click Add to add the new column masking filter policy.
 
-#### Dynamic Tag-Based Column Masking in Hive with Ranger Policies...................................................
+### Dynamic Tag-Based Column Masking in Hive with Ranger Policies
 
-```
 Where Ranger resource-based masking policy for Hive anonymizes data from a Hive column identified by the
 database, table, and column, tag-based masking policy anonymizes Hive column data based on tags and tag attribute
 values associated with Hive column (usually specified as metadata classification in Atlas).
-```
-```
-About this task
+
+**About this task**
+
 The following conditions apply when using Ranger column masking policies to mask data returned in Hive query
 results:
-```
+
 - A variety of masking types are available, such as show last 4 characters, show first 4 characters, Hash, Nullify,
     and date masks (show only year).
 - You can specify a masking type for specific users, groups, and conditions.
@@ -2179,20 +1788,14 @@ results:
 - Masks are evaluated in the order listed in the policy.
 - An audit log entry is generated each time a masking policy is applied to a column.
 
+**Procedure**
 
-HDP Ranger Authorization Resource-Based Services and Policies
-
-```
-Procedure
-```
 1. Select Access Manager > Tag Based Policies, then select a tag-based service.
 2. Select the Masking tab, then click Add New Policy.
 3. On the Create Policy page, add the following information for the column-masking filter:
 
-```
-Table 51: Policy Details
-```
-```
+**Table 51: Policy Details**
+
 Field Description
 Policy Type
 (required)
