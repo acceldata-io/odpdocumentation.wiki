@@ -1748,18 +1748,17 @@ Select Group | Specify the groups to which this policy applies. <br/>The public 
 Select User | Specify one or more users to which this policy applies.
 Access Types | Currently select is the only available access type. This will be use in conjunction with the WHERE clause specified in the Row Level
 Filter field.
-Select Masking Type | To create a row filter for the specified users and groups, click Select Masking Option, then select a masking type: * Redact – mask all alphabetic characters with "x" and all numeric characters with "n". <br/> * Partial mask: show last 4 – Show only the last four characters. <br/> * Partial mask: show first 4 – Show only the first four characters. <br/>* Hash – Replace all characters with a hash of entire cell value.<br/>* Nullify – Replace all characters with a NULL value.<br/>* Unmasked (retain original value) – No masking is applied.<br/>* Date: show only year – Show only the year portion of a date string and default the month and day to 01/01<br/>* Custom – Specify a custom masked value or expression. Custom masking can use any valid Hive UDF (Hive that returns the same data type as the data type in the column being masked). <br/><br/>Masking conditions are evaluated in the order listed in the policy. The condition at the top of the Masking Conditions list is applied first, then the second, then the third, and so on.
+Select Masking Type | To create a row filter for the specified users and groups, click Select Masking Option, then select a masking type: <br/>* Redact – mask all alphabetic characters with "x" and all numeric characters with "n". <br/> * Partial mask: show last 4 – Show only the last four characters. <br/> * Partial mask: show first 4 – Show only the first four characters. <br/>* Hash – Replace all characters with a hash of entire cell value.<br/>* Nullify – Replace all characters with a NULL value.<br/>* Unmasked (retain original value) – No masking is applied.<br/>* Date: show only year – Show only the year portion of a date string and default the month and day to 01/01<br/>* Custom – Specify a custom masked value or expression. Custom masking can use any valid Hive UDF (Hive that returns the same data type as the data type in the column being masked). <br/><br/>Masking conditions are evaluated in the order listed in the policy. The condition at the top of the Masking Conditions list is applied first, then the second, then the third, and so on.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/690e0ddb-d2ea-47c5-8afa-32466baf8909)
 
-4. To move a condition in the Mask Conditions list (and therefore change the order in which it is evaluated), click
-    the dotted rows icon at the left of the condition row, then drag the condition to a new position in the list.
+4. To move a condition in the Mask Conditions list (and therefore change the order in which it is evaluated), click the dotted rows icon at the left of the condition row, then drag the condition to a new position in the list.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8b921b1c-056b-44e2-984a-d8bed47e0e41)
 
-5. Click Add to add the new column masking filter policy.
+5. Click **Add** to add the new column masking filter policy.
 
-### Dynamic Tag-Based Column Masking in Hive with Ranger Policies
+## Dynamic Tag-Based Column Masking in Hive with Ranger Policies
 
 Where Ranger resource-based masking policy for Hive anonymizes data from a Hive column identified by the
 database, table, and column, tag-based masking policy anonymizes Hive column data based on tags and tag attribute
@@ -1783,166 +1782,81 @@ results:
 
 1. Select Access Manager > Tag Based Policies, then select a tag-based service.
 2. Select the Masking tab, then click Add New Policy.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3029a4d8-995b-466a-8420-a69a6af960c4)
+
 3. On the Create Policy page, add the following information for the column-masking filter:
 
 **Table 51: Policy Details**
 
-Field Description
-Policy Type
-(required)
-```
-```
-Set to Masking by default.
-```
-```
-Policy Name
-(required)
-```
-```
-Enter an appropriate policy name. This name cannot be duplicated
-across the system. The policy is enabled by default.
-```
-```
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-```
-```
-TAG
-(required)
-```
-```
-Enter the applicable tag name, E.G., MASK.
-```
-```
-Audit Logging Audit Logging is set to Yes by default. Select No to turn off audit
-logging.
-Description Enter an optional description for the policy.
-Add Validity Period Specify a start and end time for the policy.
-Policy Conditions (applied at the policy level) Click the + icon to add policy conditions. Currently "Accessed after
-expiry_date? (yes/no)" is the only available policy condition.
-"Accessed after expiry_date (yes/no)?": To set this condition,
-type yes in the text box, then click the check mark button to add the
-condition.
-Enter boolean expression: Available for allow or deny conditions
-on tag-based policies. For examples and details, see “Using Tag
-Attributes and Values in Ranger Tag-Based Policy Conditions”.
-Click Save to save the policy condition.
-```
+Field | Description
+--|--
+Policy Type (required) | Set to Masking by default.
+Policy Name (required)| Enter an appropriate policy name. This name cannot be duplicated across the system. The policy is enabled by default.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+TAG (required)| Enter the applicable tag name, E.G., MASK.
+Audit Logging | Audit Logging is set to Yes by default. Select No to turn off audit logging.
+Description | Enter an optional description for the policy.
+Add Validity Period | Specify a start and end time for the policy.
+Policy Conditions (applied at the policy level) | Click the + icon to add policy conditions. Currently "Accessed after expiry_date? (yes/no)" is the only available policy condition. <br/>"**Accessed after expiry_date (yes/no)?**": To set this condition, type yes in the text box, then click the check mark button to add the condition. <br/>**Enter boolean expression**: Available for allow or deny conditions on tag-based policies. For examples and details, see “Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions”. <br/>Click Save to save the policy condition.
 
-HDP Ranger Authorization Resource-Based Services and Policies
+**Table 52: Mask Conditions**
 
-```
-Table 52: Mask Conditions
-```
-```
-Label Description
-Select Group Specify the groups to which this policy applies.
-The public group contains all users, so granting access to the public
-group grants access to all users.
-Select User Specify one or more users to which this policy applies.
-Policy Conditions (applied at the item level) Click Add Conditions to add policy conditions. Currently "Accessed
-after expiry_date? (yes/no)" is the only available policy condition.
-"Accessed after expiry_date (yes/no)?": To set this condition,
-type yes in the text box, then click the check mark button to add the
-condition.
-Enter boolean expression: Available for allow or deny conditions
-on tag-based policies. For examples and details, see “Using Tag
-Attributes and Values in Ranger Tag-Based Policy Conditions”.
-```
-```
-Access Types Currently select is the only available access type for the hive
-component.
-Select Masking Option To create a row filter for the specified users and groups, click Select
-Masking Option, then select a masking type:
-```
-- Redact – mask all alphabetic characters with "x" and all numeric
-    characters with "n".
-- Partial mask: show last 4 – Show only the last four characters.
-- Partial mask: show first 4 – Show only the first four characters.
-- Hash – Replace all characters with a hash of entire cell value.
-- Nullify – Replace all characters with a NULL value.
-- Unmasked (retain original value) – No masking is applied.
-- Date: show only year – Show only the year portion of a date
-    string and default the month and day to 01/01
-- Custom – Specify a custom masked value or expression. Custom
-    masking can use any valid Hive UDF (Hive that returns the
-    same data type as the data type in the column being masked).
-Masking conditions are evaluated in the order listed in the policy.
-The condition at the top of the Masking Conditions list is applied
-first, then the second, then the third, and so on.
+Field | Description
+--|--
+Select Group | Specify the groups to which this policy applies. <br/>The public group contains all users, so granting access to the public group grants access to all users.
+Select User | Specify one or more users to which this policy applies.
+Policy Conditions (applied at the item level) | Click Add Conditions to add policy conditions. Currently "Accessed after expiry_date? (yes/no)" is the only available policy condition. <br/>"**Accessed after expiry_date (yes/no)?**": To set this condition, type yes in the text box, then click the check mark button to add the condition.<br/>**Enter boolean expression**: Available for allow or deny conditions on tag-based policies. For examples and details, see “Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions”.
+Access Types | Currently select is the only available access type. This will be use in conjunction with the WHERE clause specified in the Row Level
+Filter field.
+Select Masking Type | To create a row filter for the specified users and groups, click Select Masking Option, then select a masking type: <br/>* Redact – mask all alphabetic characters with "x" and all numeric characters with "n". <br/> * Partial mask: show last 4 – Show only the last four characters. <br/> * Partial mask: show first 4 – Show only the first four characters. <br/>* Hash – Replace all characters with a hash of entire cell value.<br/>* Nullify – Replace all characters with a NULL value.<br/>* Unmasked (retain original value) – No masking is applied.<br/>* Date: show only year – Show only the year portion of a date string and default the month and day to 01/01<br/>* Custom – Specify a custom masked value or expression. Custom masking can use any valid Hive UDF (Hive that returns the same data type as the data type in the column being masked). <br/><br/>Masking conditions are evaluated in the order listed in the policy. The condition at the top of the Masking Conditions list is applied first, then the second, then the third, and so on.
 
-
-HDP Ranger Authorization Tag-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e1ebf527-c6a7-4dcc-8d72-d0e278b20e03)
 
 4. You can use the Plus (+) symbols to add additional conditions. Conditions are evaluated in the order listed in the
-    policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add to add the new policy.
+   policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
 
-## Tag-Based Services and Policies
+5. Click **Add** to add the new policy.
 
-```
+# Tag-Based Services and Policies
+
 Ranger enables you to create tag-based services and add access policies to those services.
-```
-### Adding a Tag-based Service..............................................................................................................................
 
-```
+## Adding a Tag-based Service
+
 How to add a tag-based service to Ranger.
-```
-```
-About this task
+
+**About this task**
+
 You can use the Service Manager for Tag-Based Policies page to create tag-based services and add tag-based access
 policies that can be applied to Hadoop resources. Using tag-based policies enables you to control access to resources
 across multiple Hadoop components without creating separate services and policies in each component. You can also
 use Ranger TagSync to synchronize the Ranger tag store with an external metadata service such as Apache Atlas.
-```
 
-HDP Ranger Authorization Tag-Based Services and Policies
+**Procedure**
 
-```
-Procedure
-```
-1. Select Access Manager > Tag Based Policies, then click the Add icon
-
-##### ( )
-
-```
-in the TAG box on the Service Manager page.
-```
+1. Select Access Manager > Tag Based Policies, then click the Add icon ( ) in the TAG box on the Service Manager page.
 2. On the Create Service page, type in a service name and an optional description. The service is enabled by default,
-    but you can disable it by selecting Disabled. To add the service, click Add.
+   but you can disable it by selecting Disabled. To add the service, click Add.
 3. The new tag service appears on the Service Manager page.
 
-### Adding Tag-Based Policies................................................................................................................................
+## Adding Tag-Based Policies
 
-```
 Tag-based policies enable you to control access to resources across multiple Hadoop components without creating
 separate services and policies in each component. You can also use Ranger TagSync to synchronize the Ranger tag
 store with an external metadata service such as Apache Atlas.
-```
 
-HDP Ranger Authorization Tag-Based Services and Policies
-
-```
-Procedure
-```
+**Procedure**
 1. Select Access Manager> Tag Based Policies, then select a tag-based service.
 2. On the List of Policies page, click Add New Policy.
 
-
-HDP Ranger Authorization Tag-Based Services and Policies
-
-```
 The Create Policy page appears:
-```
+
 3. Enter information on the Create Policy page as follows:
 
-```
-Table 53: Policy Details
-```
-```
+
+**Table 53: Policy Details**
+
 Field Description
 Policy Type Set to Access by default.
 Policy Name Enter a unique policy name. This name cannot be duplicated across
@@ -1954,11 +1868,11 @@ Period to create temporary access policies that override existing
 policies.
 TAG Enter the applicable tag name.
 Description (Optional) Describe the purpose of the policy.
-```
+
 
 HDP Ranger Authorization Tag-Based Services and Policies
 
-```
+
 Field Description
 Audit Logging Specify whether this policy is audited. (De-select to disable
 auditing).
@@ -1974,11 +1888,9 @@ Enter boolean expression: Available for allow or deny conditions
 on tag-based policies. For examples and details, see “Using Tag
 Attributes and Values in Ranger Tag-Based Policy Conditions”.
 Click Save to save the policy condition.
-```
-```
-Table 54: Allow, Exclude from Allow, Deny, and Exclude from Deny Conditions
-```
-```
+
+**Table 54: Allow, Exclude from Allow, Deny, and Exclude from Deny Conditions**
+
 Label Description
 Select Group Specify the group to which this policy applies. To designate the
 group as an Administrator for the chosen resource, specify Admin
@@ -2003,29 +1915,30 @@ component permissions, enter the component name in the text box,
 then use the check boxes to specify component permissions. Click
 the check mark button to add the chosen component conditions to the
 policy.
-```
+
 4. You can use the Plus (+) symbols to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
 5. Click Add to add the new policy.
-Related Information
 
-#### Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions..........................................
 
-```
+
+### Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions
+
+
 Using Basic and Advanced Search
-```
-#### Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions
 
-```
+### Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions
+
+
 Enter boolean expression allows Ranger to use tag attributes and values when configuring tag-based policy Allow or
 Deny conditions. It allows admins to provide boolean expression(s) using tag attributes.
-```
+
 
 HDP Ranger Authorization Tag-Based Services and Policies
 
-```
+
 The policy condition is introduced in the tag service definition:
-```
+
 ```
 {
 "itemId":2,
@@ -2038,9 +1951,9 @@ The policy condition is introduced in the tag service definition:
 "description": "Boolean expression"
 }
 ```
-```
+
 The following variables can be referenced in the boolean expression:
-```
+
 - ctx: Context handler containing APIs to access metadata information from the request.
 - tag: Information about the current tag.
 - tagAttr: Map containing all the current tag attributes and corresponding values.
@@ -2072,100 +1985,75 @@ ctx.result=true;
 
 HDP Ranger Authorization Tag-Based Services and Policies
 
-#### Adding a Tag-Based PII Policy.............................................................................................................
+### Adding a Tag-Based PII Policy
 
-```
+
 Example of how to add a PII tag-based policy. In this example we create a tag-based policy for objects tagged "PII" in
 Atlas. Access to objects tagged "PII" is allowed for members of the "audit" group. All other users (the "public" group)
 are denied access.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. Select Access Manager > Tag Based Policies, then select a tag-based service.
 2. On the List of Policies page, click Add New Policy.
 
-
-HDP Ranger Authorization Tag-Based Services and Policies
-
-```
 The Create Policy page appears:
-```
+
 3. Enter the following information on the Create Policy page:
 
-```
-Table 55: Policy Details
-```
-```
+**Table 55: Policy Details**
+
 Field Description
 Policy Type Set to Access by default.
 Policy Name PII
 TAG PII
 Audit Logging YES
 Description Restrict access to resources with the PII tag.
-```
 
-HDP Ranger Authorization Tag-Based Services and Policies
+**Table 56: Allow Conditions**
 
-```
-Table 56: Allow Conditions
-```
-```
 Label Description
 Select Group audit
-```
-```
+
 Select User <none>
 Policy Conditions <none>
 Component Permissions hive
 (select all permissions)
-```
-```
-Table 57: Deny Conditions
-```
-```
+
+**Table 57: Deny Conditions**
+
 Label Description
 Select Group public
-```
-```
+
 Select User <none>
 Policy Conditions <none>
 Component Permissions hive
 (select all permissions)
-```
-```
-Table 58: Exclude from Deny Conditions
-```
-```
+
+**Table 58: Exclude from Deny Conditions**
+
 Label Description
 Select Group audit
-```
-```
 Select User <none>
 Policy Conditions <none>
 Component Permissions hive
 (select all permissions)
-```
 
-HDP Ranger Authorization Tag-Based Services and Policies
-
-```
 In this example we used Allow Conditions to grant access to the "audit" group, and then used Deny Conditions to
 deny access to the "public" group. Because the "public" group includes all users, we then used Exclude from Deny
 Conditions to exclude the "audit" group, in effect reinstating the "audit" group's original Allow access condition.
-```
+
 4. Click Add to add the new policy.
 
-#### Default EXPIRES ON Tag Policy.........................................................................................................
+### Default EXPIRES ON Tag Policy
 
-```
+
 An EXPIRES_ON tag-based policy is created automatically when a tag service instance created. This default policy
 denies access to objects tagged with EXPIRES_ON after the expiry date specified in the Atlas tag attribute. You can
 use the following steps to review the default EXPIRES_ON policy.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. Select Access Manager > Tag Based Policies, then select a tag-based service.
 
 
@@ -2173,50 +2061,46 @@ HDP Ranger Authorization Tag-Based Services and Policies
 
 2. On the List of Policies page, click the Edit icon for the default EXIRES_ON policy.
 
-```
+
 The Edit Policy page appears:
-```
+
 
 HDP Ranger Authorization Tag-Based Services and Policies
 
 3. We can see that the default EXPIRES_ON policy denies access to all users, and for all components, after the
     expiry date specified in the Atlas tag attribute.
 
-### Importing and Exporting Tag-Based Policies....................................................................................................
+## Importing and Exporting Tag-Based Policies
 
-```
+
 You can export and import policies from the Ranger Admin UI for cluster resiliency (backups), during recovery
 operations, or when moving policies from test clusters to production clusters. You can import or export a specific
 subset of policies (such as those that pertain to specific resources or user/groups) or clone the entire repository (or
 multiple repositories) via the Ranger Admin UI.
 Interfaces
 You can import and export policies from the Tag Based Policies page:
-```
+
 
 HDP Ranger Authorization Tag-Based Services and Policies
 
-```
+
 You can also export policies from the Reports page:
-```
-```
-Table 59: Export Policy Options
-```
-```
+
+**Table 59: Export Policy Options**
+
 Service Manager Page Reports Page
 Formats JSON JSON
 Excel
 CSV
-```
-```
+
 Filtering Supported No Yes
 Specific Service Export Yes Via filtering
-```
-```
+
 Filtering
 When exporting from the Reports page, you can apply filters before saving the file.
 Export Formats
 You can export policies in the following formats:
-```
+
 - Excel
 
 
@@ -2226,7 +2110,7 @@ HDP Ranger Authorization Tag-Based Services and Policies
 
 ##### • CSV
 
-```
+
 Note: CSV format is not supported for importing policies.
 When you export policies from the Service Manager page, the policies are automatically downloaded in JSON
 format. If you wish to export in Excel or CSV format, export the policies from the Reports page dropdown menu.
@@ -2237,7 +2121,7 @@ The Ranger KMS keyadmin user can import and export only KMS policies. The defaul
 keyadmin/keyadmin.
 Limitations
 To successfully import policies, use the following database versions:
-```
+
 - MariaDB: 10.1.16+
 - MySQL: 5.6.x+
 - Oracle: 11gR2+
@@ -2247,134 +2131,94 @@ Partial policy import is not supported.
 Related Information
 Importing and Exporting Resource-Based Policies
 
-#### Import Tag Based Policies.....................................................................................................................
+### Import Tag Based Policies
 
-```
 How to import tag-based policies.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. On the Tag Based Policies page, click one of the Import icons:
 2. Select the file to import.
-    You can only import policies in JSON format.
-
-
-HDP Ranger Authorization Tag-Based Services and Policies
-
+   You can only import policies in JSON format.
 3. (Optional) Configure the import operation:
     a) The Override Policy option deletes all policies of the destination repositories.
     b) Zone Mapping – when no destination is selected, all services are imported. When a destination is selected,
        only the services associated with that security zone are imported.
     c) Service Mapping maps the downloaded file repository, i.e. source repository to destination repository. You can
        use the red x symbols to remove services from the import. Scroll down to view all service mappings.
+4. Click **Import**.
+   A confirmation message appears after the file is imported.
+
+### Export Tag-Based Policies
 
 
-HDP Ranger Authorization Tag-Based Services and Policies
-
-4. Click Import.
-    A confirmation message appears after the file is imported.
-Related Information
-
-#### Export Tag-Based Policies.....................................................................................................................
-
-#### Export Tag-Based Policies
-
-```
 How to export all tag-based policies.
-```
-```
-About this task
+
+**About this task**
+
 You can only export policies in JSON format from the Tag-based polices page. If you would like to export in Excel or
 CSV format, export the policies from the Reports page drop-down menu.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 - From the Access Manager>Tag Based Policies page:
     a) Click the Export button or icon:
 
+       The Export Policy page appears.
+    b) Remove components or specific services, then click Export.
+    c) The file downloads in your browser as a JSON file.
 
-HDP Ranger Authorization Tag-Based Services and Policies
-
-```
-The Export Policy page appears.
-b) Remove components or specific services, then click Export.
-```
-```
-c) The file downloads in your browser as a JSON file.
-```
 - From the Reports page:
     a) Filter Component to tag and click Search.
     b) (Optional) Apply filters before exporting file.
     c) Open the Export drop-down menu:
+    d) Select the file format.
+       The file downloads in your browser.
 
+# Create a Time-bound Policy
 
-HDP Ranger Authorization Create a Time-bound Policy
-
-```
-d) Select the file format.
-The file downloads in your browser.
-Related Information
-Import Tag Based Policies
-```
-## Create a Time-bound Policy..................................................................................
-
-```
 Ranger policy validity periods enable you to configure a policy to be effective for a specified time range. You can add
 a validity period to both resource-based and tag-based policies.
-```
-```
-About this task
+
+**About this task**
+
 Time-bound policy use-case examples:
-```
+
 - To restrict access to sensitive financial information until the earnings release date.
 - To block a certain user for a specific time period (e.g., a compromised user account being investigated needs to be
     put on "hold" from accessing resources in Hadoop services).
 - To block a certain group for a specific time (e.g., excluding temporary employees from writing on resources
     during the holiday season).
-       Note: The following procedure shows how to create a time-bound resource-based policy. The procedure is
+      
+ Note: The following procedure shows how to create a time-bound resource-based policy. The procedure is
        essentially the same for a tag-based resource policy.
 
-```
-Procedure
-```
+**Procedure**
+
 1. On the Ranger Service Manger page, select a service, then click Add New Policy.
 2. Complete the fields on the Create Policy page.
 3. Click Add Validity Period.
-
-
-HDP Ranger Authorization Create a Time-bound Policy
-
 4. On the Policy Validity Period pop-up, specify a start time, end time, and time zone. To add additional validity
     periods, click the + symbol. Click Save to save the specified validity periods.
 5. If you would like the policy to override all other policies during its validity period, select override.
+6. Click **Add**.
 
+# Ranger Security Zones
 
-HDP Ranger Authorization Ranger Security Zones
-
-6. Click Add.
-
-## Ranger Security Zones...........................................................................................
-
-```
 Ranger security zones lets you organize service resources into multiple security zones.
-```
-### Overview.............................................................................................................................................................
 
-```
+## Overview
+
 Ranger Security Zones overview.
+
 What is a Security Zone?
-```
 
-HDP Ranger Authorization Ranger Security Zones
-
-```
 Lets you organize resource and tag-based services and policies into separate security zones. You can assign one or
 more administrators for each security zone. Security zone administrators can then create and update policies for their
 security zone.
+
 For example, let us consider two security zones: "finance" and "sales":
-```
+
 - Security zone "finance" includes all content in a "finance" Hive database.
 - Security zone "sales" includes all content in a "sales" Hive database.
 - Sets of users and groups are designated as administrators in each security zone.
@@ -2404,313 +2248,219 @@ service: prod_kafka; topic=SALES_*
     update, and delete security policies for the resources in the security zone.
 - A set of users and groups can be authorized to view audit logs of access to a security zone’s resources. Other users
     are not allowed to view access-audit logs of the security zone resources.
-Security Zone Administration
-- Security zones can only be created, updated, or deleted by a user with the ROLE_SYS_ADMIN role in Ranger.
+
+**Security Zone Administration**
+
+- Security zones can only be created, updated, or deleted by a user with the ROLE_SYS_ADMIN role in Ranger. <br/>
 - Users can view, retrieve, and update policies only in security zones in which they have administrator privileges.
-How are Security Zones Used in Authorization?
+
+**How are Security Zones Used in Authorization?**
+
 When a Ranger authorization plugin authorizes a resource access request, it first determines the zone in which the
 accessed resource resides. If the resource matches a security zone, only the policies of that security zone are used to
 authorize the access. If resource does not match any security zone, the policies in the default (unnamed) security zone
 are used to authorize the access.
-Tag-based Policies in Security Zones
+
+**Tag-based Policies in Security Zones**
+
 In a given service, each security zone can be configured to use tag-based policies from a specific security zone in a
 tag-service. This enables tag-based authorization policies to be used based on the security zone of the resource.
-Audit Logs
+
+**Audit Logs**
+
 Audit logs generated by Ranger include the name of the security zone in which the accessed resource resides. Only
 users who have been assigned as an Admin or Auditor for the security zone are allowed to view the audit logs.
 
-### Adding a Ranger Security Zone.........................................................................................................................
+## Adding a Ranger Security Zone
 
-```
 How to add a new Ranger Security Zone.
-```
 
-HDP Ranger Authorization Ranger Security Zones
+**Procedure**
 
-```
-Procedure
-```
 1. Click Security Zone in the top menu.
     The Security Zone page appears.
 2. On the Security Zone page, click the + icon.
 
-```
 The Create Zone page appears.
-```
-
-HDP Ranger Authorization Ranger Security Zones
 
 3. Complete the Create Zone page as follows:
 
-```
-Table 60: Zone Details
-```
-```
+**Table 60: Zone Details**
+
 Field Description
 Zone Name The security zone name.
 Zone Description An optional description.
-```
-```
-Table 61: Zone Administration
-```
-```
+
+**Table 61: Zone Administration**
+
 Field Description
 Admin Users The Admin users for the security zone.
 Admin Usergroups The Admin user groups for the security zone.
 Auditor Users The Auditor users for the security zone.
 Auditor Usergroups The Auditor user groups for the security zone.
-```
-```
-Table 62: Services
-```
-```
+
+**Table 62: Services**
+
 Label Description
-```
-```
+
 Select Tag Services Select tag-based services for the security zone.
 Select Resource Services Select resource-based services for the security zone.
-```
+
 4. Selected Services are listed in the Services table. To add resources for each selected service, click the + icon in the
     Resources column for the applicable service.
 5. Use the Add/Edit Resources pop-up to specify resources for the service, then click Save.
-
-
-HDP Ranger Authorization Ranger Security Zones
-
-```
-The resources are listed in the Resources column of the Services table.
-```
+   The resources are listed in the Resources column of the Services table.
 6. Click Save at the bottom of the Create Zone page to save the new security zone.
 7. The new security zone is listed on the Security Zone page.
-
-
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
-
 8. To edit a security zone, click the security zone name in the Security Zones list, then click Edit.
 9. After security zones have been created, you can use the Security Zone selection box on the Service Manager page
     to display the services assigned to the selected security zone. A Zone Name column appears in the table on the
     Audit > Access page, and also in the Access Manager > Reports tables.
 
-## Administering Ranger Users, Groups, and Permissions...................................
+# Administering Ranger Users, Groups, and Permissions
 
-```
 To view the list of users and groups who can access the Ranger portal or its services, select Settings > Users/Groups
 in the top menu.
 The Users/Groups page lists:
-```
+
 - Internal users who can log in to the Ranger portal; created by the Ranger console Service Manager.
 - External users who can access services controlled by the Ranger portal; created at other systems such as Active
     Directory, LDAP, or UNIX, and synched with those systems.
-
-
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
-
 - Admin users who are the only users with permission to create users and services, run reports, and perform other
     administrative tasks. Admin users can also create child policies based on the original policy (base policy).
 - On the Groups page, you can click the people icons in the Users column to view the members of the applicable
     group.
 
-### Add a User........................................................................................................................................................
+## Add a User
 
-```
 How to add a new user to the user list in Ranger.
-```
-```
-Procedure
-```
-1. Select Settings > Users/Groups.
+
+**Procedure**
+
+1. Select Settings > Users/Groups. <br/>
     The Users/Groups page appears.
-2. Click Add New User.
 
+2. Click Add New User. <br/>
+The User Detail page appears.<br/>
 
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
-
-```
-The User Detail page appears.
-```
-3. Add the required user details, then click Save.
+3. Add the required user details, then click **Save**.<br/>
     The user is immediately added to the list.
 
-### Edit a User........................................................................................................................................................
+## Edit a User
 
-```
 How to edit a user in Ranger.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. Select Settings > Users/Groups.
     The Users/Groups page opens to the Users tab.
-2. Select a user profile to edit. To edit your own profile, select your user name, then click Profile.
+2. Select a user profile to edit. To edit your own profile, select your user name, then click Profile
 
-
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
-
-```
 The User Detail page appears.
-```
-```
+
 Note:
 You can only fully edit internal users. For external users, you can only edit the user role.
-```
+
 3. Edit the user details, then click Save.
 
-### Delete a User....................................................................................................................................................
+## Delete a User
 
-```
 How to delete a user in Ranger.
-```
+
 
 HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
 
-```
 Before you begin
 Only users with the "admin" role can delete a user.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. Select Settings > Users/Groups.
     The Users/Groups page appears.
-2. Select the check box of the user you want to delete, then click the Delete icon
-
-##### ( )
-
-```
-at the right of the User List menu bar.
-```
+2. Select the check box of the user you want to delete, then click the Delete icon ( ) at the right of the User List menu bar.
 3. Click OK on the confirmation pop-up.
 
+### Add a Group
 
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
+**How to add a group in Ranger**
 
-### Add a Group.....................................................................................................................................................
+**Procedure**
 
-```
-How to add a group in Ranger.
-```
-```
-Procedure
-```
 1. Select Settings > Users/Groups, then click the Groups tab.
     The Groups page appears.
+
 2. Click Add New Group.
     The Group Create page appears.
+
 3. Enter a unique name for the group and an optional description, then click Save.
 
-### Edit a Group.....................................................................................................................................................
+### Edit a Group
 
-```
+
 How to edit a group in Ranger.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. Select Settings > Users/Groups, then click the Groups tab.
 
-
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
-
-```
 The Groups page appears.
-```
+
 2. Select a group name to edit.
 3. The Group Edit page appears.
-
-
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
-
 4. Edit the group details, then click Save.
 
-### Delete a Group..................................................................................................................................................
+## Delete a Group.
 
-```
 How to delete a group in Ranger.
-```
-```
+
+
 Before you begin
 Only users with the "admin" role can delete a group.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. Select Settings > Users/Groups, then click the Groups tab.
     The Groups page appears.
-2. Select the check box of the group you want to delete, then click the Delete icon
+2. Select the check box of the group you want to delete, then click the Delete icon( ) at the right of the Group List menu bar.
+3. Click **OK** on the confirmation pop-up.
 
-##### ( )
+**What to do next**
 
-```
-at the right of the Group List menu bar.
-```
-
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
-
-3. Click OK on the confirmation pop-up.
-
-```
-What to do next
 Users in a deleted group will be reassigned to no group. You can edit these users and reassign them to other groups.
-Related Information
-Edit a User
-```
-### Add/Edit Permissions........................................................................................................................................
 
-```
+## Add/Edit Permissions
+
 How to add or edit a user or group in Ranger.
-```
-```
-Procedure
-```
-1. Select Settings > Permissions.
-    The Permissions page appears.
 
+**Procedure**
 
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
+1. Select Settings > Permissions. <br/>
+   The Permissions page appears.
 
-2. Click the Edit icon
+2. Click the Edit icon ( ) for the permission you would like to edit.<br/>
+    The Edit Permission page appears.
 
-##### ( )
-
-```
-for the permission you would like to edit.
-The Edit Permission page appears.
-```
-3. Edit the permission settings, then click Save.
+3. Edit the permission settings, then click **Save**.
     You can select multiple users and groups using the + icons.
 
+# Administering Ranger Reports
 
-HDP Ranger Authorization Administering Ranger Reports
-
-## Administering Ranger Reports...........................................................................
-
-```
 You can use the Reports page to help manage policies more efficiently as the number of policies increases. This page
-lists all resource-based and tag-based policies.
-```
-### View Ranger Reports.......................................................................................................................................
 
-```
+## View Ranger Reports
+
 How to view reports for Ranger policies.
 To view reports on one or more policies, select Access Manager > Reports.
-```
-- To view Allow Condition details for each policy, click the
 
-```
-icon in the Allow Conditions column. You can use the same method to view details for other policy conditions
-(Allow Exclude, Deny Conditions, etc.).
-```
+- To view Allow Condition details for each policy, click the icon in the Allow Conditions column. You can use the same method to view details for other policy conditions (Allow Exclude, Deny Conditions, etc.).
 - To edit a policy from the Reports page, click the Policy ID.
 
+## Search Ranger Reports
 
-HDP Ranger Authorization Administering Ranger Reports
-
-### Search Ranger Reports.....................................................................................................................................
-
-```
 Reference information for searching Ranger reports on one or more policies.
+
 You can search based on:
-```
+
 - Policy Name – The policy name.
 - Policy Type – The policy type (Access, Masking, or Row Level Filter).
 - Policy Label – The policy label.
@@ -2719,54 +2469,41 @@ You can search based on:
 - Zone Name – The security zone name.
 - Group, Username – The group or user name assigned to the policy.
 
+## Export Reports
 
-HDP Ranger Authorization Administering Ranger Reports
-
-### Export Reports..................................................................................................................................................
-
-```
 Reference information for exporting Ranger reports on one or more policies.
 You can export a list of reports in three file formats:
-```
+
 - CSV file
 - Excel file
 - JSON
 
-
-HDP Ranger Authorization Adding a New Component to Apache Ranger
-
-```
 For more information on exporting policies from the reports page, see links below.
-Related Information
-Export Tag-Based Policies
-Export Resource-Based Policies for a Specific Service
-Export All Resource-Based Policies for All Services
-```
-## Adding a New Component to Apache Ranger...................................................
 
 ```
+# Adding a New Component to Apache Ranger
+
 How to add a new component to Apache Ranger.
+
 Apache Ranger has three main components:
-```
+
 - Admin Tool -- Provides web interface & REST API for managing security policies.
 - Custom Authorization Module for components -- Provides custom authorization within the (Hadoop) component
     to enforce the policies defined in Admin Tool.
 - UserGroup synchronizer -- Enables the user/group information in Apache Ranger to synchronize with the
-    Enterprise user/group information stored in LDAP or Active Directory.
+  Enterprise user/group information stored in LDAP or Active Directory.
 
+  In order to support new component authorization using Apache Ranger, the component details need to be added to
+  Apache Ranger as follows:
 
-HDP Ranger Authorization Adding a New Component to Apache Ranger
-
-```
-In order to support new component authorization using Apache Ranger, the component details need to be added to
-Apache Ranger as follows:
-```
 - Add component details to the Admin Tool.
 - Develop a custom authorization module for the new component.
-Adding Component Details to the Admin Tool
-The Apache Ranger Admin tool supports policy management via both a web interface (UI) and support for a (public)
-REST API. In order to support a new component in both the UI and the Server, the Admin Tool must be modified.
-Required UI changes to support the new component:
+  Adding Component Details to the Admin Tool
+  The Apache Ranger Admin tool supports policy management via both a web interface (UI) and support for a (public)
+  REST API. In order to support a new component in both the UI and the Server, the Admin Tool must be modified.
+ 
+    Required UI changes to support the new component:
+
 1. Add a new component template to the Service Manager page (console home page):
     Show new component on the Service Manager page i.e home page[#!/policymanager]. Apache Ranger needs to
     add table template to Service Manager page and make changes in corresponding JS files. Ranger also needs to
@@ -2775,46 +2512,50 @@ Required UI changes to support the new component:
     Access Manager page and make changes in the PolicyManagerLayout.js file related to the new component, such
     as passing knox service collection data to the PolicyManagerLayout_tmpl template. Also create a new service type
     enum (for example, ASSET_KNOX) in the XAEnums.js file.
+
 2. Add new configuration information to the Service Form:
     Add new configuration fields to Service Form [AssetForm.js] as per new component configuration information.
     This will cause the display of new configuration fields in the corresponding service Create/Update page. Please
     note that the AssetForm.js is a common file for every component to create/update the service.
     For example: Add new field(configuration) information to AssetForm.js and AssetForm_tmpl.js.
+
 3. Add a new Policy Listing page:
     Add a new policy listing page for the new component in the View Policy list. For example: Create a new
     KnoxTableLayout.js file and add JS-related changes as per the old component[HiveTableLayout.js] to the View
     Policy listing. Also create a template page, KnoxTableLayout_tmpl.html.
+
 4. Add a new Policy Create/Update page:
     Add a Policy Create/Update page for the new component. Also add a policy form JS file and its template to handle
     all policy form-related actions for the new component. For example: Create a new KnoxPolicyCreate.js file for
     Create/Update Knox Policy. Create a KnoxPolicyForm.js file to add knox policy fields information. Also create a
     corresponding KnoxPolicyForm_tmpl.html template.
+
 5. Other file changes, as needed:
     Make changes in existing common files as per our new component like Router.js, Controller.js, XAUtils.js,
     FormInputList.js, UserPermissionList.js, XAEnums.js, etc.
-Required server changes for the new component:
+
+**Required server changes for the new component:**
+
 Let's assume that Apache Ranger has three components supported in their portal and we want to introduce one new
 component, Knox:
+
 1. Create New Service Type
     If Apache Ranger is introducing new component i.e Knox, then they will add one new service type for knox. i.e
     serviceType = “Knox”. On the basis of service type, while creating/updating service/policy, Apache Ranger will
     distinguish for which component this service/policy is created/updated.
+
 2. Add new required parameters in existing objects and populate objects
     For Policy Creation/Update of any component (i.e HDFS, Hive, Hbase), Apache Ranger uses only one common
     object, `VXPolicy.` The same goes for the Service Creation/Update of any component: Apache Ranger uses
     only one common object `VXService.` As Apache Ranger has three components, it will have all the required
     parameters of all of those three components in `VXPolicy/VXService.` But for Knox, Apache Ranger requires
-    some different parameters which are not there in previous components. Thus, it will add only required parameters
+    some different parameters which are not there in previous components. Thus, it will add only required parameters into `VXPolicy/VXService` object. 
 
-
-HDP Ranger Authorization Configuring Advanced Authorization Settings
-
-```
-into `VXPolicy/VXService` object. When a user sends a request to the Knox create/update policy, they will only
+When a user sends a request to the Knox create/update policy, they will only
 send the parameters that are required for Knox to create/update the VXPolicy object.
 After adding new parameters into VXPolixy/VXService, Apache Ranger populates the newly-added parameters in
 corresponding services, so that it can map those objects with Entity Object.
-```
+
 3. Add newly-added fields (into database table) related parameters into entity object and populate them
     As Apache Ranger is using JPA-EclipseLink for database mapping into java, it is necessary to update the Entity
     object. For example, if for Knox policy Apache Ranger has added two new fields (`topology` and `service`) into
@@ -2822,11 +2563,13 @@ corresponding services, so that it can map those objects with Entity Object.
     table structure.
     After updating the entity object Apache Ranger will populate newly-added parameters in corresponding services
     (i.e XResourceService), so that it can communicate with the client using the updated entity object.
+
 4. Change middleware code business logic
     After adding and populating newly required parameters for new component, Apache Ranger will have to write
     business logic into file `AssetMgr`, where it may also need to do some minor changes. For example, if it wants to
     create a default policy while creating the Service, then on the basis of serviceType, Apache Ranger will create one
     default policy for the given service. Everything else will work fine, as it is common for all components.
+
 Required database changes for the new component:
 For service and policy management, Apache Ranger includes the following tables:
 - x_asset (for service)
@@ -2838,22 +2581,20 @@ two tables and will map accordingly with java object. For example, for Knox, Apa
 (`topology`, `service`) into `x_resource`. After this, it will be able to perform CRUD operation of policy and service
 for our new component, and also for previous components.
 
-## Configuring Advanced Authorization Settings..................................................
+# Configuring Advanced Authorization Settings
 
-```
 How to customize the Ranger Advanced Settings when configuring authentication.
-```
 
 HDP Ranger Authorization Configuring Advanced Authorization Settings
 
-### Developing a Custom Authorization Module..................................................................................................
+## Developing a Custom Authorization Module
 
-```
 In the Hadoop ecosystem, each component (i.e., Hive, HBase) has its own authorization implementation and ability to
 plug in a custom authorization module. To implement the centralized authorization and audit feature for a component,
 the component should support a customizable (or pluggable) authorization module.
+
 The custom component Authorization Plugin should do the following:
-```
+
 - Provide authorization based on Policies defined in Policy Admin Tool
 - Provide audit information based on the authorization decisions
 Implementing Custom Component Authorization
@@ -2861,30 +2602,27 @@ To implement the custom component authorization plugin, the Ranger common agent 
 following functionalities:
 - Ability to read all policies from Service Manager for a given service-id
 - Ability to log audit information
+
 When the custom authorization module is initialized, the module should do the following:
 1. Initiate a REST API call to the “Policy Admin Tool” to retrieve all policies associated with the specific
     component.
 2. Once the policies are available, it should:
     - be built into a custom data structure for enabling the authorization module.
+   -  kick off the policy updater thread to refresh policies from “Policy Admin Tool” at a regular interval.
+      When the custom authorization module is called to perform authorization of a component action (such as READ
+      action) on a specific component resource (such as /app folder), the authorization module will:
+    - Identify authorization decision - For each policy:policyList:
+    - If (resource in policy <match> auth-requested-resource)
+    - If (action-in-policy <match>action-requested
+    - If (current-user or current-user-groups or public-group <allowed> for the policy), Return access-allowed
+    - Identify auditing needs - For each policy:policyList
+    - If (resource in policy <match> auth-requested-resource), return policy.isAuditEnabled()
 
+## Special Requirements for High Availability Environments
 
-HDP Ranger Authorization Configuring Advanced Authorization Settings
-
-- kick off the policy updater thread to refresh policies from “Policy Admin Tool” at a regular interval.
-When the custom authorization module is called to perform authorization of a component action (such as READ
-action) on a specific component resource (such as /app folder), the authorization module will:
-- Identify authorization decision - For each policy:policyList:
-- If (resource in policy <match> auth-requested-resource)
-- If (action-in-policy <match>action-requested
-- If (current-user or current-user-groups or public-group <allowed> for the policy), Return access-allowed
-- Identify auditing needs - For each policy:policyList
-- If (resource in policy <match> auth-requested-resource), return policy.isAuditEnabled()
-
-### Special Requirements for High Availability Environments.............................................................................
-
-```
 In a High Availability (HA) environment, the primary and secondary NameNodes must be configured as described in
 the HDP System Administration Guide.
+
 To enable Ranger in the HDFS HA environment, the HDFS plugin must be set up in each NameNode, and then
 pointed to the same HDFS service set up in the Security Manager. Any policies created within that HDFS service
 are automatically synchronized to the primary and secondary NameNodes through the installed Apache Ranger
@@ -2901,154 +2639,116 @@ Primary NameNode failure does not affect the actual policy enforcement. In this 
 enforced during primary NameNode failure by the Ranger plugs at the secondary NameNodes.
 For Test Connection to be successful for HBase and HDFS in a Ranger HA environment, complete the following: In
 /etc/ranger/admin, create a symbolic link between hbase-site.xml and hdfs-site.xml:
-```
+
 ```
 cd /etc/ranger/admin
 ln -s /etc/hadoop/conf/hdfs-site.xml hdfs-site.xml
 ln -s /etc/hbase/conf/hbase-site.xml hbase-site.xml
 ```
-### Configure Advanced Usersync Settings...........................................................................................................
+## Configure Advanced Usersync Settings
 
-```
+
 To access Usersync settings, select the Advanced tab on the Customize Service page. Usersync pulls in users from
 UNIX, LDAP, or AD and populates Ranger's local user tables with these users.
-```
-```
-About this task
+
+**About this task**
+
 Configure advanced User Sync settings for the following:
-```
+
 - Unix
 - (Required) LDAP/AD
 - (Optional) LDAP/AD
 - Automatically Assign ADMIN KEYADMIN Role for External Users
 
+**Procedure**
 
-HDP Ranger Authorization Configuring Advanced Authorization Settings
-
-```
-Procedure
-```
 - Unix: If you are using UNIX authentication, the default values for the Advanced ranger-ugsync-site properties are
     the settings for UNIX authentication:
 - (Required) LDAP/AD
     a) LDAP Advanced ranger-ugsync-site Settings
 
+**Table 63: LDAP Advanced ranger-ugsync-site Settings**
 
-HDP Ranger Authorization Configuring Advanced Authorization Settings
-
-```
-Table 63: LDAP Advanced ranger-ugsync-site Settings
-```
-```
 Property Name LDAP Value
 ranger.usersync.ldap.bindkeystore Set this to the same value as the ranger.usersync.credstore.filename property, i.e, the
 default value is /usr/hdp/current/ranger-usersync/conf/ugsync.jceks
 ranger.usersync.ldap.bindalias ranger.usersync.ldap.bindalias
 ranger.usersync.source.impl.class ldap
+
 b) AD Advanced ranger-ugsync-site Settings
-```
-```
-Table 64: AD Advanced ranger-ugsync-site Settings
-```
-```
+
+**Table 64: AD Advanced ranger-ugsync-site Settings**
+
 Property Name LDAP Value
 ranger.usersync.source.impl.class ldap
-```
+
 - (Optional) LDAP/AD. If you are using LDAP or Active Directory authentication, you may need to update the
     following properties, depending upon your specific deployment characteristics.
     a) Advanced ranger-ugsync-site Settings for LDAP and AD
 
-```
-Table 65: Advanced ranger-ugsync-site Settings for LDAP and AD
-```
-```
+**Table 65: Advanced ranger-ugsync-site Settings for LDAP and AD**
+
 Property Name LDAP ranger-ugsync-site Value AD ranger-ugsync-site Value
 ranger.usersync.ldap.url ldap://127.0.0.1:389 ldap://ad-conrowoller-hostname:389
-```
-```
+
 ranger.usersync.ldap.binddn cn=ldapadmin,ou=users,
 dc=example,dc=com
-```
-```
+
 cn=adadmin,cn=Users,
 dc=example,dc=com
 ranger.usersync.ldap.ldapbindpassword secret secret
-```
-```
+
 ranger.usersync.ldap.searchBase dc=example,dc=com dc=example,dc=com
 ranger.usersync.source.impl.class org.apache.ranger. ladpusersync.
 process.LdapUserGroupBuilder
 ranger.usersync.ldap.user.searchbase ou=users, dc=example, dc=com dc=example,dc=com
-```
-```
+
 ranger.usersync.ldap.user.searchscope sub sub
-```
-```
+
 ranger.usersync.ldap.user.objectclass person person
-```
-```
+
 ranger.usersync.ldap.user.searchfilter Set to single empty space if no
 value. Do not leave it as “empty”
-```
-```
+
 (objectcategory=person)
-```
-```
+
 ranger.usersync.ldap.user.nameattribute uid or cn sAMAccountName
-```
-```
+
 ranger.usersync.ldap.user.groupnameattribute memberof,ismemberof memberof,ismemberof
-```
-```
+
 ranger.usersync.ldap.username.caseconversion none none
-```
-```
+
 ranger.usersync.ldap.groupname.caseconversion none none
-```
-```
+
 ranger.usersync.group.searchenabled * false false
-```
-```
+
 ranger.usersync.group.usermapsyncenabled * false false
-```
-```
-ranger.usersync.group.searchbase * ou=groups, dc=example, dc=com dc=example,dc=com
-```
-```
+
+ranger.usersync.group.searchbase * ou=groups, dc=example, dc=com dc=example,dc=co
 ranger.usersync.group.searchscope * sub sub
-```
-```
+
 ranger.usersync.group.objectclass * groupofnames groupofnames
-```
 
-HDP Ranger Authorization Configuring Advanced Authorization Settings
 
-```
 Property Name LDAP ranger-ugsync-site Value AD ranger-ugsync-site Value
 ranger.usersync.group.searchfilter * needed for AD authentication (member=CN={0}, OU=MyUsers,
 DC=AD-HDP, DC=COM)
 ranger.usersync.group.nameattribute * cn cn
-```
-```
+
 ranger.usersync.group.memberattributename * member member
-```
-```
+
 ranger.usersync.pagedresultsenabled * true true
-```
-```
+
 ranger.usersync.pagedresultssize *^500500
-```
-```
+
 ranger.usersync.user.searchenabled * false false
-```
-```
+
 ranger.usersync.group.search.first.enabled * false false
-```
-```
+
 * Only applies when you want to filter out groups.
 After you have finished specifying all of the settings on the Customize Services page, click Next at the bottom
 of the page to continue with the installation.
-```
+
 - Automatically Assign ADMIN KEYADMIN Role for External Users. You can use usersync to mark specific
     external users, or users in a specific external group, with ADMIN or KEYADMIN role within Ranger. This is
     useful in cases where internal users are not allowed to login to Ranger.
@@ -3065,32 +2765,23 @@ of the page to continue with the installation.
     c) Click Add.
     d) Restart Ranger.
 
-```
+
 ranger.usersync.role.assignment.list.delimiter = &
 ranger.usersync.users.groups.assignment.list.delimiter = :
 ranger.usersync.username.groupname.assignment.list.delimiter = ,
 ranger.usersync.group.based.role.assignment.rules :
 &ROLE_SYS_ADMIN:u:ldapuser_12,ldapuser2
-```
-```
-Related Information
-Set Up Hadoop Group Mapping for LDAP/AD
-```
-### Configure User Sync LDAP SSL....................................................................................................................
 
-```
+
+## Configure User Sync LDAP SSL
+
 How to configure LDAP SSL using self-signed certs in the default Ranger User Sync TrustStore.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. The default location is /usr/hdp/current/ranger-usersync/conf/mytruststore.jks for the
     ranger.usersync.truststore.file property.
 2. Alternatively, copy and edit the self-signed ca certs.
-
-
-HDP Ranger Authorization Configuring Advanced Authorization Settings
-
 3. Set the ranger.usersync.truststore.file property to that new cacert file.
 
 ```
@@ -3098,20 +2789,18 @@ cd /usr/hdp/<version>/ranger-usersync
 service ranger-usersync stop
 service ranger-usersync start
 ```
-```
+
 Where cert.pem has the LDAPS cert.
 ```
-### Set Up Database Users Without Sharing DBA Credentials............................................................................
+## Set Up Database Users Without Sharing DBA Credentials
 
-```
 If you do not wish to provide system Database Administrator (DBA) account details to the Ambari Ranger installer,
 you can use the dba_script.py Python script to create Ranger DB database users without exposing DBA account
 information to the Ambari Ranger installer. You can then run the normal Ambari Ranger installation without specify
 a DBA user name and password.
-```
-```
-Procedure
-```
+
+**Procedure**
+
 1. Download the Ranger rpm using the yum install command: yum install ranger-admin.
 2. You should see one file named dba_script.py in the /usr/hdp/current/ranger-admin directory.
 3. Get the script reviewed internally and verify that your DBA is authorized to run the script.
@@ -3135,14 +2824,13 @@ python dba_script.py -d /tmp/generated-script.sql
 6. Run the Ranger Ambari install procedure, but set Setup Database and Database User to No in the Ranger Admin
 section of the Customize Services page.
 
-### Updating Ranger Admin Passwords................................................................................................................
+## Updating Ranger Admin Passwords
 
-```
 For certain users, if you update the passwords on the Ranger Configs page, you must also update the passwords on the
 Configs page of each Ambari component that has the Ranger plugin enabled.
 Individual Ambari component configurations are not automatically updated -- the service restart will fail if you do not
 update these passwords on each component.
-```
+
 - Ranger Admin user -- The credentials for this user are set in Configs > Advanced ranger-env in the fields labeled
     admin_username (default value: admin) and admin_password (default value: admin).
 - Admin user used by Ambari to create repo/policies -- The user name for this user is set in Configs > Admin
@@ -3150,18 +2838,14 @@ update these passwords on each component.
     password for this user is set in the field labeled Ranger Admin user's password for Ambari. This password is
     specified during the Ranger installation.
 
-
-HDP Ranger Authorization Configuring Advanced Authorization Settings
-
-```
 The following image shows the location of these settings on the Ranger Configs page:
-```
-### Ranger Password Requirements.......................................................................................................................
 
-```
+## Ranger Password Requirements
+
 This topic lists password requirements for Ranger and Ranger KMS.
+
 Ranger user password requirements:
-```
+
 - Minimum of 8 characters
 - Must include at least one alphabetical and one numerical character
 - Must not include the following unsupported special characters: " ' \ `
