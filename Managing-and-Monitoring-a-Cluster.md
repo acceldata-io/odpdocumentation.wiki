@@ -3265,36 +3265,11 @@ custom.xml
 Descriptions, potential causes and possible rememdies for alerts triggered by HDFS.
 
 **Table 3: HDFS service alerts**
-Alert Alert Type Description Potential Causes Possible Remedies
-NameNode
-Blocks Health
-METRIC This service-level alert is
-triggered if the number of corrupt
-or missing blocks exceeds the
-configured critical threshold.
-Some DataNodes are down and
-the replicas that are missing
-blocks are only on those
-DataNodes.
-The corrupt or missing blocks are
-from files with a replication factor
-of 1. New replicas cannot be
-created because the only replica of
-the block is missing.
-For critical data, use a replication
-factor of 3.
-Bring up the failed DataNodes
-with missing or corrupt blocks.
-Identify the files associated with
-the missing or corrupt blocks
-by running the Hadoop fsck
-command.
-Delete the corrupt files and
-recover them from backup, if one
-exists.
-NFS Gateway
-Process
-PORT This host-level alert is triggered if
+
+Alert | Alert Type | Description | Potential Causes | Possible Remedies
+--|--|--|--|--
+NameNode Blocks Health | METRIC | This service-level alert is triggered if the number of corrupt or missing blocks exceeds the configured critical threshold. |Some DataNodes are down and the replicas that are missing blocks are only on those DataNodes. <br/> The corrupt or missing blocks are from files with a replication factor of 1. New replicas cannot be created because the only replica of the block is missing. | For critical data, use a replication factor of 3. <br/> Bring up the failed DataNodes with missing or corrupt blocks.<br/> Identify the files associated with the missing or corrupt blocks by running the Hadoop fsck command. <br/> Delete the corrupt files and recover them from backup, if one exists.
+NFS Gateway Process | PORT |This host-level alert is triggered if
 the NFS Gateway process cannot
 be confirmed as active.
 NFS Gateway is down. Check for a non-operating NFS
