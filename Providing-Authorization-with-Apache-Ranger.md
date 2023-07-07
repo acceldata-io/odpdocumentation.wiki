@@ -252,7 +252,8 @@ How to add an HBase service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon (<img width="25" alt="image" src="https://github.com/acceldataio/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c"> ) next to HBase.
+1. On the Service Manager page, click the Add icon (
+<img width="19" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/e2986132-9bc9-426b-a307-c26661d71822">) next to HBase.
 
 The Create Service page appears.
 
