@@ -1424,7 +1424,7 @@ You can also export policies from the Reports page:
 
 **Table 46: Export Policy Options**
 
-a|Service Manager Page |Reports Page
+ |Service Manager Page |Reports Page
 --|--|--
 Formats| JSON |JSON <br/>Excel <br/>CSV
 Filtering Supported | No |Yes
