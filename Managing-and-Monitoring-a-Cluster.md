@@ -23,8 +23,7 @@ Understanding cluster roles and access
 
 Simple overview of the Ambari Server, Agents and Web architecture.
 
-The Ambari Server collects data from across your cluster. Each host has a copy of the Ambari Agent, which allows
-the Ambari Server to control each host.
+The Ambari Server collects data from across your cluster. Each host has a copy of the Ambari Agent, which allows the Ambari Server to control each host.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d5c48d6a-48b1-47cd-bf50-e535af02f777)
 
@@ -58,8 +57,8 @@ to the Ambari Server host's fully qualified domain name (FQDN).
 
 1. Open a supported web browser.
 
-2. Enter the Ambari Web URL in the browser address bar.
-[http://[YOUR_AMBARI_SERVER_FQDN]:](http://[your_ambari_server_fqdn]/)
+2. Enter the Ambari Web URL in the browser address bar.<br/>
+http://[YOUR_AMBARI_SERVER_FQDN]:8080<br/>
 The **Ambari Web Sign In** page displays in your browser.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/46bd81d8-c3b4-4e42-87dd-68d224e44aae)
@@ -145,19 +144,33 @@ HDFS metrics
 Ambari Working with the cluster dashboard
 
 **HDFS Disk Usage**:- The percentage of distributed file system (DFS) used, which is a combination of DFS and non-DFS used
+
 **Data Nodes Live**:- The number of DataNodes operating, as reported from the NameNode
+
 **NameNode Heap**:- The percentage of NameNode Java Virtual Machine (JVM) heap memory used
+
 **NameNode RPC**:- The average RPC queue latency
+
 **NameNode CPU WIO**:- The percentage of CPU wait I/O
+
 **NameNode Uptime** **YARN metrics (HDP 2.1 or later stacks)**:- The NameNode uptime calculation
+
 **ResourceManager Heap**:- The percentage of ResourceManager JVM heap memory used
+
 **ResourceManager Uptime:**- The ResourceManager uptime calculation
+
 **NodeManagers Live**:-The number of DataNodes operating, as reported from the ResourceManager
+
 **YARN Memory (HBase metrics)**:- The percentage of available YARN memory (used versus. total available)
+
 **HBase Master Heap**:- The percentage of NameNode JVM heap memory used
+
 **HBase Ave Load**:- The average load on the HBase server
+
 **HBase Master Uptime**:- The HBase master uptime calculation
+
 **Region in Transition Storm metrics (HDP 2.1 or later stacks)**:- The number of HBase regions in transition
+
 **Supervisors Live**:- The number of supervisors operating as reported by the Nimbus server
 
 ## Scan operating status
@@ -290,19 +303,33 @@ You can select a different heatmap, using the **Select Metric** menu.
 **Heatmaps** supports the following metrics:
 
 **Host/Disk Space Used %**:- disk.disk_free and disk.disk_total
+
 **Host/Memory Used %**:- memory.mem_free and memory.mem_total
+
 **Host/CPU Wait I/O %**:- cpu.cpu_wio
+
 **HDFS/Bytes Read**:- dfs.datanode.bytes_read
+
 **HDFS/Bytes Written**:- dfs.datanode.bytes_written
+
 **HDFS/Garbage Collection Time**:- jvm.gcTimeMillis
+
 **HDFS/JVM Heap MemoryUsed**:- jvm.memHeapUsedM
+
 **YARN/Garbage Collection Time**:- jvm.gcTimeMillis
+
 **YARN / JVM Heap Memory Used**:- jvm.memHeapUsedM
+
 **YARN / Memory used %**:- UsedMemoryMB and AvailableMemoryMB
+
 **HBase/RegionServer read request count**:- hbase.regionserver.readRequestsCount
+
 **HBase/RegionServer write request count**:- hbase.regionserver.writeRequestsCount
+
 **HBase/RegionServer compaction queue size**:- hbase.regionserver.compactionQueueSize
+
 **HBase/RegionServer regions**:- hbase.regionserver.regions
+
 **HBase/RegionServer memstore sizes**:- hbase.regionserver.memstoreSizeMB
 
 
