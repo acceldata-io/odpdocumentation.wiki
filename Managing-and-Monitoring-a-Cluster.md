@@ -853,45 +853,56 @@ Your list of hosts shows that Maintenance Mode is set for hosts c7401 and c7403:
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d9448187-235f-426f-9813-74601045f53d)
  
-Example
-If you hover your cursor over each Maintenance Mode icon that appears in the hosts list, you see the following
-information:
-Hosts c7401 and c7403 are in Maintenance Mode.
-On host c7401, HBaseMaster, HDFS client, NameNode, and ZooKeeper Server are also in Maintenance Mode.
-On host c7403, 15 components are in Maintenance Mode.
-On host c7402, HDFS client and Secondary NameNode are in Maintenance Mode, even though the host is not.
-Notice also how the DataNode is affected by setting Maintenance Mode on this host:
-Alerts are suppressed for the DataNode.
-DataNode is omitted from HDFS Start/Stop/Restart All, Rolling Restart.
-DataNode is omitted from all Bulk Operations except Turn Maintenance Mode ON/OFF.
-DataNode is omitted from Start All and / Stop All components.
-DataNode is omitted from a host-level restart/restart all/stop all/start.
-Set Maintenance Mode for a service.................................................................................................................
-How to set Maintenance Mode for a service and what happens when you do.
-About this task
-Setting Maintenance Mode enables you to suppress alerts and omit bulk operations for specific services, components,
-and hosts in an Ambari-managed cluster. Explicitly setting Maintenance Mode for a service implicitly sets
-Ambari Establishing Rack Awareness
+**Example**
 
-Maintenance Mode for components and hosts that run the service. While Maintenance Mode prevents bulk operations
-being performed on the service, component, or host, you may explicitly start and stop a service, component, or host
-while in Maintenance Mode.
-Procedure
-Using Services, click a service name.
-For example, HDFS.
-Click Actions, then click Turn On Maintenance Mode.
-Click OK to confirm.
-Notice, on Services Summary that Maintenance Mode turns on for the NameNode and SNameNode components.
-Establishing Rack Awareness................................................................................
+
+If you hover your cursor over each Maintenance Mode icon that appears in the hosts list, you see the following information:
+
+* Hosts c7401 and c7403 are in Maintenance Mode.
+* On host c7401, HBaseMaster, HDFS client, NameNode, and ZooKeeper Server are also in Maintenance Mode.
+* On host c7403, 15 components are in Maintenance Mode.
+* On host c7402, HDFS client and Secondary NameNode are in Maintenance Mode, even though the host is not.
+
+Notice also how the DataNode is affected by setting Maintenance Mode on this host:
+
+* Alerts are suppressed for the DataNode.
+* DataNode is omitted from HDFS Start/Stop/Restart All, Rolling Restart.
+* DataNode is omitted from all Bulk Operations except Turn Maintenance Mode ON/OFF.
+* DataNode is omitted from Start All and / Stop All components.
+* DataNode is omitted from a host-level restart/restart all/stop all/start.
+
+## Set Maintenance Mode for a service
+
+How to set Maintenance Mode for a service and what happens when you do.
+
+**About this task**
+Setting Maintenance Mode enables you to suppress alerts and omit bulk operations for specific services, components, and hosts in an Ambari-managed cluster. Explicitly setting Maintenance Mode for a service implicitly sets Maintenance Mode for components and hosts that run the service. While Maintenance Mode prevents bulk operations being performed on the service, component, or host, you may explicitly start and stop a service, component, or host while in Maintenance Mode.
+
+**Procedure**
+
+1. Using **Services**, click a service name. <br/>
+For example, HDFS. <br/>
+
+2. Click Actions, then click Turn On Maintenance Mode. <br/>
+
+3. Click **OK** to confirm. <br/>
+Notice, on **Services Summary** that Maintenance Mode turns on for the NameNode and SNameNode components.
+
+# Establishing Rack Awareness
+
 The term Rack Awareness means defining the physical rack on which a cluster host resides. Establishing Rack
 awareness can increase availability of data blocks and improve cluster performance. Co-locating data replication
 blocks on one physical rack speeds replication operations. The HDFS balancer and DataNode decommissioning are
 rack-aware operations. Rack awareness is not established by default, when a cluster is deployed or a new host is
 added, using Ambari. Instead the entire cluster is assigned to one, default rack.
+
 You can establish rack awareness in two ways. Either you can set the rack ID using Ambari or you can set the rack ID
 using a custom topology script.
-Set the rack id for Ambari.................................................................................................................................
-About this task
+
+## Set the rack id for Ambari
+
+**About this task**
+
 By setting the Rack ID, you can enable Ambari to manage rack information for hosts, including displaying the hosts
 in heatmaps by Rack ID, enabling users to filter and find hosts on the Hosts page, using that Rack ID. If HDFS is
 installed in your cluster, Ambari passes this Rack ID information to HDFS using a topology script. Ambari generates
