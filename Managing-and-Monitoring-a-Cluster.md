@@ -1,4 +1,4 @@
-# Introducing Ambari Operations Contents
+# Introducing Ambari Operations
 
 Apache Ambari collects a wide range of information from cluster nodes and services and displays that information in
 an easy-to-use, centralized interface known as Ambari Web.
