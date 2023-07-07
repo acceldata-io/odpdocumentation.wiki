@@ -1746,8 +1746,7 @@ Field | Description
 --|--
 Select Group | Specify the groups to which this policy applies. <br/>The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify one or more users to which this policy applies.
-Access Types | Currently select is the only available access type. This will be use in conjunction with the WHERE clause specified in the Row Level
-Filter field.
+Access Types | Currently select is the only available access type.
 Select Masking Type | To create a row filter for the specified users and groups, click Select Masking Option, then select a masking type: <br/>* Redact – mask all alphabetic characters with "x" and all numeric characters with "n". <br/> * Partial mask: show last 4 – Show only the last four characters. <br/> * Partial mask: show first 4 – Show only the first four characters. <br/>* Hash – Replace all characters with a hash of entire cell value.<br/>* Nullify – Replace all characters with a NULL value.<br/>* Unmasked (retain original value) – No masking is applied.<br/>* Date: show only year – Show only the year portion of a date string and default the month and day to 01/01<br/>* Custom – Specify a custom masked value or expression. Custom masking can use any valid Hive UDF (Hive that returns the same data type as the data type in the column being masked). <br/><br/>Masking conditions are evaluated in the order listed in the policy. The condition at the top of the Masking Conditions list is applied first, then the second, then the third, and so on.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/690e0ddb-d2ea-47c5-8afa-32466baf8909)
@@ -1807,9 +1806,8 @@ Field | Description
 Select Group | Specify the groups to which this policy applies. <br/>The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify one or more users to which this policy applies.
 Policy Conditions (applied at the item level) | Click Add Conditions to add policy conditions. Currently "Accessed after expiry_date? (yes/no)" is the only available policy condition. <br/>"**Accessed after expiry_date (yes/no)?**": To set this condition, type yes in the text box, then click the check mark button to add the condition.<br/>**Enter boolean expression**: Available for allow or deny conditions on tag-based policies. For examples and details, see “Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions”.
-Access Types | Currently select is the only available access type. This will be use in conjunction with the WHERE clause specified in the Row Level
-Filter field.
-Select Masking Type | To create a row filter for the specified users and groups, click Select Masking Option, then select a masking type: <br/>* Redact – mask all alphabetic characters with "x" and all numeric characters with "n". <br/> * Partial mask: show last 4 – Show only the last four characters. <br/> * Partial mask: show first 4 – Show only the first four characters. <br/>* Hash – Replace all characters with a hash of entire cell value.<br/>* Nullify – Replace all characters with a NULL value.<br/>* Unmasked (retain original value) – No masking is applied.<br/>* Date: show only year – Show only the year portion of a date string and default the month and day to 01/01<br/>* Custom – Specify a custom masked value or expression. Custom masking can use any valid Hive UDF (Hive that returns the same data type as the data type in the column being masked). <br/><br/>Masking conditions are evaluated in the order listed in the policy. The condition at the top of the Masking Conditions list is applied first, then the second, then the third, and so on.
+Access Types | Currently select is the only available access type for the hive component.
+Select Masking Options | To create a row filter for the specified users and groups, click Select Masking Option, then select a masking type: <br/>* Redact – mask all alphabetic characters with "x" and all numeric characters with "n". <br/> * Partial mask: show last 4 – Show only the last four characters. <br/> * Partial mask: show first 4 – Show only the first four characters. <br/>* Hash – Replace all characters with a hash of entire cell value.<br/>* Nullify – Replace all characters with a NULL value.<br/>* Unmasked (retain original value) – No masking is applied.<br/>* Date: show only year – Show only the year portion of a date string and default the month and day to 01/01<br/>* Custom – Specify a custom masked value or expression. Custom masking can use any valid Hive UDF (Hive that returns the same data type as the data type in the column being masked). <br/><br/>Masking conditions are evaluated in the order listed in the policy. The condition at the top of the Masking Conditions list is applied first, then the second, then the third, and so on.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e1ebf527-c6a7-4dcc-8d72-d0e278b20e03)
 
@@ -1835,7 +1833,8 @@ use Ranger TagSync to synchronize the Ranger tag store with an external metadata
 
 **Procedure**
 
-1. Select Access Manager > Tag Based Policies, then click the Add icon ( ) in the TAG box on the Service Manager page.
+1. Select Access Manager > Tag Based Policies, then click the Add icon (
+<img width="19" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/5bb1c173-6407-4011-bdce-3dceb7891413">) in the TAG box on the Service Manager page.
 2. On the Create Service page, type in a service name and an optional description. The service is enabled by default,
    but you can disable it by selecting Disabled. To add the service, click Add.
 3. The new tag service appears on the Service Manager page.
