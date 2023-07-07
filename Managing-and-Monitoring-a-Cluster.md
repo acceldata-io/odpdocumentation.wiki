@@ -1937,332 +1937,505 @@ Edited values, also called stale configs, show an Undo option.
 Restart all affected services.
 
 
-Edit specific configuration properties................................................................................................................
-Use Configs > Advanced for each service to access groups of individual properties that affect performance of that
+## Edit specific configuration properties
+
+Use **Configs > Advanced** for each service to access groups of individual properties that affect performance of that
 service.
-Procedure
-For a service, click Configs > Advanced, and expand a category.
-Edit the value for any property.
+
+**Procedure**
+
+1. For a service, click **Configs > Advanced**, and expand a category.
+
+2. Edit the value for any property.
 Edited values, also called stale configs, show an Undo option.
-Click Save.
-Enter a description for this configuration version that includes your current changes.
-Review and confirm each recommended change.
-What to do next
+
+3. Click **Save**.
+
+4. Enter a description for this configuration version that includes your current changes.
+
+5. Review and confirm each recommended change.
+
+**What to do next**
+
 Restart all affected services.
-Review and confirm configuration changes.......................................................................................................
-When you change a configuration setting, use Dependent Configurations to confirm other, related configuration
-changes.
-Before you begin
-Change a confguration poperty. As prompted, click Show Details.
-About this task
+
+## Review and confirm configuration changes
+
+When you change a configuration setting, use **Dependent Configurations** to confirm other, related configuration changes.
+
+**Before you begin**
+
+Change a confguration poperty. As prompted, click **Show Details**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/73b743a9-a4d8-479d-b373-9e8fded5cd69)
+
+**About this task**
+
 When you change a configuration property value, the Ambari Stack Advisor captures and recommends changes to all
 related configuration properties affected by your original change. Changing a single property, a Smart Configuration,
 and other actions; such as adding or deleting a service, host, or ZooKeeper Server, moving a master, or enabling high
 availability for a component, all require that you review and confirm related configuration changes. For example,
-if you increase the Minimum Container Size (Memory) setting for YARN, Dependent Configurations lists all
+if you increase the Minimum Container Size (Memory) setting for YARN, **Dependent Configurations** lists all
 recommended changes that you must review and (optionally) accept.
-Ambari Managing service configuration settings
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/47c7fd4a-f431-479d-86e5-5feea91ed321)
 
 Types of changes are highlighted in the following colors:
-Value Changes Yellow
-Added Properties Green
-Deleted properties Red
-To review and confirm changes to configuration properties:
-Procedure
-In Dependent Configurations, for each listed property review the summary information.
-If the change is acceptable, proceed to review the next property in the list.
-If the change is not acceptable, click the check mark in the blue box to the right of the listed property change.
-Clicking the check mark clears the box. Changes for which you clear the box are not confirmed and will not occur.
-After reviewing all listed changes, click OK to confirm that all marked changes occur.
-What to do next
-Restart any components marked for restart to utilize the changes you confirmed.
-Ambari Managing service configuration settings
 
-Restart components.............................................................................................................................................
+* **Value Changes** :- Yellow <br/>
+* **Added Properties**:- Green <br/>
+* **Deleted properties**:- Red
+
+To review and confirm changes to configuration properties:
+
+**Procedure**
+
+1. In **Dependent Configurations**, for each listed property review the summary information.
+
+2. If the change is acceptable, proceed to review the next property in the list.
+
+3. If the change is not acceptable, click the check mark in the blue box to the right of the listed property change.
+
+Clicking the check mark clears the box. Changes for which you clear the box are not confirmed and will not occur.
+
+4. After reviewing all listed changes, click **OK** to confirm that all marked changes occur.
+
+**What to do next**
+Restart any components marked for restart to utilize the changes you confirmed.
+
+## Restart components
+
 Use Restart options to start service components using new configuration properties.
-Before you begin
+
+**Before you begin**
+
 Edit and save configurations for one or more services.
-About this task
+
+**About this task**
+
 After editing and saving configuration changes, a Restart indicator appears next to components that require
 restarting. You must restart components affected by a configuration change so that the component uses the updated
 configuration values.
-Procedure
-Click the indicated Components or Hosts links to view details about the requested restart.
-Click Restart and then click the appropriate action.
+
+**Procedure**
+
+1. Click the indicated Components or Hosts links to view details about the requested restart.
+
+2. Click **Restart** and then click the appropriate action.
 For example, options to restart YARN components include the following:
-Download client configuration files for a service.............................................................................................
-Use the Services > Actions > Download Client Configs option to download client configurations for a single
-service.
-About this task
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5c5a2df6-2832-4ba0-9a7d-7db7f89bc43f)
+
+## Download client configuration files for a service
+
+Use the **Services > Actions > Download Client Configs** option to download client configurations for a single service.
+
+**About this task**
+
 Client configuration files include; .xml files, env-sh scripts, and log4j properties used to configure Hadoop services.
 For services that include client components (most services except SmartSense and Ambari Metrics Service), you can
 download the client configuration files associated with that service. You can also download the client configuration
 files for your entire cluster as a single archive. To download client configuration files for a single service:
-Procedure
-In Ambari Web > Services, click the service for which you want to download configurations.
-Click Actions.
-Click Download Client Configs.
-Your browser downloads a tarball archive containing only the client configuration files for that service to your
-default, local downloads directory.
-If prompted to save or open the client configs bundle,
-Ambari Managing service configuration settings
 
-Click Save File, then click OK.
-Download all client configuration files for a cluster.........................................................................................
-Use the Ambari Web > Services > ... > Download All Client Configs option to download all client configurations
-for your cluster.
-About this task
+**Procedure**
+
+1. In **Ambari Web > Services**, click the service for which you want to download configurations.
+
+2. Click **Actions**.
+
+3. Click **Download Client Configs**.
+
+Your browser downloads a tarball archive containing only the client configuration files for that service to your default, local downloads directory.
+
+If prompted to save or open the client configs bundle,
+
+4. Ambari Managing service configuration settings
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9e9efb97-57dc-412c-bd82-9ccb5494f792)
+
+Click **Save File**, then click **OK**.
+
+## Download all client configuration files for a cluster
+
+Use the **Ambari Web > Services > ... > Download All Client Configs** option to download all client configurations for your cluster.
+
+**About this task**
+
 Client configuration files include; .xml files, env-sh scripts, and log4j properties used to configure Hadoop services.
 For services that include client components (most services except SmartSense and Ambari Metrics Service), you can
 download the client configuration files associated with that service. You can also download the client configuration
 files for your entire cluster as a single archive. To download client configuration files for your entire cluster:
-Procedure
-In Ambari Web > Services > ..., click Download All Client Configs.
-Ambari Managing service configuration versions
+
+**Procedure**
+
+1. In **Ambari Web > Services > ...,** click **Download All Client Configs**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/7d99cf0a-d5bf-4400-b806-8091c93762df)
 
 Your browser downloads a tarball archive containing all client configuration files for your cluster to your default,
 local downloads directory.
-If prompted to save or open the cluster configs bundle, click Save File, then click OK.
-Managing service configuration versions.............................................................
-Use Ambari Web > Services > [SERVICE_NAME] > Configs, to manage configuration versions.
-Ambari enables you to manage configurations associated with a service. You can make changes to configurations, see
-a history of changes, compare and revert changes, and push configuration changes to the cluster hosts.
-Related Information
-Review and confirm configuration changes
-Restart all required services
-Understanding service configuration versions...................................................................................................
+
+2. If prompted to save or open the cluster configs bundle, click **Save File**, then click **OK**.
+
+# Managing service configuration versions
+
+Use **Ambari Web > Services > [SERVICE_NAME] > Configs**, to manage configuration versions.
+
+Ambari enables you to manage configurations associated with a service. You can make changes to configurations, see a history of changes, compare and revert changes, and push configuration changes to the cluster hosts.
+
+## Understanding service configuration versions
+
 Ambari creates and stores a unique configuration version when you change any property value in a config type.
 It is important to understand how service configurations are organized and stored in Ambari. Properties are grouped
 into configuration types. A set of config types composes the set of configurations for a service.
+
 For example, the Hadoop Distributed File System (HDFS) service includes the hdfs-site, core-site, hdfs-log4j,
-hadoop-env, and hadoop-policy config types. Using Ambari Web, browse to Services > HDFS > Configs, to edit the
+hadoop-env, and hadoop-policy config types. Using **Ambari Web**, browse to **Services > HDFS > Configs**, to edit the
 configuration properties for these config types.
+
 Ambari performs configuration versioning at the service level. Therefore, when you modify a configuration property
 in a service, Ambari creates a service config version. The following figure shows version 1 (V1) and version 2 (V2)
 of a service configuration with a change to a property in Config Type A. When you changie a property value in
 Config Type A in V1, Ambari creates V2.
-Ambari Managing service configuration versions
 
-Service configuration terminology.....................................................................................................................
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/684fa1a9-db70-4ccf-86bf-c36e16db595b)
+
+## Service configuration terminology
+
 Terms and concepts that describe configuration versioning.
-configuration property Configuration property managed by Ambari, such as
-NameNode heap size or replication factor
-configuration type (config type) Group of configuration properties: for example, hdfs-site
-service configurations Set of configuration types for a particular service: for
-example, hdfs-site and core-site as part of the HDFS
-service configuration
-change notes Optional notes to save with a service configuration
-change
-service config version (SCV) A particular version of a configuration for a specific
-service
-host config group (HCG) A set of configuration properties to apply to a specific set
-of hosts
-Save a service configuration change..................................................................................................................
+
+* **configuration property**:- Configuration property managed by Ambari, such as NameNode heap size or replication factor
+* **configuration type (config type)** Group of configuration properties: for example, hdfs-site
+* **service configurations** Set of configuration types for a particular service: for example, hdfs-site and core-site as part of the HDFS service configuration
+* **change notes** Optional notes to save with a service configuration change
+* **service config version (SCV)** A particular version of a configuration for a specific service
+* **host config group (HCG)** A set of configuration properties to apply to a specific set of hosts
+
+## Save a service configuration change
+
 Describe any changes you make to service configs as you save the changes, to store descriptive information in the
 service configuration version history.
-About this task
-Any change that you make to a configuration property creates a new configuration version.
-Procedure
-For a service, in Configs, change the value of a configuration property.
-Choose Save.
-Save Configuration prompts you to describe and save the change.
-Ambari Managing service configuration versions
 
-Optionally, enter text that describes the change.
-Then, click one of the following options:
-Option To:
-Cancel continue editing
-Discard leave the control without making any changes
-Save confirm your change
-Results
-After saving your change(s), a new service configuration version appears in Configs.
-What to do next
+**About this task**
+
+Any change that you make to a configuration property creates a new configuration version.
+
+**Procedure**
+
+1. For a service, in **Configs**, change the value of a configuration property.
+
+2. Choose **Save**.
+
+**Save Configuration** prompts you to describe and save the change.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/bd3be565-7fc4-40a0-98cb-bfd31a89eb41)
+
+3. Optionally, enter text that describes the change.
+
+4. Then, click one of the following options:
+
+Option | To:
+--|--
+Cancel | continue editing
+Discard | leave the control without making any changes
+Save |confirm your change
+
+**Results**
+
+After saving your change(s), a new service configuration version appears in **Configs**.
+
+**What to do next**
+
 Restart affected components, as prompted.
-View service configuration history....................................................................................................................
+
+## View service configuration history
+
 Ambari saves previous versions of configurations and provides access to them for comparision and revert.
-About this task
+
+**About this task**
+
 Ambari Web provides two ways to view your configuration change history. The Dashboard page includes the
 Config History tab. Each service page provides a Configs tab, specific to that service. Using Configs enables you to
 quickly access the most recent changes to a service configuration.
-Procedure
-From the Dashboard, click Config History
-Ambari Managing service configuration versions
 
-Config History shows all versions across all services, with each version number and the date and time the version
+**Procedure**
+
+1. From the **Dashboard**, click **Config History**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/b8896ced-6d7c-483f-8486-e1889e37c84c)
+
+**Config History** shows all versions across all services, with each version number and the date and time the version
 was created. You can also see which user authored the change, and any notes about the change. Use controls on
-Config History to filter, sort, and search across versions.
-For a selected service, click Configs, then expand Version:
-Configs shows you details of the most recent configuration version by default. Use the version scrollbar to see
-previous config versions.
-From the Version list, click any version in to view detailed information.
-Ambari Managing service configuration versions
+**Config History** to filter, sort, and search across versions.
+
+* For a selected service, click **Configs**, then expand **Version**:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/b9147204-5711-466a-8554-079caadfc2e3)
+
+**Configs** shows you details of the most recent configuration version by default. Use the version scrollbar to see previous config versions.
+
+* From the Version list, click any version in to view detailed information.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f6987aa6-c449-4dac-a40f-6ab843499572)
 
 Click one of the following options:
-Select
-Option
-To:
-Click a
-Version
-display detailed information for the selected version in Configs
-display and compare two versions
-apply configs from the currently selected version to the cluster
-What to do next
-If you choose Make Current, restart any affected services after changing versions.
-Compare service configuration versions............................................................................................................
-Use Compare Versions to display differences between the current configruation version and an older one.
-About this task
-Services > [SERVICE_NAME] > Configs displays specific property values from the current service configuration.
-Configs also supports comparing details from the current version with a previous one. All versions of a service
+
+Select Option | To:
+--|--
+Click a Version | display detailed information for the selected version in **Configs**
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/84cefb61-2f46-4b0c-897f-477ea9a9ca88) | display and compare two versions
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8e879559-d61b-4399-8e50-a4f79b6e7bbe) | apply configs from the currently selected version to the cluster.
+
+**What to do next**
+
+If you choose **Make Current**, restart any affected services after changing versions.
+
+## Compare service configuration versions
+
+Use **Compare Versions** to display differences between the current configruation version and an older one.
+
+**About this task**
+
+**Services > [SERVICE_NAME] > Configs** displays specific property values from the current service configuration.
+**Configs** also supports comparing details from the current version with a previous one. All versions of a service
 configuration history display as version-numbered rows in the Versions menu. When browsing multiple config
 versions displayed in the Versions menu, hover your cursor over a version block to display options to view, compare,
 or make current.
-Procedure
-While details of the current version diplay on Configs, find a version you want to compare with the current one,
-using the Versions menu.
+
+**Procedure**
+
+1. While details of the current version diplay on Configs, find a version you want to compare with the current one, using the **Versions** menu.
+
 For example, if you want to compare the current version 7 to 6, find version 6 in the Versions menu.
-In the Versions menu, hover your cursor over the V2 block to display options, then click
-.
-Configs displays a comparison of V6 to V7. Specific differences appear in the main window.
-Ambari Managing service configuration versions
+
+In the **Versions** menu, hover your cursor over the V2 block to display options, then click
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/0ac9d8e2-684a-4aa2-a609-5488835161a4)
+
+**Configs** displays a comparison of V6 to V7. Specific differences appear in the main window.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e4c6830c-bf1f-415a-bcc4-01db4dd0cf89)
 
 In this example, V6 differs from V7 by nine properties.
-To filter the comparison, expand the Filter menu, and select an option.
-For example, to display only properties with changes between two versions, in Filters, click Changed Properties.
-Ambari Managing HDFS
 
-To close Comparing Changes, click the X.
-What to do next
-If you want to revert the service to use the older version settings, click Make [PREVIOUS_VERSION] Current.
-Make a previous service version current...........................................................................................................
-Use Make Current to revert a cluster to operate using a previous configuration version.
-About this task
-[SERVICE_NAME] > Configs displays specific property values from the current service configuration. Configs
+3. To filter the comparison, expand the **Filter** menu, and select an option.
+
+For example, to display only properties with changes between two versions, in **Filters**, click **Changed Properties**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f3b4d9f0-e0b5-4b01-be45-38a15c4670ad)
+
+
+4. To close **Comparing Changes**, click the X.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/6d71ced6-d3e2-471b-ba28-c729cdc80178)
+
+**What to do next**
+
+If you want to revert the service to use the older version settings, click **Make [PREVIOUS_VERSION] Current**.
+
+## Make a previous service version current
+
+Use **Make Current** to revert a cluster to operate using a previous configuration version.
+
+**About this task**
+
+**[SERVICE_NAME] > Configs** displays specific property values from the current service configuration. **Configs**
 also supports comparing details from the current version with a previous one. All versions in a service configuration
 history display as version-numbered rows across the Versions menu. When browsing multiple config versions
-displayed in the Versions menu, click a version row to display options to view, compare, or make current. The Make
-Current option reverts the cluster to operate using a previous config version. Make Current creates (clones) a new,
+displayed in the **Versions** menu, click a version row to display options to view, compare, or make current. The Make
+Current option reverts the cluster to operate using a previous config version. **Make Current** creates (clones) a new,
 current service configuration version using the configuration properties from the older version you are comparing.
-Procedure
-From the Version list, click any version, then click Make Current.
-What to do next
+
+**Procedure**
+
+* From the Version list, click any version, then click Make Current.
+
+**What to do next**
+
 After initiating the Make Current operation, Make Current Confirmation prompts you to enter text that descibes the
 new version. To confirm and save the new version after typing descriptive text, click Make Current.
-Managing HDFS.....................................................................................................
-This section contains information specific to rebalancing and tuning garbage collection in Hadoop Distributed File
-System (HDFS).
-Rebalance HDFS blocks.....................................................................................................................................
-Ambari Managing HDFS
 
-About this task
-HDFS provides a balancer utility to help balance the blocks across DataNodes in the cluster. To initiate a balancing
-process, follow these steps:
-Procedure
-In Ambari Web, browse to Services > HDFS > Summary.
-Click Service Actions > Rebalance HDFS.
-Enter the Balance Threshold value as a percentage of disk capacity.
-Click Start.
-What to do next
+# Managing HDFS
+
+This section contains information specific to rebalancing and tuning garbage collection in Hadoop Distributed File System (HDFS).
+
+## Rebalance HDFS blocks
+
+**About this task**
+
+HDFS provides a balancer utility to help balance the blocks across DataNodes in the cluster. To initiate a balancing process, follow these steps:
+
+**Procedure**
+
+1. In Ambari Web, browse to **Services > HDFS > Summary**.
+
+2. Click **Service Actions > Rebalance HDFS**.
+
+3. Enter the **Balance Threshold** value as a percentage of disk capacity.
+
+4. Click **Start**.
+
+**What to do next**
+
 You can monitor or cancel a rebalance process by opening Background Operations.
-Tune HDFS garbage collection..........................................................................................................................
-About this task
+
+## Tune HDFS garbage collection
+
+**About this task**
+
 The Concurrent Mark Sweep (CMS) garbage collection (GC) process includes a set of heuristic rules used to trigger
 garbage collection. This makes garbage collection less predictable and tends to delay collection until capacity is
 reached, creating a Full GC error (which might pause all processes). Ambari sets default parameter values for many
 properties during cluster deployment. Within the export HADOOP_NameNode_Opts= clause of the hadoop-env
 template, two parameters that affect the CMS GC process have the following default settings:
--XX:+UseCMSInitiatingOccupancyOnly
+
+* XX:+UseCMSInitiatingOccupancyOnly
+
 prevents the use of GC heuristics.
--XX:CMSInitiatingOccupancyFraction=
+
+* XX:CMSInitiatingOccupancyFraction=
+
 tells the Java VM when the CMS collector should be triggered.
+
 If this percent is set too low, the CMS collector runs too often; if it is set too high, the CMS collector is triggered too
 late, and concurrent mode failure might occur. The default setting for -XX:CMSInitiatingOccupancyFraction is 70,
 which means that the application should utilize less than 70% of capacity. To tune garbage collection by modifying
 the NameNode CMS GC parameters, follow these steps:
-Procedure
-In Ambari Web, browse to Services > HDFS.
-Open the Configs tab and browse to Advanced > Advanced hadoop-env.
-Edit the hadoop-env template.
-Save your configurations and restart, as prompted.
-Customize the HDFS home directory................................................................................................................
-About this task
-By default, the HDFS home directory is set to /user/[USER_NAME]. You can use the dfs.user.home.base.dir property
-to customize the HDFS home directory.
-Procedure
-In Ambari Web, browse to Services > HDFS > Configs > Advanced.
-Click Custom hdfs-site, then click Add Property.
-Ambari Managing HDFS
 
-On the Add Property pop-up, add the following property:
+**Procedure**
+
+1. In **Ambari Web**, browse to **Services > HDFS**.
+
+2. Open the **Configs** tab and browse to **Advanced > Advanced hadoop-env**.
+
+3. Edit the hadoop-env template.
+
+4. Save your configurations and restart, as prompted.
+
+## Customize the HDFS home directory
+
+**About this task**
+
+By default, the HDFS home directory is set to /user/[USER_NAME]. You can use the dfs.user.home.base.dir property to customize the HDFS home directory.
+
+**Procedure**
+
+1. In **Ambari Web**, browse to **Services > HDFS > Configs > Advanced**.
+
+2. Click **Custom hdfs-site**, then click **Add Property**.
+
+3. On the **Add Property** pop-up, add the following property:
+
 dfs.user.home.base.dir=[HOME_DIRECTORY]
+
 Where [HOME_DIRECTORY] is the path to the new home directory.
-Click Add, then save the new configuration and restart, as prompted.
-Configure HDFS Federation...............................................................................................................................
-An HDFS federation allows you to scale a cluster horizontally by configuring multiple namespaces and NameNodes.
-The DataNodes in the cluster are available as a common block of storage for every NameNode in the federation.
-Before you begin
-Ensure that you have planned for a cluster maintenance window before configuring the HDFS federation because
-all the cluster services are restarted during the process of configuration.
-Verify that you have configured HA for all the NameNodes that you want to include in the federation.
-About this task
+
+4. Click **Add**, then save the new configuration and restart, as prompted.
+
+## Configure HDFS Federation
+An HDFS federation allows you to scale a cluster horizontally by configuring multiple namespaces and NameNodes. The DataNodes in the cluster are available as a common block of storage for every NameNode in the federation.
+
+**Before you begin**
+
+* Ensure that you have planned for a cluster maintenance window before configuring the HDFS federation because all the cluster services are restarted during the process of configuration.
+* Verify that you have configured HA for all the NameNodes that you want to include in the federation.
+
+**About this task**
+
 You must associate every NameNode you want to include in a federation with a namespace. You can configure a
 maximum of four namespaces in a federated environment.
-Procedure
-In Ambari Web, select Services > HDFS > Summary.
-Click Actions > Add New HDFS Namespace.
-The Add New HDFS Namespace wizard launches. The wizard describes the set of automated and manual steps
-you must perform to add the new namespace.
-On the Get Started page, type in a NameService ID and click Next.
-On the Select Hosts page, select a host for the additional NameNodes and JournalNodes, and click Next.
-Ambari Managing HDFS
 
-On the Review page, confirm your host selections and click Next.
-On the Configure Components page, monitor the progress bars as the wizard completes adding the new
-namespace, then click Complete.
-Ambari Managing HDFS
+**Procedure**
 
-After the Ambari Web UI reloads, you may see some alert notifications. Wait a few minutes until all the services
-restart.
-You can navigate to Services > HDFS > Summary to view details of the newly added namespace.
-Note: If the process of adding the new namespace does not complete, then you must update the
-configuration properties of the NameNodes so that the cluster reverts to its earlier functional state.
-Configure ViewFs...............................................................................................................................................
+1. In **Ambari Web**, select **Services > HDFS > Summary**.
+
+2. Click **Actions > Add New HDFS Namespace**.
+
+The Add New HDFS Namespace wizard launches. The wizard describes the set of automated and manual steps you must perform to add the new namespace.
+
+3. On the **Get Started** page, type in a NameService ID and click **Next**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/a93e85d6-38f5-4a4b-8050-b8fcd5004e67)
+
+4. On the **Select Hosts** page, select a host for the additional NameNodes and JournalNodes, and click **Next**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f1a18fa8-500b-4188-a2f0-658d8ed88e2e)
+
+5. On the **Review** page, confirm your host selections and click **Next**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/1c0984d0-c738-43ba-9be9-9ced039306bf)
+
+6. On the Configure Components page, monitor the progress bars as the wizard completes adding the new
+namespace, then click **Complete**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f5cd1932-b278-4721-9167-c78a51c4f562)
+
+
+After the Ambari Web UI reloads, you may see some alert notifications. Wait a few minutes until all the services restart.
+
+You can navigate to **Services > HDFS > Summary** to view details of the newly added namespace.
+>**Note:** 
+>
+>If the process of adding the new namespace does not complete, then you must update the configuration properties of the NameNodes so that the cluster reverts to its earlier functional state.
+
+## Configure ViewFs 
+
 Configure ViewFs to create common views for file and directory paths corresponding to locations on different
 NameNodes of a federated HDFS cluster by specifying mount table entries. You can use Ambari Web UI to specify
 ViewFs as the default file system, and specify mount table entries for the file and directory paths.
-Before you begin
-Verify that you have configured HDFS federation for the cluster.
-About this task
-You can either specify the ViewFs mount table entries as key-value pairs in core-site.xml, or add a separate
-configuration file containing the mount paths.
-ViewFs is not supported on Hive clusters.
-Procedure
-In Ambari Web, select Services > HDFS > Configs, and navigate to Advanced core-site.
-Update the value of the fs.defaultFS property to viewfs://.
-For example, if your cluster is named Clusterx, set the value to viewfs://ClusterX.
-This sets ViewFs as the default file system.
-Note: Updating fs.defaultFS to ViewFs also updates the default root to point to the ViewFs root.
-Therefore, you must remap any directory paths mounted earlier to point to the namespaces that contain
-those directories.
-Use either of the following options to specify the mount table entries for the file and directory paths.
-Key-value pairs in core-site.xml:
-a. Navigate to Custom core-site.
-Ambari Start Kerberos wizard from Ambari Web
 
-b. Click Add property.
-c. Add a path name property as the key, its corresponding mount point as the value, and click Add.
+**Before you begin**
+
+Verify that you have configured HDFS federation for the cluster.
+
+**About this task**
+
+* You can either specify the ViewFs mount table entries as key-value pairs in core-site.xml, or add a separate configuration file containing the mount paths.
+* ViewFs is not supported on Hive clusters.
+
+**Procedure**
+
+1. In Ambari Web, select **Services > HDFS > Configs**, and navigate to **Advanced core-site**.
+
+2. Update the value of the fs.defaultFS property to viewfs://.
+
+For example, if your cluster is named Clusterx, set the value to viewfs://ClusterX.
+
+This sets ViewFs as the default file system.
+>**Note:** 
+>
+>Updating fs.defaultFS to ViewFs also updates the default root to point to the ViewFs root. Therefore, you must remap any directory paths mounted earlier to point to the namespaces that contain those directories.
+
+3. Use either of the following options to specify the mount table entries for the file and directory paths.
+Key-value pairs in core-site.xml:
+
+  a. Navigate to Custom core-site.
+  b. Click **Add property**.
+  c. Add a path name property as the key, its corresponding mount point as the value, and click **Add**.
+
 Add similar key-value pairs for all the file and directory paths you want to mount.
-For example, if ClusterX has a directory named /tmp in the namespace ns1 and another directory named /foo in
-the namespace ns2, you can define the following key-value pairs:
-Key Value
-fs.viewfs.mounttable.ClusterX.link./tmp hdfs://ns1/tmp
-fs.viewfs.mounttable.ClusterX.link./foo hdfs://ns2/foo
-d. Click Save.
-e. Add a description of the configuration changes, and click Save.
+
+For example, if ClusterX has a directory named /tmp in the namespace ns1 and another directory named /foo in the namespace ns2, you can define the following key-value pairs:
+
+Key | Value
+--|--
+fs.viewfs.mounttable.ClusterX.link./tmp | hdfs://ns1/tmp
+fs.viewfs.mounttable.ClusterX.link./foo | hdfs://ns2/foo
+
+d. Click **Save**.
+
+e. Add a description of the configuration changes, and click **Save**.
+
 f. Restart HDFS and other services as applicable.
+
 Mount table configuration file:
-a. Navigate to Advanced viewfs-mount-table.
+
+a. Navigate to **Advanced viewfs-mount-table**.
+
 b. Enter the mount table entries to the various file and directory paths as properties in the text box.
+
 For the previous example, you can specify mount table entries for the directories /foo and /tmp as follows:
+```
 <configuration>
 <property>
 <name>fs.viewfs.mounttable.ClusterX.link./tmp</name>
@@ -2273,222 +2446,340 @@ For the previous example, you can specify mount table entries for the directorie
 <value>hdfs://ns2/foo</value>
 </property>
 </configuration>
-c. Click Save.
-d. Add a description of the configuration changes, and click Save.
-e. Restart HDFS and other services as applicable.
-Start Kerberos wizard from Ambari Web..........................................................
-As a cluster administrator, use Ambari Web > Cluster Admin > Kerberos to enable and manage Kerberos security
-in your cluster.
-Before you begin
-Before enabling Kerberos in your cluster, you must prepare the cluster, as described in Configuring Kerberos.
-Procedure
-In Ambari Web > Cluster Admin > Kerberos, click Enable Kerberos.
-The Enable Kerberos wizard launches.
-Complete all steps in the Enable Kerberos wizard.
-What to do next
-After Kerberos is enabled, regenerate key tabs. You can disable Kerberos, using Ambari Web > Cluster Admin >
-Kerberos.
-Ambari Configuring log settings
+```
 
-Related Information
-Configuring Kerberos
-Regenerate Kerberos keytabs from Ambari Web..............................................................................................
-As a cluster administrator, use Ambari Web > Cluster Admin > Kerberos to regenerate the key tabs required to
+c. Click **Save**.
+
+d. Add a description of the configuration changes, and click **Save**.
+
+e. Restart HDFS and other services as applicable.
+
+# Start Kerberos wizard from Ambari Web
+
+As a cluster administrator, use **Ambari Web > Cluster Admin > Kerberos** to enable and manage Kerberos security in your cluster.
+
+**Before you begin**
+
+Before enabling Kerberos in your cluster, you must prepare the cluster, as described in Configuring Kerberos.
+
+**Procedure**
+
+1. In **Ambari Web > Cluster Admin > Kerberos**, click **Enable Kerberos**.
+
+The Enable Kerberos wizard launches.
+2. Complete all steps in the **Enable Kerberos** wizard.
+
+**What to do next**
+
+After Kerberos is enabled, regenerate key tabs. You can disable Kerberos, using **Ambari Web > Cluster Admin >**
+**Kerberos**.
+
+## Regenerate Kerberos keytabs from Ambari Web
+
+As a cluster administrator, use **Ambari Web > Cluster Admin > Kerberos** to regenerate the key tabs required to
 maintain Kerberos security in your cluster.
-Before you begin
+
+**Before you begin**
+
 Before regenerating key tabs in your cluster:
-your cluster must be Kerberos-enabled
-you must have KDC Admin credentials
-Procedure
-In Ambari Web > Cluster Admin > Kerberos,click Regenerate Keytabs.
-Confirm your selection to proceed.
-Results
+
+* your cluster must be Kerberos-enabled
+
+* you must have KDC Admin credentials
+
+**Procedure**
+
+1. In **Ambari Web > Cluster Admin > Kerberos**, click **Regenerate Keytabs**.
+
+2. Confirm your selection to proceed.
+
+**Results**
+
 Ambari connects to the Kerberos Key Distribution Center (KDC) and regenerates the key tabs for the service and
 Ambari principals in the cluster. Optionally, you can regenerate key tabs for only those hosts that are missing key
 tabs: for example, hosts that were not online or available from Ambari when enabling Kerberos.
-What to do next
-Restart all services.
-Disable Kerberos from Ambari Web.................................................................................................................
-As a cluster administrator, use Ambari Web > Cluster Admin > Kerberos to disable Kerberos security in your
-cluster.
-Before you begin
-your cluster must be Kerberos-enabled.
-Procedure
-In Ambari Web > Cluster Admin > Kerberos,click Disable Kerberos.
-Confirm your selection.
-Confirm your selection to proceed.
-Results
-Cluster services are stopped and the Ambari Kerberos security settings are reset.
-What to do next
-To re-enable Kerberos, click Enable Kerberos and complete all steps in the wizard.
-Configuring log settings.........................................................................................
-Configure the log4j property group to control logging activities for each service running in your Hadoop cluster.
-Ambari Configuring log settings
 
-About this task
+**What to do next**
+
+Restart all services.
+
+## Disable Kerberos from Ambari Web
+
+As a cluster administrator, use **Ambari Web > Cluster Admin > Kerberos** to disable Kerberos security in your
+cluster.
+
+Before you begin
+
+your cluster must be Kerberos-enabled.
+
+**Procedure**
+
+1. In **Ambari Web > Cluster Admin > Kerberos**, click **Disable Kerberos**.
+
+2. Confirm your selection.
+
+3. Confirm your selection to proceed.
+
+**Results**
+
+Cluster services are stopped and the Ambari Kerberos security settings are reset.
+
+**What to do next**
+
+To re-enable Kerberos, click **Enable Kerberos** and complete all steps in the wizard.
+
+# Configuring log settings
+
+Configure the _log4j property group_ to control logging activities for each service running in your Hadoop cluster.
+
+**About this task**
 Ambari uses sets of properties called log4j properties to control logging activities for each service running in your
-Hadoop cluster. Initially, default values for each property reside in Advanced[SERVICE_NAME]-log4j in a
-[SERVICE_NAME]-log4j template file, and in custom[SERVICE_NAME]-log4j in a custom[SERVICE_NAME]-
+Hadoop cluster. Initially, default values for each property reside in **Advanced[SERVICE_NAME]-log4j** in a
+[SERVICE_NAME]-log4j template file, and in **custom[SERVICE_NAME]-log4j** in a custom[SERVICE_NAME]-
 log4j properties file. Log4j properties and values that limit the size and number of backup log files for each service
-appear in Advanced[SERVICE_NAME]-log4j with the log4j template file. Together, the log4j template, custom
+appear in **Advanced[SERVICE_NAME]-log4j** with the log4j template file. Together, the log4j template, custom
 properties file and backup properties are called the log4j property group. To configure log settings for a service, first
 access the log4j property group for the service.
-Procedure
-In Ambari Web, browse to Services > [SERVICE_NAME] > Configs > Advanced[SERVICE_NAME]-log4j.
+
+**Procedure**
+
+1. In **Ambari Web**, browse to **Services > [SERVICE_NAME] > Configs > Advanced[SERVICE_NAME]-log4j**.
+
 For example, Advanced yarn-log4j in the YARN log4k property group for the YARN service looks like:
-In Ambari Web, browse to Services > [SERVICE_NAME] > Configs > custom[SERVICE_NAME]-log4j and
-browse to custom [SERVICE_NAME]log4j properties.
-What to do next
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/746efba1-4c1d-48eb-bc26-e7fe02515846)
+
+* In **Ambari Web**, browse to **Services > [SERVICE_NAME] > Configs > custom[SERVICE_NAME]-log4j** and
+browse to **custom [SERVICE_NAME]log4j properties**.
+
+**What to do next**
+
 Use the template and custom properties files for a selected service to edit and customize specific properties and values
 that control log activities for that service, as necessary.
-Ambari Configuring log settings
 
-Related Information
-Review and confirm configuration changes
-Restart all required services
-Limit the size and number of backup log files for a service.............................................................................
+
+## Limit the size and number of backup log files for a service
+
 Edit properties in the log4j property group for a service to limit backup log files.
-About this task
+
+**About this task**
+
 Log4j properties and values that limit the size and number of backup log files for each service appear above the log4j
 template file in the log4j property group. To limit backup log files for a service, first access the Log4j property group
 for the service.
-Procedure
-In Ambari Web, browse to Services > [SERVICE_NAME] > Configs > Advanced[SERVICE_NAME]-log4j.
-Edit the values for the [SERVICE_NAME] backup file size and [SERVICE_NAME] # of backup files properties.
-In Configs, click Save.
-Customize log4j settings for a service...............................................................................................................
-Edit the log4j property template in which default log4j properties reside, and use those customizations to overwrite
+
+**Procedure**
+
+1. In **Ambari Web**, browse to **Services > [SERVICE_NAME] > Configs > Advanced[SERVICE_NAME]-log4j**.
+
+2. Edit the values for the [SERVICE_NAME] backup file size and [SERVICE_NAME] # of backup files properties.
+
+3. In **Configs**, click **Save**.
+
+## Customize log4j settings for a service
+
+Edit the _log4j property template_ in which default log4j properties reside, and use those customizations to overwrite
 the custom log4j properties for each service to control logging activities for that service.
-About this task
+
+**About this task**
+
 Ambari uses sets of properties called Log4j properties to control logging activities for each service running in
 your Hadoop cluster. Initially, default values for each property reside in the log4j property group. To customize
 log settings, first access the Log4j property group for the service. Then, edit the log4j template, and save a
 service-specific version of property values appropriate to control log activities for the service, in custom
-[SERVICE_NAME]log4j properties.
-Procedure
-In Ambari Web, browse to Services > [SERVICE_NAME] > Configs > Advanced[SERVICE_NAME]-log4j.
-Edit values of any properties in the [SERVICE_NAME] log4j template.
-Copy the content of the log4j template file.
-Browse to the custom [SERVICE_NAME]log4j properties group.
-Paste the copied content into custom [SERVICE_NAME]log4j properties, overwriting, the default content.
-In Configs, click Save.
-Review and confirm any recommended, related configuration changes, as prompted.
-Restart affected components and services, as prompted.
+**[SERVICE_NAME]log4j properties**.
+
+**Procedure**
+
+1. In **Ambari Web**, browse to **Services > [SERVICE_NAME] > Configs > Advanced[SERVICE_NAME]-log4j**.
+
+2. Edit values of any properties in the **[SERVICE_NAME] log4j template**.
+
+3. Copy the content of the log4j template file.
+
+4. Browse to the **custom [SERVICE_NAME]log4j** properties group.
+
+5. Paste the copied content into **custom [SERVICE_NAME]log4j properties**, overwriting, the default content.
+
+6. In **Configs**, click **Save**.
+
+7. Review and confirm any recommended, related configuration changes, as prompted.
+
+8. Restart affected components and services, as prompted.
+
 Restarting components in the service pushes the configuration properties displayed in Custom log4j.properites to
 each host running components for that service.
-What to do next
+
+**What to do next**
+
 If you have customized logging properties that define how activities for each service are logged, you see refresh
-indicators next to each service name. Ensure that logging properties displayed in Custom logj4.properties include
+indicators next to each service name. Ensure that logging properties displayed in **Custom logj4.properties** include
 any customization.
-Ambari Managing host configuration groups
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/4df53af1-e167-4625-8fba-3889cd785d42)
 
 Optionally, you can create configuration groups that include custom logging properties.
-Managing host configuration groups....................................................................
+
+# Managing host configuration groups
+
 Manage configurations across mulitple hosts by creating host configuraiton groups.
+
 Ambari initially assigns all hosts in your cluster to one default configuration group for each service you install.
 For example, after deploying a three-node cluster with default configuration settings, each host belongs to one
 configuration group that has default configuration settings for the HDFS service.
-Create a new host configuration group..............................................................................................................
-To create new groups, reassign hosts, and override default settings for host components, you can use the Manage
-Configuration Groups control:
-About this task
+
+## Create a new host configuration group
+
+To create new groups, reassign hosts, and override default settings for host components, you can use the **Manage**
+**Configuration Groups** control:
+
+**About this task**
+
 To create a new configuration group:
-Procedure
-Click a service name, then click Configs.
-In Configs, click Manage Config Groups.
+
+**Procedure**
+
+1. Click a service name, then click **Configs**.
+
+2. In **Configs**, click **Manage Config Groups**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/7a1b82ed-b36f-4fd2-a71b-8f99629c2bc4)
+
 A default config group appears as follows:
-Ambari Managing host configuration groups
 
-In Manage Config Groups, click Create New Configuration Group.
-Name and describe the group; then choose OK.
-Add a host to a configuraton group...................................................................................................................
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/dbbeb34b-ecd1-4568-a184-2a16ad9a4e29)
+
+3. In Manage Config Groups, click Create New Configuration Group.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/399435bd-e296-4b8e-9d2d-dc0244ea47ef)
+
+4. Name and describe the group; then choose **OK**.
+
+## Add a host to a configuraton group
+
 Use Manage Config Groups to add hosts to a configuration group.
-Procedure
-In Manage Config Groups, click a configuration group name.
-Click Add Hosts to selected Configuration Group.
-Ambari Managing host configuration groups
 
-Using Select Configuration Group Hosts, click Components, then click a component name from the list.
+**Procedure**
+
+1. In **Manage Config Groups**, click a configuration group name.
+
+2. Click **Add Hosts** **to selected Configuration Group**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/6bf57b32-6a93-49d6-a896-d819f1fd37fd)
+
+3. Using **Select Configuration Group Hosts**, click **Components**, then click a component name from the list.
+
 Choosing a component filters the list of hosts to only those on which that component exists for the selected
 service. To further filter the list of available host names, use the Filter drop-down list. The host list is filtered by IP
 address, by default.
-After filtering the list of hosts, click the check box next to each host that you want to include in the configuration
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/55919e8c-8c0b-4910-8cf5-87214d3821de)
+
+4. After filtering the list of hosts, click the check box next to each host that you want to include in the configuration
 group.
-Choose OK.
-In Manage Configuration Groups, choose Save.
-Edit settings for a configuraton group...............................................................................................................
+
+5. Choose **OK**.
+
+6. In **Manage Configuration Groups**, choose **Save**.
+
+## Edit settings for a configuraton group
+
 Use Configs to edit settings for a configuration group.
-Procedure
-In Configs, click a group name.
-Click a Config Group; then expand components to expose settings that allow Override.
-Provide a non-default value; then click Override or Save.
+
+**Procedure**
+
+1. In **Configs**, click a group name.
+
+2. Click a Config Group; then expand components to expose settings that allow Override.
+
+3. Provide a non-default value; then click **Override** or **Save**.
+
 Configuration groups enforce configuration properties that allow override, based on installed components for the
 selected service and group.
-Ambari Managing host configuration groups
 
-In [SERVICE] Configuration Group complete one of the two options.
-Option Description
-Click an existing
-configuration group
-to which the property value override provided in Step 3 applies
-Create a new
-configuration group
-which includes default properties, plus the property override provided in Step 3
-In [SERVICE] Configuration Group click OK.
-In Configs, choose Save.
-Host configuration groups example workflow...................................................................................................
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/74f41d65-23b0-4e29-97d1-624db86c0b94)
+
+4. In **[SERVICE] Configuration Group** complete one of the two options.
+Option | Description
+--|--
+Click an existing configuration group | to which the property value override provided in Step 3 applies
+Create a new configuration group | which includes default properties, plus the property override provided in Step 3
+
+5. In **[SERVICE] Configuration Group** click **OK**.
+
+6. In **Configs**, choose **Save**.
+
+## Host configuration groups example workflow
+
 Shows multiple host config groups and creates service configuration versions in each config group.
+
 Service configuration versions are scoped to a host config group. For example, changes made in the default group can
 be compared and reverted in that config group. The same applies to custom config groups.
+
 The following example workflow shows multiple host config groups and creates service configuration versions in
 each config group:
-Ambari Managing host configuration groups
 
-Ambari Managing Alerts and Notifications
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d6486267-d493-469c-a7bc-7678f24cd5d8)
 
-Managing Alerts and Notifications.......................................................................
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9904f4bd-831e-4ad2-bab3-2c1b6c888b50)
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8ef8e4b8-4ab9-4afe-93fc-2cafeddd54ee)
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/a2cafba6-3fac-474e-9a23-4e50f544a2da)
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/204f2ce4-0a1b-42c2-88d4-6e2557d3a951)
+
+# Managing Alerts and Notifications
+
 Use customized notifications to communicate important Ambari alerts to the appropriate recipient.
+
 Ambari uses a predefined set of seven types of alerts; web, port, metric, aggregate, script, server, and recovery, for
 each cluster component and host. You can use these alerts to monitor cluster health and to alert other users to help
 you identify and troubleshoot problems. You can modify alert names, descriptions, and check intervals, and you can
 disable and re-enable alerts. You can also create groups of alerts and setup notification targets for each group so that
 you can notify different parties interested in certain sets of alerts in different ways.
-Understanding alerts...........................................................................................................................................
-Use Ambari Web > Alerts to scan, enable or disable, or open an alert definition for customization.
+
+## Understanding alerts
+
+Use **Ambari Web > Alerts** to scan, enable or disable, or open an alert definition for customization.
+
 Ambari predefines a set of alerts that monitor the cluster components and hosts. Each alert is defined by an alert
 definition, which specifies the alert type, check interval, and thresholds. When a cluster is created or modified,
 Ambari reads the alert definitions and creates alert instances for the specific items to monitor in the cluster. For
 example, if your cluster includes Hadoop Distributed File System (HDFS), there is an alert definition to monitor
 "DataNode Process". An instance of that alert definition is created for each DataNode in the cluster.
-Using Ambari Web > Alerts, you can browse the list of alerts defined for your cluster. You can search and filter
+
+Using **Ambari Web > Alerts**, you can browse the list of alerts defined for your cluster. You can search and filter
 alert definitions by current status, alert definition name, last status change, alert state, and by the service with which
-the alert definition is associated. You can click alert definition name to view details about that alert, to modify the
+the alert definition is associated. You can click **alert definition name** to view details about that alert, to modify the
 alert properties (such as check interval and thresholds), and to see the list of alert instances associated with that alert
 definition.
+
 Each alert instance reports an alert status, defined by severity. The most common severity levels are OK,
 WARNING, and CRITICAL, but there are also severities for UNKNOWN and NONE. Alert notifications are sent
 when alert status changes (for example, status changes from OK to CRITICAL).
-Alert types...........................................................................................................................................................
+
+## Alert types
+
 Describes seven types of Ambari alerts: web, port, metric, aggregate, script, server, and recovery.
+
 Alert thresholds and the threshold units depend on the type of the alert. The following list describes alert types,
 possible status for each type, and to what units thresholds can be configured if the thresholds are configurable.
 Ambari Managing Alerts and Notifications
 
-WEB Alert Type WEB alerts watch a web URL on a given component; the
-alert status is determined based on the HTTP response
-code. Therefore, you cannot change which HTTP
-response codes determine the thresholds for WEB alerts.
-You can customize the response text for each threshold
-and the overall web connection timeout. A connection
-timeout is considered a CRITICAL alert. Threshold units
-are based on seconds. The status values and response
-codes for WEB alerts are:
-OK status if the web URL responds with a code under
-WARNING status if the web URL responds with
-code 400 and above.
-CRITICAL status if Ambari cannot connect to the
-web URL.
-PORT Alert Type PORT alerts check the response time to connect to a
+* **WEB Alert Type** 
+
+WEB alerts watch a web URL on a given component; the alert status is determined based on the HTTP response code. Therefore, you cannot change which HTTP response codes determine the thresholds for WEB alerts. You can customize the response text for each threshold and the overall web connection timeout. A connection timeout is considered a CRITICAL alert. Threshold units are based on seconds. The status values and response codes for WEB alerts are:
+
+  * OK status if the web URL responds with a code under 400
+
+  * WARNING status if the web URL responds with code 400 and above.
+
+  * CRITICAL status if Ambari cannot connect to the web URL.
+
+* **PORT Alert Type** 
+
+PORT alerts check the response time to connect to a
 given a port; the threshold units are based on seconds.
 METRIC Alert Type METRIC alerts check the value of a single or multiple
 metrics, if a calculation is performed. The metric is
