@@ -911,65 +911,108 @@ automatically. This topology script reads a mappings file /etc/hadoop/conf/topol
 automatically generates. When you make changes to Rack ID assignment using Ambari, this mappings file will be
 updated when you push out the HDFS configuration. HDFS uses this topology script to obtain Rack information
 about the DataNode hosts.
-Procedure
+
+**Procedure**
+
 You can set the Rack ID using Ambari Web in two ways.
-Make multiple hosts aware of a rack simultaneously, using Actions.
-Make each host aware of a rack individually, using Host Actions.
-To set the Rack ID for multiple hosts, from the Hosts page, click Actions, then click Selected Hosts, Filtered
-Hosts, or All Hosts.
-Expand the menu, and click Hosts.
-Then, expand the menu and click Set Rack.
-Ambari Establishing Rack Awareness
 
-Alteratively, for a specific host, from the Hosts page, click Host Actions > Set Rack.
-In Set Rack, type the rack name, then click OK.
-What to do next
-Browse to Ambari Web > Dashboard, and restart any services that display the Restart Required icon.
-Set the rack id on a host....................................................................................................................................
-Procedure
-In Ambari Web, browse to the Hosts page.
-Click Host Actions.
-Click Set Rack.
-Ambari Managing Services
+* Make multiple hosts aware of a rack simultaneously, using **Actions**. <br/>
+* Make each host aware of a rack individually, using **Host** **Actions**.
 
-What to do next
+1. To set the Rack ID for multiple hosts, from the **Hosts** page, click **Actions**, then click **Selected Hosts, Filtered**
+**Hosts**, or **All Hosts**.
+
+2. Expand the menu, and click **Hosts**.
+
+3. Then, expand the menu and click **Set Rack**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/26cb2e1c-55e0-4c3e-869d-a7712ef8a43e)
+
+4. Alteratively, for a specific host, from the **Hosts** page, click **Host Actions > Set Rack**.
+
+5. In **Set Rack**, type the rack name, then click **OK**.
+
+**What to do next**
+
+Browse to **Ambari Web > Dashboard**, and restart any services that display the Restart Required icon.
+
+## Set the rack id on a host
+
+**Procedure**
+
+1. In **Ambari Web**, browse to the **Hosts** page.
+
+2. Click **Host Actions**.
+
+3. Click **Set Rack**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/c0a662b8-b9e8-46d6-8140-ba16b897687b)
+
+**What to do next**
+
 Verify rack awareness.
-Set the rack id using a custom topology script.................................................................................................
-About this task
+
+## Set the rack id using a custom topology script
+
+**About this task**
+
 If you do not want to have Ambari manage the rack information for hosts, you can use a custom topology script. To
 do this, you must create your own topology script and manage distributing the script to all hosts.
-Note: Ambari Web will not display heatmaps by rack, because Ambari will have no access to host rack
-information.
-Procedure
-Browse to Services > HDFS > Configs.
-Modify net.topology.script.file.name to your own custom topology script.
-For example: /etc/hadoop/conf/topology.sh.
-Distribute that topology script to your hosts.
-What to do next
+>**Note**
+>
+>Ambari Web will not display heatmaps by rack, because Ambari will have no access to host rack information.
+
+**Procedure**
+
+1. Browse to **Services > HDFS > Configs**.
+
+2. Modify net.topology.script.file.name to your own custom topology script. <br/>
+For example: /etc/hadoop/conf/topology.sh.<br/>
+
+3. Distribute that topology script to your hosts.
+
+**What to do next**
+
 You can now manage the rack mapping information for your script outside of Ambari.
-Managing Services..................................................................................................
-You use Ambari Web > Services to monitor and manage selected services running in your Hadoop cluster.
-Ambari Managing Services
+
+# Managing Services
+
+You use **Ambari Web > Services** to monitor and manage selected services running in your Hadoop cluster.
 
 All services installed in your cluster are listed in the leftmost panel:
-View service summary.......................................................................................................................................
-Use Services > Summary to view the status of service components and metrics.
-About this task
-In Ambari Web, the Services > Summary pane displays basic information about the operational status of that
-service, including any current alerts.
-Procedure
-In Ambari Web, click a service name from the list of displayed services.
-In Summary, basic information about the operational status of that service, including any alerts displays.
-Ambari Managing Services
 
-In Ambari Web, click a different service name from the list of displayed services.
-Summary refreshes to display information about the different service.
-What to do next
-click one of the View Host links.
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/cac9eda3-86e3-4d9c-a681-633d8002d546)
+
+## View Service Summary
+
+Use Services > Summary to view the status of service components and metrics.
+
+**About this task**
+
+1. In **Ambari Web**, the Services > Summary pane displays basic information about the operational status of that service, including any current alerts.
+
+**Procedure**
+1. In **Ambari Web**, click a service name from the list of displayed services. <br/>
+In **Summary**, basic information about the operational status of that service, including any alerts displays.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/33e346cd-a8df-450f-bfa6-726697c8bf00)
+
+
+2. In **Ambari Web**, click a different service name from the list of displayed services. <br/>
+**Summary** refreshes to display information about the different service.
+
+**What to do next**
+
+click one of the **View Host** links.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/465781f3-0675-424d-afa1-78179fadfead)
+
 to view components and the host FQDN on which the selected service is running.
-Find quick links to service information.............................................................................................................
-Use Services > [SERVICE_NAME] > Summary > Quick Links to find more information for each service.
-Ambari Managing Services
+
+## Find quick links to service information
+
+Use **Services > [SERVICE_NAME] > Summary > Quick Links** to find more information for each service.
+
 
 About this task
 The Summary tab for each service lists Quick Links to more information, such as thread stacks, logs, and native
