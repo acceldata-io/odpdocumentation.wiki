@@ -842,7 +842,7 @@ Delegate Admin | You can use Delegate Admin to assign administrator privileges t
 5. Click **Add**.
 
 **Related Information** <br/>
-Wildcards and Variables in Resource-based Policies
+[Wildcards and Variables in Resource-based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#wildcards-and-variables-in-resource-based-policies)
 
 ### Configure a Resource-based Policy: Hive
 
@@ -869,15 +869,11 @@ Policy Name | Enter an appropriate policy name. This name cannot be duplicated a
 normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
 Database | Type in the applicable database name. The autocomplete feature displays available databases based on the entered text. <br/> Include is selected by default to allow access. Select Exclude to deny access.
 table/udf | Specifies a table-based or UDF-based policy. <br/>Select table or udf, then type in the applicable table or UDF name. The autocomplete feature displays available tables based on the entered text. <br/>Include is selected by default to allow access. Select Exclude to deny access.
-Hive Column | Type in the applicable Hive column name. The autocomplete feature displays available columns based on the entered text. <br/> Include is selected by default to allow access. Select Exclude to deny access. <br/>If using the Ranger Hive plugin with HiveServer2 or HiveServer2-
-LLAP, where column or description permissions include all, you must set a parameter for Hive columns to display as expected: in Ambari>Hive, under ranger-hive-security.xml, enter:xasecure.hive.describetable.showcolumns.authorization.option=show-all. Failure to set this parameter will result in the error message HiveAccessControlException.
-URL | Specify the cloud storage path (for example s3a://dev-admin/demo/campaigns.txt) where the end-user permission is needed to read/write the Hive data from/to a cloud storage path. <br/>Permissions: READ operation on the URL permits the user to perform HiveServer2 operations which use S3 as data source for Hive tables. WRITE operation on the URL permits the user to perform HiveServer2 operations which write data to the specified S3
-location. <br/>This feature is a Technical Preview: it is not ready for production deployment.
-URI | Hive INSERT OVERWRITE queries require a Ranger URI policy to allow write operations, even if the user has write privilege granted through HDFS policy.<br/> Failure to specify this field will result in the following error: Error while compiling statement: FAILED: HiveAccessControlException
-Permission denied: user [jdoe] does not have [WRITE] privilege on[/tmp/*] (state=42000,code=40000) <br/>Example value: /tmp/*
+Hive Column | Type in the applicable Hive column name. The autocomplete feature displays available columns based on the entered text. <br/> Include is selected by default to allow access. Select Exclude to deny access. <br/>If using the Ranger Hive plugin with HiveServer2 or HiveServer2-LLAP, where column or description permissions include all, you must set a parameter for Hive columns to display as expected: in Ambari>Hive, under ranger-hive security.xml, enter:xasecure.hive.describetable.showcolumns.authorization.option=show-all. Failure to set this parameter will result in the error message HiveAccessControlException.
+URL | Specify the cloud storage path (for example s3a://dev-admin/demo/campaigns.txt) where the end-user permission is needed to read/write the Hive data from/to a cloud storage path. <br/>Permissions: READ operation on the URL permits the user to perform HiveServer2 operations which use S3 as data source for Hive tables. WRITE operation on the URL permits the user to perform HiveServer2 operations which write data to the specified S3 location <br/>This feature is a Technical Preview: it is not ready for production deployment.
+URI | Hive INSERT OVERWRITE queries require a Ranger URI policy to allow write operations, even if the user has write privilege granted through HDFS policy.<br/> Failure to specify this field will result in the following error: Error while compiling statement: FAILED: HiveAccessControlException Permission denied: user [jdoe] does not have [WRITE] privilege on[/tmp/*] (state=42000,code=40000) <br/>Example value: /tmp/*
 Description (Optional) | Describe the purpose of the policy. If using the Ranger Hive plugin with HiveServer2 or HiveServer2-LLAP, where column or description permissions include all, you must set a parameter for Hive columns to display as expected: in Ambari>Hive, under ranger-hive-security.xml, enter:xasecure.hive.describetable.showcolumns.authorization.option=show-all. Failure to set this parameter will result in the error message HiveAccessControlException.
-Hive Service Name | hiveservice is used only in conjunction with Permissions=Service Admin. Enables a user who has Service Admin permission in Ranger
-to run the kill query API: kill query <queryID>. Supported value: *.(Required)
+Hive Service Name | hiveservice is used only in conjunction with Permissions=Service Admin. Enables a user who has Service Admin permission in Ranger to run the kill query API: kill query <queryID>. Supported value: *.(Required)
 Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
 Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
 Add Validity Period | Specify a start and end time for the policy.
