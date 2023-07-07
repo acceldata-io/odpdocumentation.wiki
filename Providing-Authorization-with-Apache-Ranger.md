@@ -738,15 +738,14 @@ Add Validity Period | Specify a start and end time for the policy.
 
 Label | Description
 --|--
-Select Group | Specify the groups to which this policy applies. <br/> To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/> The public group contains all users, so granting access to the public group grants access to all users.
+Select Group | Specify the groups to which this policy applies. <br/> To designate a group as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/> The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify the users to which this policy applies. To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Permissions | Add or edit permissions: Read, Write, Create, Admin, Select/Deselect All.
-Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
+
 5. Click **Add**.
 
 **What to do next**
@@ -791,7 +790,7 @@ HDP Ranger Authorization Resource-Based Services and Policies
 >Unlike Hive, HBase has no specific revoke commands for each user privilege.
 
 **Related Information**<br/>
-Wildcards and Variables in Resource-based Policies
+[Wildcards and Variables in Resource-based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#wildcards-and-variables-in-resource-based-policies)
 
 ### Configure a Resource-based Policy: HDFS
 
@@ -833,12 +832,10 @@ Add Validity Period | Specify a start and end time for the policy.
 
 Label | Description
 --|--
-Select Group | Specify the groups to which this policy applies. <br/> To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/> The public group contains all users, so granting access to the public group grants access to all users.
+Select Group | Specify the groups to which this policy applies. <br/> To designate a group as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/> The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify the users to which this policy applies. To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Permissions | Add or edit permissions: Read, Write, Create, Admin, Select/Deselect All.
-Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
