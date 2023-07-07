@@ -153,7 +153,7 @@ Ambari Working with the cluster dashboard
 
 **NameNode CPU WIO**:- The percentage of CPU wait I/O
 
-**NameNode Uptime** **YARN metrics (HDP 2.1 or later stacks)**:- The NameNode uptime calculation
+**NameNode Uptime** **YARN metrics (ODP 2.1 or later stacks)**:- The NameNode uptime calculation
 
 **ResourceManager Heap**:- The percentage of ResourceManager JVM heap memory used
 
@@ -169,7 +169,7 @@ Ambari Working with the cluster dashboard
 
 **HBase Master Uptime**:- The HBase master uptime calculation
 
-**Region in Transition Storm metrics (HDP 2.1 or later stacks)**:- The number of HBase regions in transition
+**Region in Transition Storm metrics (ODP 2.1 or later stacks)**:- The number of HBase regions in transition
 
 **Supervisors Live**:- The number of supervisors operating as reported by the Nimbus server
 
@@ -589,7 +589,7 @@ Review and confirm all recommended configuration changes.
 
 >**Note:** 
 >
->If you are adding a new host to your cluster, then you must know that the previous HDP and Ambari components are not added to the new host of your cluster.
+>If you are adding a new host to your cluster, then you must know that the previous ODP and Ambari components are not added to the new host of your cluster.
 
 ## Manage components on a host
 
@@ -1091,7 +1091,7 @@ Use options on **Ambari Web > Services > Metrics** to manage the metrics visible
 
 **About this task**
 
-The **Ambari Web > Services > Metrics** tab displays metrics information using multiple widgets. You can add and remove widgets from the Metrics tab. HDP core services currently support this functionality, including HDFS, Hive, HBase, and YARN services.
+The **Ambari Web > Services > Metrics** tab displays metrics information using multiple widgets. You can add and remove widgets from the Metrics tab. ODP core services currently support this functionality, including HDFS, Hive, HBase, and YARN services.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/a03fa1f5-d27f-46f8-8a6f-fda7cd31d467)
 
@@ -1675,94 +1675,16 @@ example:
 service_name='HDFS' config_group='default' config_group_id='-1'
 version='2'
 ```
-## Enable the Oozie UI
 
-You must manually create an Ooze UI when using the latest versions of Ambari and HDP.
+## Enable the Oozie UI on CentOS/RHEL Linux 7 
 
-**About this task**
-
-Ext JS is GPL licensed software and is no longer included in builds of HDP 2.6 and higher. Because of this, the
-Oozie WAR file is not built to include the Ext JS-based user interface unless Ext JS is manually installed on the
-Oozie server. If you add Oozie using Ambari 2.6.1.0 to an HDP 2.6.4 or greater stack, no Oozie UI will be available
-by default. If you want an Oozie UI, you must manually install Ext JS on the Oozie server host, then restart Oozie.
-During the restart operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based Oozie UI.
-
-**Procedure**
-
-1. Log in to the Oozie Server host.
-
-2. Download and install the Ext JS package.
-
-
-* **SUSE11SP3:**
-```
-wget http://public-
-repo-1.hortonworks.com/HDP-UTILS-
-GPL-1.1.0.22/repos/suse11sp3/extjs/
-extjs-2.2-1.noarch.rpm
-rpm -ivh extjs-2.2-1.noarch.rpm
-```
-
-* **SUSE11SP4:**
-```
-wget http://public-
-repo-1.hortonworks.com/HDP-UTILS-
-GPL-1.1.0.22/repos/suse11sp4/extjs/
-extjs-2.2-1.noarch.rpm
-rpm -ivh extjs-2.2-1.noarch.rpm
-```
-
-SLES12:
-```
-wget http://public-
-repo-1.hortonworks.com/HDP-UTILS-
-GPL-1.1.0.22/repos/sles12/extjs/
-extjs-2.2-1.noarch.rpm
-rpm -ivh extjs-2.2-1.noarch.rpm
-```
-
-3. Remove the .war file prep file.
-
-rm /usr/hdp/current/oozie-server/.prepare_war_cmd
-
-4. Restart Oozie Server from the Ambari UI.
-
-Ambari rebuilds the Oozie WAR file.
-
-## Enable the Oozie UI on CentOS RHEL Oracle Linux 7 PPC
-
-You must manually create an Ooze UI when using the latest versions of Ambari and HDP.
+You must manually create an Ooze UI when using the latest versions of Ambari and ODP.
 
 **About this task**
 
-Ext JS is GPL licensed software and is no longer included in builds of HDP 2.6. Because of this, the Oozie WAR file
+Ext JS is GPL licensed software and is no longer included in builds of ODP 2.6. Because of this, the Oozie WAR file
 is not built to include the Ext JS-based user interface unless Ext JS is manually installed on the Oozie server. If you
-add Oozie using Ambari 2.6.1.0 to an HDP 2.6.4 or greater stack, no Oozie UI will be available by default. If you
-want an Oozie UI, you must manually install Ext JS on the Oozie server host, then restart Oozie. During the restart
-operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based Oozie UI.
-
-**Procedure**
-1. Log in to the Oozie Server host.
-
-2. Download and install the Ext JS package.
-
-3. Remove the following file:
-
-rm /usr/hdp/current/oozie-server/.prepare_war_cmd
-
-4. Restart Oozie Server from **Ambari Web**.
-
-Ambari rebuilds the Oozie WAR file.
-
-### Enable the Oozie UI on CentOS RHEL
-
-You must manually create an Ooze UI when using the latest versions of Ambari and HDP.
-
-**About this task**
-
-Ext JS is GPL licensed software and is no longer included in builds of HDP 2.6. Because of this, the Oozie WAR file
-is not built to include the Ext JS-based user interface unless Ext JS is manually installed on the Oozie server. If you
-add Oozie using Ambari 2.6.1.0 to an HDP 2.6.4 or greater stack, no Oozie UI will be available by default. If you
+add Oozie using Ambari 2.6.1.0 to an ODP 2.6.4 or greater stack, no Oozie UI will be available by default. If you
 want an Oozie UI, you must manually install Ext JS on the Oozie server host, then restart Oozie. During the restart
 operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based Oozie UI.
 
@@ -1773,62 +1695,9 @@ operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based
 2. Download and install the Ext JS package.
 
 3. Remove the following file:
-
-rm /usr/hdp/current/oozie-server/.prepare_war_cmd
-
-4. Restart Oozie Server from **Ambari Web**.
-
-Ambari rebuilds the Oozie WAR file.
-
-### Enable the Oozie UI on Suse11 sp4
-
-You must manually create an Ooze UI when using the latest versions of Ambari and HDP.
-
-**About this task**
-
-Ext JS is GPL licensed software and is no longer included in builds of HDP 2.6. Because of this, the Oozie WAR file
-is not built to include the Ext JS-based user interface unless Ext JS is manually installed on the Oozie server. If you
-add Oozie using Ambari 2.6.1.0 to an HDP 2.6.4 or greater stack, no Oozie UI will be available by default. If you
-want an Oozie UI, you must manually install Ext JS on the Oozie server host, then restart Oozie. During the restart
-operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based Oozie UI.
-
-**Procedure**
-
-1. Log in to the Oozie Server host.
-
-2. Download and install the Ext JS package.
-
-
-3. Remove the following file:
-
-rm /usr/hdp/current/oozie-server/.prepare_war_cmd
-
-4. Restart Oozie Server from **Ambari Web**.
-
-Ambari rebuilds the Oozie WAR file.
-
-### Enable the Oozie UI on Suse 11 sp3
-
-You must manually create an Ooze UI when using the latest versions of Ambari and HDP.
-
-**About this task**
-
-Ext JS is GPL licensed software and is no longer included in builds of HDP 2.6. Because of this, the Oozie WAR file
-is not built to include the Ext JS-based user interface unless Ext JS is manually installed on the Oozie server. If you
-add Oozie using Ambari 2.6.1.0 to an HDP 2.6.4 or greater stack, no Oozie UI will be available by default. If you
-want an Oozie UI, you must manually install Ext JS on the Oozie server host, then restart Oozie. During the restart
-operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based Oozie UI.
-
-**Procedure**
-
-1. Log in to the Oozie Server host.
-
-2. Download and install the Ext JS package.
-
-3. Remove the following file:
-
-rm /usr/hdp/current/oozie-server/.prepare_war_cmd
-
+```
+rm /usr/ODP/current/oozie-server/.prepare_war_cmd
+```
 4. Restart Oozie Server from **Ambari Web**.
 
 Ambari rebuilds the Oozie WAR file.
@@ -3428,34 +3297,3 @@ Descriptions, potential causes and possible remedies for alerts triggered by Amb
 |Ambari Agent Heartbeat|SERVER|This alert is triggered if the server has lost contact with an agent.|<p>Ambari Server host is unreachable from Agent host.</p><p>Ambari Agent is not running.</p>|<p>Check connection from Agent host to Ambari Server.</p><p>Check Agent is running.</p>|
 |Ambari Server Alerts|SERVER|This alert is triggered if the server detects that there are alerts which have not run in a timely manner.|<p>Agents are not reporting alert status.</p><p>Agents are not running.</p>|Check that all Agents are running and heartbeating.|
 |Ambari Server Performance|SERVER|This alert is triggered if the Ambari Server detects that there is a potential performance problem with Ambari.|This type of issue can arise for many reasons, but is typically attributed to slow database queries and host resource exhaustion.|Check your Ambari Server database connection and database activity. Check your Ambari Server host for resource exhaustion such as memory.|
-
-## Ambari metrics alerts
-
-Descriptions, potential causes and possible remedies for alerts triggered by Ambari metrics.
-
-**Table 13: Ambari Metrics Alerts**
-
-|**Alert**|**Description**|**Potential Causes**|**Possible Remedies**|
-| - | - | - | - |
-|Metrics Collector Process|This alert is triggered if the Metrics Collector cannot be confirmed to be up and listening on the configured port for number of seconds equal to threshold.|The Metrics Collector process is not running.|Check the Metrics Collector is running.|
-|<p>Metrics Collector</p><p>– ZooKeeper Server Process</p>|This host-level alert is triggered if the Metrics Collector ZooKeeper Server Process cannot be determined to be up and listening on the network.|The Metrics Collector process is not running.|Check the Metrics Collector is running.|
-|<p>Metrics Collector</p><p>– HBase Master Process</p>|This alert is triggered if the Metrics Collector HBase Master Processes cannot be confirmed to be up and listening on the network for the configured critical threshold, given in seconds.|The Metrics Collector process is not running.|Check the Metrics Collector is running.|
-|<p>Metrics Collector</p><p>– HBase Master CPU Utilization</p>|This host-level alert is triggered if CPU utilization of the Metrics Collector exceeds certain thresholds.|Unusually high CPU utilization generally the sign of an issue in the daemon configuration.|Tune the Ambari Metrics Collector.|
-|Metrics Monitor Status|This host-level alert is triggered if the Metrics Monitor process cannot be confirmed to be up and running on the network.|The Metrics Monitor is down.|Check whether the Metrics Monitor is running on the given host.|
-|Percent Metrics Monitors Available|This is an AGGREGATE alert of the Metrics Monitor Status.|Metrics Monitors are down.|Check the Metrics Monitors are running.|
-|Metrics Collector -Auto-Restart Status|<p>This alert is triggered if the Metrics Collector has been auto-started for number of times equal to start threshold in a 1 hour timeframe. By default if restarted 2 times in an hour, you will receive a Warning alert. If restarted</p><p>4 or more times in an hour, you will receive a Critical alert.</p>|The Metrics Collector is running but is unstable and causing restarts. This could be due to improper tuning.|Tune the Ambari Metrics Collector.|
-|Percent Metrics Monitors Available|This is an AGGREGATE alert of the Metrics Monitor Status.|Metrics Monitors are down.|Check the Metrics Monitors.|
-|Grafana Web UI|This host-level alert is triggered if the AMS Grafana Web UI is unreachable.|Grafana process is not running.|Check whether the Grafana process is running. Restart if it has gone down.|
-
-## SmartSense alerts
-
-Descriptions, potential causes and possible rememdies for alerts triggered by SmartSense.
-
-**Table 14: SmartSense Alerts**
-
-|**Alert**|**Description**|**Potential Causes**|**Possible Remedies**|
-| - | - | - | - |
-|SmartSense Server Process|This alert is triggered if the HST server process cannot be confirmed to be up and listening on the network for the configured critical threshold, given in seconds.|HST server is not running.|Start HST server process. If startup fails, check the hst-server.log.|
-|SmartSense Bundle Capture Failure|This alert is triggered if the last triggered SmartSense bundle is failed or timed out.|Some nodes are timed out during capture or fail during data capture. It could also be because upload to Hortonworks fails.|<p>From the **Bundles** page check the status of bundle. Next, check which agents have failed or timed out, and review their logs.</p><p>You can also initiate a new capture.</p>|
-|SmartSense Long Running Bundle|This alert is triggered if the SmartSense in-progress bundle has possibility of not completing successfully on time.|Service components that are getting collected may not be running. Or some agents may be timing out during data collection/upload.|Restart the services that are not running. Force-complete the bundle and start a new capture.|
-|SmartSense Gateway Status|This alert is triggered if the SmartSense Gateway server process is enabled but is unable to reach.|SmartSense Gateway is not running.|Start the gateway. If gateway start fails, review hst-gateway.log
