@@ -2779,71 +2779,92 @@ WEB alerts watch a web URL on a given component; the alert status is determined 
 
 * **PORT Alert Type** 
 
-PORT alerts check the response time to connect to a
-given a port; the threshold units are based on seconds.
-METRIC Alert Type METRIC alerts check the value of a single or multiple
-metrics, if a calculation is performed. The metric is
-accessed from a URL endpoint available on a given
-component. A connection timeout is considered a
-CRITICAL alert. The thresholds are adjustable and
-the units for each threshold depend on the metric. For
-example, in the case of CPU utilization alerts, the unit is
-percentage; in the case of RPC latency alerts, the unit is
-milliseconds.
-AGGREGATE Alert Type AGGREGATE alerts aggregate the alert status as a
-percentage of the alert instances affected. For example,
-the Percent DataNode Process alert aggregates the
-DataNode Process alert.
-SCRIPT Alert Type SCRIPT alerts execute a script that determines status
-such as OK, WARNING, or CRITICAL. You can
-customize the response text and values for the properties
-and thresholds for the SCRIPT alert.
-SERVER Alert Type SERVER alerts execute a server-side runnable class that
-determines the alert status such as OK, WARNING, or
-CRITICAL.
-RECOVERY Alert Type RECOVERY alerts are handled by the Ambari Agents
-that are monitoring for process restarts. Alert status OK,
-WARNING, and CRITICAL are based on the number of
-times a process is restarted automatically. This is useful
-to know when processes are terminating and Ambari is
-automatically restarting.
-Find alerts for a service......................................................................................................................................
+PORT alerts check the response time to connect to a given port; the threshold units are based on seconds.
+
+* **METRIC Alert Type** 
+
+METRIC alerts check the value of a single or multiple metrics, if a calculation is performed. The metric is accessed from a URL endpoint available on a given component. A connection timeout is considered a CRITICAL alert. The thresholds are adjustable and the units for each threshold depend on the metric. For example, in the case of CPU utilization alerts, the unit is percentage; in the case of RPC latency alerts, the unit is milliseconds.
+
+* **AGGREGATE Alert Type** 
+
+AGGREGATE alerts aggregate the alert status as a percentage of the alert instances affected. For example, the Percent DataNode Process alert aggregates the DataNode Process alert.
+
+* **SCRIPT Alert Type** 
+
+SCRIPT alerts execute a script that determines status such as OK, WARNING, or CRITICAL. You can customize the response text and values for the properties and thresholds for the SCRIPT alert.
+
+* **SERVER Alert Type** 
+
+SERVER alerts execute a server-side runnable class that determines the alert status such as OK, WARNING, or CRITICAL.
+
+* **RECOVERY Alert Type** 
+
+RECOVERY alerts are handled by the Ambari Agents that are monitoring for process restarts. Alert status OK, WARNING, and CRITICAL are based on the number of times a process is restarted automatically. This is useful to know when processes are terminating and Ambari is automatically restarting.
+
+## Find alerts for a service
+
 A service with curent alerts displays red, numbered indicators next to the service name, and on the service's
-Summary page.
-Ambari Managing Alerts and Notifications
+**Summary** page.
 
-About this task
-The Summary tab provides access to all alerts and their status for the selected service. Critical alerts cause a red
-indicator to dispay on Summary.
-Procedure
-For a service, in Summary, click the bell icon next to the alert indicator.
-For example, in Services > HDFS click the bell icon.
+**About this task**
+
+The **Summary** tab provides access to all alerts and their status for the selected service. Critical alerts cause a red
+indicator to dispay on **Summary**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/135f3f34-fb87-41da-9572-150da15dc00c)
+
+**Procedure**
+
+1. For a service, in **Summary**, click the bell icon next to the alert indicator.
+
+For example, in **Services > HDFS** click the bell icon.
+
 Alerts for HDFS opens.
-Click the text title of each alert message in the list to see the alert definition.
-What to do next
-Modify the alert definition, if necessary.
-Modify an alert.................................................................................................................................................
-Edit the configuration properties in each alert definition to modify alert behavior.
-Ambari Managing Alerts and Notifications
 
-About this task
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8de2854b-d729-49f1-8d9c-e7e233f81c77)
+
+
+2. Click the text title of each alert message in the list to see the alert definition.
+
+**What to do next**
+
+Modify the alert definition, if necessary.
+
+## Modify an alert
+
+Edit the configuration properties in each alert definition to modify alert behavior.
+
+**About this task**
+
 General properties for an alert include name, description, check interval, and thresholds. The check interval defines
 the frequency with which Ambari checks alert status. For example, a 1 minute value means that Ambari checks the
 alert status every minute. The configuration options for thresholds depend on the alert type. To modify alert behavior,
 edit the general properties in the alert definition.
-Procedure
-In Ambari Web, click Alerts.
-In Alerts, find an alert definition name, and click it.
+
+**Procedure**
+
+1. In Ambari Web, click **Alerts**.
+
+2. In **Alerts**, find an alert definition name, and click it.
+
 The alert definition page for that alert opens.
-Click the pencil icon next to the alert name to modify the name of the alert.
-Click Edit to modify configuration properties succh as description, check interval, and thresholds, as necessary.
+
+3. Click the pencil icon next to the alert name to modify the name of the alert.
+
+4. Click **Edit** to modify configuration properties succh as description, check interval, and thresholds, as necessary.
+
 Configuration properties differ for each alert.
-Click Save.
+
+5. Click **Save**.
+
 Changes take effect on all alert instances at the next check interval.
-Modify the global alert check count................................................................................................................
-Use Alerts > Actions > Manage Alert Settings to set a global control for how many times Ambari checks an alert
-before dispatching a notification.
-About this task
+
+## Modify the global alert check count
+
+Use **Alerts > Actions > Manage Alert Settings** to set a global control for how many times Ambari checks an alert before dispatching a notification.
+
+**About this task**
+
 If the alert state changes during a check, Ambari attempts to check the condition a number of times. That number is
 called the check count. You can set the value of check count. Alert check counts are not applicable to AGGREATE
 alert types. A state change for an AGGREGATE alert results in a notification dispatch. If your environment
@@ -2852,68 +2873,109 @@ change is still recorded, but as a soft state change. If the alert condition is 
 checks, the state change is considered a hard state change, and notifications dispatch. Generally, you should set the
 check count value globally for all alerts. You can override the global check count value for any alerts experiencing
 transient issues.
-Procedure
-In Ambari Web, browse to Alerts > Actions > Manage Alert Settings.
-In Check Count, edit the value, as necessary.
-Click Save.
-What to do next
+
+**Procedure**
+
+1. In **Ambari Web**, browse to **Alerts > Actions > Manage Alert Settings**.
+
+2. In **Check Count**, edit the value, as necessary.
+
+3. Click **Save**.
+
+**What to do next**
+
 Wait several seconds for changes made to the global alert check count to appear for individual alerts in Ambari Web.
-Override the global alert check count..............................................................................................................
+
+## Override the global alert check count
+
 Edit the check count in each alert definition to override the global control for how many times Ambari checks an alert
 before dispatching a notification with a unique value specified per alert.
-About this task
+
+**About this task**
+
 If the alert state changes during a check, Ambari attempts to check the condition a number of times. That number is
 called the check count. You can set the value of check count both globally and for each alert. Alert check counts are
 not applicable to AGGREATE alert types. A state change for an AGGREGATE alert results in a notification dispatch.
 If your environment experiences transient issues resulting in false alerts, you can increase the check count. In this
 case, the alert state change is still recorded, but as a soft state change. If the alert condition is still triggered after the
-Ambari Managing Alerts and Notifications
-
-specified number of checks, the state change is considered a hard state change, and notifications dispatch. Generally,
-you should set the check count value globally for all alerts. You can override the global check count value for any
+specified number of checks, the state change is considered a hard state change, and notifications dispatch. Generally, you should set the check count value globally for all alerts. You can override the global check count value for any
 alerts experiencing transient issues by modifying the check count value specifically for each alert.
-Procedure
-In Ambari Web, browse to Alerts.
-Select the alert for which you want to set a check count value different from the global check count value.
-In Alert Info, click the Edit icon next to the Check Count property.
-In Edit Alert Count, update the Check Count value.
-Click Save.
-Enabling an alert...............................................................................................................................................
-Edit the Alert Info > State for each alert definition to control whether the alert dispatches notifications.
-About this task
+
+**Procedure**
+
+1. In **Ambari Web**, browse to Alerts.
+
+2. Select the alert for which you want to set a check count value different from the global check count value.
+
+3. In **Alert Info**, click the Edit icon next to the Check Count property.
+
+4. In **Edit Alert Count**, update the Check Count value.
+
+5. Click **Save**.
+
+## Enabling an alert
+
+Edit the **Alert Info > State** for each alert definition to control whether the alert dispatches notifications.
+
+**About this task**
+
 You can optionally disable an alert. When an alert is disabled, no alert instances are in effect and Ambari will no
 longer perform the checks for the alert. Therefore, no alert status changes will be recorded and no notifications (i.e. no
 emails or SNMP traps) will be dispatched.
-Procedure
-In Ambari Web, browse to Alerts.
-Browse the list of alert names to find a specifc alert name.
-Optionally, you can click an alert name to view the definition details.
-In State, click Disabled text to enable the alert.
-Confirm the enable action, as prompted.
-Disabling an alert..............................................................................................................................................
-Edit the Alert Info > State for each alert definition to control whether the alert dispatches notifications.
-About this task
+
+**Procedure**
+
+1. In **Ambari Web**, browse to **Alerts**.
+
+2. Browse the list of alert names to find a specifc alert name.
+
+3. Optionally, you can click an alert name to view the definition details.
+
+4. In State, click **Disabled** text to enable the alert.
+
+5. Confirm the enable action, as prompted.
+
+## Disabling an alert
+
+Edit the **Alert Info > State** for each alert definition to control whether the alert dispatches notifications.
+
+**About this task**
+
 You can optionally disable alerts. When an alert is disabled, no alert instances are in effect and Ambari will no longer
 perform the checks for the alert. Therefore, no alert status changes will be recorded and no notifications (i.e. no
 emails or SNMP traps) will be dispatched.
-Procedure
-In Ambari Web, browse to Alerts.
-Browse the list of alert names to find a specifc alert name.
-Optionally, you can click an alert name to view the definition details.
-In State, click Enabled text to disable the alert.
-Confirm the disable action, as prompted.
-View the alert status log..................................................................................................................................
-Using a command line editor, view the alert status log on the Ambari server host.
-Ambari Managing Alerts and Notifications
 
-About this task
+**Procedure**
+
+1. In **Ambari Web**, browse to Alerts.
+
+2. Browse the list of alert names to find a specifc alert name.
+
+3. Optionally, you can click an alert name to view the definition details.
+
+4. In **State**, click **Enabled** text to disable the alert.
+
+5. Confirm the disable action, as prompted.
+
+## View the alert status log
+
+Using a command line editor, view the alert status log on the Ambari server host.
+
+**About this task**
+
 Whether you have configured Ambari to send alert notifications or not, it writes alert status changes to a log on the
 Ambari Server host. You can view the alert status log using a command line editor.
-Procedure
-On the Ambari server host, browse to the log directory.
+
+**Procedure**
+
+1. On the Ambari server host, browse to the log directory.
+
 cd /var/log/ambari-server/
-View the ambari-alerts.log file.
+
+2. View the ambari-alerts.log file.
+
 Log entries include the time of the status change, the alert status, the alert definition name, and the response text.
+```
 2015-08-10 22:47:37,120 [OK] [HARD] [STORM] (Storm Server Process) TCP OK
 0.000s response on port 8744
 2015-08-11 11:06:18,479 [CRITICAL] [HARD] [AMBARI]
@@ -2922,116 +2984,170 @@ c6401.ambari.apache.org is not sending heartbeats
 2015-08-11 11:08:18,481 [OK] [HARD] [AMBARI]
 [ambari_server_agent_heartbeat] (Ambari Agent Heartbeat)
 c6401.ambari.apache.org is healthy
-Understanding notifications..............................................................................................................................
+```
+## Understanding notifications
+
 Use alerts, notifications, and groups to inform unique sets of users about only those issues important to them, using an
 appropriate channel.
+
 Using alert groups and notifications enables you to create groups of alerts and set up notification targets for each
 group in such a way that you can notify different parties interested in certain sets of alerts by using different methods.
 For example, you might want your Hadoop Operations team to receive all alerts by email, regardless of status, while
 at the same time you want your System Administration team to receive only RPC- and CPU-related alerts that are in
 Critical state, and only by simple network management protocol (SNMP).
+
 To achieve these different results, you can have one alert notification that manages email for all alert groups for all
 severity levels, and a different alert notification group that manages SNMP on critical-severity alerts for an alert
 group that contains the RPC and CPU alerts.
-Create an alert notification...............................................................................................................................
-Use Alerts > Actions > Manage Notifications to create or edit alert notifications.
-Procedure
-In Ambari Web, browse to browse to Alerts > Actions > Manage Notifications.
-In Manage Alert Notifications, click +.
-In Create Alert Notification, complete the fields.
-a) In Name, enter a name for the notification.
-b) In Groups, click All or Custom to assign the notification to every or set of groups that you specify.
-c) In Description, type a phrase that describes the notification.
-d) In Method, click EMAIL, SNMP (for MIB-based) or Custom SNMP as the method by which Ambari server
-handles delivery of this notification.
-Complete the fields for the notification method you selected.
-For email notification - provide information about your SMTP infrastructure, such as SMTP server, port, to and
+
+## Create an alert notification
+
+Use **Alerts > Actions > Manage Notifications** to create or edit alert notifications.
+
+**Procedure**
+
+1. In **Ambari Web**, browse to browse to **Alerts > Actions > Manage Notifications**.
+
+2. In **Manage Alert Notifications**, click +.
+
+3. In **Create Alert Notification**, complete the fields.
+
+a) In **Name**, enter a name for the notification.
+
+b) In **Groups**, click **All** or **Custom** to assign the notification to every or set of groups that you specify.
+
+c) In **Description**, type a phrase that describes the notification.
+
+d) In **Method**, click **EMAIL**, **SNMP** (for MIB-based) or **Custom SNMP** as the method by which Ambari server handles delivery of this notification.
+
+4. Complete the fields for the notification method you selected.
+
+For **email notification** - provide information about your SMTP infrastructure, such as SMTP server, port, to and
 from addresses, and whether authentication is required to relay messages through the server. You can add custom
 properties to the SMTP configuration based on Javamail SMTP options.
-Ambari Managing Alerts and Notifications
 
-Email To A comma-separated list of one or more email addresses
-to which to send the alert email
-SMTP Server The FQDN or IP address of the SMTP server to use to
-relay the alert email
-SMTP Port The SMTP port on the SMTP server
-Email From A single email address to be the originator of the alert
-email
-Use Authentication Determine whether your SMTP server requires
-authentication before it can relay messages. Be sure to
-also provide the username and password credentials
-For MIB-based SNMP notification - provide the version, community, host, and port to which the SNMP trap
-should be sent.
-Version SNMPv1 or SNMPv2c, depending on the network
-environment
-Hosts A comma-separated list of one or more host FQDNs to
-which to send the trap
-Port The port on which a process is listening for SNMP
-traps
-For SNMP notifications - Ambari uses a MIB, a text file manifest of alert definitions, to transfer alert information
+* **Email To** 
+
+A comma-separated list of one or more email addresses to which to send the alert email
+
+* **SMTP Server** The FQDN or IP address of the SMTP server to use to relay the alert email
+
+* **SMTP Port** 
+
+The SMTP port on the SMTP server
+
+* **Email From** 
+A single email address to be the originator of the alert email
+
+* **Use Authentication** 
+
+Determine whether your SMTP server requires authentication before it can relay messages. Be sure to also provide the username and password credentials
+
+For **MIB-based SNMP notification** - provide the version, community, host, and port to which the SNMP trap should be sent.
+
+* **Version** 
+
+SNMPv1 or SNMPv2c, depending on the network environment
+
+* **Hosts** 
+
+A comma-separated list of one or more host FQDNs to which to send the trap
+
+* **Port** 
+
+The port on which a process is listening for SNMP traps
+
+For **SNMP notifications** - Ambari uses a MIB, a text file manifest of alert definitions, to transfer alert information
 from cluster operations to the alerting infrastructure. A MIB summarizes how object IDs map to objects or
 attributes. For example, MIB file content looks like this:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/dea3453f-5f97-4002-bde8-d857833c7997)
+
 You can find the MIB file for your cluster on the Ambari Server host, at /var/lib/ambari-server/resources/
 APACHE-AMBARI-MIB.txt.
-Ambari Managing Alerts and Notifications
 
-For Custom SNMP notification - provide the version, community, host, and port to which the SNMP trap should
+
+For **Custom SNMP notification** - provide the version, community, host, and port to which the SNMP trap should
 be sent. Also, the OID parameter must be configured properly for SNMP trap context. If no custom, enterprise-
 specific OID is used, you should use the following:
-Version SNMPv1 or SNMPv2c, depending on the network
-environment
-OID 1.3.6.1.4.1.18060.16.1.1
-Hosts A comma-separated list of one or more host FQDNs to
-which to send the trap
-Port The port on which a process is listening for SNMP
-traps
-In Create Alert Notification, click Save.
-Create an alert group........................................................................................................................................
-Use Alerts > Actions > Manage Alert Groups to create or edit alert groups.
-Procedure
-In Ambari Web, click Alerts > Actions > Manage Alert Groups.
-In Manage Alert Groups, click + to create a new alert notification.
-In Create Alert Group, enter a group name and click Save.
-Click the custom group , you can add + or delete- alert definitions from this group, and change the notification
-targets for the group.
-When you finish your assignments, click Save.
-Understanding dispatch notifications...............................................................................................................
+
+* **Version**:- SNMPv1 or SNMPv2c, depending on the network environment
+* **OID**:- 1.3.6.1.4.1.18060.16.1.1
+*** **Hosts:- A comma-separated list of one or more host FQDNs to which to send the trap
+* **Port**:- The port on which a process is listening for SNMP traps
+
+5. In **Create Alert Notification**, click **Save**.
+
+## Create an alert group
+
+Use **Alerts > Actions > Manage Alert Groups** to create or edit alert groups.
+
+**Procedure**
+
+1. In **Ambari Web**, click **Alerts > Actions > Manage Alert Groups**.
+
+2. In **Manage Alert Groups**, click + to create a new alert notification.
+
+3. In **Create Alert Group**, enter a group name and click **Save**.
+
+4. Click the custom group , you can add + or delete- alert definitions from this group, and change the notification targets for the group.
+
+5. When you finish your assignments, click **Save**.
+
+## Understanding dispatch notifications
+
 Use dispatch notifications to communicate alert status changes.
+
 When an alert is enabled and the alert status changes (for example, from OK to CRITICAL or CRITICAL to OK),
 Ambari sends either an email or SNMP notification, depending on how notifications are configured.
+
 For email notifications, Ambari sends an email digest that includes all alert status changes. For example, if two alerts
 become critical, Ambari sends one email message that Alert A is CRITICAL and Ambari B alert is CRITICAL.
 Ambari does not send another email notification until status changes again.
+
 For SNMP notifications, Ambari sends one SNMP trap per alert status change. For example, if two alerts become
 critical, Ambari sends two SNMP traps, one for each alert, and then sends two more when the two alerts change.
-Customize notification templates.....................................................................................................................
+
+## Customize notification templates
+
 The notification template content produced by Ambari is tightly coupled to a notification type. Email and SNMP
 notifications both have customizable templates that you can use to generate content. You can change the template
 used by Ambari when creating alert notifications.
-About this task
-Alert Template XML Location
-An alert-templates.xml file ships with Ambari. This file contains all of the templates for every known type of
-notification, such as EMAIL and SNMP. This file is bundled in the Ambari server .jar file so that the template is not
-Ambari Managing Alerts and Notifications
 
-exposed on the disk; however, that file is used in the following example. When you customize the alert template, you
-are effectively overriding the default alert template's XML.
-Procedure
-On the Ambari server host, browse to /etc/ambari-server/conf directory.
-Edit the ambari.properties file.
-Add an entry for the location of your new template.
+**About this task**
+
+Alert Template XML Location
+
+An alert-templates.xml file ships with Ambari. This file contains all of the templates for every known type of notification, such as EMAIL and SNMP. This file is bundled in the Ambari server .jar file so that the template is not exposed on the disk; however, that file is used in the following example. When you customize the alert template, you are effectively overriding the default alert template's XML.
+
+**Procedure**
+
+1. On the Ambari server host, browse to /etc/ambari-server/conf directory.
+
+2. Edit the ambari.properties file.
+
+3. Add an entry for the location of your new template.
+
 alerts.template.file=/foo/var/alert-templates-custom.xml
-Save the file.
-Restart Ambari server.
-Example
+
+4. Save the file.
+
+5. Restart Ambari server.
+
+**Example**
+
 After you restart Ambari, any notification types defined in the new template override those bundled with Ambari. If
 you choose to provide your own template file, you only need to define notification templates for the types that you
 wish to override. If a notification template type is not found in the customized template, Ambari will default to the
 templates that ship with the JAR.
-Example
+
+**Example**
+
 Alert Template XML Structure
+
 The structure of the template file is defined as follows. Each <alert-template> element declares what type of alert
 notification it should be used for.
+```
 <alert-templates>
 <alert-template type="EMAIL">
 <subject>
@@ -3050,65 +3166,105 @@ Body Content
 </body>
 </alert-template>
 </alert-templates>
-Example
+```
+
+**Example**
+
 Template Variables
+
 The template uses Apache Velocity to render all tokenized content. The following variables are available for use in
 your template:
-$alert.getAlertDefinition() The definition of which the alert is an instance.
-$alert.getAlertText() The specific alert text.
-$alert.getAlertName() The name of the alert.
-$alert.getAlertState() The alert state (OK, WARNING, CRITICAL, or
-UNKNOWN)
-$alert.getServiceName() The name of the service that the alert is defined for.
-$alert.hasComponentName() True if the alert is for a specific service component.
-Ambari Managing Alerts and Notifications
 
-$alert.getComponentName() The component, if any, that the alert is defined for.
-$alert.hasHostName() True if the alert was triggered for a specific host.
-$alert.getHostName() The hostname, if any, that the alert was triggered for.
-$ambari.getServerUrl() The Ambari Server URL.
-$ambari.getServerVersion() The Ambari Server version.
-$ambari.getServerHostName() The Ambari Server hostname.
-$dispatch.getTargetName() The notification target name.
-$dispatch.getTargetDescription() The notification target description.
-$summary.getAlerts(service,alertState) A list of all alerts for a given service or alert state (OK|
-WARNING|CRITICAL|UNKNOWN)
-$summary.getServicesByAlertState(alertState) A list of all services for a given alert state (OK|
-WARNING|CRITICAL|UNKNOWN)
-$summary.getServices() A list of all services that are reporting an alert in the
-notification.
-$summary.getCriticalCount() The CRITICAL alert count.
-$summary.getOkCount() The OK alert count.
-$summary.getTotalCount() The total alert count.
-$summary.getUnknownCount() The UNKNOWN alert count.
-$summary.getWarningCount() The WARNING alert count.
-$summary.getAlerts() A list of all of the alerts in the notification.
-Example
+**$alert.getAlertDefinition()**:- The definition of which the alert is an instance.
+
+**$alert.getAlertText()**:- The specific alert text.
+
+**$alert.getAlertName()**:- The name of the alert.
+
+**$alert.getAlertState()**:- The alert state (OK, WARNING, CRITICAL, or UNKNOWN)
+
+**$alert.getServiceName()**:- The name of the service that the alert is defined for.
+
+**$alert.hasComponentName()**:- True if the alert is for a specific service component.
+
+**$alert.getComponentName()**:- The component, if any, that the alert is defined for.
+
+**$alert.hasHostName()**:- True if the alert was triggered for a specific host.
+
+**$alert.getHostName()**:- The hostname, if any, that the alert was triggered for.
+
+**$ambari.getServerUrl()**:- The Ambari Server URL.
+
+**$ambari.getServerVersion()**:- The Ambari Server version.
+
+**$ambari.getServerHostName()**:- The Ambari Server hostname.
+
+**$dispatch.getTargetName()**:- The notification target name.
+
+**$dispatch.getTargetDescription()**:- The notification target description.
+
+**$summary.getAlerts(service,alertState)**:- A list of all alerts for a given service or alert state (OK|WARNING|CRITICAL|UNKNOWN)
+
+**$summary.getServicesByAlertState(alertState)**:- A list of all services for a given alert state (OK|WARNING|CRITICAL|UNKNOWN)
+
+**$summary.getServices()**:- A list of all services that are reporting an alert in the notification.
+
+**$summary.getCriticalCount()**:- The CRITICAL alert count.
+
+**$summary.getOkCount()**:- The OK alert count.
+
+**$summary.getTotalCount()**:- The total alert count.
+
+**$summary.getUnknownCount()**:- The UNKNOWN alert count.
+
+**$summary.getWarningCount()**:- The WARNING alert count.
+
+**$summary.getAlerts()**:- A list of all of the alerts in the notification.
+
+**Example**
+
 Example: Modify Alert EMAIL Subject
+
 The following example illustrates how to change the subject line of all outbound email notifications to include a hard-
 coded identifier:
-Download the alert-templates.xml code as your starting point.
-On the Ambari Server, save the template to a location, such as:
+
+1. Download the alert-templates.xml code as your starting point.
+
+2. On the Ambari Server, save the template to a location, such as:
+```
 /var/lib/ambari-server/resources/alert-templates-custom.xml
-Edit the alert-templates-custom.xml file and modify the subject link for the <alert-template type="EMAIL">
+```
+3. Edit the alert-templates-custom.xml file and modify the subject link for the <alert-template type="EMAIL">
 template:
+```
 <subject>
 <![CDATA[Petstore Ambari has $summary.getTotalCount() alerts!]]>
 </subject>
-Save the file.
-Browse to /etc/ambari-server/conf directory.
-Edit the ambari.properties file.
-Add an entry for the location of your new template file.
+```
+
+4. Save the file.
+
+5. Browse to /etc/ambari-server/conf directory.
+
+6. Edit the ambari.properties file.
+
+7. Add an entry for the location of your new template file.
+```
 alerts.template.file=/var/lib/ambari-server/resources/alert-templates-
 custom.xml
-Save the file.
-Restart Ambari server.
-Ambari Predefined Alerts
+```
 
-Predefined Alerts..................................................................................................
-HDFS alerts.......................................................................................................................................................
+8. Save the file.
+
+9. Restart Ambari server.
+
+# Predefined Alerts
+
+## HDFS alerts
+
 Descriptions, potential causes and possible rememdies for alerts triggered by HDFS.
-Table 3: HDFS service alerts
+
+**Table 3: HDFS service alerts**
 Alert Alert Type Description Potential Causes Possible Remedies
 NameNode
 Blocks Health
