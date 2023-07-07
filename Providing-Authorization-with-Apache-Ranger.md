@@ -2890,6 +2890,6 @@ Ranger user password requirements:
 Ranger and Ranger KMS DB user password requirements:
 - Must not include the following unsupported special characters: " ' \ `
 Ranger database instance password requirements:
-- Refer to the password requirements for the applicable database type (MySQL, PostgreSQL, Oracle, etc.)
+- Refer to the password requirements for the applicable database type (MySQL, PostgreSQL, etc.)
 
 
