@@ -1341,3 +1341,2077 @@ rm /usr/hdp/current/oozie-server/.prepare_war_cmd
 Restart Oozie Server from Ambari Web.
 Ambari rebuilds the Oozie WAR file.
 
+Refresh YARN Capacity Scheduler...................................................................................................................
+Use Ambari Web to refresh the YARN Capacity Scheduler when you add or modify existing queues.
+About this task
+After you modify the Capacity Scheduler configuration, YARN enables you to refresh the queues without restarting
+your ResourceManager, if you have made no destructive changes (such as completely removing a queue) to your
+configuration. The Refresh operation will fail with the following message: Failed to re-init queues if you attempt to
+refresh queues in a case where you performed a destructive change, such as removing a queue. In cases where you
+have made destructive changes, you must perform a ResourceManager restart for the capacity scheduler change to
+take effect. To refresh the Capacity Scheduler, follow these steps:
+Procedure
+In Ambari Web, browse to Services > YARN > Summary.
+Click Actions > Refresh YARN Capacity Scheduler.
+Confirm that you want to perform this operation.
+The refresh operation is submitted to the YARN ResourceManager.
+Restart all required services...............................................................................................................................
+As prompted in Ambari Web, restart all required services whenever you update configuration properties.
+About this task
+When you update service configuration settings in Ambari, Ambari marks the services that require a restart with a
+prompt similar to this:
+To restart all required services:
+Procedure
+In Ambari Web, click Services....
+Click Restart All Required.
+Ambari Managing service configuration settings
+
+Important: Apache Oozie requires a restart after an Atlas configuration update, but might not be marked
+as requiring restart in Ambari. If Oozie is not included, follow these steps to restart Oozie:
+a) In Ambari Web, click Oozie in the services summary pane on the left of the display.
+b) Click Service Actions > Restart All.
+Managing service configuration settings..............................................................
+You can optimize performance of Hadoop components in your cluster by adjusting configuration settings and
+property values. You can also use Ambari Web to set up and manage groups and versions of configuration settings
+in the following ways:
+Related Information
+Review and confirm configuration changes
+Restart all required services
+Change configuration settings............................................................................................................................
+Use Services > [SERVICE_NAME] > Configs to optimize service performance for the service.
+About this task
+The Configs page includes several tabs you can use to manage configuration versions, groups, settings, properties
+and values. You can adjust settings called Smart Configs that control at a macro-level, memory allocation for each
+service. Adjusting Smart Configs requires related configuration settings to change throughout your cluster. Ambari
+prompts you to review and confirm all recommended changes and restart affected services.
+Procedure
+In Ambari Web, click a service name in the service summary list on the left.
+From the the service Summary page, click the Configs tab, then use one of the following tabs to manage
+configuration settings.
+Use the Configs tab to manage configuration versions and groups.
+Use the Settings tab to manage Smart Configs by adjusting the green, slider buttons.
+Use the Advanced tab to edit specific configuration properties and values.
+Ambari Managing service configuration settings
+
+Click Save.
+Enter a description for this configuration version that includes your current changes.
+Review and confirm each recommended change.
+What to do next
+Restart all affected services.
+Adjust Smart Config settings.............................................................................................................................
+Use Configs > Settings to manage "Smart Configs" by adjusting the green, slider buttons.
+Procedure
+On the Settings tab, click and drag a green-colored slider button to the desired value.
+Edit values for any properties that display the Override option.
+Edited values, also called stale configs, show an Undo option.
+Click Save.
+Enter a description for this configuration version that includes your current changes.
+Review and confirm each recommended change.
+What to do next
+Restart all affected services.
+Ambari Managing service configuration settings
+
+Edit specific configuration properties................................................................................................................
+Use Configs > Advanced for each service to access groups of individual properties that affect performance of that
+service.
+Procedure
+For a service, click Configs > Advanced, and expand a category.
+Edit the value for any property.
+Edited values, also called stale configs, show an Undo option.
+Click Save.
+Enter a description for this configuration version that includes your current changes.
+Review and confirm each recommended change.
+What to do next
+Restart all affected services.
+Review and confirm configuration changes.......................................................................................................
+When you change a configuration setting, use Dependent Configurations to confirm other, related configuration
+changes.
+Before you begin
+Change a confguration poperty. As prompted, click Show Details.
+About this task
+When you change a configuration property value, the Ambari Stack Advisor captures and recommends changes to all
+related configuration properties affected by your original change. Changing a single property, a Smart Configuration,
+and other actions; such as adding or deleting a service, host, or ZooKeeper Server, moving a master, or enabling high
+availability for a component, all require that you review and confirm related configuration changes. For example,
+if you increase the Minimum Container Size (Memory) setting for YARN, Dependent Configurations lists all
+recommended changes that you must review and (optionally) accept.
+Ambari Managing service configuration settings
+
+Types of changes are highlighted in the following colors:
+Value Changes Yellow
+Added Properties Green
+Deleted properties Red
+To review and confirm changes to configuration properties:
+Procedure
+In Dependent Configurations, for each listed property review the summary information.
+If the change is acceptable, proceed to review the next property in the list.
+If the change is not acceptable, click the check mark in the blue box to the right of the listed property change.
+Clicking the check mark clears the box. Changes for which you clear the box are not confirmed and will not occur.
+After reviewing all listed changes, click OK to confirm that all marked changes occur.
+What to do next
+Restart any components marked for restart to utilize the changes you confirmed.
+Ambari Managing service configuration settings
+
+Restart components.............................................................................................................................................
+Use Restart options to start service components using new configuration properties.
+Before you begin
+Edit and save configurations for one or more services.
+About this task
+After editing and saving configuration changes, a Restart indicator appears next to components that require
+restarting. You must restart components affected by a configuration change so that the component uses the updated
+configuration values.
+Procedure
+Click the indicated Components or Hosts links to view details about the requested restart.
+Click Restart and then click the appropriate action.
+For example, options to restart YARN components include the following:
+Download client configuration files for a service.............................................................................................
+Use the Services > Actions > Download Client Configs option to download client configurations for a single
+service.
+About this task
+Client configuration files include; .xml files, env-sh scripts, and log4j properties used to configure Hadoop services.
+For services that include client components (most services except SmartSense and Ambari Metrics Service), you can
+download the client configuration files associated with that service. You can also download the client configuration
+files for your entire cluster as a single archive. To download client configuration files for a single service:
+Procedure
+In Ambari Web > Services, click the service for which you want to download configurations.
+Click Actions.
+Click Download Client Configs.
+Your browser downloads a tarball archive containing only the client configuration files for that service to your
+default, local downloads directory.
+If prompted to save or open the client configs bundle,
+Ambari Managing service configuration settings
+
+Click Save File, then click OK.
+Download all client configuration files for a cluster.........................................................................................
+Use the Ambari Web > Services > ... > Download All Client Configs option to download all client configurations
+for your cluster.
+About this task
+Client configuration files include; .xml files, env-sh scripts, and log4j properties used to configure Hadoop services.
+For services that include client components (most services except SmartSense and Ambari Metrics Service), you can
+download the client configuration files associated with that service. You can also download the client configuration
+files for your entire cluster as a single archive. To download client configuration files for your entire cluster:
+Procedure
+In Ambari Web > Services > ..., click Download All Client Configs.
+Ambari Managing service configuration versions
+
+Your browser downloads a tarball archive containing all client configuration files for your cluster to your default,
+local downloads directory.
+If prompted to save or open the cluster configs bundle, click Save File, then click OK.
+Managing service configuration versions.............................................................
+Use Ambari Web > Services > [SERVICE_NAME] > Configs, to manage configuration versions.
+Ambari enables you to manage configurations associated with a service. You can make changes to configurations, see
+a history of changes, compare and revert changes, and push configuration changes to the cluster hosts.
+Related Information
+Review and confirm configuration changes
+Restart all required services
+Understanding service configuration versions...................................................................................................
+Ambari creates and stores a unique configuration version when you change any property value in a config type.
+It is important to understand how service configurations are organized and stored in Ambari. Properties are grouped
+into configuration types. A set of config types composes the set of configurations for a service.
+For example, the Hadoop Distributed File System (HDFS) service includes the hdfs-site, core-site, hdfs-log4j,
+hadoop-env, and hadoop-policy config types. Using Ambari Web, browse to Services > HDFS > Configs, to edit the
+configuration properties for these config types.
+Ambari performs configuration versioning at the service level. Therefore, when you modify a configuration property
+in a service, Ambari creates a service config version. The following figure shows version 1 (V1) and version 2 (V2)
+of a service configuration with a change to a property in Config Type A. When you changie a property value in
+Config Type A in V1, Ambari creates V2.
+Ambari Managing service configuration versions
+
+Service configuration terminology.....................................................................................................................
+Terms and concepts that describe configuration versioning.
+configuration property Configuration property managed by Ambari, such as
+NameNode heap size or replication factor
+configuration type (config type) Group of configuration properties: for example, hdfs-site
+service configurations Set of configuration types for a particular service: for
+example, hdfs-site and core-site as part of the HDFS
+service configuration
+change notes Optional notes to save with a service configuration
+change
+service config version (SCV) A particular version of a configuration for a specific
+service
+host config group (HCG) A set of configuration properties to apply to a specific set
+of hosts
+Save a service configuration change..................................................................................................................
+Describe any changes you make to service configs as you save the changes, to store descriptive information in the
+service configuration version history.
+About this task
+Any change that you make to a configuration property creates a new configuration version.
+Procedure
+For a service, in Configs, change the value of a configuration property.
+Choose Save.
+Save Configuration prompts you to describe and save the change.
+Ambari Managing service configuration versions
+
+Optionally, enter text that describes the change.
+Then, click one of the following options:
+Option To:
+Cancel continue editing
+Discard leave the control without making any changes
+Save confirm your change
+Results
+After saving your change(s), a new service configuration version appears in Configs.
+What to do next
+Restart affected components, as prompted.
+View service configuration history....................................................................................................................
+Ambari saves previous versions of configurations and provides access to them for comparision and revert.
+About this task
+Ambari Web provides two ways to view your configuration change history. The Dashboard page includes the
+Config History tab. Each service page provides a Configs tab, specific to that service. Using Configs enables you to
+quickly access the most recent changes to a service configuration.
+Procedure
+From the Dashboard, click Config History
+Ambari Managing service configuration versions
+
+Config History shows all versions across all services, with each version number and the date and time the version
+was created. You can also see which user authored the change, and any notes about the change. Use controls on
+Config History to filter, sort, and search across versions.
+For a selected service, click Configs, then expand Version:
+Configs shows you details of the most recent configuration version by default. Use the version scrollbar to see
+previous config versions.
+From the Version list, click any version in to view detailed information.
+Ambari Managing service configuration versions
+
+Click one of the following options:
+Select
+Option
+To:
+Click a
+Version
+display detailed information for the selected version in Configs
+display and compare two versions
+apply configs from the currently selected version to the cluster
+What to do next
+If you choose Make Current, restart any affected services after changing versions.
+Compare service configuration versions............................................................................................................
+Use Compare Versions to display differences between the current configruation version and an older one.
+About this task
+Services > [SERVICE_NAME] > Configs displays specific property values from the current service configuration.
+Configs also supports comparing details from the current version with a previous one. All versions of a service
+configuration history display as version-numbered rows in the Versions menu. When browsing multiple config
+versions displayed in the Versions menu, hover your cursor over a version block to display options to view, compare,
+or make current.
+Procedure
+While details of the current version diplay on Configs, find a version you want to compare with the current one,
+using the Versions menu.
+For example, if you want to compare the current version 7 to 6, find version 6 in the Versions menu.
+In the Versions menu, hover your cursor over the V2 block to display options, then click
+.
+Configs displays a comparison of V6 to V7. Specific differences appear in the main window.
+Ambari Managing service configuration versions
+
+In this example, V6 differs from V7 by nine properties.
+To filter the comparison, expand the Filter menu, and select an option.
+For example, to display only properties with changes between two versions, in Filters, click Changed Properties.
+Ambari Managing HDFS
+
+To close Comparing Changes, click the X.
+What to do next
+If you want to revert the service to use the older version settings, click Make [PREVIOUS_VERSION] Current.
+Make a previous service version current...........................................................................................................
+Use Make Current to revert a cluster to operate using a previous configuration version.
+About this task
+[SERVICE_NAME] > Configs displays specific property values from the current service configuration. Configs
+also supports comparing details from the current version with a previous one. All versions in a service configuration
+history display as version-numbered rows across the Versions menu. When browsing multiple config versions
+displayed in the Versions menu, click a version row to display options to view, compare, or make current. The Make
+Current option reverts the cluster to operate using a previous config version. Make Current creates (clones) a new,
+current service configuration version using the configuration properties from the older version you are comparing.
+Procedure
+From the Version list, click any version, then click Make Current.
+What to do next
+After initiating the Make Current operation, Make Current Confirmation prompts you to enter text that descibes the
+new version. To confirm and save the new version after typing descriptive text, click Make Current.
+Managing HDFS.....................................................................................................
+This section contains information specific to rebalancing and tuning garbage collection in Hadoop Distributed File
+System (HDFS).
+Rebalance HDFS blocks.....................................................................................................................................
+Ambari Managing HDFS
+
+About this task
+HDFS provides a balancer utility to help balance the blocks across DataNodes in the cluster. To initiate a balancing
+process, follow these steps:
+Procedure
+In Ambari Web, browse to Services > HDFS > Summary.
+Click Service Actions > Rebalance HDFS.
+Enter the Balance Threshold value as a percentage of disk capacity.
+Click Start.
+What to do next
+You can monitor or cancel a rebalance process by opening Background Operations.
+Tune HDFS garbage collection..........................................................................................................................
+About this task
+The Concurrent Mark Sweep (CMS) garbage collection (GC) process includes a set of heuristic rules used to trigger
+garbage collection. This makes garbage collection less predictable and tends to delay collection until capacity is
+reached, creating a Full GC error (which might pause all processes). Ambari sets default parameter values for many
+properties during cluster deployment. Within the export HADOOP_NameNode_Opts= clause of the hadoop-env
+template, two parameters that affect the CMS GC process have the following default settings:
+-XX:+UseCMSInitiatingOccupancyOnly
+prevents the use of GC heuristics.
+-XX:CMSInitiatingOccupancyFraction=
+tells the Java VM when the CMS collector should be triggered.
+If this percent is set too low, the CMS collector runs too often; if it is set too high, the CMS collector is triggered too
+late, and concurrent mode failure might occur. The default setting for -XX:CMSInitiatingOccupancyFraction is 70,
+which means that the application should utilize less than 70% of capacity. To tune garbage collection by modifying
+the NameNode CMS GC parameters, follow these steps:
+Procedure
+In Ambari Web, browse to Services > HDFS.
+Open the Configs tab and browse to Advanced > Advanced hadoop-env.
+Edit the hadoop-env template.
+Save your configurations and restart, as prompted.
+Customize the HDFS home directory................................................................................................................
+About this task
+By default, the HDFS home directory is set to /user/[USER_NAME]. You can use the dfs.user.home.base.dir property
+to customize the HDFS home directory.
+Procedure
+In Ambari Web, browse to Services > HDFS > Configs > Advanced.
+Click Custom hdfs-site, then click Add Property.
+Ambari Managing HDFS
+
+On the Add Property pop-up, add the following property:
+dfs.user.home.base.dir=[HOME_DIRECTORY]
+Where [HOME_DIRECTORY] is the path to the new home directory.
+Click Add, then save the new configuration and restart, as prompted.
+Configure HDFS Federation...............................................................................................................................
+An HDFS federation allows you to scale a cluster horizontally by configuring multiple namespaces and NameNodes.
+The DataNodes in the cluster are available as a common block of storage for every NameNode in the federation.
+Before you begin
+Ensure that you have planned for a cluster maintenance window before configuring the HDFS federation because
+all the cluster services are restarted during the process of configuration.
+Verify that you have configured HA for all the NameNodes that you want to include in the federation.
+About this task
+You must associate every NameNode you want to include in a federation with a namespace. You can configure a
+maximum of four namespaces in a federated environment.
+Procedure
+In Ambari Web, select Services > HDFS > Summary.
+Click Actions > Add New HDFS Namespace.
+The Add New HDFS Namespace wizard launches. The wizard describes the set of automated and manual steps
+you must perform to add the new namespace.
+On the Get Started page, type in a NameService ID and click Next.
+On the Select Hosts page, select a host for the additional NameNodes and JournalNodes, and click Next.
+Ambari Managing HDFS
+
+On the Review page, confirm your host selections and click Next.
+On the Configure Components page, monitor the progress bars as the wizard completes adding the new
+namespace, then click Complete.
+Ambari Managing HDFS
+
+After the Ambari Web UI reloads, you may see some alert notifications. Wait a few minutes until all the services
+restart.
+You can navigate to Services > HDFS > Summary to view details of the newly added namespace.
+Note: If the process of adding the new namespace does not complete, then you must update the
+configuration properties of the NameNodes so that the cluster reverts to its earlier functional state.
+Configure ViewFs...............................................................................................................................................
+Configure ViewFs to create common views for file and directory paths corresponding to locations on different
+NameNodes of a federated HDFS cluster by specifying mount table entries. You can use Ambari Web UI to specify
+ViewFs as the default file system, and specify mount table entries for the file and directory paths.
+Before you begin
+Verify that you have configured HDFS federation for the cluster.
+About this task
+You can either specify the ViewFs mount table entries as key-value pairs in core-site.xml, or add a separate
+configuration file containing the mount paths.
+ViewFs is not supported on Hive clusters.
+Procedure
+In Ambari Web, select Services > HDFS > Configs, and navigate to Advanced core-site.
+Update the value of the fs.defaultFS property to viewfs://.
+For example, if your cluster is named Clusterx, set the value to viewfs://ClusterX.
+This sets ViewFs as the default file system.
+Note: Updating fs.defaultFS to ViewFs also updates the default root to point to the ViewFs root.
+Therefore, you must remap any directory paths mounted earlier to point to the namespaces that contain
+those directories.
+Use either of the following options to specify the mount table entries for the file and directory paths.
+Key-value pairs in core-site.xml:
+a. Navigate to Custom core-site.
+Ambari Start Kerberos wizard from Ambari Web
+
+b. Click Add property.
+c. Add a path name property as the key, its corresponding mount point as the value, and click Add.
+Add similar key-value pairs for all the file and directory paths you want to mount.
+For example, if ClusterX has a directory named /tmp in the namespace ns1 and another directory named /foo in
+the namespace ns2, you can define the following key-value pairs:
+Key Value
+fs.viewfs.mounttable.ClusterX.link./tmp hdfs://ns1/tmp
+fs.viewfs.mounttable.ClusterX.link./foo hdfs://ns2/foo
+d. Click Save.
+e. Add a description of the configuration changes, and click Save.
+f. Restart HDFS and other services as applicable.
+Mount table configuration file:
+a. Navigate to Advanced viewfs-mount-table.
+b. Enter the mount table entries to the various file and directory paths as properties in the text box.
+For the previous example, you can specify mount table entries for the directories /foo and /tmp as follows:
+<configuration>
+<property>
+<name>fs.viewfs.mounttable.ClusterX.link./tmp</name>
+<value>hdfs://ns1/tmp</value>
+</property>
+<property>
+<name>fs.viewfs.mounttable.ClusterX.link./foo</name>
+<value>hdfs://ns2/foo</value>
+</property>
+</configuration>
+c. Click Save.
+d. Add a description of the configuration changes, and click Save.
+e. Restart HDFS and other services as applicable.
+Start Kerberos wizard from Ambari Web..........................................................
+As a cluster administrator, use Ambari Web > Cluster Admin > Kerberos to enable and manage Kerberos security
+in your cluster.
+Before you begin
+Before enabling Kerberos in your cluster, you must prepare the cluster, as described in Configuring Kerberos.
+Procedure
+In Ambari Web > Cluster Admin > Kerberos, click Enable Kerberos.
+The Enable Kerberos wizard launches.
+Complete all steps in the Enable Kerberos wizard.
+What to do next
+After Kerberos is enabled, regenerate key tabs. You can disable Kerberos, using Ambari Web > Cluster Admin >
+Kerberos.
+Ambari Configuring log settings
+
+Related Information
+Configuring Kerberos
+Regenerate Kerberos keytabs from Ambari Web..............................................................................................
+As a cluster administrator, use Ambari Web > Cluster Admin > Kerberos to regenerate the key tabs required to
+maintain Kerberos security in your cluster.
+Before you begin
+Before regenerating key tabs in your cluster:
+your cluster must be Kerberos-enabled
+you must have KDC Admin credentials
+Procedure
+In Ambari Web > Cluster Admin > Kerberos,click Regenerate Keytabs.
+Confirm your selection to proceed.
+Results
+Ambari connects to the Kerberos Key Distribution Center (KDC) and regenerates the key tabs for the service and
+Ambari principals in the cluster. Optionally, you can regenerate key tabs for only those hosts that are missing key
+tabs: for example, hosts that were not online or available from Ambari when enabling Kerberos.
+What to do next
+Restart all services.
+Disable Kerberos from Ambari Web.................................................................................................................
+As a cluster administrator, use Ambari Web > Cluster Admin > Kerberos to disable Kerberos security in your
+cluster.
+Before you begin
+your cluster must be Kerberos-enabled.
+Procedure
+In Ambari Web > Cluster Admin > Kerberos,click Disable Kerberos.
+Confirm your selection.
+Confirm your selection to proceed.
+Results
+Cluster services are stopped and the Ambari Kerberos security settings are reset.
+What to do next
+To re-enable Kerberos, click Enable Kerberos and complete all steps in the wizard.
+Configuring log settings.........................................................................................
+Configure the log4j property group to control logging activities for each service running in your Hadoop cluster.
+Ambari Configuring log settings
+
+About this task
+Ambari uses sets of properties called log4j properties to control logging activities for each service running in your
+Hadoop cluster. Initially, default values for each property reside in Advanced[SERVICE_NAME]-log4j in a
+[SERVICE_NAME]-log4j template file, and in custom[SERVICE_NAME]-log4j in a custom[SERVICE_NAME]-
+log4j properties file. Log4j properties and values that limit the size and number of backup log files for each service
+appear in Advanced[SERVICE_NAME]-log4j with the log4j template file. Together, the log4j template, custom
+properties file and backup properties are called the log4j property group. To configure log settings for a service, first
+access the log4j property group for the service.
+Procedure
+In Ambari Web, browse to Services > [SERVICE_NAME] > Configs > Advanced[SERVICE_NAME]-log4j.
+For example, Advanced yarn-log4j in the YARN log4k property group for the YARN service looks like:
+In Ambari Web, browse to Services > [SERVICE_NAME] > Configs > custom[SERVICE_NAME]-log4j and
+browse to custom [SERVICE_NAME]log4j properties.
+What to do next
+Use the template and custom properties files for a selected service to edit and customize specific properties and values
+that control log activities for that service, as necessary.
+Ambari Configuring log settings
+
+Related Information
+Review and confirm configuration changes
+Restart all required services
+Limit the size and number of backup log files for a service.............................................................................
+Edit properties in the log4j property group for a service to limit backup log files.
+About this task
+Log4j properties and values that limit the size and number of backup log files for each service appear above the log4j
+template file in the log4j property group. To limit backup log files for a service, first access the Log4j property group
+for the service.
+Procedure
+In Ambari Web, browse to Services > [SERVICE_NAME] > Configs > Advanced[SERVICE_NAME]-log4j.
+Edit the values for the [SERVICE_NAME] backup file size and [SERVICE_NAME] # of backup files properties.
+In Configs, click Save.
+Customize log4j settings for a service...............................................................................................................
+Edit the log4j property template in which default log4j properties reside, and use those customizations to overwrite
+the custom log4j properties for each service to control logging activities for that service.
+About this task
+Ambari uses sets of properties called Log4j properties to control logging activities for each service running in
+your Hadoop cluster. Initially, default values for each property reside in the log4j property group. To customize
+log settings, first access the Log4j property group for the service. Then, edit the log4j template, and save a
+service-specific version of property values appropriate to control log activities for the service, in custom
+[SERVICE_NAME]log4j properties.
+Procedure
+In Ambari Web, browse to Services > [SERVICE_NAME] > Configs > Advanced[SERVICE_NAME]-log4j.
+Edit values of any properties in the [SERVICE_NAME] log4j template.
+Copy the content of the log4j template file.
+Browse to the custom [SERVICE_NAME]log4j properties group.
+Paste the copied content into custom [SERVICE_NAME]log4j properties, overwriting, the default content.
+In Configs, click Save.
+Review and confirm any recommended, related configuration changes, as prompted.
+Restart affected components and services, as prompted.
+Restarting components in the service pushes the configuration properties displayed in Custom log4j.properites to
+each host running components for that service.
+What to do next
+If you have customized logging properties that define how activities for each service are logged, you see refresh
+indicators next to each service name. Ensure that logging properties displayed in Custom logj4.properties include
+any customization.
+Ambari Managing host configuration groups
+
+Optionally, you can create configuration groups that include custom logging properties.
+Managing host configuration groups....................................................................
+Manage configurations across mulitple hosts by creating host configuraiton groups.
+Ambari initially assigns all hosts in your cluster to one default configuration group for each service you install.
+For example, after deploying a three-node cluster with default configuration settings, each host belongs to one
+configuration group that has default configuration settings for the HDFS service.
+Create a new host configuration group..............................................................................................................
+To create new groups, reassign hosts, and override default settings for host components, you can use the Manage
+Configuration Groups control:
+About this task
+To create a new configuration group:
+Procedure
+Click a service name, then click Configs.
+In Configs, click Manage Config Groups.
+A default config group appears as follows:
+Ambari Managing host configuration groups
+
+In Manage Config Groups, click Create New Configuration Group.
+Name and describe the group; then choose OK.
+Add a host to a configuraton group...................................................................................................................
+Use Manage Config Groups to add hosts to a configuration group.
+Procedure
+In Manage Config Groups, click a configuration group name.
+Click Add Hosts to selected Configuration Group.
+Ambari Managing host configuration groups
+
+Using Select Configuration Group Hosts, click Components, then click a component name from the list.
+Choosing a component filters the list of hosts to only those on which that component exists for the selected
+service. To further filter the list of available host names, use the Filter drop-down list. The host list is filtered by IP
+address, by default.
+After filtering the list of hosts, click the check box next to each host that you want to include in the configuration
+group.
+Choose OK.
+In Manage Configuration Groups, choose Save.
+Edit settings for a configuraton group...............................................................................................................
+Use Configs to edit settings for a configuration group.
+Procedure
+In Configs, click a group name.
+Click a Config Group; then expand components to expose settings that allow Override.
+Provide a non-default value; then click Override or Save.
+Configuration groups enforce configuration properties that allow override, based on installed components for the
+selected service and group.
+Ambari Managing host configuration groups
+
+In [SERVICE] Configuration Group complete one of the two options.
+Option Description
+Click an existing
+configuration group
+to which the property value override provided in Step 3 applies
+Create a new
+configuration group
+which includes default properties, plus the property override provided in Step 3
+In [SERVICE] Configuration Group click OK.
+In Configs, choose Save.
+Host configuration groups example workflow...................................................................................................
+Shows multiple host config groups and creates service configuration versions in each config group.
+Service configuration versions are scoped to a host config group. For example, changes made in the default group can
+be compared and reverted in that config group. The same applies to custom config groups.
+The following example workflow shows multiple host config groups and creates service configuration versions in
+each config group:
+Ambari Managing host configuration groups
+
+Ambari Managing Alerts and Notifications
+
+Managing Alerts and Notifications.......................................................................
+Use customized notifications to communicate important Ambari alerts to the appropriate recipient.
+Ambari uses a predefined set of seven types of alerts; web, port, metric, aggregate, script, server, and recovery, for
+each cluster component and host. You can use these alerts to monitor cluster health and to alert other users to help
+you identify and troubleshoot problems. You can modify alert names, descriptions, and check intervals, and you can
+disable and re-enable alerts. You can also create groups of alerts and setup notification targets for each group so that
+you can notify different parties interested in certain sets of alerts in different ways.
+Understanding alerts...........................................................................................................................................
+Use Ambari Web > Alerts to scan, enable or disable, or open an alert definition for customization.
+Ambari predefines a set of alerts that monitor the cluster components and hosts. Each alert is defined by an alert
+definition, which specifies the alert type, check interval, and thresholds. When a cluster is created or modified,
+Ambari reads the alert definitions and creates alert instances for the specific items to monitor in the cluster. For
+example, if your cluster includes Hadoop Distributed File System (HDFS), there is an alert definition to monitor
+"DataNode Process". An instance of that alert definition is created for each DataNode in the cluster.
+Using Ambari Web > Alerts, you can browse the list of alerts defined for your cluster. You can search and filter
+alert definitions by current status, alert definition name, last status change, alert state, and by the service with which
+the alert definition is associated. You can click alert definition name to view details about that alert, to modify the
+alert properties (such as check interval and thresholds), and to see the list of alert instances associated with that alert
+definition.
+Each alert instance reports an alert status, defined by severity. The most common severity levels are OK,
+WARNING, and CRITICAL, but there are also severities for UNKNOWN and NONE. Alert notifications are sent
+when alert status changes (for example, status changes from OK to CRITICAL).
+Alert types...........................................................................................................................................................
+Describes seven types of Ambari alerts: web, port, metric, aggregate, script, server, and recovery.
+Alert thresholds and the threshold units depend on the type of the alert. The following list describes alert types,
+possible status for each type, and to what units thresholds can be configured if the thresholds are configurable.
+Ambari Managing Alerts and Notifications
+
+WEB Alert Type WEB alerts watch a web URL on a given component; the
+alert status is determined based on the HTTP response
+code. Therefore, you cannot change which HTTP
+response codes determine the thresholds for WEB alerts.
+You can customize the response text for each threshold
+and the overall web connection timeout. A connection
+timeout is considered a CRITICAL alert. Threshold units
+are based on seconds. The status values and response
+codes for WEB alerts are:
+OK status if the web URL responds with a code under
+WARNING status if the web URL responds with
+code 400 and above.
+CRITICAL status if Ambari cannot connect to the
+web URL.
+PORT Alert Type PORT alerts check the response time to connect to a
+given a port; the threshold units are based on seconds.
+METRIC Alert Type METRIC alerts check the value of a single or multiple
+metrics, if a calculation is performed. The metric is
+accessed from a URL endpoint available on a given
+component. A connection timeout is considered a
+CRITICAL alert. The thresholds are adjustable and
+the units for each threshold depend on the metric. For
+example, in the case of CPU utilization alerts, the unit is
+percentage; in the case of RPC latency alerts, the unit is
+milliseconds.
+AGGREGATE Alert Type AGGREGATE alerts aggregate the alert status as a
+percentage of the alert instances affected. For example,
+the Percent DataNode Process alert aggregates the
+DataNode Process alert.
+SCRIPT Alert Type SCRIPT alerts execute a script that determines status
+such as OK, WARNING, or CRITICAL. You can
+customize the response text and values for the properties
+and thresholds for the SCRIPT alert.
+SERVER Alert Type SERVER alerts execute a server-side runnable class that
+determines the alert status such as OK, WARNING, or
+CRITICAL.
+RECOVERY Alert Type RECOVERY alerts are handled by the Ambari Agents
+that are monitoring for process restarts. Alert status OK,
+WARNING, and CRITICAL are based on the number of
+times a process is restarted automatically. This is useful
+to know when processes are terminating and Ambari is
+automatically restarting.
+Find alerts for a service......................................................................................................................................
+A service with curent alerts displays red, numbered indicators next to the service name, and on the service's
+Summary page.
+Ambari Managing Alerts and Notifications
+
+About this task
+The Summary tab provides access to all alerts and their status for the selected service. Critical alerts cause a red
+indicator to dispay on Summary.
+Procedure
+For a service, in Summary, click the bell icon next to the alert indicator.
+For example, in Services > HDFS click the bell icon.
+Alerts for HDFS opens.
+Click the text title of each alert message in the list to see the alert definition.
+What to do next
+Modify the alert definition, if necessary.
+Modify an alert.................................................................................................................................................
+Edit the configuration properties in each alert definition to modify alert behavior.
+Ambari Managing Alerts and Notifications
+
+About this task
+General properties for an alert include name, description, check interval, and thresholds. The check interval defines
+the frequency with which Ambari checks alert status. For example, a 1 minute value means that Ambari checks the
+alert status every minute. The configuration options for thresholds depend on the alert type. To modify alert behavior,
+edit the general properties in the alert definition.
+Procedure
+In Ambari Web, click Alerts.
+In Alerts, find an alert definition name, and click it.
+The alert definition page for that alert opens.
+Click the pencil icon next to the alert name to modify the name of the alert.
+Click Edit to modify configuration properties succh as description, check interval, and thresholds, as necessary.
+Configuration properties differ for each alert.
+Click Save.
+Changes take effect on all alert instances at the next check interval.
+Modify the global alert check count................................................................................................................
+Use Alerts > Actions > Manage Alert Settings to set a global control for how many times Ambari checks an alert
+before dispatching a notification.
+About this task
+If the alert state changes during a check, Ambari attempts to check the condition a number of times. That number is
+called the check count. You can set the value of check count. Alert check counts are not applicable to AGGREATE
+alert types. A state change for an AGGREGATE alert results in a notification dispatch. If your environment
+experiences transient issues resulting in false alerts, you can increase the check count. In this case, the alert state
+change is still recorded, but as a soft state change. If the alert condition is still triggered after the specified number of
+checks, the state change is considered a hard state change, and notifications dispatch. Generally, you should set the
+check count value globally for all alerts. You can override the global check count value for any alerts experiencing
+transient issues.
+Procedure
+In Ambari Web, browse to Alerts > Actions > Manage Alert Settings.
+In Check Count, edit the value, as necessary.
+Click Save.
+What to do next
+Wait several seconds for changes made to the global alert check count to appear for individual alerts in Ambari Web.
+Override the global alert check count..............................................................................................................
+Edit the check count in each alert definition to override the global control for how many times Ambari checks an alert
+before dispatching a notification with a unique value specified per alert.
+About this task
+If the alert state changes during a check, Ambari attempts to check the condition a number of times. That number is
+called the check count. You can set the value of check count both globally and for each alert. Alert check counts are
+not applicable to AGGREATE alert types. A state change for an AGGREGATE alert results in a notification dispatch.
+If your environment experiences transient issues resulting in false alerts, you can increase the check count. In this
+case, the alert state change is still recorded, but as a soft state change. If the alert condition is still triggered after the
+Ambari Managing Alerts and Notifications
+
+specified number of checks, the state change is considered a hard state change, and notifications dispatch. Generally,
+you should set the check count value globally for all alerts. You can override the global check count value for any
+alerts experiencing transient issues by modifying the check count value specifically for each alert.
+Procedure
+In Ambari Web, browse to Alerts.
+Select the alert for which you want to set a check count value different from the global check count value.
+In Alert Info, click the Edit icon next to the Check Count property.
+In Edit Alert Count, update the Check Count value.
+Click Save.
+Enabling an alert...............................................................................................................................................
+Edit the Alert Info > State for each alert definition to control whether the alert dispatches notifications.
+About this task
+You can optionally disable an alert. When an alert is disabled, no alert instances are in effect and Ambari will no
+longer perform the checks for the alert. Therefore, no alert status changes will be recorded and no notifications (i.e. no
+emails or SNMP traps) will be dispatched.
+Procedure
+In Ambari Web, browse to Alerts.
+Browse the list of alert names to find a specifc alert name.
+Optionally, you can click an alert name to view the definition details.
+In State, click Disabled text to enable the alert.
+Confirm the enable action, as prompted.
+Disabling an alert..............................................................................................................................................
+Edit the Alert Info > State for each alert definition to control whether the alert dispatches notifications.
+About this task
+You can optionally disable alerts. When an alert is disabled, no alert instances are in effect and Ambari will no longer
+perform the checks for the alert. Therefore, no alert status changes will be recorded and no notifications (i.e. no
+emails or SNMP traps) will be dispatched.
+Procedure
+In Ambari Web, browse to Alerts.
+Browse the list of alert names to find a specifc alert name.
+Optionally, you can click an alert name to view the definition details.
+In State, click Enabled text to disable the alert.
+Confirm the disable action, as prompted.
+View the alert status log..................................................................................................................................
+Using a command line editor, view the alert status log on the Ambari server host.
+Ambari Managing Alerts and Notifications
+
+About this task
+Whether you have configured Ambari to send alert notifications or not, it writes alert status changes to a log on the
+Ambari Server host. You can view the alert status log using a command line editor.
+Procedure
+On the Ambari server host, browse to the log directory.
+cd /var/log/ambari-server/
+View the ambari-alerts.log file.
+Log entries include the time of the status change, the alert status, the alert definition name, and the response text.
+2015-08-10 22:47:37,120 [OK] [HARD] [STORM] (Storm Server Process) TCP OK
+0.000s response on port 8744
+2015-08-11 11:06:18,479 [CRITICAL] [HARD] [AMBARI]
+[ambari_server_agent_heartbeat] (Ambari Agent Heartbeat)
+c6401.ambari.apache.org is not sending heartbeats
+2015-08-11 11:08:18,481 [OK] [HARD] [AMBARI]
+[ambari_server_agent_heartbeat] (Ambari Agent Heartbeat)
+c6401.ambari.apache.org is healthy
+Understanding notifications..............................................................................................................................
+Use alerts, notifications, and groups to inform unique sets of users about only those issues important to them, using an
+appropriate channel.
+Using alert groups and notifications enables you to create groups of alerts and set up notification targets for each
+group in such a way that you can notify different parties interested in certain sets of alerts by using different methods.
+For example, you might want your Hadoop Operations team to receive all alerts by email, regardless of status, while
+at the same time you want your System Administration team to receive only RPC- and CPU-related alerts that are in
+Critical state, and only by simple network management protocol (SNMP).
+To achieve these different results, you can have one alert notification that manages email for all alert groups for all
+severity levels, and a different alert notification group that manages SNMP on critical-severity alerts for an alert
+group that contains the RPC and CPU alerts.
+Create an alert notification...............................................................................................................................
+Use Alerts > Actions > Manage Notifications to create or edit alert notifications.
+Procedure
+In Ambari Web, browse to browse to Alerts > Actions > Manage Notifications.
+In Manage Alert Notifications, click +.
+In Create Alert Notification, complete the fields.
+a) In Name, enter a name for the notification.
+b) In Groups, click All or Custom to assign the notification to every or set of groups that you specify.
+c) In Description, type a phrase that describes the notification.
+d) In Method, click EMAIL, SNMP (for MIB-based) or Custom SNMP as the method by which Ambari server
+handles delivery of this notification.
+Complete the fields for the notification method you selected.
+For email notification - provide information about your SMTP infrastructure, such as SMTP server, port, to and
+from addresses, and whether authentication is required to relay messages through the server. You can add custom
+properties to the SMTP configuration based on Javamail SMTP options.
+Ambari Managing Alerts and Notifications
+
+Email To A comma-separated list of one or more email addresses
+to which to send the alert email
+SMTP Server The FQDN or IP address of the SMTP server to use to
+relay the alert email
+SMTP Port The SMTP port on the SMTP server
+Email From A single email address to be the originator of the alert
+email
+Use Authentication Determine whether your SMTP server requires
+authentication before it can relay messages. Be sure to
+also provide the username and password credentials
+For MIB-based SNMP notification - provide the version, community, host, and port to which the SNMP trap
+should be sent.
+Version SNMPv1 or SNMPv2c, depending on the network
+environment
+Hosts A comma-separated list of one or more host FQDNs to
+which to send the trap
+Port The port on which a process is listening for SNMP
+traps
+For SNMP notifications - Ambari uses a MIB, a text file manifest of alert definitions, to transfer alert information
+from cluster operations to the alerting infrastructure. A MIB summarizes how object IDs map to objects or
+attributes. For example, MIB file content looks like this:
+You can find the MIB file for your cluster on the Ambari Server host, at /var/lib/ambari-server/resources/
+APACHE-AMBARI-MIB.txt.
+Ambari Managing Alerts and Notifications
+
+For Custom SNMP notification - provide the version, community, host, and port to which the SNMP trap should
+be sent. Also, the OID parameter must be configured properly for SNMP trap context. If no custom, enterprise-
+specific OID is used, you should use the following:
+Version SNMPv1 or SNMPv2c, depending on the network
+environment
+OID 1.3.6.1.4.1.18060.16.1.1
+Hosts A comma-separated list of one or more host FQDNs to
+which to send the trap
+Port The port on which a process is listening for SNMP
+traps
+In Create Alert Notification, click Save.
+Create an alert group........................................................................................................................................
+Use Alerts > Actions > Manage Alert Groups to create or edit alert groups.
+Procedure
+In Ambari Web, click Alerts > Actions > Manage Alert Groups.
+In Manage Alert Groups, click + to create a new alert notification.
+In Create Alert Group, enter a group name and click Save.
+Click the custom group , you can add + or delete- alert definitions from this group, and change the notification
+targets for the group.
+When you finish your assignments, click Save.
+Understanding dispatch notifications...............................................................................................................
+Use dispatch notifications to communicate alert status changes.
+When an alert is enabled and the alert status changes (for example, from OK to CRITICAL or CRITICAL to OK),
+Ambari sends either an email or SNMP notification, depending on how notifications are configured.
+For email notifications, Ambari sends an email digest that includes all alert status changes. For example, if two alerts
+become critical, Ambari sends one email message that Alert A is CRITICAL and Ambari B alert is CRITICAL.
+Ambari does not send another email notification until status changes again.
+For SNMP notifications, Ambari sends one SNMP trap per alert status change. For example, if two alerts become
+critical, Ambari sends two SNMP traps, one for each alert, and then sends two more when the two alerts change.
+Customize notification templates.....................................................................................................................
+The notification template content produced by Ambari is tightly coupled to a notification type. Email and SNMP
+notifications both have customizable templates that you can use to generate content. You can change the template
+used by Ambari when creating alert notifications.
+About this task
+Alert Template XML Location
+An alert-templates.xml file ships with Ambari. This file contains all of the templates for every known type of
+notification, such as EMAIL and SNMP. This file is bundled in the Ambari server .jar file so that the template is not
+Ambari Managing Alerts and Notifications
+
+exposed on the disk; however, that file is used in the following example. When you customize the alert template, you
+are effectively overriding the default alert template's XML.
+Procedure
+On the Ambari server host, browse to /etc/ambari-server/conf directory.
+Edit the ambari.properties file.
+Add an entry for the location of your new template.
+alerts.template.file=/foo/var/alert-templates-custom.xml
+Save the file.
+Restart Ambari server.
+Example
+After you restart Ambari, any notification types defined in the new template override those bundled with Ambari. If
+you choose to provide your own template file, you only need to define notification templates for the types that you
+wish to override. If a notification template type is not found in the customized template, Ambari will default to the
+templates that ship with the JAR.
+Example
+Alert Template XML Structure
+The structure of the template file is defined as follows. Each <alert-template> element declares what type of alert
+notification it should be used for.
+<alert-templates>
+<alert-template type="EMAIL">
+<subject>
+Subject Content
+</subject>
+<body>
+Body Content
+</body>
+</alert-template>
+<alert-template type="SNMP">
+<subject>
+Subject Content
+</subject>
+<body>
+Body Content
+</body>
+</alert-template>
+</alert-templates>
+Example
+Template Variables
+The template uses Apache Velocity to render all tokenized content. The following variables are available for use in
+your template:
+$alert.getAlertDefinition() The definition of which the alert is an instance.
+$alert.getAlertText() The specific alert text.
+$alert.getAlertName() The name of the alert.
+$alert.getAlertState() The alert state (OK, WARNING, CRITICAL, or
+UNKNOWN)
+$alert.getServiceName() The name of the service that the alert is defined for.
+$alert.hasComponentName() True if the alert is for a specific service component.
+Ambari Managing Alerts and Notifications
+
+$alert.getComponentName() The component, if any, that the alert is defined for.
+$alert.hasHostName() True if the alert was triggered for a specific host.
+$alert.getHostName() The hostname, if any, that the alert was triggered for.
+$ambari.getServerUrl() The Ambari Server URL.
+$ambari.getServerVersion() The Ambari Server version.
+$ambari.getServerHostName() The Ambari Server hostname.
+$dispatch.getTargetName() The notification target name.
+$dispatch.getTargetDescription() The notification target description.
+$summary.getAlerts(service,alertState) A list of all alerts for a given service or alert state (OK|
+WARNING|CRITICAL|UNKNOWN)
+$summary.getServicesByAlertState(alertState) A list of all services for a given alert state (OK|
+WARNING|CRITICAL|UNKNOWN)
+$summary.getServices() A list of all services that are reporting an alert in the
+notification.
+$summary.getCriticalCount() The CRITICAL alert count.
+$summary.getOkCount() The OK alert count.
+$summary.getTotalCount() The total alert count.
+$summary.getUnknownCount() The UNKNOWN alert count.
+$summary.getWarningCount() The WARNING alert count.
+$summary.getAlerts() A list of all of the alerts in the notification.
+Example
+Example: Modify Alert EMAIL Subject
+The following example illustrates how to change the subject line of all outbound email notifications to include a hard-
+coded identifier:
+Download the alert-templates.xml code as your starting point.
+On the Ambari Server, save the template to a location, such as:
+/var/lib/ambari-server/resources/alert-templates-custom.xml
+Edit the alert-templates-custom.xml file and modify the subject link for the <alert-template type="EMAIL">
+template:
+<subject>
+<![CDATA[Petstore Ambari has $summary.getTotalCount() alerts!]]>
+</subject>
+Save the file.
+Browse to /etc/ambari-server/conf directory.
+Edit the ambari.properties file.
+Add an entry for the location of your new template file.
+alerts.template.file=/var/lib/ambari-server/resources/alert-templates-
+custom.xml
+Save the file.
+Restart Ambari server.
+Ambari Predefined Alerts
+
+Predefined Alerts..................................................................................................
+HDFS alerts.......................................................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts triggered by HDFS.
+Table 3: HDFS service alerts
+Alert Alert Type Description Potential Causes Possible Remedies
+NameNode
+Blocks Health
+METRIC This service-level alert is
+triggered if the number of corrupt
+or missing blocks exceeds the
+configured critical threshold.
+Some DataNodes are down and
+the replicas that are missing
+blocks are only on those
+DataNodes.
+The corrupt or missing blocks are
+from files with a replication factor
+of 1. New replicas cannot be
+created because the only replica of
+the block is missing.
+For critical data, use a replication
+factor of 3.
+Bring up the failed DataNodes
+with missing or corrupt blocks.
+Identify the files associated with
+the missing or corrupt blocks
+by running the Hadoop fsck
+command.
+Delete the corrupt files and
+recover them from backup, if one
+exists.
+NFS Gateway
+Process
+PORT This host-level alert is triggered if
+the NFS Gateway process cannot
+be confirmed as active.
+NFS Gateway is down. Check for a non-operating NFS
+Gateway in Ambari Web.
+DataNode
+Storage
+METRIC This host-level alert is triggered
+if storage capacity is full on the
+DataNode (90% critical). It checks
+the DataNode JMX Servlet for
+the Capacity and Remaining
+properties.
+Cluster storage is full.
+If cluster storage is not full,
+DataNode is full.
+If the cluster still has storage, use
+the load balancer to distribute
+the data to relatively less-used
+DataNodes.
+If the cluster is full, delete
+unnecessary data or add additional
+storage by adding either more
+DataNodes or more or larger disks
+to the DataNodes.
+After adding more storage, run the
+load balancer.
+DataNode
+Process
+PORT This host-level alert is triggered if
+the individual DataNode processes
+cannot be established to be up and
+listening on the network for the
+configured critical threshold, in
+seconds.
+DataNode process is down or not
+responding.
+DataNode are not down but is not
+listening to the correct network
+port/address.
+Check for non-operating
+DataNodes in Ambari Web.
+Check for any errors in the
+DataNode logs /var/log/hadoop/
+hdfs and restart the DataNode, if
+necessary.
+Run the netstat-tuplpn command
+to check if the DataNode process
+is bound to the correct network
+port.
+DataNode Web
+UI
+WEB This host-level alert is triggered
+if the DataNode web UI is
+unreachable.
+The DataNode process is not
+running.
+Check whether the DataNode
+process is running.
+Ambari Predefined Alerts
+
+Alert Alert Type Description Potential Causes Possible Remedies
+NameNode
+Host CPU
+Utilization
+METRIC This host-level alert is triggered if
+CPU utilization of the NameNode
+exceeds certain thresholds (200%
+warning, 250% critical). It checks
+the NameNode JMX Servlet for
+the SystemCPULoad property.
+This information is available only
+if you are running JDK 1.7.
+Unusually high CPU utilization
+might be caused by a very unusual
+job or query workload, but this is
+generally the sign of an issue in
+the daemon.
+Use the top command to
+determine which processes are
+consuming excess CPU.
+Reset the offending process.
+NameNode
+Web UI
+WEB This host-level alert is triggered
+if the NameNode web UI is
+unreachable.
+The NameNode process is not
+running.
+Check whether the NameNode
+process is running.
+Percent
+DataNodes
+with Available
+Space
+AGGREGATE This service-level alert is
+triggered if the storage is full on a
+certain percentage of DataNodes
+(10% warn, 30% critical).
+Cluster storage is full.
+If cluster storage is not full,
+DataNode is full.
+If the cluster still has storage, use
+the load balancer to distribute
+the data to relatively less-used
+DataNodes.
+If the cluster is full, delete
+unnecessary data or increase
+storage by adding either more
+DataNodes or more or larger
+disks to the DataNodes. After
+adding more storage, run the load
+balancer.
+Percent
+DataNodes
+Available
+AGGREGATE This alert is triggered if the
+number of non-operating
+DataNodes in the cluster is greater
+than the configured critical
+threshold. This aggregates the
+DataNode process alert.
+DataNodes are down.
+DataNodes are not down but
+are not listening to the correct
+network port/address.
+Check for non-operating
+DataNodes in Ambari Web.
+Check for any errors in the
+DataNode logs /var/log/hadoop/
+hdfs and restart the DataNode
+hosts/processes.
+Run the netstat-tuplpn command
+to check if the DataNode process
+is bound to the correct network
+port.
+NameNode
+RPC Latency
+METRIC This host-level alert is triggered
+if the NameNode operations RPC
+latency exceeds the configured
+critical threshold. Typically an
+increase in the RPC processing
+time increases the RPC queue
+length, causing the average
+queue wait time to increase for
+NameNode operations.
+A job or an application is
+performing too many NameNode
+operations.
+Review the job or the application
+for potential bugs causing it to
+perform too many NameNode
+operations.
+NameNode
+Last
+Checkpoint
+SCRIPT This alert will trigger if the
+last time that the NameNode
+performed a checkpoint was
+too long ago or if the number
+of uncommitted transactions is
+beyond a certain threshold.
+Too much time elapsed since last
+NameNode checkpoint.
+Uncommitted transactions beyond
+threshold.
+Set NameNode checkpoint.
+Review threshold for
+uncommitted transactions.
+Secondary
+NameNode
+Process
+WEB If the Secondary NameNode
+process cannot be confirmed to be
+up and listening on the network.
+This alert is not applicable when
+NameNode HA is configured.
+The Secondary NameNode is not
+running.
+Check that the Secondary
+DataNode process is running.
+NameNode
+Directory
+Status
+METRIC This alert checks if the NameNode
+NameDirStatus metric reports a
+failed directory.
+One or more of the directories are
+reporting as not healthy.
+Check the NameNode UI for
+information about unhealthy
+directories.
+Ambari Predefined Alerts
+
+Alert Alert Type Description Potential Causes Possible Remedies
+HDFS Capacity
+Utilization
+METRIC This service-level alert is
+triggered if the HDFS capacity
+utilization exceeds the configured
+critical threshold (80% warn, 90%
+critical). It checks the NameNode
+JMX Servlet for the CapacityUsed
+and CapacityRemaining
+properties.
+Cluster storage is full. Delete unnecessary data.
+Archive unused data.
+Add more DataNodes.
+Add more or larger disks to the
+DataNodes.
+After adding more storage, run the
+load balancer.
+DataNode
+Health
+Summary
+METRIC This service-level alert is
+triggered if there are unhealthy
+DataNodes.
+A DataNode is in an unhealthy
+state.
+Check the NameNode UI for the
+list of non-operating DataNodes.
+HDFS Pending
+Deletion Blocks
+METRIC This service-level alert is
+triggered if the number of blocks
+pending deletion in HDFS
+exceeds the configured warning
+and critical thresholds. It checks
+the NameNode JMX Servlet
+for the PendingDeletionBlock
+property.
+Large number of blocks are
+pending deletion.
+HDFS Upgrade
+Finalized State
+SCRIPT This service-level alert is
+triggered if HDFS is not in the
+finalized state.
+The HDFS upgrade is not
+finalized.
+Finalize any upgrade you have in
+process.
+DataNode
+Unmounted
+Data Dir
+SCRIPT This host-level alert is triggered
+if one of the data directories on a
+host was previously on a mount
+point and became unmounted.
+If the mount history file does
+not exist, then report an error if
+a host has one or more mounted
+data directories as well as one or
+more unmounted data directories
+on the root partition. This may
+indicate that a data directory is
+writing to the root partition, which
+is undesirable.
+Check the data directories to
+confirm they are mounted as
+expected.
+DataNode Heap
+Usage
+METRIC This host-level alert is triggered
+if heap usage goes past thresholds
+on the DataNode. It checks
+the DataNode JMXServlet
+for the MemHeapUsedM and
+MemHeapMaxM properties. The
+threshold values are percentages.
+NameNode
+Client RPC
+Queue Latency
+SCRIPT This service-level alert is
+triggered if the deviation of RPC
+queue latency on client port
+has grown beyond the specified
+threshold within an given period.
+This alert will monitor Hourly and
+Daily periods.
+NameNode
+Client RPC
+Processing
+Latency
+SCRIPT This service-level alert is
+triggered if the deviation of RPC
+latency on client port has grown
+beyond the specified threshold
+within a given period. This alert
+will monitor Hourly and Daily
+periods.
+NameNode
+Service RPC
+Queue Latency
+SCRIPT This service-level alert is
+triggered if the deviation of RPC
+latency on the DataNode port
+has grown beyond the specified
+threshold within a given period.
+This alert will monitor Hourly and
+Daily periods.
+Ambari Predefined Alerts
+
+Alert Alert Type Description Potential Causes Possible Remedies
+NameNode
+Service RPC
+Processing
+Latency
+SCRIPT This service-level alert is
+triggered if the deviation of RPC
+latency on the DataNode port
+has grown beyond the specified
+threshold within a given period.
+This alert will monitor Hourly and
+Daily periods.
+HDFS Storage
+Capacity Usage
+SCRIPT This service-level alert is
+triggered if the increase in storage
+capacity usage deviation has
+grown beyond the specified
+threshold within a given period.
+This alert will monitor Daily and
+Weekly periods.
+NameNode
+Heap Usage
+SCRIPT This service-level alert is
+triggered if the NameNode
+heap usage deviation has grown
+beyond the specified threshold
+within a given period. This alert
+will monitor Daily and Weekly
+periods.
+HDFS high availability alerts...........................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts related to HDFS high availability.
+Table 4: HDFS HA Alerts
+Alert Alert Type Description Potential Causes Possible Remedies
+JournalNode
+Web UI
+WEB This host-level alert is triggered
+if the individual JournalNode
+process cannot be established
+to be up and listening on the
+network for the configured critical
+threshold, given in seconds.
+The JournalNode process is down
+or not responding.
+The JournalNode is not down
+but is not listening to the correct
+network port/address.
+Check if the JournalNode process
+is running.
+NameNode
+High
+Availability
+Health
+SCRIPT This service-level alert is
+triggered if either the Active
+NameNode or Standby
+NameNode are not running.
+The Active, Standby or both
+NameNode processes are down.
+On each host running NameNode,
+check for any errors in the logs (/
+var/log/hadoop/hdfs/) and restart
+the NameNode host/process using
+Ambari Web.
+On each host running NameNode,
+run the netstat-tuplpn command to
+check if the NameNode process is
+bound to the correct network port.
+Percent
+JournalNodes
+Available
+AGGREGATE This service-level alert is
+triggered if the number of down
+JournalNodes in the cluster
+is greater than the configured
+critical threshold (33% warn, 50%
+crit ). It aggregates the results of
+JournalNode process checks.
+JournalNodes are down.
+JournalNodes are not down but
+are not listening to the correct
+network port/address.
+Check for dead JournalNodes in
+Ambari Web.
+ZooKeeper
+Failover
+Controller
+Process
+PORT This alert is triggered if the
+ZooKeeper Failover Controller
+process cannot be confirmed to be
+up and listening on the network.
+The ZKFC process is down or not
+responding.
+Check if the ZKFC process is
+running.
+Ambari Predefined Alerts
+
+NameNode high availability alerts...................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts related to NameNode high availability.
+Table 5: NameNode HA Alerts
+Alert Alert Type Description Potential Causes Possible Remedies
+JournalNode
+Process
+WEB This host-level alert is triggered
+if the individual JournalNode
+process cannot be established
+to be up and listening on the
+network for the configured critical
+threshold, given in seconds.
+The JournalNode process is down
+or not responding.
+The JournalNode is not down
+but is not listening to the correct
+network port/address.
+Check if the JournalNode process
+is running.
+NameNode
+High
+Availability
+Health
+SCRIPT This service-level alert is
+triggered if either the Active
+NameNode or Standby
+NameNode are not running.
+The Active, Standby or both
+NameNode processes are down.
+On each host running NameNode,
+check for any errors in the logs /
+var/log/hadoop/hdfs/ and restart
+the NameNode host/process using
+Ambari Web.
+On each host running NameNode,
+run the netstat-tuplpn command to
+check if the NameNode process is
+bound to the correct network port.
+Percent
+JournalNodes
+Available
+AGGREGATE This service-level alert is
+triggered if the number of down
+JournalNodes in the cluster
+is greater than the configured
+critical threshold (33% warn, 50%
+crit ). It aggregates the results of
+JournalNode process checks.
+JournalNodes are down.
+JournalNodes are not down but
+are not listening to the correct
+network port/address.
+Check for non-operating
+JournalNodes in Ambari Web.
+ZooKeeper
+Failover
+Controller
+Process
+PORT This alert is triggered if the
+ZooKeeper Failover Controller
+process cannot be confirmed to be
+up and listening on the network.
+The ZKFC process is down or not
+responding.
+Check if the ZKFC process is
+running.
+YARN alerts.....................................................................................................................................................
+Descriptions, potential causes and possible remedies for alerts triggered by YARN.
+Table 6: YARN Alerts
+Alert Alert Type Description Potential Causes Possible Remedies
+App Timeline
+Web UI
+WEB This host-level alert is triggered if
+the App Timeline Server Web UI
+is unreachable.
+The App Timeline Server is down.
+App Timeline Service is not down
+but is not listening to the correct
+network port/address.
+Check for non-operating App
+Timeline Server in Ambari Web.
+Percent
+NodeManagers
+Available
+AGGREGATE This alert is triggered if the
+number of down NodeManagers
+in the cluster is greater than the
+configured critical threshold.
+It aggregates the results of
+DataNode process alert checks.
+NodeManagers are down.
+NodeManagers are not down but
+are not listening to the correct
+network port/address.
+Check for non-operating
+NodeManagers.
+Check for any errors in the
+NodeManager logs /var/log/
+hadoop/yarn and restart the
+NodeManagers hosts/processes, as
+necessary.
+Run the netstat-tuplpn command
+to check if the NodeManager
+process is bound to the correct
+network port.
+Ambari Predefined Alerts
+
+Alert Alert Type Description Potential Causes Possible Remedies
+ResourceManager
+Web UI
+WEB This host-level alert is triggered if
+the ResourceManager Web UI is
+unreachable.
+The ResourceManager process is
+not running.
+Check if the ResourceManager
+process is running.
+ResourceManager
+RPC Latency
+METRIC This host-level alert is triggered if
+the ResourceManager operations
+RPC latency exceeds the
+configured critical threshold.
+Typically an increase in the RPC
+processing time increases the RPC
+queue length, causing the average
+queue wait time to increase for
+ResourceManager operations.
+A job or an application
+is performing too many
+ResourceManager operations.
+Review the job or the application
+for potential bugs causing
+it to perform too many
+ResourceManager operations.
+ResourceManager
+CPU Utilization
+METRIC This host-level alert is triggered
+if CPU utilization of the
+ResourceManager exceeds certain
+thresholds (200% warning,
+250% critical). It checks the
+ResourceManager JMX Servlet
+for the SystemCPULoad property.
+This information is only available
+if you are running JDK 1.7.
+Unusually high CPU utilization:
+Can be caused by a very unusual
+job/query workload, but this is
+generally the sign of an issue in
+the daemon.
+Use the top command to
+determine which processes are
+consuming excess CPU.
+Reset the offending process.
+NodeManager
+Web UI
+WEB This host-level alert is triggered
+if the NodeManager process
+cannot be established to be up
+and listening on the network for
+the configured critical threshold,
+given in seconds.
+NodeManager process is down or
+not responding.
+NodeManager is not down but
+is not listening to the correct
+network port/address.
+Check if the NodeManager is
+running.
+Check for any errors in the
+NodeManager logs /var/log/
+hadoop/yarn and restart the
+NodeManager, if necessary.
+NodeManager
+Health
+Summary
+SCRIPT This host-level alert checks
+the node health property
+available from the NodeManager
+component.
+NodeManager Health Check script
+reports issues or is not configured.
+Check in the NodeManager
+logs /var/log/hadoop/yarn for
+health check errors and restart
+the NodeManager, and restart if
+necessary.
+Check in the ResourceManager
+UI logs /var/log/hadoop/yarn for
+health check errors.
+NodeManager
+Health
+SCRIPT This host-level alert checks
+the nodeHealthy property
+available from the NodeManager
+component.
+The NodeManager process is
+down or not responding.
+Check in the NodeManager
+logs /var/log/hadoop/yarn for
+health check errors and restart
+the NodeManager, and restart if
+necessary.
+MapReduce2 alerts............................................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts triggered by MapReduce2.
+Table 7: MapReduce2 Alerts
+Alert Alert Type Description Potential Causes Possible Remedies
+History Server
+Web UI
+WEB This host-level alert is triggered
+if the HistoryServer Web UI is
+unreachable.
+The HistoryServer process is not
+running.
+Check if the HistoryServer
+process is running.
+Ambari Predefined Alerts
+
+Alert Alert Type Description Potential Causes Possible Remedies
+History Server
+RPC latency
+METRIC This host-level alert is triggered if
+the HistoryServer operations RPC
+latency exceeds the configured
+critical threshold. Typically an
+increase in the RPC processing
+time increases the RPC queue
+length, causing the average
+queue wait time to increase for
+NameNode operations.
+A job or an application
+is performing too many
+HistoryServer operations.
+Review the job or the application
+for potential bugs causing it to
+perform too many HistoryServer
+operations.
+History Server
+CPU Utilization
+METRIC This host-level alert is triggered
+if the percent of CPU utilization
+on the HistoryServer exceeds the
+configured critical threshold.
+Unusually high CPU utilization:
+Can be caused by a very unusual
+job/query workload, but this is
+generally the sign of an issue in
+the daemon.
+Use the top command to
+determine which processes are
+consuming excess CPU.
+Reset the offending process.
+History Server
+Process
+PORT This host-level alert is triggered
+if the HistoryServer process
+cannot be established to be up
+and listening on the network for
+the configured critical threshold,
+given in seconds.
+HistoryServer process is down or
+not responding.
+HistoryServer is not down but
+is not listening to the correct
+network port/address.
+Check the HistoryServer is
+running.
+Check for any errors in the
+HistoryServer logs /var/log/
+hadoop/mapred and restart the
+HistoryServer, if necessary.
+HBase service alerts.........................................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts triggered by HBase.
+Table 8: HBase Service Alerts
+Alert Description Potential Causes Possible Remedies
+Percent
+RegionServers
+Available
+This service-level alert is triggered if
+the configured percentage of Region
+Server processes cannot be determined
+to be up and listening on the network
+for the configured critical threshold.
+The default setting is 10% to produce
+a WARN alert and 30% to produce
+a CRITICAL alert. It aggregates the
+results of RegionServer process down
+checks.
+Misconfiguration or less-than-ideal
+configuration caused the RegionServers
+to crash.
+Cascading failures brought on by some
+workload caused the RegionServers to
+crash.
+The RegionServers shut themselves
+own because there were problems in
+the dependent services, ZooKeeper or
+HDFS.
+GC paused the RegionServer for too
+long and the RegionServers lost contact
+with ZooKeeper.
+Check the dependent services to make
+sure they are operating correctly.
+Look at the RegionServer log files
+(usually /var/log/hbase/*.log) for
+further information.
+If the failure was associated with a
+particular workload, try to understand
+the workload better.
+Restart the RegionServers.
+HBase Master
+Process
+This alert is triggered if the HBase
+master processes cannot be confirmed
+to be up and listening on the network
+for the configured critical threshold,
+given in seconds.
+The HBase master process is down.
+The HBase master has shut itself down
+because there were problems in the
+dependent services, ZooKeeper or
+HDFS.
+Check the dependent services.
+Look at the master log files (usually
+/var/log/hbase/*.log) for further
+information.
+Look at the configuration files /etc/
+hbase/conf.
+Restart the master.
+HBase Master
+CPU Utilization
+This host-level alert is triggered if
+CPU utilization of the HBase Master
+exceeds certain thresholds (200%
+warning, 250% critical). It checks
+the HBase Master JMX Servlet for
+the SystemCPULoad property. This
+information is only available if you are
+running JDK 1.7.
+Unusually high CPU utilization: Can
+be caused by a very unusual job/query
+workload, but this is generally the sign
+of an issue in the daemon.
+Use the top command to determine
+which processes are consuming excess
+CPU
+Reset the offending process.
+Ambari Predefined Alerts
+
+Alert Description Potential Causes Possible Remedies
+RegionServers
+Health Summary
+This service-level alert is triggered if
+there are unhealthy RegionServers.
+The RegionServer process is down on
+the host.
+The RegionServer process is up and
+running but not listening on the correct
+network port (default 60030).
+Check for dead RegionServer in
+Ambari Web.
+HBase
+RegionServer
+Process
+This host-level alert is triggered if the
+RegionServer processes cannot be
+confirmed to be up and listening on
+the network for the configured critical
+threshold, given in seconds.
+The RegionServer process is down on
+the host.
+The RegionServer process is up and
+running but not listening on the correct
+network port (default 60030).
+Check for any errors in the logs /var/
+log/hbase/ and restart the RegionServer
+process using Ambari Web.
+Run the netstat-tuplpn command to
+check if the RegionServer process is
+bound to the correct network port.
+Hive alerts.........................................................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts triggered by Hive.
+Table 9: Hive Alerts
+Alert Description Potential Causes Possible Remedies
+HiveServer2
+Process
+This host-level alert is triggered if the
+HiveServer cannot be determined to be
+up and responding to client requests.
+HiveServer2 process is not running.
+HiveServer2 process is not responding.
+Using Ambari Web, check status of
+HiveServer2 component. Stop and then
+restart.
+Hive Metastore
+Process
+This host-level alert is triggered if
+the Hive Metastore process cannot be
+determined to be up and listening on
+the network for the configured critical
+threshold, given in seconds.
+The Hive Metastore service is down.
+The database used by the Hive
+Metastore is down.
+The Hive Metastore host is not
+reachable over the network.
+Using Ambari Web, stop the Hive
+service and then restart it.
+WebHCat Server
+Status
+This host-level alert is triggered if the
+WebHCat server cannot be determined
+to be up and responding to client
+requests.
+The WebHCat server is down.
+The WebHCat server is hung and not
+responding.
+The WebHCat server is not reachable
+over the network.
+Restart the WebHCat server using
+Ambari Web.
+Oozie alerts.......................................................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts triggered by Oozie.
+Table 10: Oozie Alerts
+Alert Description Potential Causes Possible Remedies
+Oozie Server Web
+UI
+This host-level alert is triggered if the
+Oozie server Web UI is unreachable.
+The Oozie server is down.
+Oozie Server is not down but is not
+listening to the correct network port/
+address.
+Check for dead Oozie Server in Ambari
+Web.
+Oozie Server
+Status
+This host-level alert is triggered if the
+Oozie server cannot be determined to
+be up and responding to client requests.
+The Oozie server is down.
+The Oozie server is hung and not
+responding.
+The Oozie server is not reachable over
+the network.
+Restart the Oozie service using Ambari
+Web.
+Ambari Predefined Alerts
+
+ZooKeeper alerts...............................................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts triggered by ZooKeeper.
+Table 11: ZooKeeper Alerts
+Alert Alert Type Description Potential Causes Possible Remedies
+Percent
+ZooKeeper
+Servers
+Available
+AGGREGATE This service-level alert is
+triggered if the configured
+percentage of ZooKeeper
+processes cannot be determined
+to be up and listening on the
+network for the configured critical
+threshold, given in seconds.
+It aggregates the results of
+ZooKeeper process checks.
+The majority of your ZooKeeper
+servers are down and not
+responding.
+Check the dependent services
+to make sure they are operating
+correctly.
+Check the ZooKeeper logs /var/
+log/hadoop/zookeeper.log for
+further information.
+If the failure was associated with
+a particular workload, try to
+understand the workload better.
+Restart the ZooKeeper servers
+from the Ambari UI.
+ZooKeeper
+Server Process
+PORT This host-level alert is triggered
+if the ZooKeeper server process
+cannot be determined to be up
+and listening on the network for
+the configured critical threshold,
+given in seconds.
+The ZooKeeper server process is
+down on the host.
+The ZooKeeper server process is
+up and running but not listening
+on the correct network port
+(default 2181).
+Check for any errors in the
+ZooKeeper logs /var/log/hbase/
+and restart the ZooKeeper process
+using Ambari Web.
+Run the netstat-tuplpn command
+to check if the ZooKeeper server
+process is bound to the correct
+network port.
+Ambari alerts.....................................................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts triggered by Ambari.
+Table 12: Ambari Alerts
+Alert Alert Type Description Potential Causes Possible Remedies
+Host Disk
+Usage
+SCRIPT This host-level alert is triggered
+if the amount of disk space used
+on a host goes above specific
+thresholds (50% warn, 80% crit ).
+The amount of free disk space left
+is low.
+Check host for disk space to free
+or add more storage.
+Ambari Agent
+Heartbeat
+SERVER This alert is triggered if the server
+has lost contact with an agent.
+Ambari Server host is unreachable
+from Agent host.
+Ambari Agent is not running.
+Check connection from Agent
+host to Ambari Server.
+Check Agent is running.
+Ambari Server
+Alerts
+SERVER This alert is triggered if the server
+detects that there are alerts which
+have not run in a timely manner.
+Agents are not reporting alert
+status.
+Agents are not running.
+Check that all Agents are running
+and heartbeating.
+Ambari Server
+Performance
+SERVER This alert is triggered if the
+Ambari Server detects that there is
+a potential performance problem
+with Ambari.
+This type of issue can arise for
+many reasons, but is typically
+attributed to slow database queries
+and host resource exhaustion.
+Check your Ambari Server
+database connection and
+database activity. Check your
+Ambari Server host for resource
+exhaustion such as memory.
+Ambari metrics alerts.......................................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts triggered by Ambari metrics.
+Ambari Predefined Alerts
+
+Table 13: Ambari Metrics Alerts
+Alert Description Potential Causes Possible Remedies
+Metrics Collector
+Process
+This alert is triggered if the Metrics
+Collector cannot be confirmed to be up
+and listening on the configured port for
+number of seconds equal to threshold.
+The Metrics Collector process is not
+running.
+Check the Metrics Collector is running.
+Metrics Collector
+ZooKeeper
+Server Process
+This host-level alert is triggered if the
+Metrics Collector ZooKeeper Server
+Process cannot be determined to be up
+and listening on the network.
+The Metrics Collector process is not
+running.
+Check the Metrics Collector is running.
+Metrics Collector
+HBase Master
+Process
+This alert is triggered if the Metrics
+Collector HBase Master Processes
+cannot be confirmed to be up and
+listening on the network for the
+configured critical threshold, given in
+seconds.
+The Metrics Collector process is not
+running.
+Check the Metrics Collector is running.
+Metrics Collector
+HBase Master
+CPU Utilization
+This host-level alert is triggered if CPU
+utilization of the Metrics Collector
+exceeds certain thresholds.
+Unusually high CPU utilization
+generally the sign of an issue in the
+daemon configuration.
+Tune the Ambari Metrics Collector.
+Metrics Monitor
+Status
+This host-level alert is triggered if the
+Metrics Monitor process cannot be
+confirmed to be up and running on the
+network.
+The Metrics Monitor is down. Check whether the Metrics Monitor is
+running on the given host.
+Percent Metrics
+Monitors
+Available
+This is an AGGREGATE alert of the
+Metrics Monitor Status.
+Metrics Monitors are down. Check the Metrics Monitors are
+running.
+Metrics Collector
+-Auto-Restart
+Status
+This alert is triggered if the Metrics
+Collector has been auto-started for
+number of times equal to start threshold
+in a 1 hour timeframe. By default if
+restarted 2 times in an hour, you will
+receive a Warning alert. If restarted
+4 or more times in an hour, you will
+receive a Critical alert.
+The Metrics Collector is running but
+is unstable and causing restarts. This
+could be due to improper tuning.
+Tune the Ambari Metrics Collector.
+Percent Metrics
+Monitors
+Available
+This is an AGGREGATE alert of the
+Metrics Monitor Status.
+Metrics Monitors are down. Check the Metrics Monitors.
+Grafana Web UI This host-level alert is triggered if the
+AMS Grafana Web UI is unreachable.
+Grafana process is not running. Check whether the Grafana process is
+running. Restart if it has gone down.
+SmartSense alerts..............................................................................................................................................
+Descriptions, potential causes and possible rememdies for alerts triggered by SmartSense.
+Table 14: SmartSense Alerts
+Alert Description Potential Causes Possible Remedies
+SmartSense
+Server
+Process
+This alert is triggered if the HST server
+process cannot be confirmed to be up
+and listening on the network for the
+configured critical threshold, given in
+seconds.
+HST server is not running. Start HST server process. If startup fails,
+check the hst-server.log.
+SmartSense
+Bundle
+Capture
+Failure
+This alert is triggered if the last triggered
+SmartSense bundle is failed or timed out.
+Some nodes are timed out during capture
+or fail during data capture. It could also
+be because upload to Hortonworks fails.
+From the Bundles page check the status
+of bundle. Next, check which agents have
+failed or timed out, and review their logs.
+You can also initiate a new capture.
+Ambari Predefined Alerts
+
+Alert Description Potential Causes Possible Remedies
+SmartSense
+Long
+Running
+Bundle
+This alert is triggered if the SmartSense
+in-progress bundle has possibility of not
+completing successfully on time.
+Service components that are getting
+collected may not be running. Or some
+agents may be timing out during data
+collection/upload.
+Restart the services that are not running.
+Force-complete the bundle and start a
+new capture.
+SmartSense
+Gateway
+Status
+This alert is triggered if the SmartSense
+Gateway server process is enabled but is
+unable to reach.
+SmartSense Gateway is not running. Start the gateway. If gateway start fails,
+review hst-gateway.log
