@@ -337,7 +337,7 @@ How to add a Hive service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon (<img width="21" alt="image" src="https://github.com/acceldata io/odpdocumentation/assets/129827620/9aafe94a-f971-4869-91f5-a1f49486909d">) next to Hive.
+1. On the Service Manager page, click the Add icon (<img width="21" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/6db36f3c-d101-4955-a08b-7b0e82316ce6">) next to Hive.
 
 The Create Service page appears.
 
@@ -539,7 +539,7 @@ How to add a YARN service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon (<img width="25" alt="image"src="https://github.com/acceldata io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to YARN.
+1. On the Service Manager page, click the Add icon (<img width="21" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/c7a4e6e8-e287-49a6-80d4-19ca31705403">) next to YARN.
 
 The Create Service page appears.
 
