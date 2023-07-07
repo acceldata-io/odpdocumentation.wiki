@@ -1124,31 +1124,47 @@ The **Widget Browser** displays all current service widgets.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f4e2c80c-fbc1-41b9-be9a-e9e0761a8c11)
 
-In the Widget Browser, click a green, Added checkmark for any widget that displays one.
-This removes the widget from the Metrics tab. This does not delete the widget from the Widget Browser.
-The widget disappears from the the Metrics tab and no longer shows a green, Added checkmark in the Widget
-Browser.
-Only for a widget that you created, you can click More... > Delete.
-For a shared widget, only an Ambari Admin or Cluster Operator has the Delete option. Deleting a shared widget
-removes the widget from all users. Deleting a shared widget cannot be undone.
-The widget disappears from the Widget Browser.
-What to do next
-To remove a widget from the Metries tab, click the edit widget icon
-,
-then click Delete.
-Export widget graph data...................................................................................................................................
-Use export options on the Metrics widget dashboard to save service metrics data locally.
-About this task
-Many of the service metrics widgets support exporting the data represented on the widget graph.You can export the
-metrics data from those widget graphs using the Export option.
-Ambari Managing Services
+2. In the **Widget Browser**, click a green, Added checkmark for any widget that displays one.
+This removes the widget from the **Metrics** tab. This does not delete the widget from the **Widget Browser**.
+The widget disappears from the the **Metrics** tab and no longer shows a green, Added checkmark in the **Widget**
+**Browser**.
 
-Procedure
-For a widget on Service > Metrics, click the Edit Widget icon
-,
+3. Only for a widget that you created, you can click **More... > Delete**. <br/>
+For a shared widget, only an Ambari Admin or Cluster Operator has the **Delete** option. Deleting a shared widget
+removes the widget from all users. Deleting a shared widget cannot be undone.
+The widget disappears from the **Widget Browser**.
+
+**What to do next**
+
+To remove a widget from the Metries tab, click the edit widget icon
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f7f54b96-623e-4fc8-b91f-77582d7777a4)
+
+then click **Delete**.
+
+## Export widget graph data
+
+Use export options on the Metrics widget dashboard to save service metrics data locally.
+
+**About this task**
+
+Many of the service metrics widgets support exporting the data represented on the widget graph.You can export the
+metrics data from those widget graphs using the **Export** option.
+
+**Procedure**
+
+1. For a widget on **Service > Metrics**, click the Edit Widget icon
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e6790067-7dcc-4b44-839e-3e99f14b0022)
+
 or click the magnify icon,
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/1c7e8175-bd15-4d95-92f9-a5283befeb9a)
+
 if displayed.
-If the Export icon appears, click it.
+
+2. If the **Export** icon appears, click it.
+
 Click either Save as CSV or Save as JSON.
 A file of the selcted format containing metrics data downloads to your local drive.
 Set display timezone...........................................................................................................................................
