@@ -443,239 +443,351 @@ You can view the individual hosts in your cluster on **Ambari Web > Hosts**.
 **Maintenace Mode**:- Black, medical-bag icon indicates a host in maintenance mode.
 **Alert**:- Red square with white number indicates the number of alerts generated on a host.
 
-Example
+**Example**
+
 A red icon overrides an orange icon, which overrides a yellow icon. In other words, a host that has a master
 component down is accompanied by a red icon, even though it might have slave component or connection issues as
 well. Hosts in maintenance mode or are experiencing alerts, are accompanied by an icon to the right of the host name.
+
 The following example Hosts page shows three hosts, one having a master component down, one having a slave
 component down, one running normally, and two with alerts:
 
-Find a host in the cluster...................................................................................................................................
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5e980081-c852-4796-a844-dffde8cc6c91)
+
+
+## Find a host in the cluster
+
 Use a filtered search to find only those hosts in the cluster that match specific criteria.
-About this task
+
+**About this task**
+
 The Hosts page lists all hosts in the cluster. You can search the full list of hosts, filtering your search by host name,
 component attribute, and component operating status. You can also search by keyword, simply by typing a word in
 the search box. The filtered search tool appears left of the Actions menu on the Hosts page.
-Procedure
-On Ambari Web > Hosts, click the search icon.
-Ambari Managing Hosts
+
+**Procedure**
+1. On **Ambari Web > Hosts**, click the search icon. (![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3b9c5fbf-db97-4f60-8d17-576fa01535e0))
 
 A filtered search field appears above the listed hosts.
-Click the filtered search field.
-Available search types appear, including:
-Search by Host Attribute Search by host name, IP, host status, and other
-attributes, including:
-Search by Service Find hosts that are hosting a component from a given
-service.
-Search by Component Find hosts that are hosting a components in a given
-state, such as started, stopped, maintenance mode, and
-so on.
-Search by keyword Type any word that describes what you are looking for
-in the search box. This becomes a text filter.
-Click a Search type.
-A list of available options appears, depending on your first selection. For example, if you click Service, current
-services appear:
-Ambari Managing Hosts
 
-Click one or multiple options.
+2. Click the filtered search field.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/1ac5a4b3-d4ba-4ba9-a968-f9c7400010a5)
+
+Available search types appear, including:
+
+**Search by Host Attribute**:- Search by host name, IP, host status, and other attributes, including: (
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5f991355-44c2-4be0-a757-79b18eae4d1b))
+**Search by Service**:- Find hosts that are hosting a component from a given service.
+**Search by Component**:- Find hosts that are hosting a components in a given state, such as started, stopped, maintenance mode, and so on.
+**Search by keyword**:- Type any word that describes what you are looking for in the search box. This becomes a text filter.
+
+3. Click a Search type.
+A list of available options appears, depending on your first selection. For example, if you click Service, current services appear:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/63ad7ac4-09aa-48f9-99d0-fba97340dc11)
+
+4. Click one or multiple options.
+
 In this example, Service: YARN, then Host Status: Master Down.
 The list of hosts that match your current search criteria display on the Hosts page.
-You can click more options or type keywords to further refine your search.
-Example
-Examples of searches that you can perform, based on specific criteria, and which interface controls to use:
-Find all hosts with a DataNode
-Find all the hosts with a DataNode that are stopped
-Find all the hosts with an HDFS component
-Find all the hosts with an HDFS or HBase component
-Perform host level actions..................................................................................................................................
-Use Hosts > Actions options to start bulk operations across multiple hosts in your cluster.
-Ambari Managing Hosts
 
-About this task
-Use the Actions UI control to act on hosts in your cluster. Actions that you perform that comprise more than one
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/45b4a7e4-4188-47ea-93ff-6d92720e7e0c)
+
+
+5. You can click more options or type keywords to further refine your search.
+
+**Example**
+
+Examples of searches that you can perform, based on specific criteria, and which interface controls to use:
+
+**Find all hosts with a DataNode**:- ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e567fcfb-cb15-47fa-b5db-0480a82c7cef) <br/><br/>
+**Find all the hosts with a DataNode that are stopped**:- ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9b45b3fc-5a83-4ebf-8047-52c5f26b2c70) <br/><br/>
+**Find all the hosts with an HDFS component**:- ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/0e936774-b067-45f5-a400-5f4fa1f208a3) <br/><br/>
+**Find all the hosts with an HDFS or HBase component**:- ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/4bd911ff-b9d1-479d-a1a0-61744ab510f6) <br/><br/>
+
+## Perform host level actions
+
+Use **Hosts > Actions** options to start bulk operations across multiple hosts in your cluster.
+
+
+**About this task**
+
+Use the **Actions** UI control to act on hosts in your cluster. Actions that you perform that comprise more than one
 operation, possibly on multiple hosts, are also known as bulk operations. The Actions control comprises a workflow
 that uses a sequence of three menus to refine your search: a hosts menu, a menu of objects based on your host choice,
 and a menu of actions based on your object choice. For example, if you want to restart the RegionServers on any host
 in your cluster on which a RegionServer exists:
-Procedure
-In the Hosts page, select or search for hosts running a RegionServer:
-Using the Actions control, click Filtered Hosts > RegionServers > Restart >
-Click OK to start the selected operation.
-What to do next
+
+**Procedure**
+
+1. In the **Hosts** page, select or search for hosts running a RegionServer:
+
+2. Using the **Actions** control, click **Filtered Hosts > RegionServers > Restart** >
+
+3. Click **OK** to start the selected operation.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/4946a9a2-048c-4f0d-abf6-b619529072b3)
+
+**What to do next**
+
 Optionally, monitor background operations to follow, diagnose, or troubleshoot the restart operation.
-Related Information
-Monitor background operations
-Add a host to a cluster.......................................................................................................................................
-Use the +Add New Hosts wizard to add new host machines to your cluster.
-Procedure
-Browse to the Hosts page and select Actions > +Add New Hosts.
-The Add Host wizard provides a sequence of prompts similar to those in the Ambari Cluster Install wizard.
-Follow the prompts, providing information similar to that provided to define the first set of hosts in your cluster:
-Ambari Managing Hosts
 
-What to do next
+
+## Add a host to a cluster
+
+Use the **+Add New Hosts** wizard to add new host machines to your cluster.
+
+**Procedure**
+
+1. Browse to the **Hosts** page and select Actions > **+Add New Hosts**.
+The **Add Host wizard** provides a sequence of prompts similar to those in the Ambari Cluster Install wizard.
+
+2. Follow the prompts, providing information similar to that provided to define the first set of hosts in your cluster:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ae407e3c-9cc0-4c04-a344-de2f815637f7)
+
+
+*What to do next**
+
 Review and confirm all recommended configuration changes.
-Note: If you are adding a new host to your cluster, then you must know that the previous HDP and Ambari
-components are not added to the new host of your cluster.
-Related Information
-Review and confirm recommended configuration changes
-Install options
-Manage components on a host...........................................................................................................................
-Click a host FQDN on the Hosts page to manage components running on that host.
-Procedure
-Click one of the FQDNs listed on the Hosts page.
-For example, if you click c7402.ambari.apache.org, that host's page appears.
-Click Summary.
-Components lists all components installed on that host.
-Ambari Managing Hosts
 
-To manage all of the components on a single host, you can use the Host Actions control at the top right of the
+>**Note:** 
+>
+>If you are adding a new host to your cluster, then you must know that the previous HDP and Ambari components are not added to the new host of your cluster.
+
+## Manage components on a host
+
+Click a host FQDN on the **Hosts** page to manage components running on that host.
+
+**Procedure**
+
+1. Click one of the FQDNs listed on the **Hosts** page.
+For example, if you click c7402.ambari.apache.org, that host's page appears.
+
+2. Click **Summary**.
+**Components** lists all components installed on that host.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ff33f0d8-e5a4-4ebf-a477-2e83418eaa78)
+
+3. To manage all of the components on a single host, you can use the **Host Actions** control at the top right of the
 display to start, stop, restart, delete, or turn on maintenance mode for all components installed on the selected host.
-Alternatively, you can manage components individually, by using the Action drop-down menu shown next to an
-individual component in the Components pane. Each component's menu is labeled with the component's current
+
+4. Alternatively, you can manage components individually, by using the Action drop-down menu shown next to an
+individual component in the **Components** pane. Each component's menu is labeled with the component's current
 operating status. Opening the menu displays your available management options, based on that status.
 For example, you can decommission, restart, stop, or put in maintenance mode the standby NameNode component
 for HDFS.
-Ambari Managing Hosts
 
-Decommission a host..........................................................................................................................................
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/55bf5ce9-b497-4b94-a5f1-5ed92091c9a6)
+
+
+## Decommission a host
+
 Decommissioning is a process that supports removing components and their hosts from the cluster.
+
 You must decommission a master or slave running on a host before removing it or its host from service.
 Decommissioning helps you to prevent potential loss of data or disruption of service. Decommissioning is available
 for the following component types:
-DataNodes
-NodeManagers
-RegionServers
+
+* DataNodes
+* NodeManagers
+* RegionServers
+
 Decommissioning executes the following tasks:
-For DataNodes Safely replicates the HDFS data to other DataNodes in
-the cluster
-For NodeManagers Stops accepting new job requests from the masters and
-stops the component
-For RegionServers Turns on drain mode and stops the component
-Decommission a NodeManager..........................................................................................................................
+
+**For DataNodes**:- Safely replicates the HDFS data to other DataNodes in the cluster
+**For NodeManagers**:- Stops accepting new job requests from the masters and stops the component
+**For RegionServers**:- Turns on drain mode and stops the component
+
+## Decommission a NodeManager
+
 Use Ambari Web > Hosts > Actions to decommission a NodeManager component.
-Procedure
-Using Ambari Web, browse the Hosts page.
-Find and click the FQDN of the host on which the NodeManager component resides.
-Using the Actions menu, click Selected Hosts > NodeManagers > Decommission.
-Ambari Managing Hosts
+
+**Procedure**
+
+1. Using **Ambari Web**, browse the **Hosts** page.
+
+2. Find and click the FQDN of the host on which the NodeManager component resides.
+
+3. Using the **Actions** menu, click **Selected Hosts > NodeManagers > Decommission**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/451e9988-10c7-4762-95df-e406514a4c05)
+
 
 The UI shows Decommissioning status while in process.
-Results
+
+**Results**
+
 When this NodeManager decommissioning process is finished, the Action option shows Recommission.
-Decommission a RegionServer..........................................................................................................................
-Use Ambari Web > Hosts > Actions to decommission a RegionServer component.
-Procedure
-Using Ambari Web, browse the Hosts page.
-Find and click the FQDN of the host on which the RegionServer component resides.
-Using the Actions menu, click Selected Hosts > RegionServers > Decommission.
-Ambari Managing Hosts
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/42a08681-00bf-47ea-8d2e-6b17146e8465)
+
+## Decommission a RegionServer
+
+Use **Ambari Web > Hosts > Actions** to decommission a RegionServer component.
+
+**Procedure**
+1. Using **Ambari Web**, browse the Hosts page.
+
+2. Find and click the FQDN of the host on which the RegionServer component resides.
+
+3. Using the **Actions** menu, click **Selected Hosts > RegionServers > Decommission**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/0f682c61-6f7c-4219-b479-a09484b07a05)
 
 The UI shows Decommissioning status while in process.
-Results
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/77ef6f56-98dd-4eda-b35b-f6b1c0c2a5bd)
+
+**Results**
 When this RegionServer decommissioning process is finished, the Action option shows Recommission.
-Decommission a DataNode................................................................................................................................
-Use Ambari Web > Hosts > Actions to decommission a DataNode component.
-Procedure
-Using Ambari Web, browse the Hosts page.
-Find and click the FQDN of the host on which the DataNode component resides.
-Using the Actions control, click Selected Hosts > DataNodes > Decommission.
-Ambari Managing Hosts
+
+## Decommission a DataNode
+
+Use **Ambari Web > Hosts > Actions** to decommission a DataNode component.
+
+**Procedure**
+
+1. Using **Ambari** Web, browse the **Hosts** page.
+
+2. Find and click the FQDN of the host on which the DataNode component resides.
+
+3. Using the **Actions** control, click **Selected Hosts > DataNodes > Decommission**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5ba34355-2a50-4fff-856b-a12d9b6cc2f6)
+
 
 The UI shows Decommissioning status while in process.
-Results
-When this DataNode decommissioning process is finished, the Action option shows Recommission.
-Delete a component............................................................................................................................................
-Use Component > Actionto delete a decommissioned component:
-Before you begin
-Decommision the component that you intend to delete.
-Procedure
-Using Ambari Web, browse the Hosts page.
-Find and click the FQDN of the host on which the component resides.
-In Components, find a decommissioned component.
-If the component status is Started, stop it.
-A decommissioned slave component may restart in the decommissioned state.
-Click Delete from the Action drop-down menu.
-Ambari Managing Hosts
 
+**Results**
+
+When this DataNode decommissioning process is finished, the Action option shows Recommission.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9b45c071-f59a-4099-9937-093e1fde3d5e)
+
+## Delete a component
+
+Use **Component > Action** to delete a decommissioned component:
+
+**Before you begin**
+
+Decommision the component that you intend to delete.
+
+**Procedure**
+
+1. Using **Ambari Web**, browse the **Hosts** page.
+
+2. Find and click the FQDN of the host on which the component resides.
+
+3. In **Components**, find a decommissioned component.
+
+4. If the component status is Started, stop it.
+A decommissioned slave component may restart in the decommissioned state.
+
+5. Click **Delete** from the **Action** drop-down menu.<br/>
 Deleting a slave component, such as a DataNode does not automatically inform a master component, such as a
 NameNode, to remove the slave component from its exclusion list.
+
 Adding a deleted slave component back into the cluster presents the following issue: The added slave remains
 decommissioned from the master's perspective. Restart the master component, as a work-around.
-Restart services.
-Results
-Ambari recognizes and monitors only the remaining components.
-Delete a host from a cluster...............................................................................................................................
-Use Host Actions > Delete Host to remove a host from the cluster.
-About this task
-Deleting a host removes the host from the cluster.
-Before you begin
-Before deleting a host, you must:
-Stop all components running on the host.
-Decommission any DataNodes running on the host.
-Move from the host any master components, such as NameNode or ResourceManager, running on the host.
-Turn off host Maintenance Mode, if it is on.
-Procedure
-Using Ambari Web, browse the hosts page to find and click the FQDN of the host that you want to delete.
-On the Host page, click Host Actions.
-Click Delete Host.
-The host is removed from the cluster.
-Ambari Managing Hosts
 
-Bulk add or delete hosts.....................................................................................................................................
-Use the Hosts > Actions > Delete Hosts option to delete multiple hosts in your cluster.
-Before you begin
+6. Restart services.
+
+**Results**
+
+Ambari recognizes and monitors only the remaining components.
+
+## Delete a host from a cluster
+
+Use **Host Actions > Delete Host** to remove a host from the cluster.
+
+**About this task**
+
+Deleting a host removes the host from the cluster.
+
+**Before you begin**
+
+Before deleting a host, you must:
+
+* Stop all components running on the host.
+* Decommission any DataNodes running on the host.
+* Move from the host any master components, such as NameNode or ResourceManager, running on the host.
+* Turn off host Maintenance Mode, if it is on.
+
+**Procedure**
+
+1. Using **Ambari Web**, browse the hosts page to find and click the FQDN of the host that you want to delete.
+
+2. On the **Host** page, click Host **Actions**.
+
+3. Click **Delete Host**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/625f68de-48a2-4eed-a636-c6dd9906051d)
+
+The host is removed from the cluster.
+
+## Bulk add or delete hosts
+
+Use the **Hosts > Actions > Delete** Hosts option to delete multiple hosts in your cluster.
+
+**Before you begin**
+
 Decommission and stop all components on the target hosts. There are guardrails in place to prevent the accidental
 deletion of hosts containing singleton master instances. To delete such hosts, first move all the masters to a different
 host.
-About this task
-Use the Actions UI control to act on hosts in your cluster. Actions that you perform that comprise more than one
+
+**About this task**
+
+Use the **Actions** UI control to act on hosts in your cluster. Actions that you perform that comprise more than one
 operation, possibly on multiple hosts, are also known as bulk operations. After you request that Ambari perform
 a bulk operation, Ambari validates whether or not it can successfully perform the action. There are two possible
 scenarios where the operation cannot be performed:
-The state of the component makes it impossible to perform the operation. For example, asking to delete service
+
+* The state of the component makes it impossible to perform the operation. For example, asking to delete service
 components not in the stopped state. Expand each host to see the details on why the operation cannot be
 performed.
-Number of components remaining after the operation completes is less than the minimum number of components
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/36862871-0ca9-4ee1-9f8d-dd8b42df9317)
+
+* Number of components remaining after the operation completes is less than the minimum number of components
 required by the stack. For example, asking to delete all the nodemanagers, where the minimum number of
 nodemanagers required by the service is 1.
-Procedure
-In the Hosts page, select or search for multiple hosts.
-Using the Actions control, click Selected Hosts > Hosts > Delete Hosts.
-Ambari Managing Hosts
 
-Click OK to confirm the bulk operation.
-What to do next
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5d6035f4-2435-408b-8027-5a29186ab5d9)
+
+**Procedure**
+
+1. In the **Hosts** page, select or search for multiple hosts.
+
+2. Using the **Actions** control, click **Selected Hosts > Hosts > Delete Hosts**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3d70192f-2926-4222-bb72-d3917edb2119)
+
+3. Click **OK** to confirm the bulk operation.
+
+**What to do next**
 Optionally, monitor background operations to follow, diagnose, or troubleshoot the bulk operation.
-Related Information
-Review and confirm recommended configuration changes
-Setting Maintenance Mode.................................................................................................................................
+
+## Setting Maintenance Mode
 Set Maintenance Mode to supppress alerts when performing hardware or software maintenance, changing
 configuration settings, troubleshooting, decommissioning, or removing cluster nodes.
+
 Setting Maintenance Mode enables you to suppress alerts and omit bulk operations for specific services, components,
 and hosts in an Ambari-managed cluster. Explicitly setting Maintenance Mode for a service implicitly sets
 Maintenance Mode for components and hosts that run the service. While Maintenance Mode prevents bulk operations
 being performed on the service, component, or host, you may explicitly start and stop a service, component, or host
 while in Maintenance Mode.
+
 Four common instances in which you might want to set Maintenance Mode are; to perform maintenance, to test a
 configuration change, to delete a service completely, and to address alerts. Specific use-case examples:
-You want to perform hardware, firmware, or OS
-maintenance on a host.
-While performing maintenance, you want to be able to
-do the following:
-Prevent alerts generated by all components on this
-host.
-Be able to stop, start, and restart each component on
-the host.
-Prevent host-level or service-level bulk operations
-from starting, stopping, or restarting components on
-this host.
-To achieve these goals, explicitly set Maintenance
-Mode for the host. Putting a host in Maintenance
-Mode implicitly puts all components on that host in
-Maintenance Mode.
-You want to test a service configuration change. To text configuration changes,you want to ensure the
-following conditions:
+
+**You want to perform hardware, firmware, or OS maintenance on a host**:- While performing maintenance, you want to be able to do the following:
+                                                                          * Prevent alerts generated by all components on this host.
+                                                                          * Be able to stop, start, and restart each component on the host.
+                                                                          * Prevent host-level or service-level bulk operations from starting, stopping, or restarting components on this host. <br/><br/> To achieve these goals, explicitly set Maintenance Mode for the host. Putting a host in Maintenance Mode implicitly puts all components on that host in Maintenance Mode.
+
+**You want to test a service configuration change**:- To text configuration changes,you want to ensure the following conditions:
 Ambari Managing Hosts
 
 No alerts are generated by any components in this
