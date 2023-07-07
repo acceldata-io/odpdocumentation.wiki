@@ -3258,7 +3258,7 @@ custom.xml
 
 9. Restart Ambari server.
 
-**Predefined Alerts**
+# Predefined Alerts
 
 **HDFS alerts**
 
