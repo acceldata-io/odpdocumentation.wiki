@@ -269,129 +269,180 @@ appropriate for the selected set of metrics.
 
 Hovering over a block that represents a host displays more detailed information about that specific host.
 A separate window displays metrics about components installed on that host.
-Example
 
-Example
+**Example**
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/2cef0b72-e5d8-4739-88d1-b1fb5c8ea005)
+
+**Example**
+
 If any data necessary to determine usage is not available, the block displays Invalid data.
 Ambari Working with the cluster dashboard
 
-Example
-You can select a different heatmap, using the Select Metric menu.
-Example
-Heatmaps supports the following metrics:
-Host/Disk Space Used % disk.disk_free and disk.disk_total
-Host/Memory Used % memory.mem_free and memory.mem_total
-Host/CPU Wait I/O % cpu.cpu_wio
-HDFS/Bytes Read dfs.datanode.bytes_read
-HDFS/Bytes Written dfs.datanode.bytes_written
-HDFS/Garbage Collection Time jvm.gcTimeMillis
-HDFS/JVM Heap MemoryUsed jvm.memHeapUsedM
-YARN/Garbage Collection Time jvm.gcTimeMillis
-YARN / JVM Heap Memory Used jvm.memHeapUsedM
-YARN / Memory used % UsedMemoryMB and AvailableMemoryMB
-HBase/RegionServer read request count hbase.regionserver.readRequestsCount
-HBase/RegionServer write request count hbase.regionserver.writeRequestsCount
-HBase/RegionServer compaction queue size hbase.regionserver.compactionQueueSize
-HBase/RegionServer regions hbase.regionserver.regions
-HBase/RegionServer memstore sizes hbase.regionserver.memstoreSizeMB
-Finding current stack and versions information................................................................................................
-Use the Stack and Versions tabs add services to the stack, and register new version information before performing an
-upgrade.
-Ambari Working with the cluster dashboard
+**Example**
 
-About this task
+You can select a different heatmap, using the **Select Metric** menu.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e5264f13-933a-47e7-9c07-840e6bc80a0f)
+
+**Example**
+
+**Heatmaps** supports the following metrics:
+
+**Host/Disk Space Used %**:- disk.disk_free and disk.disk_total
+**Host/Memory Used %**:- memory.mem_free and memory.mem_total
+**Host/CPU Wait I/O %**:- cpu.cpu_wio
+**HDFS/Bytes Read**:- dfs.datanode.bytes_read
+**HDFS/Bytes Written**:- dfs.datanode.bytes_written
+**HDFS/Garbage Collection Time**:- jvm.gcTimeMillis
+**HDFS/JVM Heap MemoryUsed**:- jvm.memHeapUsedM
+**YARN/Garbage Collection Time**:- jvm.gcTimeMillis
+**YARN / JVM Heap Memory Used**:- jvm.memHeapUsedM
+**YARN / Memory used %**:- UsedMemoryMB and AvailableMemoryMB
+**HBase/RegionServer read request count**:- hbase.regionserver.readRequestsCount
+**HBase/RegionServer write request count**:- hbase.regionserver.writeRequestsCount
+**HBase/RegionServer compaction queue size**:- hbase.regionserver.compactionQueueSize
+**HBase/RegionServer regions**:- hbase.regionserver.regions
+**HBase/RegionServer memstore sizes**:- hbase.regionserver.memstoreSizeMB
+
+
+## Finding current stack and versions information
+Use the **Stack** and **Versions** tabs add services to the stack, and register new version information before performing an
+upgrade.
+
+**About this task**
+
 The Stack tab includes information about the services installed and available in the cluster stack. The Versions tab
 includes information about which versions of software are currently installed and running in the cluster.
-Procedure
-In Ambari Web, browse to Cluster Admin > Stack and Versions
-Click Stack to browse all services installed in your current stack.
-As an Ambari administrator you can click Add Service to start the wizard that installs each service into your
-cluster.
-Ambari Working with the cluster dashboard
 
-Click Versions to see specific version information about each service.
-As an Ambari administrator, click register version to initiate an automated cluster upgrade from theVersions page.
-Ambari Working with the cluster dashboard
+**Procedure**
+* In Ambari Web, browse to Cluster Admin > Stack and Versions
+* Click **Stack** to browse all services installed in your current stack.
+* As an Ambari administrator you can click Add Service to start the wizard that installs each service into your cluster.
 
-Viewing service account user names.................................................................................................................
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/4de629ea-8ba0-407b-825e-5889f55297af)
+
+* Click **Versions** to see specific version information about each service.
+
+* As an Ambari administrator, click register version to initiate an automated cluster upgrade from the **Versions** page.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/808643a7-ba9e-4d16-b43b-c3fbbc7b45f0)
+
+## Viewing service account user names
+
 As a cluster administrator, you can view the list of Service Users and Group accounts used by the cluster services.
-Procedure
-In Ambari Web > Cluster Admin, click Service Accounts.
-Ambari Working with the cluster dashboard
 
-Example
-Ambari Modifying the cluster dashboard
+**Procedure**
 
-Modifying the cluster dashboard..........................................................................
+In **Ambari Web > Cluster Admin**, click Service Accounts.
+
+**Example**
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/fd1aa75f-cd4b-4653-b784-9109de988be4)
+
+
+# Modifying the cluster dashboard
+
 You can modify the content of the Ambari Cluster dashboard in the following ways:
-Replace a removed widget.................................................................................................................................
-Replace metrics widgets not currently displayed on the Metrics page using Metrics Actions > +Add.
-About this task
-You can remove and replace metrics widgets on the Metrics page. Metrics widgets that have been removed from the
-Metrics page appear in a list you can acceess from the Metrics Actions menu, using the +Add option.
-Procedure
-On the Metrics page, click Metrics Actions > +Add.
-Click the checkbox next to metics that you want to appear on the Metrics page.
-For example, click Region in Transition.
-Click Add.
-The Region in Transition widget appears on the Metrics page.
-Reset the dashboard............................................................................................................................................
-Reset the Metrics page to its default settings, using Metrics Actions > Edit.
-About this task
-If you have customized the Metrics page by removing widgets or changing display settings, you may reset the default
-display settings.
-Procedure
-On the Metrics page, click Metrics Actions > Edit.
-Click Reset all widgets to default.
-The Metrics page resets to its default settings.
-Ambari Managing Hosts
 
-Customize metrics display..................................................................................................................................
+## Replace a removed widget
+
+Replace metrics widgets not currently displayed on the Metrics page using **Metrics Actions > +Add**.
+
+**About this task**
+
+You can remove and replace metrics widgets on the **Metrics** page. Metrics widgets that have been removed from the
+**Metrics** page appears in a list you can acceess from the **Metrics Actions** menu, using the **+Add **option.
+
+**Procedure**
+
+1. On the **Metrics** page, click **Metrics Actions > +Add**.
+
+2. Click the checkbox next to metics that you want to appear on the Metrics page.
+For example, click **Region in Transition**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/2257d4e7-eb2a-4627-b725-897d9539be11)
+
+3. Click **Add**.
+The **Region in Transition** widget appears on the Metrics page.
+
+**Reset the dashboard**
+
+Reset the Metrics page to its default settings, using **Metrics Actions > Edit**.
+
+**About this task**
+
+If you have customized the **Metrics** page by removing widgets or changing display settings, you may reset the default display settings.
+
+**Procedure**
+
+1. On the **Metrics** page, click **Metrics Actions > Edit**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/babeebf8-effa-48a2-bcf2-0ce72cc7de07)
+
+2. Click **Reset all widgets to default**.
+The **Metrics** page resets to its default settings.
+
+## Customize metrics display
+
 Change the way in which a widget displays metrics information, using the Edit icon, if available.
-About this task
+
+**About this task**
+
 Although not all widgets can be edited, you can customize the way that some of them display metrics by using the
-Edit icon, if one is displayed.
-Procedure
-On the Metrics page, click the edit widget icon
-to customize or remove a widget from the Metrics page.
-Click Edit.
+**Edit** icon, if one is displayed.
+
+**Procedure**
+
+1. On the **Metrics** page, click the edit widget icon ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/dd4cf8de-44dd-4e76-a26e-9e9db331e8a8) to customize or remove a widget from the Metrics page.
+
+2. Click **Edit**.
 The Customize Widget window appears.
-Follow the instructions in Customize Widget to customize widget appearance.
-In this example, you can adjust the thresholds at which the HDFS Capacity bar chart changes color, from green to
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d91010e6-8fe9-4cc8-9dc6-153dea2999aa)
+
+3. Follow the instructions in **Customize Widget** to customize widget appearance.
+In this example, you can adjust the thresholds at which the **HDFS Capacity** bar chart changes color, from green to
 orange to red.
-To save your changes and close the editor, click Apply.
-To close the editor without saving any changes, click Cancel.
-Managing Hosts.......................................................................................................
-Mange one or multiple hosts in your cluster from the Hosts page in Ambari Web.
-About this task
+
+4. To save your changes and close the editor, click **Apply**.
+
+5. To close the editor without saving any changes, click **Cancel**.
+
+# Managing Hosts
+
+Mange one or multiple hosts in your cluster from the **Hosts** page in **Ambari Web**.
+
+**About this task**
+
 As a cluster administrator or cluster operator, you need to react when the operating status of a hostind indicates issues
-that require action. You can use the Ambari Web Hosts page to manage multiple components, such as DataNodes,
+that require action. You can use the **Ambari Web Hosts** page to manage multiple components, such as DataNodes,
 NameNodes, NodeManagers, and RegionServers, running on hosts throughout your cluster. For example, you can
 restart all DataNode components, optionally controlling that task with rolling restarts. Ambari Hosts enables you to
 filter your selection of host components to manage host health based on operating status and defined host groupings.
 The Hosts tab enables you to perform the following tasks:
-View host status..................................................................................................................................................
-You can view the individual hosts in your cluster on Ambari Web > Hosts.
-Ambari Managing Hosts
 
-About this task
-Hosts lists cluster hosts by fully qualified domain name (FDQN) and accompanied by a colored icon that indicates
-the host's operating status.
-Procedure
-Observe the icon beside each listed host name.
-Example
-Red Triangle At least one master component on that host is down. You
-can hover your cursor over the host name to see a tooltip
-that lists affected components.
-Orange At least one slave component on that host is down.
-Hover to see a tooltip that lists affected components.
-Yellow Ambari Server has not received a heartbeat from that
-host for more than 3 minutes.
-Green Normal running state.
-Maintenace Mode Black, medical-bag icon indicates a host in maintenance
-mode.
-Alert Red square with white number indicates the number of
-alerts generated on a host.
+## View host status
+
+You can view the individual hosts in your cluster on **Ambari Web > Hosts**.
+
+**About this task**
+
+**Hosts** lists cluster hosts by fully qualified domain name (FDQN) and accompanied by a colored icon that indicates the host's operating status.
+
+**Procedure**
+
+* Observe the icon beside each listed host name.
+
+**Example**
+
+**Red Triangle**:- At least one master component on that host is down. You can hover your cursor over the host name to see a tooltip that lists affected components.
+**Orange**:- At least one slave component on that host is down. Hover to see a tooltip that lists affected components.
+**Yellow**:- Ambari Server has not received a heartbeat from that host for more than 3 minutes.
+**Green**:- Normal running state.
+**Maintenace Mode**:- Black, medical-bag icon indicates a host in maintenance mode.
+**Alert**:- Red square with white number indicates the number of alerts generated on a host.
+
 Example
 A red icon overrides an orange icon, which overrides a yellow icon. In other words, a host that has a master
 component down is accompanied by a red icon, even though it might have slave component or connection issues as
