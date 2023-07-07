@@ -1835,9 +1835,17 @@ use Ranger TagSync to synchronize the Ranger tag store with an external metadata
 
 1. Select Access Manager > Tag Based Policies, then click the Add icon (
 <img width="19" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/5bb1c173-6407-4011-bdce-3dceb7891413">) in the TAG box on the Service Manager page.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5ea168c6-706a-4383-9c90-ec485c70ba01)
+
 2. On the Create Service page, type in a service name and an optional description. The service is enabled by default,
-   but you can disable it by selecting Disabled. To add the service, click Add.
+   but you can disable it by selecting Disabled. To add the service, click **Add**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3537c105-50d4-45f4-b462-d9eff10f8bb3)
+
 3. The new tag service appears on the Service Manager page.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/78d55a46-ee0f-4414-9fdb-92122c2a4bec)
 
 ## Adding Tag-Based Policies
 
@@ -1846,79 +1854,50 @@ separate services and policies in each component. You can also use Ranger TagSyn
 store with an external metadata service such as Apache Atlas.
 
 **Procedure**
+
 1. Select Access Manager> Tag Based Policies, then select a tag-based service.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5cb95aea-4270-42d6-98b1-65df047cf5e5)
+
 2. On the List of Policies page, click Add New Policy.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/2a05b7cd-0764-4a62-8341-b45cecd1cb1f)
 
 The Create Policy page appears:
 
-3. Enter information on the Create Policy page as follows:
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/c231d016-4d0f-4a15-b700-02b46f21f954)
 
+3. Enter information on the Create Policy page as follows:
 
 **Table 53: Policy Details**
 
-Field Description
-Policy Type Set to Access by default.
-Policy Name Enter a unique policy name. This name cannot be duplicated across
-the system. This field is mandatory.
-normal/override Enables you to specify an override policy. When override is selected,
-the access permissions in the policy override the access permissions
-in existing policies. This feature can be used with Add Validity
-Period to create temporary access policies that override existing
-policies.
-TAG Enter the applicable tag name.
-Description (Optional) Describe the purpose of the policy.
-
-
-HDP Ranger Authorization Tag-Based Services and Policies
-
-
-Field Description
-Audit Logging Specify whether this policy is audited. (De-select to disable
-auditing).
-Policy Label Specify a label for this policy. You can search reports and filter
-policies based on these labels.
-Add Validity Period Specify a start and end time for the policy.
-Policy Conditions (applied at the policy level) Click the + icon to add policy conditions. Currently "Accessed after
-expiry_date? (yes/no)" is the only available policy condition.
-"Accessed after expiry_date (yes/no)?": To set this condition,
-type yes in the text box, then click the check mark button to add the
-condition.
-Enter boolean expression: Available for allow or deny conditions
-on tag-based policies. For examples and details, see “Using Tag
-Attributes and Values in Ranger Tag-Based Policy Conditions”.
-Click Save to save the policy condition.
+Field | Description
+--|--
+Policy Type | Set to Masking by default.
+Policy Name | Enter a unique policy name. This name cannot be duplicated across the system. This field is mandatory.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
+TAG | Enter the applicable tag name.
+Description | Enter an optional description for the policy.
+Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
+Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
+Add Validity Period | Specify a start and end time for the policy.
+Policy Conditions (applied at the policy level) | Click the + icon to add policy conditions. Currently "Accessed after expiry_date? (yes/no)" is the only available policy condition. <br/>"**Accessed after expiry_date (yes/no)?**": To set this condition, type yes in the text box, then click the check mark button to add the condition. <br/>**Enter boolean expression**: Available for allow or deny conditions on tag-based policies. For examples and details, see “Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions”. <br/>Click Save to save the policy condition.
 
 **Table 54: Allow, Exclude from Allow, Deny, and Exclude from Deny Conditions**
 
-Label Description
-Select Group Specify the group to which this policy applies. To designate the
-group as an Administrator for the chosen resource, specify Admin
-permissions. (Administrators can create child policies based on
-existing policies).
-The public group contains all users, so setting a condition for the
-public group applies to all users.
-Select User Specify a particular user to which this policy applies (outside of an
-already-specified group) OR designate a particular user as Admin
-for this policy. (Administrators can create child policies based on
-existing policies).
-Policy Conditions (applied at the item level) Click Add Conditions to add policy conditions. Currently "Accessed
-after expiry_date? (yes/no)" is the only available policy condition.
-"Accessed after expiry_date (yes/no)?": To set this condition,
-type yes in the text box, then click the check mark button to add the
-condition.
-Enter boolean expression: Available for allow or deny conditions
-on tag-based policies. For examples and details, see “Using Tag
-Attributes and Values in Ranger Tag-Based Policy Conditions”.
-Component Permissions Click Add Permissions to add or edit component conditions. To add
-component permissions, enter the component name in the text box,
-then use the check boxes to specify component permissions. Click
-the check mark button to add the chosen component conditions to the
-policy.
+Field | Description
+--|--
+Select Group | Specify the group to which this policy applies. To designate the group as an Administrator for the chosen resource, specify Admin
+permissions. (Administrators can create child policies based on existing policies). <br/>The public group contains all users, so setting a condition for the public group applies to all users.
+Select User | Specify a particular user to which this policy applies (outside of an already-specified group) OR designate a particular user as Admin
+for this policy. (Administrators can create child policies based on existing policies).
+Policy Conditions (applied at the item level) | Click Add Conditions to add policy conditions. Currently "Accessed after expiry_date? (yes/no)" is the only available policy condition. <br/>"**Accessed after expiry_date (yes/no)?**": To set this condition, type yes in the text box, then click the check mark button to add the condition.<br/>**Enter boolean expression**: Available for allow or deny conditions on tag-based policies. For examples and details, see “Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions”.
+Component Permissions | Click Add Permissions to add or edit component conditions. To add component permissions, enter the component name in the text box, then use the check boxes to specify component permissions. Click the check mark button to add the chosen component conditions to the policy.
 
 4. You can use the Plus (+) symbols to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
-5. Click Add to add the new policy.
 
+5. Click **Add** to add the new policy.
 
 
 ### Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions
@@ -1929,12 +1908,8 @@ Using Basic and Advanced Search
 ### Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions
 
 
-Enter boolean expression allows Ranger to use tag attributes and values when configuring tag-based policy Allow or
+**Enter boolean expression** allows Ranger to use tag attributes and values when configuring tag-based policy Allow or
 Deny conditions. It allows admins to provide boolean expression(s) using tag attributes.
-
-
-HDP Ranger Authorization Tag-Based Services and Policies
-
 
 The policy condition is introduced in the tag service definition:
 
@@ -1956,14 +1931,18 @@ The following variables can be referenced in the boolean expression:
 - ctx: Context handler containing APIs to access metadata information from the request.
 - tag: Information about the current tag.
 - tagAttr: Map containing all the current tag attributes and corresponding values.
+
 The following APIs available from the request:
+
 - getUser(): Returns a string.
 - getUserGroups(): Returns a set of strings containing groups.
 - getClientIPAddress(): Returns a string containing client IP address.
 - getAction(): Returns a string containing information about the action being requested.
+
 For two scenarios:
 - User “sam” needs to be denied a policy based on the IP address of the machine from where the resources are
     accessed.
+
     Set the deny condition for user sam with the following boolean expression:
 
 ```
@@ -1971,9 +1950,9 @@ if ( tagAttr.get('ipAddr').equals(ctx.getClientIPAddress()) ) {
 ctx.result = true;
 }
 ```
-- Deny one particular user, “bob” from a group, “users”, only when this user is accessing resources from a
-    particular IP defined as an tag attribute in Atlas.
-    Set the deny condition for group users with the following boolean expression:
+- Deny one particular user, “bob” from a group, “users”, only when this user is accessing resources from a particular IP defined as an tag attribute in Atlas.
+
+Set the deny condition for group users with the following boolean expression:
 
 ```
 if (tagAttr.get('ipAddr').equals(ctx.getClientIPAddress()) &&
@@ -1981,11 +1960,9 @@ ctx.getUser().equals("bob")) {
 ctx.result=true;
 }
 ```
-
-HDP Ranger Authorization Tag-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/6691c95b-49b7-450f-8524-ca8707d9540b)
 
 ### Adding a Tag-Based PII Policy
-
 
 Example of how to add a PII tag-based policy. In this example we create a tag-based policy for objects tagged "PII" in
 Atlas. Access to objects tagged "PII" is allowed for members of the "audit" group. All other users (the "public" group)
@@ -1994,58 +1971,65 @@ are denied access.
 **Procedure**
 
 1. Select Access Manager > Tag Based Policies, then select a tag-based service.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5eec1c24-1c12-4efa-877c-80f598db5480)
+
 2. On the List of Policies page, click Add New Policy.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e0f7b83d-ab7a-4840-a0e2-a57da3d28172)
+
 The Create Policy page appears:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d99ee5f0-0888-4646-b600-184e5a505bff)
 
 3. Enter the following information on the Create Policy page:
 
 **Table 55: Policy Details**
 
-Field Description
-Policy Type Set to Access by default.
-Policy Name PII
-TAG PII
-Audit Logging YES
-Description Restrict access to resources with the PII tag.
+Field | Description
+--|--
+Policy Type | Set to Access by default.
+Policy Name | PII
+TAG | PII
+Audit Logging | YES
+Description | Restrict access to resources with the PII tag.
 
 **Table 56: Allow Conditions**
 
-Label Description
-Select Group audit
-
-Select User <none>
-Policy Conditions <none>
-Component Permissions hive
-(select all permissions)
+Field | Description
+--|--
+Select Group | audit
+Select User | <none>
+Policy Conditions | <none>
+Component Permissions | hive (select all permissions)
 
 **Table 57: Deny Conditions**
 
-Label Description
-Select Group public
-
-Select User <none>
-Policy Conditions <none>
-Component Permissions hive
-(select all permissions)
+Field | Description
+--|--
+Select Group | public
+Select User | <none>
+Policy Conditions | <none>
+Component Permissions | hive (select all permissions)
 
 **Table 58: Exclude from Deny Conditions**
 
-Label Description
-Select Group audit
-Select User <none>
-Policy Conditions <none>
-Component Permissions hive
-(select all permissions)
+Field | Description
+--|--
+Select Group | audit
+Select User | <none>
+Policy Conditions | <none>
+Component Permissions | hive (select all permissions)
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9a9cc624-3df8-41a0-ba5a-8cbb290f546b)
 
 In this example we used Allow Conditions to grant access to the "audit" group, and then used Deny Conditions to
 deny access to the "public" group. Because the "public" group includes all users, we then used Exclude from Deny
 Conditions to exclude the "audit" group, in effect reinstating the "audit" group's original Allow access condition.
 
-4. Click Add to add the new policy.
+4. Click **Add** to add the new policy.
 
 ### Default EXPIRES ON Tag Policy
-
 
 An EXPIRES_ON tag-based policy is created automatically when a tag service instance created. This default policy
 denies access to objects tagged with EXPIRES_ON after the expiry date specified in the Atlas tag attribute. You can
@@ -2055,70 +2039,71 @@ use the following steps to review the default EXPIRES_ON policy.
 
 1. Select Access Manager > Tag Based Policies, then select a tag-based service.
 
-
-HDP Ranger Authorization Tag-Based Services and Policies
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/c67fe755-50d4-467a-bba1-b49a583428e2)
 
 2. On the List of Policies page, click the Edit icon for the default EXIRES_ON policy.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8f9088ef-7609-4d2c-adaa-a6063fad7961)
 
 The Edit Policy page appears:
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/6a8bc2d9-225d-4cc6-aedf-a4a624cad0dd)
 
-HDP Ranger Authorization Tag-Based Services and Policies
 
-3. We can see that the default EXPIRES_ON policy denies access to all users, and for all components, after the
-    expiry date specified in the Atlas tag attribute.
+3. We can see that the default EXPIRES_ON policy denies access to all users, and for all components, after the expiry date specified in the Atlas tag attribute.
 
 ## Importing and Exporting Tag-Based Policies
-
 
 You can export and import policies from the Ranger Admin UI for cluster resiliency (backups), during recovery
 operations, or when moving policies from test clusters to production clusters. You can import or export a specific
 subset of policies (such as those that pertain to specific resources or user/groups) or clone the entire repository (or
 multiple repositories) via the Ranger Admin UI.
-Interfaces
+
+**Interfaces**
+
 You can import and export policies from the Tag Based Policies page:
 
-
-HDP Ranger Authorization Tag-Based Services and Policies
-
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/31e12d9a-550c-4a10-bb22-0113451df63b)
 
 You can also export policies from the Reports page:
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/08913871-9790-4e1e-90fc-8a20ed7ac1b5)
+
 **Table 59: Export Policy Options**
 
-Service Manager Page Reports Page
-Formats JSON JSON
-Excel
-CSV
+| Service Manager Page | Reports Page
+--|--|--
+Formats | JSON | JSON<br/> Excel>br/> CSV
+Filtering Supported |No | Yes
+Specific Service Export |Yes | Via filtering
 
-Filtering Supported No Yes
-Specific Service Export Yes Via filtering
+**Filtering**
 
-Filtering
 When exporting from the Reports page, you can apply filters before saving the file.
-Export Formats
+
+**Export Formats**
+
 You can export policies in the following formats:
 
-- Excel
+* Excel
+* JSON
+* CSV
 
+>**Note**: 
+>
+> CSV format is not supported for importing policies.
 
-HDP Ranger Authorization Tag-Based Services and Policies
+When you export policies from the Service Manager page, the policies are automatically downloaded in JSON format. If you wish to export in Excel or CSV format, export the policies from the Reports page dropdown menu.
 
-##### • JSON
+**Required User Roles**
 
-##### • CSV
+The Ranger admin user can import and export only Resource & Tag based policies. The credentials for this user are set in Ranger Configs > Advanced ranger-env in the fields labeled admin_username (default: admin/admin).
 
-
-Note: CSV format is not supported for importing policies.
-When you export policies from the Service Manager page, the policies are automatically downloaded in JSON
-format. If you wish to export in Excel or CSV format, export the policies from the Reports page dropdown menu.
-Required User Roles
-The Ranger admin user can import and export only Resource & Tag based policies. The credentials for this user are
-set in Ranger Configs > Advanced ranger-env in the fields labeled admin_username (default: admin/admin).
 The Ranger KMS keyadmin user can import and export only KMS policies. The default credentials for this user are
 keyadmin/keyadmin.
-Limitations
+
+**Limitations**
+
 To successfully import policies, use the following database versions:
 
 - MariaDB: 10.1.16+
@@ -2126,9 +2111,8 @@ To successfully import policies, use the following database versions:
 - Oracle: 11gR2+
 - PostgreSQL: 8.4+
 - MS SQL: 2008 R2+
+
 Partial policy import is not supported.
-Related Information
-Importing and Exporting Resource-Based Policies
 
 ### Import Tag Based Policies
 
@@ -2137,19 +2121,27 @@ How to import tag-based policies.
 **Procedure**
 
 1. On the Tag Based Policies page, click one of the Import icons:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/c974b5cb-2edb-45f9-abfd-278e4cf86284)
+
 2. Select the file to import.
    You can only import policies in JSON format.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/698bb3da-7faa-4845-aed9-1dd9e665e08f)
+
 3. (Optional) Configure the import operation:
     a) The Override Policy option deletes all policies of the destination repositories.
     b) Zone Mapping – when no destination is selected, all services are imported. When a destination is selected,
        only the services associated with that security zone are imported.
     c) Service Mapping maps the downloaded file repository, i.e. source repository to destination repository. You can
        use the red x symbols to remove services from the import. Scroll down to view all service mappings.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f4ce179d-1fe5-4523-95c9-6ea7ef350688)
+
 4. Click **Import**.
    A confirmation message appears after the file is imported.
 
 ### Export Tag-Based Policies
-
 
 How to export all tag-based policies.
 
@@ -2163,14 +2155,22 @@ CSV format, export the policies from the Reports page drop-down menu.
 - From the Access Manager>Tag Based Policies page:
     a) Click the Export button or icon:
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/a17d4d5b-07ef-4498-9425-c0bbfeee93b6)
+
        The Export Policy page appears.
     b) Remove components or specific services, then click Export.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e6b7ff1a-64ed-4df4-9ec1-50c511536296)
+
     c) The file downloads in your browser as a JSON file.
 
 - From the Reports page:
     a) Filter Component to tag and click Search.
     b) (Optional) Apply filters before exporting file.
     c) Open the Export drop-down menu:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/20b11ad2-fbd2-44ef-85ea-bdd8c1eb9e33)
+
     d) Select the file format.
        The file downloads in your browser.
 
@@ -2189,17 +2189,23 @@ Time-bound policy use-case examples:
 - To block a certain group for a specific time (e.g., excluding temporary employees from writing on resources
     during the holiday season).
       
- Note: The following procedure shows how to create a time-bound resource-based policy. The procedure is
-       essentially the same for a tag-based resource policy.
+>**Note**: 
+>
+> The following procedure shows how to create a time-bound resource-based policy. The procedure is essentially the same for a tag-based resource policy.
 
 **Procedure**
 
 1. On the Ranger Service Manger page, select a service, then click Add New Policy.
-2. Complete the fields on the Create Policy page.
-3. Click Add Validity Period.
-4. On the Policy Validity Period pop-up, specify a start time, end time, and time zone. To add additional validity
-    periods, click the + symbol. Click Save to save the specified validity periods.
-5. If you would like the policy to override all other policies during its validity period, select override.
+2. Complete the fields on the **Create Policy** page.
+3. Click **Add Validity Period**.
+4. On the **Policy Validity Period** pop-up, specify a start time, end time, and time zone. To add additional validity periods, click the + symbol. Click Save to save the specified validity periods.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/52e5c1c6-af8f-416b-92ec-d69db96fc840)
+
+5. If you would like the policy to override all other policies during its validity period, select **override**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8e27d98b-6ef3-49ef-9547-de8c7a3cf8e9)
+
 6. Click **Add**.
 
 # Ranger Security Zones
@@ -2280,46 +2286,67 @@ How to add a new Ranger Security Zone.
     The Security Zone page appears.
 2. On the Security Zone page, click the + icon.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/156b22e1-244a-4178-941c-2ee41ea3c8aa)
+
 The Create Zone page appears.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/70b0dd30-b48f-4ddf-8c60-590570c13cd4)
 
 3. Complete the Create Zone page as follows:
 
 **Table 60: Zone Details**
 
-Field Description
-Zone Name The security zone name.
-Zone Description An optional description.
+Field | Description
+--|--
+Zone Name | The security zone name.
+Zone Description | An optional description.
 
 **Table 61: Zone Administration**
 
-Field Description
-Admin Users The Admin users for the security zone.
-Admin Usergroups The Admin user groups for the security zone.
-Auditor Users The Auditor users for the security zone.
-Auditor Usergroups The Auditor user groups for the security zone.
+Field | Description
+--|--
+Admin Users | The Admin users for the security zone.
+Admin Usergroups | The Admin user groups for the security zone.
+Auditor Users | The Auditor users for the security zone.
+Auditor Usergroups | The Auditor user groups for the security zone.
 
 **Table 62: Services**
 
-Label Description
-
-Select Tag Services Select tag-based services for the security zone.
-Select Resource Services Select resource-based services for the security zone.
+Field | Description
+--|--
+Select Tag Services | Select tag-based services for the security zone.
+Select Resource Services | Select resource-based services for the security zone.
 
 4. Selected Services are listed in the Services table. To add resources for each selected service, click the + icon in the
     Resources column for the applicable service.
-5. Use the Add/Edit Resources pop-up to specify resources for the service, then click Save.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/79e055cd-afb0-4729-b79c-b07b9114b001)
+
+5. Use the Add/Edit Resources pop-up to specify resources for the service, then click **Save**.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ebb94a45-b1f9-4618-bce8-ba7eb87ed7c3)
+
    The resources are listed in the Resources column of the Services table.
-6. Click Save at the bottom of the Create Zone page to save the new security zone.
+
+6. Click **Save** at the bottom of the Create Zone page to save the new security zone.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/a36ba4f5-1e98-4b03-b30f-e03cf60b712b)
+
 7. The new security zone is listed on the Security Zone page.
-8. To edit a security zone, click the security zone name in the Security Zones list, then click Edit.
-9. After security zones have been created, you can use the Security Zone selection box on the Service Manager page
-    to display the services assigned to the selected security zone. A Zone Name column appears in the table on the
-    Audit > Access page, and also in the Access Manager > Reports tables.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/43b5ae67-735f-46fb-8352-ac7fd8264169)
+
+8. To edit a security zone, click the security zone name in the Security Zones list, then click **Edit**.
+
+9. After security zones have been created, you can use the Security Zone selection box on the Service Manager page to display the services assigned to the selected security zone. A Zone Name column appears in the table on the Audit > Access page, and also in the Access Manager > Reports tables.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8770dfc7-8252-494c-9966-76c928add196)
 
 # Administering Ranger Users, Groups, and Permissions
 
 To view the list of users and groups who can access the Ranger portal or its services, select Settings > Users/Groups
 in the top menu.
+
 The Users/Groups page lists:
 
 - Internal users who can log in to the Ranger portal; created by the Ranger console Service Manager.
@@ -2330,6 +2357,8 @@ The Users/Groups page lists:
 - On the Groups page, you can click the people icons in the Users column to view the members of the applicable
     group.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/1bed97cf-ae33-43e3-8cd2-e0dc6a54420b)
+
 ## Add a User
 
 How to add a new user to the user list in Ranger.
@@ -2339,8 +2368,12 @@ How to add a new user to the user list in Ranger.
 1. Select Settings > Users/Groups. <br/>
     The Users/Groups page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/1b9bedf8-8df8-4ac0-9e8b-f3d4a3df988a)
+
 2. Click Add New User. <br/>
 The User Detail page appears.<br/>
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/32a0ccb3-ff45-4763-a650-d16a9829dee5)
 
 3. Add the required user details, then click **Save**.<br/>
     The user is immediately added to the list.
@@ -2353,12 +2386,20 @@ How to edit a user in Ranger.
 
 1. Select Settings > Users/Groups.
     The Users/Groups page opens to the Users tab.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/0066acf2-3ee9-4f04-b1bf-a895b77fbddf)
+
 2. Select a user profile to edit. To edit your own profile, select your user name, then click Profile
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d3902b89-aa41-406a-92a6-7a80293ae4d3)
 
 The User Detail page appears.
 
-Note:
-You can only fully edit internal users. For external users, you can only edit the user role.
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f5271238-0187-4646-8c61-793882652454)
+
+>**Note**: 
+>
+>You can only fully edit internal users. For external users, you can only edit the user role.
 
 3. Edit the user details, then click Save.
 
@@ -2367,17 +2408,24 @@ You can only fully edit internal users. For external users, you can only edit th
 How to delete a user in Ranger.
 
 
-HDP Ranger Authorization Administering Ranger Users, Groups, and Permissions
+**Before you begin**
 
-Before you begin
 Only users with the "admin" role can delete a user.
 
 **Procedure**
 
 1. Select Settings > Users/Groups.
     The Users/Groups page appears.
-2. Select the check box of the user you want to delete, then click the Delete icon ( ) at the right of the User List menu bar.
-3. Click OK on the confirmation pop-up.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/838be279-cbae-4be6-9911-2aac17c2aaea)
+
+2. Select the check box of the user you want to delete, then click the Delete icon (
+<img width="24" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/5583158f-e7df-4285-8d67-b613d95fbad9">) at the right of the User List menu bar.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/b84ef3c5-7522-47a7-ae03-2a1881bbd870)
+
+
+3. Click **OK** on the confirmation pop-up.
 
 ### Add a Group
 
@@ -2388,13 +2436,16 @@ Only users with the "admin" role can delete a user.
 1. Select Settings > Users/Groups, then click the Groups tab.
     The Groups page appears.
 
-2. Click Add New Group.
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f5dbfc24-4356-4c87-ab9a-21c3a22a1a7d)
+
+2. Click **Add New Group**.
     The Group Create page appears.
 
-3. Enter a unique name for the group and an optional description, then click Save.
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/82433ed6-e889-40d7-8423-58bb2f77ee6a)
+
+3. Enter a unique name for the group and an optional description, then click **Save**.
 
 ### Edit a Group
-
 
 How to edit a group in Ranger.
 
@@ -2404,23 +2455,38 @@ How to edit a group in Ranger.
 
 The Groups page appears.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9d14583b-d44d-431d-b2a8-5b921b5d8a28)
+
 2. Select a group name to edit.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d68487c4-36fc-4f28-acb3-06f2757590ec)
+
 3. The Group Edit page appears.
-4. Edit the group details, then click Save.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/46941185-ee5b-4809-8ab6-bdbf5ca8c7f9)
+
+4. Edit the group details, then click **Save**.
 
 ## Delete a Group.
 
 How to delete a group in Ranger.
 
+**Before you begin**
 
-Before you begin
 Only users with the "admin" role can delete a group.
 
 **Procedure**
 
 1. Select Settings > Users/Groups, then click the Groups tab.
     The Groups page appears.
-2. Select the check box of the group you want to delete, then click the Delete icon( ) at the right of the Group List menu bar.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/a2f8fa1d-630b-48ec-a4c3-1b4945b062af)
+
+2. Select the check box of the group you want to delete, then click the Delete icon (
+<img width="24" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/1071ad7f-ef56-45e7-ade1-d7a9b4d60dda">) at the right of the Group List menu bar.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f0dbf771-572e-4d4f-a193-38ffb606d681)
+
 3. Click **OK** on the confirmation pop-up.
 
 **What to do next**
@@ -2436,23 +2502,32 @@ How to add or edit a user or group in Ranger.
 1. Select Settings > Permissions. <br/>
    The Permissions page appears.
 
-2. Click the Edit icon ( ) for the permission you would like to edit.<br/>
-    The Edit Permission page appears.
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/72ebfef0-fbdf-482e-a24e-d16298a32b43)
+
+2. Click the Edit icon (<img width="25" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/26f2d51d-b94a-4582-b202-08f5276243ef">) for the permission you would like to edit.<br/>
+    
+The Edit Permission page appears.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9ecf09a2-6771-4388-9dff-eb5bab8f351f)
 
 3. Edit the permission settings, then click **Save**.
     You can select multiple users and groups using the + icons.
 
 # Administering Ranger Reports
 
-You can use the Reports page to help manage policies more efficiently as the number of policies increases. This page
+You can use the Reports page to help manage policies more efficiently as the number of policies increases. This page lists all resource-based and tag-based policies.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/a31370f5-4e02-426c-9383-4e7a940d08bd)
 
 ## View Ranger Reports
 
 How to view reports for Ranger policies.
 To view reports on one or more policies, select Access Manager > Reports.
 
-- To view Allow Condition details for each policy, click the icon in the Allow Conditions column. You can use the same method to view details for other policy conditions (Allow Exclude, Deny Conditions, etc.).
+- To view Allow Condition details for each policy, click the <img width="20" alt="image" src="https://github.com/acceldata io/odpdocumentation/assets/129827620/ce174f1a-bc54-4699-b5e9-40f70e12fe40"> icon in the Allow Conditions column. You can use the same method to view details for other policy conditions (Allow Exclude, Deny Conditions, etc.).
 - To edit a policy from the Reports page, click the Policy ID.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9c693fb3-6bbe-4351-84eb-c4d2198a8bbb)
 
 ## Search Ranger Reports
 
@@ -2468,6 +2543,8 @@ You can search based on:
 - Zone Name – The security zone name.
 - Group, Username – The group or user name assigned to the policy.
 
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/61205ec9-55b9-45d0-91a3-bda5bf4af59f)
+
 ## Export Reports
 
 Reference information for exporting Ranger reports on one or more policies.
@@ -2477,9 +2554,8 @@ You can export a list of reports in three file formats:
 - Excel file
 - JSON
 
-For more information on exporting policies from the reports page, see links below.
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ffa05a97-8eda-4271-9697-2a802b3ba384)
 
-```
 # Adding a New Component to Apache Ranger
 
 How to add a new component to Apache Ranger.
@@ -2539,11 +2615,13 @@ Let's assume that Apache Ranger has three components supported in their portal a
 component, Knox:
 
 1. Create New Service Type
+
     If Apache Ranger is introducing new component i.e Knox, then they will add one new service type for knox. i.e
     serviceType = “Knox”. On the basis of service type, while creating/updating service/policy, Apache Ranger will
     distinguish for which component this service/policy is created/updated.
 
 2. Add new required parameters in existing objects and populate objects
+
     For Policy Creation/Update of any component (i.e HDFS, Hive, Hbase), Apache Ranger uses only one common
     object, `VXPolicy.` The same goes for the Service Creation/Update of any component: Apache Ranger uses
     only one common object `VXService.` As Apache Ranger has three components, it will have all the required
@@ -2552,29 +2630,36 @@ component, Knox:
 
 When a user sends a request to the Knox create/update policy, they will only
 send the parameters that are required for Knox to create/update the VXPolicy object.
+
 After adding new parameters into VXPolixy/VXService, Apache Ranger populates the newly-added parameters in
 corresponding services, so that it can map those objects with Entity Object.
 
 3. Add newly-added fields (into database table) related parameters into entity object and populate them
+
     As Apache Ranger is using JPA-EclipseLink for database mapping into java, it is necessary to update the Entity
     object. For example, if for Knox policy Apache Ranger has added two new fields (`topology` and `service`) into
     db table `x_resource`, it will also have to update the entity object of table (i.e `XXResource`), since it is altering
     table structure.
+
     After updating the entity object Apache Ranger will populate newly-added parameters in corresponding services
     (i.e XResourceService), so that it can communicate with the client using the updated entity object.
 
 4. Change middleware code business logic
+
     After adding and populating newly required parameters for new component, Apache Ranger will have to write
     business logic into file `AssetMgr`, where it may also need to do some minor changes. For example, if it wants to
     create a default policy while creating the Service, then on the basis of serviceType, Apache Ranger will create one
     default policy for the given service. Everything else will work fine, as it is common for all components.
 
 Required database changes for the new component:
+
 For service and policy management, Apache Ranger includes the following tables:
 - x_asset (for service)
 - x_resource (for service)
+
 As written above, if Apache Ranger is introducing new component then it is not required to create individual table in
 database for each component. Apache Ranger has common tables for all components.
+
 If Apache Ranger has three components and wants to introduce a fourth one, then it will add required fields into these
 two tables and will map accordingly with java object. For example, for Knox, Apache Ranger will add two fields
 (`topology`, `service`) into `x_resource`. After this, it will be able to perform CRUD operation of policy and service
@@ -2584,7 +2669,7 @@ for our new component, and also for previous components.
 
 How to customize the Ranger Advanced Settings when configuring authentication.
 
-HDP Ranger Authorization Configuring Advanced Authorization Settings
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d97b17ff-f363-4f5e-ace9-b57aedd1fc6c)
 
 ## Developing a Custom Authorization Module
 
@@ -2596,26 +2681,30 @@ The custom component Authorization Plugin should do the following:
 
 - Provide authorization based on Policies defined in Policy Admin Tool
 - Provide audit information based on the authorization decisions
-Implementing Custom Component Authorization
+
+**Implementing Custom Component Authorization**
+
 To implement the custom component authorization plugin, the Ranger common agent framework provides the
 following functionalities:
+
 - Ability to read all policies from Service Manager for a given service-id
 - Ability to log audit information
 
 When the custom authorization module is initialized, the module should do the following:
+
 1. Initiate a REST API call to the “Policy Admin Tool” to retrieve all policies associated with the specific
     component.
 2. Once the policies are available, it should:
     - be built into a custom data structure for enabling the authorization module.
-   -  kick off the policy updater thread to refresh policies from “Policy Admin Tool” at a regular interval.
+    -  kick off the policy updater thread to refresh policies from “Policy Admin Tool” at a regular interval.
       When the custom authorization module is called to perform authorization of a component action (such as READ
       action) on a specific component resource (such as /app folder), the authorization module will:
-    - Identify authorization decision - For each policy:policyList:
-    - If (resource in policy <match> auth-requested-resource)
-    - If (action-in-policy <match>action-requested
-    - If (current-user or current-user-groups or public-group <allowed> for the policy), Return access-allowed
-    - Identify auditing needs - For each policy:policyList
-    - If (resource in policy <match> auth-requested-resource), return policy.isAuditEnabled()
+* Identify authorization decision - For each policy:policyList:
+* * If (resource in policy <match> auth-requested-resource)
+* * If (action-in-policy <match>action-requested
+* * If (current-user or current-user-groups or public-group <allowed> for the policy), Return access-allowed
+* Identify auditing needs - For each policy:policyList
+* * If (resource in policy <match> auth-requested-resource), return policy.isAuditEnabled()
 
 ## Special Requirements for High Availability Environments
 
@@ -2627,16 +2716,20 @@ pointed to the same HDFS service set up in the Security Manager. Any policies cr
 are automatically synchronized to the primary and secondary NameNodes through the installed Apache Ranger
 plugin. That way, if the primary NameNode fails, the secondary NameNode takes over and the Ranger plugin at that
 NameNode begins to enforce the same policies for access control.
+
 When creating the service, you must include the fs.default.name property, and it must be set to the full host name
 of the primary NameNode. If the primary NameNode fails during policy creation, you can then temporarily use the
 fs.default.name of the secondary NameNode in the service details to enable directory lookup for policy creation.
+
 If, while the primary NameNode is down, you wish to create new policies, there is a slight difference in user
 experience when specifying the resource path. If everything is normal, this is a drop-down menu with selectable
 paths; however, if your cluster is running from the failover node, there will be no drop-down menu, and you will need
 to manually enter the path.
+
 Primary NameNode failure does not affect the actual policy enforcement. In this setup for HA, access control is
 enforced during primary NameNode failure by the Ranger plugs at the secondary NameNodes.
-For Test Connection to be successful for HBase and HDFS in a Ranger HA environment, complete the following: In
+
+For **Test Connection** to be successful for HBase and HDFS in a Ranger HA environment, complete the following: In
 /etc/ranger/admin, create a symbolic link between hbase-site.xml and hdfs-site.xml:
 
 ```
@@ -2663,86 +2756,62 @@ Configure advanced User Sync settings for the following:
 
 - Unix: If you are using UNIX authentication, the default values for the Advanced ranger-ugsync-site properties are
     the settings for UNIX authentication:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ff1e0c5b-3113-427e-a2b7-afb52022a8ec)
+
 - (Required) LDAP/AD
     a) LDAP Advanced ranger-ugsync-site Settings
 
 **Table 63: LDAP Advanced ranger-ugsync-site Settings**
 
-Property Name LDAP Value
-ranger.usersync.ldap.bindkeystore Set this to the same value as the ranger.usersync.credstore.filename property, i.e, the
-default value is /usr/hdp/current/ranger-usersync/conf/ugsync.jceks
-ranger.usersync.ldap.bindalias ranger.usersync.ldap.bindalias
-ranger.usersync.source.impl.class ldap
+Property Name | LDAP Value
+--|--
+ranger.usersync.ldap.bindkeystore | Set this to the same value as the ranger.usersync.credstore.filename property, i.e, the default value is /usr/hdp/current/ranger-usersync/conf/ugsync.jceks
+ranger.usersync.ldap.bindalias | ranger.usersync.ldap.bindalias
+ranger.usersync.source.impl.class | ldap
 
 b) AD Advanced ranger-ugsync-site Settings
 
 **Table 64: AD Advanced ranger-ugsync-site Settings**
 
-Property Name LDAP Value
-ranger.usersync.source.impl.class ldap
+Property Name | LDAP Value
+--|--
+ranger.usersync.source.impl.class | ldap
 
 - (Optional) LDAP/AD. If you are using LDAP or Active Directory authentication, you may need to update the
     following properties, depending upon your specific deployment characteristics.
+
     a) Advanced ranger-ugsync-site Settings for LDAP and AD
 
 **Table 65: Advanced ranger-ugsync-site Settings for LDAP and AD**
 
-Property Name LDAP ranger-ugsync-site Value AD ranger-ugsync-site Value
-ranger.usersync.ldap.url ldap://127.0.0.1:389 ldap://ad-conrowoller-hostname:389
-
-ranger.usersync.ldap.binddn cn=ldapadmin,ou=users,
-dc=example,dc=com
-
-cn=adadmin,cn=Users,
-dc=example,dc=com
-ranger.usersync.ldap.ldapbindpassword secret secret
-
-ranger.usersync.ldap.searchBase dc=example,dc=com dc=example,dc=com
-ranger.usersync.source.impl.class org.apache.ranger. ladpusersync.
-process.LdapUserGroupBuilder
-ranger.usersync.ldap.user.searchbase ou=users, dc=example, dc=com dc=example,dc=com
-
-ranger.usersync.ldap.user.searchscope sub sub
-
-ranger.usersync.ldap.user.objectclass person person
-
-ranger.usersync.ldap.user.searchfilter Set to single empty space if no
-value. Do not leave it as “empty”
-
-(objectcategory=person)
-
-ranger.usersync.ldap.user.nameattribute uid or cn sAMAccountName
-
-ranger.usersync.ldap.user.groupnameattribute memberof,ismemberof memberof,ismemberof
-
-ranger.usersync.ldap.username.caseconversion none none
-
-ranger.usersync.ldap.groupname.caseconversion none none
-
-ranger.usersync.group.searchenabled * false false
-
-ranger.usersync.group.usermapsyncenabled * false false
-
-ranger.usersync.group.searchbase * ou=groups, dc=example, dc=com dc=example,dc=co
-ranger.usersync.group.searchscope * sub sub
-
-ranger.usersync.group.objectclass * groupofnames groupofnames
-
-
-Property Name LDAP ranger-ugsync-site Value AD ranger-ugsync-site Value
-ranger.usersync.group.searchfilter * needed for AD authentication (member=CN={0}, OU=MyUsers,
-DC=AD-HDP, DC=COM)
-ranger.usersync.group.nameattribute * cn cn
-
-ranger.usersync.group.memberattributename * member member
-
-ranger.usersync.pagedresultsenabled * true true
-
-ranger.usersync.pagedresultssize *^500500
-
-ranger.usersync.user.searchenabled * false false
-
-ranger.usersync.group.search.first.enabled * false false
+Property Name | LDAP ranger-ugsync-site Value | AD ranger-ugsync-site Value
+--|--|--
+ranger.usersync.ldap.url | ldap://127.0.0.1:389 | ldap://ad-conrowoller-hostname:389
+ranger.usersync.ldap.binddn | cn=ldapadmin,ou=users,dc=example,dc=com | cn=adadmin,cn=Users, <br/>dc=example,dc=com
+ranger.usersync.ldap.ldapbindpassword | secret | secret
+ranger.usersync.ldap.searchBase | dc=example,dc=com | dc=example,dc=com
+ranger.usersync.source.impl.class | org.apache.ranger.ladpusersync.process.LdapUserGroupBuilder |
+ranger.usersync.ldap.user.searchbase | ou=users, dc=example, | dc=com dc=example,dc=com
+ranger.usersync.ldap.user.searchscope | sub | sub
+ranger.usersync.ldap.user.objectclass | person | person
+ranger.usersync.ldap.user.searchfilter | Set to single empty space if novalue. Do not leave it as “empty” | (objectcategory=person)
+ranger.usersync.ldap.user.nameattribute | uid or cn | sAMAccountName
+ranger.usersync.ldap.user.groupnameattribute | memberof,ismemberof | memberof,ismemberof
+ranger.usersync.ldap.username.caseconversion | none | none
+ranger.usersync.ldap.groupname.caseconversion | none| none
+ranger.usersync.group.searchenabled * | false | false
+ranger.usersync.group.usermapsyncenabled * | false | false
+ranger.usersync.group.searchbase * | ou=groups, dc=example, dc=com | dc=example,dc=co
+ranger.usersync.group.searchscope * | sub | sub
+ranger.usersync.group.objectclass * | groupofnames | groupofnames
+ranger.usersync.group.searchfilter * | needed for AD authentication | (member=CN={0}, OU=MyUsers, DC=AD-HDP, DC=COM)
+ranger.usersync.group.nameattribute * | cn | cn
+ranger.usersync.group.memberattributename * | member | member
+ranger.usersync.pagedresultsenabled * | true | true
+ranger.usersync.pagedresultssize *| 500| 500
+ranger.usersync.user.searchenabled * |false | false
+ranger.usersync.group.search.first.enabled * |false | false
 
 * Only applies when you want to filter out groups.
 After you have finished specifying all of the settings on the Customize Services page, click Next at the bottom
@@ -2764,13 +2833,13 @@ of the page to continue with the installation.
     c) Click Add.
     d) Restart Ranger.
 
-
+```
 ranger.usersync.role.assignment.list.delimiter = &
 ranger.usersync.users.groups.assignment.list.delimiter = :
 ranger.usersync.username.groupname.assignment.list.delimiter = ,
 ranger.usersync.group.based.role.assignment.rules :
 &ROLE_SYS_ADMIN:u:ldapuser_12,ldapuser2
-
+```
 
 ## Configure User Sync LDAP SSL
 
@@ -2790,7 +2859,7 @@ service ranger-usersync start
 ```
 
 Where cert.pem has the LDAPS cert.
-```
+
 ## Set Up Database Users Without Sharing DBA Credentials
 
 If you do not wish to provide system Database Administrator (DBA) account details to the Ambari Ranger installer,
@@ -2820,6 +2889,7 @@ python dba_script.py -d /tmp/generated-script.sql
     script, for example, change the location of a particular database file. No major changes should be made that
     substantially alter the script -- otherwise the Ranger install may fail.
     The system DBA must then run the generated script.
+
 6. Run the Ranger Ambari install procedure, but set Setup Database and Database User to No in the Ranger Admin
 section of the Customize Services page.
 
@@ -2838,6 +2908,8 @@ update these passwords on each component.
     specified during the Ranger installation.
 
 The following image shows the location of these settings on the Ranger Configs page:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9bfce3bc-4c62-423a-8f12-339ce0aabba6)
 
 ## Ranger Password Requirements
 
