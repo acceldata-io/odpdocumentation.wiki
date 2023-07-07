@@ -294,7 +294,7 @@ How to add an HDFS service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon (<img width="25" alt="image" src="https://github.com/acceldataio/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to HDFS.
+1. On the Service Manager page, click the Add icon (<img width="21" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/4452567b-f4c5-4817-a997-6dc441f16d9c">) next to HDFS.
 
 The Create Service page appears.
 
@@ -577,7 +577,7 @@ How to add an Atlas service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon (<img width="25" alt="image"src="https://github.com/acceldata io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to Storm.
+1. On the Service Manager page, click the Add icon (<img width="21" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/c2dcbdbd-e8a8-4f2f-a5d7-7fb5917a72ef">) next to Storm.
 
 The Create Service page appears.
 
@@ -613,7 +613,7 @@ How to add a NiFi service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon (<img width="25" alt="image"src="https://github.com/acceldata io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to NiFi.
+1. On the Service Manager page, click the Add icon (<img width="21" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/e14eb9bb-20f7-48aa-8cb2-51db4c2a51d1">) next to NiFi.
 
 The Create Service page appears.
 
@@ -644,7 +644,7 @@ Truststore Password | The truststore password.
 Keystore | The keystore to use when Ranger makes an https connection to NiFi. This keystore contains the certificate that represents the Ranger server.
 Add New Configurations | Add any other new configuration(s).
 
-3. Click** Test Connection**.
+3. Click **Test Connection**.
 4. Click **Add**.
 
 ### Configure a Resource-based Service: NiFi Registry
@@ -653,7 +653,7 @@ How to add a NiFi Registry service.
 
 **Procedure**
 
-1. On the Service Manager page, click the Add icon(<img width="25" alt="image"src="https://github.com/acceldata io/odpdocumentation/assets/129827620/dff807de-10e5-494f-b023-b23da3411a7c">) next to NiFi Registry.
+1. On the Service Manager page, click the Add icon(<img width="21" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/babe6a57-2f3d-4bff-977f-c6e43a1f5723">) next to NiFi Registry.
 
 The Create Service page appears.
 
