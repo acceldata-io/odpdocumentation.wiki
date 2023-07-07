@@ -1,10 +1,13 @@
-Introducing Ambari operations.............................................................................. Contents
+# Introducing Ambari Operations Contents
+
 Apache Ambari collects a wide range of information from cluster nodes and services and displays that information in
 an easy-to-use, centralized interface known as Ambari Web.
+
 Hadoop is a large-scale, distributed data storage and processing infrastructure using clusters of commodity hosts
 networked together. Monitoring and managing such complex distributed systems is not simple. To help you manage
 the complexity, Ambari server, agent and infrastructure components provide you operating control of hosts in the
 cluster as well as administrative control of cluster access.
+
 Ambari Web displays information such as service-specific summaries, graphs, and alerts. You create and manage
 your cluster using Ambari Web to perform basic operational tasks, such as starting and stopping services, adding
 hosts to your cluster, and updating service configurations. You also can use Ambari Web to perform administrative
@@ -12,191 +15,262 @@ tasks for your cluster, such as enabling Kerberos security and performing Stack 
 Web features. Users with administrator-level roles can access more options than those users with operator-level or
 view-only roles. For example, an Ambari administrator can manage cluster security, an operator user can monitor the
 cluster, but a view-only user can only access features to which an administrator grants required permissions.
-Related Information
+
+**Related Information**<br/>
 Understanding cluster roles and access
-Understanding Ambari architecture......................................................................................................................
+
+## Understanding Ambari Architecture
+
 Simple overview of the Ambari Server, Agents and Web architecture.
+
 The Ambari Server collects data from across your cluster. Each host has a copy of the Ambari Agent, which allows
 the Ambari Server to control each host.
-Ambari Introducing Ambari operations
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d5c48d6a-48b1-47cd-bf50-e535af02f777)
 
 Ambari Web is a client-side, JavaScript application that calls the Ambari REST API (accessible from the Ambari
 Server) to access cluster information and perform cluster operations. After authenticating to Ambari Web,
 the application authenticates to the Ambari Server. Communication between the browser and server occurs
 asynchronously using the REST API.
-For more information, see Ambari REST API.
-For more information on the built-in Swagger REST API docs, use http://<ambari_hostname>:8080/api-docs. Port is
-8443 for an SSL/TLS secured Ambari instance. However, the Swagger REST API's cannot be used for Client Code
-Generation.
+
+For more information, see [Ambari REST API](https://github.com/apache/ambari/blob/branch-2.7/ambari-server/docs/api/v1/index.md).
+
+For more information on the built-in Swagger REST API docs, use http://<ambari_hostname>:8080/api-docs. Port is 8443 for an SSL/TLS secured Ambari instance. However, the Swagger REST API's cannot be used for Client Code Generation.
+
 The Ambari Web UI periodically accesses the Ambari REST API, which resets the session timeout. Therefore,
 Ambari Web sessions do not timeout automatically by default. You can configure Ambari to timeout after a period of
 inactivity.
-Access Ambari......................................................................................................................................................
+
+## Access Ambari
+
 Access an Ambari Server using a web browser and your default credentials.
-Before you begin
+
+**Before you begin**
+
 Install, set up and start Ambari using a command line editor.
-About this task
+
+**About this task**
+
 After installing and starting Ambari Server from the command line, you access Ambari using a web browser directed
 to the Ambari Server host's fully qualified domain name (FQDN).
-Procedure
-Open a supported web browser.
-Enter the Ambari Web URL in the browser address bar.
-[http://[YOUR_AMBARI_SERVER_FQDN]:](http://[your_ambari_server_fqdn]/)
-The Ambari Web Sign In page displays in your browser.
-Ambari Introducing Ambari operations
 
-Type your user name and password in the Sign In page.
+**Procedure**
+
+1. Open a supported web browser.
+
+2. Enter the Ambari Web URL in the browser address bar.
+[http://[YOUR_AMBARI_SERVER_FQDN]:](http://[your_ambari_server_fqdn]/)
+The **Ambari Web Sign In** page displays in your browser.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/46bd81d8-c3b4-4e42-87dd-68d224e44aae)
+
+3. Type your user name and password in the Sign In page.
 If you are an Ambari administrator accessing the Ambari Web UI for the first time, use the default Ambari
-administrator credentials.
-admin/admin
-Click Sign In.
+administrator credentials. admin/admin
+
+4. Click **Sign In**.
 If Ambari Server is stopped, you can restart it using a command line editor.
-If necessary, start Ambari Server on the Ambari Server host machine.
+
+5. If necessary, start Ambari Server on the Ambari Server host machine.
 ambari-server start
 Typically, you start the Ambari Server and Ambari Web as part of the installation process.
-Related Information
-Installing, configuring, and deploying a cluster
-Access Ambari Admin page.................................................................................................................................
-As an Ambari administrator, you use the Admin page to perform tasks that require Ambari-level permissions.
-About this task
-Only an Ambari administrator can access the Ambari Admin page from Ambari Web. The Ambari Admin page
-supports tasks such as creating a cluster, managing users, groups, roles, and permissions, and managing stack
-versions.
-Ambari Working with the cluster dashboard
 
-Procedure
-From the user menu, click the Manage Ambari option.
-The user menu displays the user name of the current user. The Manage Ambari option appears only for users
+**Related Information**<br/>
+Installing, configuring, and deploying a cluster
+
+## Access Ambari Admin Page
+
+As an Ambari administrator, you use the Admin page to perform tasks that require Ambari-level permissions.
+
+**About this task**
+
+Only an Ambari administrator can access the Ambari Admin page from Ambari Web. The Ambari Admin page supports tasks such as creating a cluster, managing users, groups, roles, and permissions, and managing stack versions.
+
+**Procedure**
+
+1. From the user menu, click the Manage Ambari option.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/712fba71-2abc-49e8-8b23-4bebc7b158b5)
+
+The user menu displays the user name of the current user. The **Manage Ambari** option appears only for users
 assigned Ambari Administrator access to the cluster.
 If Ambari Server is stopped, you can restart it using a command line editor.
-If necessary, start Ambari Server on the Ambari Server host machine.
+
+2. If necessary, start Ambari Server on the Ambari Server host machine.
 ambari-server start
 Typically, you start the Ambari Server and Ambari Web as part of the installation process.
-Working with the cluster dashboard......................................................................
+
+# Working with the Cluster Dashboard
+
 Use Dashboard to view metrics and configuration history for your cluster.
-You monitor your Hadoop cluster using Ambari Web. Dashboard provides Metrics and Heatmaps visualizations and
-cluster configuration history options. You access the cluster dashboard by clicking Dashboard at the top left of the
+
+You monitor your Hadoop cluster using Ambari Web. **Dashboard** provides Metrics and Heatmaps visualizations and
+cluster configuration history options. You access the cluster dashboard by clicking **Dashboard **at the top left of the
 Ambari Web UI main window.
 Ambari Working with the cluster dashboard
 
-Open the cluster dashboard..................................................................................................................................
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/fdc6d2f1-e7b4-4ec9-9908-d203409d2076)
+
+## Open the Cluster Dashboard
+
 Use the Ambari Web Dashboard to monitor operating status of your cluster.
-About this task
-Ambari Web displays the Dashboard page as the home page.
-Procedure
-In Ambari Web, click Dashboard to view the operating status of your cluster.
+
+**About this task**
+
+Ambari Web displays the **Dashboard** page as the home page.
+
+**Procedure**
+
+In Ambari Web, click **Dashboard** to view the operating status of your cluster.
 Dashboard includes three options:
-Metrics
-Heatmaps
-Config History
-The Metrics option displays by default. On the Metrics page, multiple widgets represent operating status
-information of services in your cluster. Most widgets display a single metric; for example, HDFS Disk Usage
+
+* **Metrics**
+* **Heatmaps**
+* **Config History**
+
+The **Metrics** option displays by default. On the **Metrics** page, multiple widgets represent the operating status
+information of services in your cluster. Most widgets display a single metric; for example, **HDFS Disk Usage**
 represented by a load chart and a percentage figure:
-Example
-Example
+
+**Example**
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/311f90c2-6e1d-40eb-be98-004ae0691e96)
+
+**Example**
+
 Metrics Widgets and Descriptions:
+
 HDFS metrics
+
 Ambari Working with the cluster dashboard
 
-HDFS Disk Usage The percentage of distributed file system (DFS) used,
-which is a combination of DFS and non-DFS used
-Data Nodes Live The number of DataNodes operating, as reported from
-the NameNode
-NameNode Heap The percentage of NameNode Java Virtual Machine
-(JVM) heap memory used
-NameNode RPC The average RPC queue latency
-NameNode CPU WIO The percentage of CPU wait I/O
-NameNode Uptime The NameNode uptime calculation
-YARN metrics (HDP 2.1 or later stacks)
-ResourceManager Heap The percentage of ResourceManager JVM heap memory
-used
-ResourceManager Uptime The ResourceManager uptime calculation
-NodeManagers Live The number of DataNodes operating, as reported from
-the ResourceManager
-YARN Memory The percentage of available YARN memory (used
-versus. total available)
-HBase metrics
-HBase Master Heap The percentage of NameNode JVM heap memory used
-HBase Ave Load The average load on the HBase server
-HBase Master Uptime The HBase master uptime calculation
-Region in Transition The number of HBase regions in transition
-Storm metrics (HDP 2.1 or later stacks)
-Supervisors Live The number of supervisors operating as reported by the
-Nimbus server
-Scan operating status..........................................................................................................................................
-Expand Services > to see top-level metrics about service operating status.
-About this task
-Services v on the left side of Ambari Web lists all of the Apache component services that are currently installed and
-monitored.
-Ambari Working with the cluster dashboard
+**HDFS Disk Usage**:- The percentage of distributed file system (DFS) used, which is a combination of DFS and non-DFS used
+**Data Nodes Live**:- The number of DataNodes operating, as reported from the NameNode
+**NameNode Heap**:- The percentage of NameNode Java Virtual Machine (JVM) heap memory used
+**NameNode RPC**:- The average RPC queue latency
+**NameNode CPU WIO**:- The percentage of CPU wait I/O
+**NameNode Uptime** **YARN metrics (HDP 2.1 or later stacks)**:- The NameNode uptime calculation
+**ResourceManager Heap**:- The percentage of ResourceManager JVM heap memory used
+**ResourceManager Uptime:**- The ResourceManager uptime calculation
+**NodeManagers Live**:-The number of DataNodes operating, as reported from the ResourceManager
+**YARN Memory (HBase metrics)**:- The percentage of available YARN memory (used versus. total available)
+**HBase Master Heap**:- The percentage of NameNode JVM heap memory used
+**HBase Ave Load**:- The average load on the HBase server
+**HBase Master Uptime**:- The HBase master uptime calculation
+**Region in Transition Storm metrics (HDP 2.1 or later stacks)**:- The number of HBase regions in transition
+**Supervisors Live**:- The number of supervisors operating as reported by the Nimbus server
+
+## Scan operating status
+
+Expand **Services** > to see top-level metrics about service operating status.
+
+**About this task**
+
+**Services** v on the left side of Ambari Web lists all of the Apache component services that are currently installed and monitored. Ambari Working with the cluster dashboard
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f620eb28-98ab-4362-9275-bc81f09f7c98)
 
 The icon shape, color, and action to the left of each item indicates the operating status of that service.
-Table 1: Status Indicators
-Color Status
-no icon All masters are running.
-blinking green Starting up
-solid red At least one master is down.
-blinking red Stopping
-Procedure
-Use these icons to scan current operating status for the cluster.
-Hover your cursor over the restart indicator to scan the status of stale components.
-Click Services v to collapse Ambari Web > Services.
-Ambari Working with the cluster dashboard
 
-Monitor service metrics......................................................................................................................................
+**Table 1: Status Indicators**
+
+Color | Status
+--|--
+no icon |All masters are running.
+blinking green | Starting up
+solid red | At least one master is down.
+blinking red | Stopping
+
+**Procedure**
+
+* Use these icons to scan current operating status for the cluster.
+* Hover your cursor over the restart indicator to scan the status of stale components.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/685789d8-adcf-4a81-8a84-a6459fdb081d)
+
+* Click **Services v** to collapse Ambari Web > Services.
+
+## Monitor service metrics
+
 Use the widgets on Dashboard Metrics to monitor cluster-wide metrics.
-About this task
-On the Metrics page, multiple widgets represent operating status information of your cluster. Most widgets display a
-single metric, such as HDFS Disk Usage:
-Procedure
-Hover your cursor over a Metrics widget.
-A pop up window displays more details, if available.
-Click the edit widget icon
-to export, modify or remove a widget from the Metrics page.
-For cluster-wide metrics, such as Memory, Network or CPU Usage, click Save as CSV or Save as JSON to
-export metrics data.
-Click Edit to modify the display of information in a widget.
-Click Delete to remove the widget from the Dashboard.
-View cluster health.............................................................................................................................................
-Filter Dashboard > Metrics to see only metrics that reflect overll cluster health.
-Ambari Working with the cluster dashboard
 
-About this task
-From Dashboard > Metrics, you can filter the dashboard to display only cluster-wide metrics. For example, you can
+**About this task**
+
+On the Metrics page, multiple widgets represent operating status information of your cluster. Most widgets display a single metric, such as HDFS Disk Usage:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5d0dc262-1463-46f1-aa8c-c47bfdd2a9a6)
+
+**Procedure**
+
+* Hover your cursor over a Metrics widget.
+A pop up window displays more details, if available.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d572c3f8-847e-43eb-864e-f4fbff243c74)
+ 
+* Click the edit widget icon (![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/2a1afee4-3c2d-4745-8d27-f9ba14d157b2)) to export, modify or remove a widget from the **Metrics** page.
+
+* For cluster-wide metrics, such as Memory, Network or CPU Usage, click **Save as CSV** or **Save as JSON** to
+export metrics data.
+
+* Click **Edit** to modify the display of information in a widget.
+
+* Click **Delete** to remove the widget from the Dashboard.
+
+## View cluster Health
+
+Filter **Dashboard > Metrics** to see only metrics that reflect overll cluster health.
+
+**About this task**
+
+From **Dashboard > Metrics**, you can filter the dashboard to display only cluster-wide metrics. For example, you can
 customize the dashboard to hide all except the following widgets:
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/82634ad9-12b6-4222-a13a-cecb96a27cf9)
+
 Additional options include:
-Procedure
-From a widget legend, click Delete to remove the widget from Metrics.
+
+**Procedure**
+
+* From a widget legend, click Delete to remove the widget from Metrics.
 Deleting a widget from Metrics hides the widget from view. To replace it, add the widget, using Metric Actions.
-For cluster-wide metrics, hover the cursor over the chart, then click the magnifying glass icon to zoom in.
-Hover your cursor over a widget to magnify the chart or itemize the widget display.
+
+* For cluster-wide metrics, hover the cursor over the chart, then click the magnifying glass icon to zoom in.
+
+* Hover your cursor over a widget to magnify the chart or itemize the widget display.
 A larger version of the widget displays in a separate window. You can use the larger view in the same ways that
 you use the dashboard.
-Click OK to close the larger view.
-Example
-Ambari Working with the cluster dashboard
+
+* Click **OK** to close the larger view.
 
 Example
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/c689f886-5fab-49d1-8c0e-1a505b23aa2e)
+
+Example
+
 Cluster-wide metrics include:
-Memory usage Cluster-wide memory used, including memory that is
-cached, swapped, used, and shared
-Network usage The cluster-wide network utilization, including in-and-
-out
-CPU Usage Cluster-wide CPU information, including system, user
-and wait IO
-Cluster Load Cluster-wide Load information, including total number
-of nodes. total number of CPUs, number of running
-processes and 1-min Load
-View cluster heatmaps........................................................................................................................................
+
+**Memory usage**:- Cluster-wide memory used, including memory that is cached, swapped, used, and shared
+**Network usage**:- The cluster-wide network utilization, including in-andout
+**CPU Usage**:- Cluster-wide CPU information, including system, user and wait IO
+**Cluster Load**:- Cluster-wide Load information, including total numberof nodes. total number of CPUs,
+
+## View cluster Heatmaps
+
 The Ambari Web Heatmaps page provides a graphical representation of your overall cluster utilization, using simple
 color coding known as a heatmap.
-About this task
+
+**About this task**
+
 A colored block represents each host in your cluster. Colors displayed in the block represent usage in a unit
 appropriate for the selected set of metrics.
-Procedure
+
+**Procedure**
+
 Hovering over a block that represents a host displays more detailed information about that specific host.
 A separate window displays metrics about components installed on that host.
 Example
+
 Example
 If any data necessary to determine usage is not available, the block displays Invalid data.
 Ambari Working with the cluster dashboard
