@@ -464,10 +464,15 @@ You can view the individual hosts in your cluster on **Ambari Web > Hosts**.
 **Example**
 
 **Red Triangle**:- At least one master component on that host is down. You can hover your cursor over the host name to see a tooltip that lists affected components.
+
 **Orange**:- At least one slave component on that host is down. Hover to see a tooltip that lists affected components.
+
 **Yellow**:- Ambari Server has not received a heartbeat from that host for more than 3 minutes.
+
 **Green**:- Normal running state.
+
 **Maintenace Mode**:- Black, medical-bag icon indicates a host in maintenance mode.
+
 **Alert**:- Red square with white number indicates the number of alerts generated on a host.
 
 **Example**
@@ -505,8 +510,11 @@ Available search types appear, including:
 
 **Search by Host Attribute**:- Search by host name, IP, host status, and other attributes, including: (
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/5f991355-44c2-4be0-a757-79b18eae4d1b))
+
 **Search by Service**:- Find hosts that are hosting a component from a given service.
+
 **Search by Component**:- Find hosts that are hosting a components in a given state, such as started, stopped, maintenance mode, and so on.
+
 **Search by keyword**:- Type any word that describes what you are looking for in the search box. This becomes a text filter.
 
 3. Click a Search type.
@@ -624,7 +632,9 @@ for the following component types:
 Decommissioning executes the following tasks:
 
 **For DataNodes**:- Safely replicates the HDFS data to other DataNodes in the cluster
+
 **For NodeManagers**:- Stops accepting new job requests from the masters and stops the component
+
 **For RegionServers**:- Turns on drain mode and stops the component
 
 ## Decommission a NodeManager
@@ -1735,11 +1745,6 @@ operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based
 1. Log in to the Oozie Server host.
 
 2. Download and install the Ext JS package.
-```
-wget http://public-repo-1.hortonworks.com/HDP-UTILS-GPL-1.1.0.22/repos/
-centos7-ppc/extjs/extjs-2.2-1.noarch.rpm
-rpm -ivh extjs-2.2-1.noarch.rpm
-```
 
 3. Remove the following file:
 
@@ -1766,11 +1771,6 @@ operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based
 1. Log in to the Oozie Server host.
 
 2. Download and install the Ext JS package.
-```
-wget http://public-repo-1.hortonworks.com/HDP-UTILS-GPL-1.1.0.22/repos/
-centos7/extjs/extjs-2.2-1.noarch.rpm
-rpm -ivh extjs-2.2-1.noarch.rpm
-```
 
 3. Remove the following file:
 
@@ -1797,11 +1797,7 @@ operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based
 1. Log in to the Oozie Server host.
 
 2. Download and install the Ext JS package.
-```
-wget http://public-repo-1.hortonworks.com/HDP-UTILS-GPL-1.1.0.22/repos/
-suse11sp4/extjs/extjs-2.2-1.noarch.rpm
-rpm -ivh extjs-2.2-1.noarch.rpm
-```
+
 
 3. Remove the following file:
 
@@ -1828,11 +1824,6 @@ operation, Ambari re-builds the Oozie WAR file and will include the Ext JS-based
 1. Log in to the Oozie Server host.
 
 2. Download and install the Ext JS package.
-```
-wget http://public-repo-1.hortonworks.com/HDP-UTILS-GPL-1.1.0.22/repos/
-suse11sp3/extjs/extjs-2.2-1.noarch.rpm
-rpm -ivh extjs-2.2-1.noarch.rpm
-```
 
 3. Remove the following file:
 
