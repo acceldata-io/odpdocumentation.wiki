@@ -3269,56 +3269,9 @@ Descriptions, potential causes and possible rememdies for alerts triggered by HD
 Alert | Alert Type | Description | Potential Causes | Possible Remedies
 --|--|--|--|--
 NameNode Blocks Health | METRIC | This service-level alert is triggered if the number of corrupt or missing blocks exceeds the configured critical threshold. |Some DataNodes are down and the replicas that are missing blocks are only on those DataNodes. <br/> The corrupt or missing blocks are from files with a replication factor of 1. New replicas cannot be created because the only replica of the block is missing. | For critical data, use a replication factor of 3. <br/> Bring up the failed DataNodes with missing or corrupt blocks.<br/> Identify the files associated with the missing or corrupt blocks by running the Hadoop fsck command. <br/> Delete the corrupt files and recover them from backup, if one exists.
-NFS Gateway Process | PORT |This host-level alert is triggered if
-the NFS Gateway process cannot
-be confirmed as active.
-NFS Gateway is down. Check for a non-operating NFS
-Gateway in Ambari Web.
-DataNode
-Storage
-METRIC This host-level alert is triggered
-if storage capacity is full on the
-DataNode (90% critical). It checks
-the DataNode JMX Servlet for
-the Capacity and Remaining
-properties.
-Cluster storage is full.
-If cluster storage is not full,
-DataNode is full.
-If the cluster still has storage, use
-the load balancer to distribute
-the data to relatively less-used
-DataNodes.
-If the cluster is full, delete
-unnecessary data or add additional
-storage by adding either more
-DataNodes or more or larger disks
-to the DataNodes.
-After adding more storage, run the
-load balancer.
-DataNode
-Process
-PORT This host-level alert is triggered if
-the individual DataNode processes
-cannot be established to be up and
-listening on the network for the
-configured critical threshold, in
-seconds.
-DataNode process is down or not
-responding.
-DataNode are not down but is not
-listening to the correct network
-port/address.
-Check for non-operating
-DataNodes in Ambari Web.
-Check for any errors in the
-DataNode logs /var/log/hadoop/
-hdfs and restart the DataNode, if
-necessary.
-Run the netstat-tuplpn command
-to check if the DataNode process
-is bound to the correct network
-port.
+NFS Gateway Process | PORT |This host-level alert is triggered if the NFS Gateway process cannot be confirmed as active. | NFS Gateway is down. | Check for a non-operating NFS Gateway in Ambari Web.
+DataNode Storage | METRIC | This host-level alert is triggered if storage capacity is full on the DataNode (90% critical). It checks the DataNode JMX Servlet for the Capacity and Remaining properties. | Cluster storage is full. <br/> If cluster storage is not full, DataNode is full. | If the cluster still has storage, use the load balancer to distribute the data to relatively less-used DataNodes.<br/> If the cluster is full, delete unnecessary data or add additional storage by adding either more DataNodes or more or larger disks to the DataNodes. <br/> After adding more storage, run the load balancer.
+DataNode Process | PORT | This host-level alert is triggered if the individual DataNode processes cannot be established to be up and listening on the network for the configured critical threshold, in seconds. | DataNode process is down or not responding. <br/> DataNode are not down but is not listening to the correct network port/address.| Check for non-operating DataNodes in Ambari Web. Check for any errors in the DataNode logs/var/log/hadoop/hdfs and restart the DataNode, if necessary. <br/> Run the netstat-tuplpn command to check if the DataNode process is bound to the correct network port.
 DataNode Web
 UI
 WEB This host-level alert is triggered
