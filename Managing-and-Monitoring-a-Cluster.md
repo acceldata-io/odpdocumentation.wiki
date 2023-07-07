@@ -188,7 +188,7 @@ blinking red | Stopping
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/685789d8-adcf-4a81-8a84-a6459fdb081d)
 
-* Click **Services v** to collapse Ambari Web > Services.
+* Click **Services** to collapse Ambari Web > Services.
 
 ## Monitor service metrics
 
@@ -1014,84 +1014,116 @@ to view components and the host FQDN on which the selected service is running.
 Use **Services > [SERVICE_NAME] > Summary > Quick Links** to find more information for each service.
 
 
-About this task
-The Summary tab for each service lists Quick Links to more information, such as thread stacks, logs, and native
-component UIs. For example, you can link to NameNode UI, NameNode Logs, NameNode JMX and Thread Stacks
-for HDFS.
-Procedure
-Browse the Quick Links listed at the right side of Summary to select from the list of links available for each
+**About this task**
+
+The Summary tab for each service lists Quick Links to more information, such as thread stacks, logs, and native component UIs. For example, you can link to NameNode UI, NameNode Logs, NameNode JMX and Thread Stacks for HDFS.
+
+**Procedure**
+
+* Browse the **Quick Links** listed at the right side of **Summary** to select from the list of links available for each
 service.
+
 Example
-Link to the native user interface........................................................................................................................ Ambari | Contents | iii
-Select Quick Links options to access additional sources of information about a selected service.
-About this task
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/b9c87e1a-2ed0-4d4a-81f4-86264fac18e3)
+
+## Link to the native user interface
+
+Select **Quick Links** options to access additional sources of information about a selected service.
+
+**About this task**
+
 Some services provide a native user interface. For most services, Ambari Web provides links to the native UI and to
 other information such as component log files and thread stacks.
-Procedure
-For a service, browse to Services > Summary > Quick Links.
-Quick Links are not available for every service.
-On Quick Links, click a native user interface name.
+
+**Procedure**
+
+1. For a service, browse to **Services > Summary > Quick Links**.<br/>
+Quick Links are not available for every service.<br/>
+
+2. On **Quick Links**, click a native user interface name.
+
 Example
 For example, HDFS Quick Links options include the following:
-Ambari Managing Services
 
-Add or remove a service widget........................................................................................................................
-Use options on Ambari Web > Services > Metrics to manage the metrics visible for a specific service.
-About this task
-The Ambari Web > Services > Metrics tab displays metrics information using
-multiple widgets. You can add and remove widgets from the Metrics tab. HDP core
-services currently support this functionality, including HDFS, Hive, HBase, and YARN
-services.
-Ambari Managing Services
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/0e0dc899-e7c2-40de-a699-8bdfda95e305)
 
-Procedure
-On the Metrics tab, either click + to launch the Widget Browser, or click Actions > Browse Widgets.
-The Widget Browser displays service widgets available to add to your Services tab, widgets already added to
-your dashboard, shared widgets, and widgets you have created. Widgets that are shared are identified by the
-Shared icon.
-In the Widget Browser, click the Show only my widgets check box.
+## Add or remove a service widget
+
+Use options on **Ambari Web > Services > Metrics** to manage the metrics visible for a specific service.
+
+**About this task**
+
+The **Ambari Web > Services > Metrics** tab displays metrics information using multiple widgets. You can add and remove widgets from the Metrics tab. HDP core services currently support this functionality, including HDFS, Hive, HBase, and YARN services.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/a03fa1f5-d27f-46f8-8a6f-fda7cd31d467)
+
+**Procedure**
+
+1. On the **Metrics** tab, either click + to launch the Widget Browser, or click **Actions > Browse Widgets**. The **Widget Browser** displays service widgets available to add to your **Services** tab, widgets already added to your dashboard, shared widgets, and widgets you have created. Widgets that are shared are identified by the **Shared** icon.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ad100b91-5937-44fa-a03c-aaf202307b64)
+
+2. In the **Widget Browser**, click the **Show only my widgets** check box.
+
 Only the widgets you have created display on the Metrics tab.
-In the Widget Browser, click a green, ADDED checkmark for any widget that displays one.
-The widget disappears from the the Metrics tab and no longer shows a green, ADDED checkmark in the Widget
-Browser.
-In the Widget Browser, for any availble widget not already added to your Metrics tab, click Add.
-The widget appears on the the Metries tab and shows a green, ADDED checkmark in the Widget Browser.
-What to do next
-To remove a widget from the Metries tab, click the edit widget icon
-,
-then click Delete.
 
-Create a service widget......................................................................................................................................
-Use the Widget Browser and the Create Widget wizard to create new widgets that display metrics for a service.
-About this task
-The Widget Browser displays the widgets available to add to your Services tab, widgets already added to your
-dashboard, shared widgets, and widgets you have created. Widgets that are shared are identified by the Shared icon.
-The Widget Browser also supports creating and deleting new service widgets.
-Ambari Managing Services
+3. In the **Widget Browser**, click a green, ADDED checkmark for any widget that displays one.
+The widget disappears from the the **Metrics** tab and no longer shows a green, ADDED checkmark in the **Widget** **Browser**.
 
-Procedure
-On the Services tab, either click + to launch the Widget Browser, or click Metrics > Actions menu > Create
-Widget.
-If the Widget browser is open, click + Create Widget.
-a) In the Create Widget wizard, select a widget type.
-b) Select metrics and operators to create an expression that defines the metrics to be displayed in the widget.
-A preview of the widget is displayed as you build the expression.
-c) Enter a name and description for the widget.
-d) Optionally, click Share to share the widget.
+4. In the **Widget Browser**, for any availble widget not already added to your **Metrics** tab, click **Add**.
+The widget appears on the the **Metries** tab and shows a green, ADDED checkmark in the **Widget Browser**.
+
+**What to do next**
+To remove a widget from the **Metries** tab, click the edit widget icon (![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d2bb5c00-12c5-4a39-a863-58ce26c265b4))
+
+ then click **Delete**.
+
+## Create a service widget
+
+Use the **Widget Browser** and the Create **Widget wizard** to create new widgets that display metrics for a service.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/7b9ef380-a4eb-4c80-9723-500d8c48d055)
+
+**About this task**
+
+The **Widget Browser** displays the widgets available to add to your **Services** tab, widgets already added to your
+dashboard, shared widgets, and widgets you have created. Widgets that are shared are identified by the **Shared** icon.
+The **Widget Browser** also supports creating and deleting new service widgets.
+
+**Procedure**
+
+1. On the **Services** tab, either click + to launch the **Widget Browser**, or click **Metrics > Actions menu > Create Widget**. <br/>
+
+2. If the Widget browser is open, click + Create Widget.<br/>
+   a) In the **Create Widget** wizard, select a widget type.<br/>
+   b) Select metrics and operators to create an expression that defines the metrics to be displayed in the widget.<br/>
+      A preview of the widget is displayed as you build the expression.<br/>
+   c) Enter a name and description for the widget.<br/>
+   d) Optionally, click Share to share the widget.<br/>
 Sharing the widget makes the widget available to all Ambari users for this cluster. After a widget is shared,
 other Ambari Admins or Cluster Operators can modify or delete the widget.
-Note: Share cannot be undone.
-Delete a service widget......................................................................................................................................
-Use the Widget Browser or the edit widget icon options to delete service widgets from a service Metircs tab.
-About this task
-The Widget Browser displays the widgets available to add to your Metircs tab, widgets already added to your
-dashboard, shared widgets, and widgets you have created. Multiple users can view widgets identified by the Shared
-icon. The Widget Browser also supports creating and deleting new service widgets.
-Procedure
-On the Metrics tab, either click + to launch the Widget Browser, or click Metrics > Actions > Create Widget.
-Ambari Managing Services
 
-The Widget Browser displays all current service widgets.
+>**Note**
+>
+> Share cannot be undone.
+
+## Delete a service widget
+
+Use the **Widget Browser** or the edit widget icon options to delete service widgets from a service Metircs tab.
+
+**About this task**
+
+The **Widget Browser** displays the widgets available to add to your **Metircs** tab, widgets already added to your dashboard, shared widgets, and widgets you have created. Multiple users can view widgets identified by the **Shared** icon. The **Widget Browser** also supports creating and deleting new service widgets.
+
+**Procedure**
+
+1. On the **Metrics** tab, either click + to launch the **Widget Browser**, or click **Metrics > Actions > Create Widget**.
+
+The **Widget Browser** displays all current service widgets.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/f4e2c80c-fbc1-41b9-be9a-e9e0761a8c11)
+
 In the Widget Browser, click a green, Added checkmark for any widget that displays one.
 This removes the widget from the Metrics tab. This does not delete the widget from the Widget Browser.
 The widget disappears from the the Metrics tab and no longer shows a green, Added checkmark in the Widget
