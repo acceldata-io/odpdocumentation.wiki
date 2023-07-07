@@ -1424,7 +1424,7 @@ You can also export policies from the Reports page:
 
 **Table 46: Export Policy Options**
 
- |Service Manager Page |Reports Page
+a |Service Manager Page |Reports Page
 --|--|--
 Formats| JSON |JSON <br/>Excel <br/>CSV
 Filtering Supported | No |Yes
@@ -1468,8 +1468,8 @@ To successfully import policies, use the following database versions:
 Partial import is not supported.
 
 **Related Information** <br/>
-Configuring Resource-Based Policies <br/>
-Importing and Exporting Tag-Based Policies
+[Configuring Resource-Based Policies]([Configuring Resource-Based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#configuring-resource-based-policies)) <br/>
+[Importing and Exporting Tag-Based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#importing-and-exporting-tag-based-policies)
 
 ### Import Resource-Based Policies for a Specific Service
 
@@ -1530,7 +1530,7 @@ The Import Policy page appears.
    A confirmation message appears after the file is imported.
 
 **Related Information**<br/>
-Import Resource-Based Policies for a Specific Service
+[Import Resource-Based Policies for a Specific Service](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#import-resource-based-policies-for-a-specific-service)
 
 ### Export Resource-Based Policies for a Specific Service
 
@@ -1653,10 +1653,8 @@ Field | Description
 --|--
 Select Group | Specify the groups to which this policy applies. <br/>The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify one or more users to which this policy applies.
-Access Types | Currently select is the only available access type. This will be use in conjunction with the WHERE clause specified in the Row Level
-Filter field.
-Add Row Filter | - To create a row filter for the specified users and groups, Click Add Row Filter, then type a valid WHERE clause in the Enter filter expression box. <br/> - To allow Select access for the specified users and groups without row-level restrictions, do not add a row filter (leave the
-setting as "Add Row Filter"). <br/> - Filters are evaluated in the order listed in the policy. The filter at the top of the Row Filter Conditions list is applied first, then the second, then the third, and so on.
+Access Types | Currently select is the only available access type. This will be use in conjunction with the WHERE clause specified in the Row Level Filter field.
+Add Row Filter | - To create a row filter for the specified users and groups, Click Add Row Filter, then type a valid WHERE clause in the Enter filter expression box. <br/> - To allow Select access for the specified users and groups without row-level restrictions, do not add a row filter (leave the setting as "Add Row Filter"). <br/> - Filters are evaluated in the order listed in the policy. The filter at the top of the Row Filter Conditions list is applied first, then the second, then the third, and so on.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/256c524c-a804-42ab-aed2-f5d8705b6111)
 
@@ -1858,10 +1856,8 @@ Policy Conditions (applied at the policy level) | Click the + icon to add policy
 
 Field | Description
 --|--
-Select Group | Specify the group to which this policy applies. To designate the group as an Administrator for the chosen resource, specify Admin
-permissions. (Administrators can create child policies based on existing policies). <br/>The public group contains all users, so setting a condition for the public group applies to all users.
-Select User | Specify a particular user to which this policy applies (outside of an already-specified group) OR designate a particular user as Admin
-for this policy. (Administrators can create child policies based on existing policies).
+Select Group | Specify the group to which this policy applies. To designate the group as an Administrator for the chosen resource, specify Admin permissions. (Administrators can create child policies based on existing policies). <br/>The public group contains all users, so setting a condition for the public group applies to all users.
+Select User | Specify a particular user to which this policy applies (outside of an already-specified group) OR designate a particular user as Admin for this policy. (Administrators can create child policies based on existing policies).
 Policy Conditions (applied at the item level) | Click Add Conditions to add policy conditions. Currently "Accessed after expiry_date? (yes/no)" is the only available policy condition. <br/>"**Accessed after expiry_date (yes/no)?**": To set this condition, type yes in the text box, then click the check mark button to add the condition.<br/>**Enter boolean expression**: Available for allow or deny conditions on tag-based policies. For examples and details, see “Using Tag Attributes and Values in Ranger Tag-Based Policy Conditions”.
 Component Permissions | Click Add Permissions to add or edit component conditions. To add component permissions, enter the component name in the text box, then use the check boxes to specify component permissions. Click the check mark button to add the chosen component conditions to the policy.
 
@@ -2042,7 +2038,7 @@ You can also export policies from the Reports page:
 
 **Table 59: Export Policy Options**
 
-| Service Manager Page | Reports Page
+a | Service Manager Page | Reports Page
 --|--|--
 Formats | JSON | JSON<br/> Excel>br/> CSV
 Filtering Supported |No | Yes
@@ -2341,7 +2337,7 @@ How to add a new user to the user list in Ranger.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/1b9bedf8-8df8-4ac0-9e8b-f3d4a3df988a)
 
-2. Click Add New User. <br/>
+2. Click **Add New User**. <br/>
 The User Detail page appears.<br/>
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/32a0ccb3-ff45-4763-a650-d16a9829dee5)
@@ -2372,7 +2368,7 @@ The User Detail page appears.
 >
 >You can only fully edit internal users. For external users, you can only edit the user role.
 
-3. Edit the user details, then click Save.
+3. Edit the user details, then click **Save**.
 
 ## Delete a User
 
@@ -2495,7 +2491,7 @@ You can use the Reports page to help manage policies more efficiently as the num
 How to view reports for Ranger policies.
 To view reports on one or more policies, select Access Manager > Reports.
 
-- To view Allow Condition details for each policy, click the <img width="20" alt="image" src="https://github.com/acceldata io/odpdocumentation/assets/129827620/ce174f1a-bc54-4699-b5e9-40f70e12fe40"> icon in the Allow Conditions column. You can use the same method to view details for other policy conditions (Allow Exclude, Deny Conditions, etc.).
+- To view Allow Condition details for each policy, click the ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d7a4c85f-e8ba-4d99-9ea9-3d1aed0caf86)  icon in the Allow Conditions column. You can use the same method to view details for other policy conditions (Allow Exclude, Deny Conditions, etc.).
 - To edit a policy from the Reports page, click the Policy ID.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9c693fb3-6bbe-4351-84eb-c4d2198a8bbb)
@@ -2671,11 +2667,11 @@ When the custom authorization module is initialized, the module should do the fo
       When the custom authorization module is called to perform authorization of a component action (such as READ
       action) on a specific component resource (such as /app folder), the authorization module will:
 * Identify authorization decision - For each policy:policyList:
-* * If (resource in policy <match> auth-requested-resource)
-* * If (action-in-policy <match>action-requested
-* * If (current-user or current-user-groups or public-group <allowed> for the policy), Return access-allowed
+  * If (resource in policy <match> auth-requested-resource)
+  * If (action-in-policy <match>action-requested
+  * If (current-user or current-user-groups or public-group <allowed> for the policy), Return access-allowed
 * Identify auditing needs - For each policy:policyList
-* * If (resource in policy <match> auth-requested-resource), return policy.isAuditEnabled()
+  * If (resource in policy <match> auth-requested-resource), return policy.isAuditEnabled()
 
 ## Special Requirements for High Availability Environments
 
