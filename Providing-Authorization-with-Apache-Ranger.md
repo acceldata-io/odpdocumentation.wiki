@@ -882,12 +882,10 @@ Add Validity Period | Specify a start and end time for the policy.
 
 Label | Description
 --|--
-Select Group | Specify the groups to which this policy applies. <br/> To designate a group as an Administrator, select the Delegate Admin
-check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/> The public group contains all users, so granting access to the public group grants access to all users.
+Select Group | Specify the groups to which this policy applies. <br/> To designate a group as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/> The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify the users to which this policy applies. <br/> To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Permissions | Add or edit permissions: Select, Update, Create, Drop, Alter, Index, Lock, All, ReplAdmin, Service Admin, Select/Deselect All. <br/>If using the Ranger Hive plugin with HiveServer2 or HiveServer2-LLAP, where column or description permissions include all, you must set a parameter for Hive columns to display as expected: in Ambari>Hive, under ranger-hive-security.xml, enter: xasecure.hive.describetable.showcolumns.authorization.option=showall. Failure to set this parameter will result in the error message HiveAccessControlException.<br/> In order to execute repl dump, repl load, or repl status commands, you must set a parameter: in Ambari>Hive, under hive-site.xml, enter: hive.distcp.privileged.doAs=hive. <br/>Service Admin is used in conjunction with Hive Service Name and the kill query API: kill query <queryID> .
-Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
@@ -963,8 +961,7 @@ How to add a new policy to an existing Kafka service.
 Field | Description
 --|--
 Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
-normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing
-policies.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
 Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
 Topic | Kafka resource type. A topic is a category or feed name to which messages are published.
 Transactional ID | Kafka resource type, uniquely identifies producers in a persistent way.
@@ -982,8 +979,7 @@ Field | Description
 Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Policy Conditions (applied at the item level) | Specify an IP address range. 
-Permissions | Add or edit permissions: Publish, Consume,Configure,Describe, Create, Delete, Describe Configs, Alter Configs, Select/Deselect All. Delegate Admin |You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Permissions | Add or edit permissions: Publish, Consume,Configure,Describe, Create, Delete, Describe Configs, Alter Configs, Select/Deselect All. Delegate Admin |You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
@@ -991,7 +987,7 @@ or delete the policy, and can also create child policies based on the original p
 5. Click **Add**.
 
 **Related Information**<br/>
-Wildcards and Variables in Resource-based Policies
+[Wildcards and Variables in Resource-based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#wildcards-and-variables-in-resource-based-policies)
 
 ### Configure a Resource-based Policy: Knox
 
@@ -1014,8 +1010,7 @@ How to add a new policy to an existing Knox service.
 Field | Description
 --|--
 Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
-normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing
-policies.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
 Knox Topology | Enter an appropriate Topology Name.
 Knox Service | Enter an appropriate Service Name.
 Description | (Optional) Describe the purpose of the policy.
@@ -1031,8 +1026,7 @@ Select Group | Specify the groups to which this policy applies. <br/>To designat
 Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Policy Conditions (applied at the item level) | Specify an IP address range. 
 Permissions | Add or edit permissions: Allow.
-Delegate Admin |You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin |You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
@@ -1040,7 +1034,7 @@ or delete the policy, and can also create child policies based on the original p
 5. Click **Add**.
 
 Related Information <br/>
-Wildcards and Variables in Resource-based Policies
+[Wildcards and Variables in Resource-based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#wildcards-and-variables-in-resource-based-policies)
 
 ### Configure a Resource-based Policy: Solr
 
@@ -1066,8 +1060,7 @@ Field | Description
 --|--
 Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
 normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
-Solr Collection | For HDP Search's Solr Instance: http:host_ip:8983/solr
-For Ambari Infra's Solr Instance: http:host_ip:8886/solr
+Solr Collection | For HDP Search's Solr Instance: http:host_ip:8983/solr <br/>For Ambari Infra's Solr Instance: http:host_ip:8886/solr
 Description |(Optional) Describe the purpose of the policy.
 Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
 Policy Label | Specify a label for this policy. You can search reports and filter policies based on these labels.
@@ -1083,16 +1076,15 @@ Select Group | Specify the groups to which this policy applies. <br/>To designat
 Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Policy Conditions (applied at the item level) | Specify an IP address range. 
 Permissions | Add or edit permissions: Query, Update, Others, Solr Admin, Select/Deselect All.
-Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
 
-5. Click Add.
+5. Click **Add**.
 
 **Related Information** <br/>
-Wildcards and Variables in Resource-based Policies
+[Wildcards and Variables in Resource-based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#wildcards-and-variables-in-resource-based-policies)
 
 ### Configure a Resource-based Policy: Storm
 
@@ -1105,6 +1097,8 @@ How to add a new policy to an existing Storm service.
 
 2. Click **Add New Policy**.
     The Create Policy page appears.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ef314765-a312-4029-9fb3-ac481ea64628)
 
 3. Complete the Create Policy page as follows:
 
@@ -1128,8 +1122,7 @@ Select Group | Specify the groups to which this policy applies. <br/>To designat
 Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Policy Conditions (applied at the item level) | Specify an IP address range. 
 Permissions | Add or edit permissions. See the table below.
-Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 **Table 37:  Storm User and Group Permissions**
 
@@ -1155,7 +1148,7 @@ Select/Deselect All | Select or deselect all permissions.
 5. Click **Add**.
 
 **Related Information** <br/>
-Wildcards and Variables in Resource-based Policies
+[Wildcards and Variables in Resource-based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#wildcards-and-variables-in-resource-based-policies)
 
 ### Configure a Resource-based Policy: YARN
 
@@ -1194,13 +1187,12 @@ Field | Description
 Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Permissions | Add or edit permissions: submit-app, admin-queue, Select/Deselect All.
-Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 4. Click **Add**.
 
 **Related Information**<br/>
-Wildcards and Variables in Resource-based Policies
+[Wildcards and Variables in Resource-based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#wildcards-and-variables-in-resource-based-policies)
 
 ### Configure a Resource-based Policy: Atlas
 
@@ -1218,7 +1210,7 @@ How to add a new policy to an existing Atlas service.
 
 3. Complete the Create Policy page as follows:
 
-Table 40: Policy Details
+**Table 40: Policy Details**
 
 Field | Description
 --|--
@@ -1237,8 +1229,7 @@ Field | Description
 Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Permissions | Add or edit permissions: Create Type, Update Type, Delete Type, Select/Deselect All.
-Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
@@ -1246,7 +1237,7 @@ or delete the policy, and can also create child policies based on the original p
 5. Click **Add**.
 
 **Related Information** <br/>
-Wildcards and Variables in Resource-based Policies
+[Wildcards and Variables in Resource-based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#wildcards-and-variables-in-resource-based-policies)
 
 ### Configure a Resource-based Policy: NiFi
 
@@ -1271,32 +1262,25 @@ Field | Description
 --|--
 Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
 normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
-NiFi Resource Identifier | In a NiFi cluster, all nodes must be granted the ability to view and modify component data in order for user to list or empty queues in processor component outbound connections. With Ranger this can be accomplished by using a wildcard to grant all of the NiFi nodes read
-and write acces to the /data/* NiFi resource.
+NiFi Resource Identifier | In a NiFi cluster, all nodes must be granted the ability to view and modify component data in order for user to list or empty queues in processor component outbound connections. With Ranger this can be accomplished by using a wildcard to grant all of the NiFi nodes read and write acces to the /data/* NiFi resource.
 Description |(Optional) Describe the purpose of the policy.
 Audit Logging | Specify whether this policy is audited. (De-select to disable auditing).
 Policy Label |  Specify a label for this policy. You can search reports and filter policies based on these labels.
 Add Validity Period | Specify a start and end time for the policy.
 
-
-Table 43: Allow Conditions
+**Table 43: Allow Conditions**
 
 Field | Description
 --|--
 Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Permissions | Add or edit permissions: Read, Write, Select/Deselect All.
-Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
     policy. The condition at the top of the list is applied first, then the second, then the third, and so on.
 
 5. Click **Add**.
-
-**Related Information** <br/>
-NiFi Ranger based policy descriptions <br/>
-What policy in Ranger should be used for connections in Nifi?
 
 ### Configure a Resource-based Policy: NiFi Registry
 
@@ -1334,8 +1318,7 @@ Field | Description
 Select Group | Specify the groups to which this policy applies. <br/>To designate a group as an Administrator, select the Delegate Admin check box. <br/>Administrators can edit or delete the policy, and can also create child policies based on the original policy. <br/>The public group contains all users, so granting access to the public group grants access to all users.
 Select User | Specify the users to which this policy applies. <br/>To designate a user as an Administrator, select the Delegate Admin check box. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 Permissions | Add or edit permissions: Read, Write, Delete, Select/Deselect All.
-Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit
-or delete the policy, and can also create child policies based on the original policy.
+Delegate Admin | You can use Delegate Admin to assign administrator privileges to the users or groups specified in the policy. Administrators can edit or delete the policy, and can also create child policies based on the original policy.
 
 
 4. You can use the Plus (+) symbol to add additional conditions. Conditions are evaluated in the order listed in the
@@ -1353,8 +1336,8 @@ Reference for wildcards and variables in resource-based policies.
 Ranger Authorization Resource Policy Wildcard Characters
 Wildcard characters can be included in the resource path, the database name, the table name, or the column name:
 
-- * indicates zero or more occurrences of characters
--? indicates a single character
+-  (*) indicates zero or more occurrences of characters
+-  (?) indicates a single character
 
 Ranger Authorization Resource Policy {USER} Variable
 
@@ -1441,7 +1424,7 @@ You can also export policies from the Reports page:
 
 **Table 46: Export Policy Options**
 
-|Service Manager Page |Reports Page
+a|Service Manager Page |Reports Page
 --|--|--
 Formats| JSON |JSON <br/>Excel <br/>CSV
 Filtering Supported | No |Yes
