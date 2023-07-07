@@ -691,7 +691,7 @@ Add New Configurations | Add any other new configuration(s).
 To view the policies associated with a service, click the service name on the Resource Based Policies Service
 Manager page. The policies for that service will be displayed in a list, along with a search box.
 
-- To add a new resource-based policy to the service, click Add New Policy.
+- To add a new resource-based policy to the service, click **Add New Policy**.
 - To edit a resource-based policy, click the Edit icon(
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3a127eba-818e-4fc0-881e-8f20e23c1623)) at the right of the entry for that service. Edit the policy settings, then click Save to save your changes.
 - To delete a resource-based policy, click the Delete icon(
@@ -700,7 +700,7 @@ Manager page. The policies for that service will be displayed in a list, along w
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d1a4a160-cbb8-4edb-becc-9adfeab03125)
 
 **Related Information** <br/>
-Importing and Exporting Resource-Based Policies
+[Importing and Exporting Resource-Based Policies](https://github.com/acceldata-io/odpdocumentation/wiki/Providing-Authorization-with-Apache-Ranger#importing-and-exporting-resource-based-policies)
 
 ### Configure a Resource-based Policy: HBase
 
@@ -725,8 +725,7 @@ How to add a new policy to an existing HBase service.
 Label | Description
 --|--
 Policy Name | Enter an appropriate policy name. This name cannot be duplicated across the system. This field is mandatory.
-normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing
-policies.
+normal/override | Enables you to specify an override policy. When override is selected, the access permissions in the policy override the access permissions in existing policies. This feature can be used with Add Validity Period to create temporary access policies that override existing policies.
 HBase Table | Select the appropriate database. Multiple databases can be selected for a particular policy. This field is mandatory.
 HBase Column-family | For the selected table, specify the column families to which the policy applies.
 HBase Column | For the selected table and column families, specify the columns to which the policy applies.
