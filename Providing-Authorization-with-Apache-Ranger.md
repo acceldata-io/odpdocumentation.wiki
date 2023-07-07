@@ -563,8 +563,7 @@ Field name | Description
 Username | The end system username that can be used for connection.
 Password | The password for the username entered above.
 YARN REST URL | Http or https://RESOURCEMANAGER_FQDN:8088.
-Authentication Type | The type of authorization in use, as noted in the hadoop configuration file core-site.xml; either simple or Kerberos. (Required
-only if authorization is enabled). <br/> This field was formerly named hadoop.security.authorization.
+Authentication Type | The type of authorization in use, as noted in the hadoop configuration file core-site.xml; either simple or Kerberos. (Required only if authorization is enabled). <br/> This field was formerly named hadoop.security.authorization. 
 Common Name For Certificate | The name of the certificate. <br/> This field is interchangeably named **Common Name For Certificate and Ranger Plugin SSL CName** in Create Service pages.
 Add New Configurations | Add any other new configuration(s).
 
