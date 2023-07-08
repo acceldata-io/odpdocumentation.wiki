@@ -15,7 +15,7 @@ Make sure the appropriate properties are defined in the hdfs-site.xml file and y
 - Ensure that the following property is defined in your hdfs-site.xml file.
 
 ```
-<property> ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.003.png)
+<property>
 
 <name>dfs.hosts.exclude</name> 
 
