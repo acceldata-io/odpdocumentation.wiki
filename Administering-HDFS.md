@@ -1206,7 +1206,9 @@ su -l knox -c "/usr/hdp/current/knox-server/bin/gateway.sh start"
 
 3. Start ZooKeeper. Execute this command on the ZooKeeper host machine(s):
 ```
-su - zookeeper -c "export ZOOCFGDIR=/usr/hdp/current/zookeeper-server/ <br/> conf ; export ZOOCFG=zoo.cfg; source /usr/hdp/current/zookeeper-server/ <br/> conf/zookeeper-env.sh ; /usr/hdp/current/zookeeper-server/bin/zkServer.sh  start"
+su - zookeeper -c "export ZOOCFGDIR=/usr/hdp/current/zookeeper-server/ 
+conf ; export ZOOCFG=zoo.cfg; source /usr/hdp/current/zookeeper-server/ 
+conf/zookeeper-env.sh ; /usr/hdp/current/zookeeper-server/bin/zkServer.sh  start"
 ```
 4. Start HDFS
 - If you are running NameNode HA (High Availability), start the JournalNodes by executing these commands on the JournalNode host machines:
