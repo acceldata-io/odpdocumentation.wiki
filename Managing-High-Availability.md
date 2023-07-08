@@ -41,7 +41,9 @@ If you attempt to add a second Collector to the cluster without first switching 
 ```
 Traceback (most recent call last):![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.005.png)
 
-File ![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.006.png)
+File 
+
+![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.006.png)
 
 "/var/lib/ambari-agent/cache/common-services/AMBARI\_METRICS/0.1.0/package/ scripts/metrics\_collector.py", line 150, in <module>
 
@@ -133,7 +135,7 @@ Successfully updated the following locations... Updated X records in SDS table
    
     i. Browse to **Services** > **HDFS** > **Configs** > **Advanced core-site**.
 
-  d. Set ha.failover-controller.active-standby-elector.zk.op.retries=120.
+    d. Set ha.failover-controller.active-standby-elector.zk.op.retries=120.
 
 4. On **Select Hosts**, select a host for the additional NameNode and the JournalNodes, and then click **Next**.
 
@@ -193,7 +195,9 @@ Review and confirm all recommended configuration changes.
 
 **Related Information**
 
-Review and confirm configuration changes Restart all required services
+[Review and confirm configuration changes](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/managing-and-monitoring-ambari/content/amb_review_and_confirm_configuration_changes.html)
+
+[Restart all required services](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/managing-and-monitoring-ambari/content/amb_restart_all_required_services.html)
 
 ### Manage JournalNodes
 
@@ -602,7 +606,9 @@ Verify HDFS components.
 
 You should not see a line for JournalNodes.
 
-**What to do next** Start HDFS service.
+**What to do next** 
+
+Start HDFS service.
 
 ### Start HDFS
 
@@ -613,7 +619,7 @@ Before starting HDFS, verify that you have the correct components.
 **Procedure**
 
 1. In **Ambari Web**, click **Service Actions**, then click **Start**.
-2. If the progress bar does not show that the service has completely started and has passed the service checks, repeat Step 1.
+2. If the progress bar does not show that the service has completely started and has passed the service checks, repeat Step1.
 3. To start all of the other services, click **Actions** > **Start All** in the **Services** navigation panel.
 
 # Configuring ResourceManager high availability
@@ -1043,8 +1049,6 @@ To set up high availability for the Apache Oozie service in HDP 2.2 or later, yo
 
    b) In oozie-site, add the following property values:
 
-32**![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.027.png)
-Ambari Managing high availability![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.002.png)
 
 **oozie.zookeeper.connection.string** :- List of ZooKeeper hosts with ports: for example, <br>c6401.ambari.apache.org:2181, <br>c6402.ambari.apache.org:2181, <br>c6403.ambari.apache.org:2181
 
@@ -1052,7 +1056,7 @@ Ambari Managing high availability![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17
 
 **oozie.base.url**:- http://[CLOADBALANCER\_HOSTNAME]:11000/ oozie
 
-  c) In oozie-env, uncomment the oozie\_base\_url property and change its value to point to the load balancer. export oozie\_base\_url="http://<loadbalance.hostname>:11000/oozie"
+  c) In oozie-env, uncomment the oozie_base_url property and change its value to point to the load balancer. export oozie_base_url="http://<loadbalance.hostname>:11000/oozie"
 
 6. Restart Oozie.
 
@@ -1135,5 +1139,7 @@ You can configure Ranger Admin high availability (HA) with or without SSL on an 
 **Related Information**
 
 Configuring Apache Ranger High Availability
+
 Review and confirm configuration changes
+
 Restart all required services
