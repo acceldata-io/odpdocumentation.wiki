@@ -79,7 +79,7 @@ Path A - Use a Custom Truststore
 
 If necessary, convert the SSL certificate to X.509 format:
 ```
-openssl x509 -in ad-ca.pem -out ad-ca.crt![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.005.png)
+openssl x509 -in ad-ca.pem -out ad-ca.crt!
 
 $JAVA\_HOME/bin/keytool -import -trustcacerts -alias root -file $PATH\_TO\_YOUR\_LDAPS\_CERT -keystore /etc/security/ldaps-truststore.jks
 ```
@@ -88,7 +88,7 @@ when prompted, enter a password. you will use this during setup.
 
 - If you are using FreeIPA as your LDAP provider and have registered the ipa-client on the Ambari host with the same IPA instance, a preconfigured truststore that contains the “well-known” CAs alongside IPA’s CA public cert should exist in /etc/pki/java/cacerts You can verify this by listing the contents of this file.
 ```
-$JAVA\_HOME/bin/keytool -list -keystore /etc/pki/java/cacerts -storepass  changeit | ![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.006.png)
+$JAVA\_HOME/bin/keytool -list -keystore /etc/pki/java/cacerts -storepass  changeit | !
 
 grep ipaca
 ```
@@ -99,7 +99,7 @@ You can Import an SSL certificate to the existing keystore, such as the default 
 
 If necessary, convert the SSL certificate to X.509 format:
 ```
-openssl x509 -in slapd.pem -out slapd.crt ![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.007.png)
+openssl x509 -in slapd.pem -out slapd.crt !
 
 $JAVA\_HOME/bin/keytool -import -trustcacerts -file slapd.crt -keystore $JAVA\_HOME/jre/lib/security/cacerts
 ```
@@ -243,7 +243,7 @@ FreeIPA Tips for determining LDAP Search Properties:
 
 - IPA Clients contain /etc/ipa/default.conf with various LDAP server properties:
 ```
-[root@demo ~]# cat /etc/ipa/default.conf   basedn = dc=hortonworks,dc=site![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.008.png)
+[root@demo ~]# cat /etc/ipa/default.conf   basedn = dc=hortonworks,dc=site
 
 realm = HORTONWORKS.SITE
 
@@ -281,7 +281,7 @@ Example configuring LDAP integration against IPA:
 
 Using interactive CLI:
 ```
-[root@demo certificates]# ambari-server setup-ldap![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.011.png)
+[root@demo certificates]# ambari-server setup-ldap
 
 Currently 'no auth method' is configured, do you wish to use LDAP instead
 
@@ -347,7 +347,7 @@ Results from LDAP are paginated when requested [true/false]:
 
 Using non-interactive CLI:
 ```
-ambari-server setup-ldap \![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.012.png)
+ambari-server setup-ldap \
 
 --ldap-url=ipa.hortonworks.site:636  \
 
@@ -483,7 +483,7 @@ The users you have just imported are initially granted the Ambari User privilege
 
 Example output after synchronizing LDAP users and groups in Ambari.
 ```
-[root@demo ~]# ambari-server sync-ldap --all Using python  /usr/bin/python![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.014.png)
+[root@demo ~]# ambari-server sync-ldap --all Using python  /usr/bin/python
 
 Syncing with LDAP...
 
