@@ -19,7 +19,7 @@ You must deploy AMS in distributed, not embedded mode.
 **Procedure**
 
 1. In **Ambari Web**, browse to the host where you would like to install another collector.
-1. On the **Host** page, click **+Add**.
+2. On the **Host** page, click **+Add**.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/6e328837-beed-4f95-8685-c2e07bad49a6)
 
@@ -76,10 +76,11 @@ resource\_management.core.exceptions.
 Fail: AMS in embedded mode cannot have more than 1 instance.
 
 Delete all but 1 instances or switch to Distributed mode
+```
 
-## Configuring NameNode high availability
+## Configuring NameNode High Availability
 
-### Enable NameNode high availability
+### Enable NameNode High Availability
 
 To ensure that another NameNode in your cluster is always available if the active NameNode host fails, you should enable and configure NameNode high availability on your cluster using Ambari Web.
 
@@ -95,8 +96,8 @@ The **Enable HA wizard** describes the set of automated and manual steps you mus
 **Procedure**
 
 1. In **Ambari Web**, browse to **Services**  > **HDFS** >  **Summary**.
-1. Click **Actions**, then click **Enable NameNode HA**. The Enable NameNode HA wizard launches.
-1. On **Get Started**, type in a Nameservice ID and click **Next**.
+2. Click **Actions**, then click **Enable NameNode HA**. The Enable NameNode HA wizard launches.
+3. On **Get Started**, type in a Nameservice ID and click **Next**.
 
 You use this Nameservice ID instead of the NameNode FQDN after HA is set up.
 
@@ -104,13 +105,13 @@ You use this Nameservice ID instead of the NameNode FQDN after HA is set up.
 
 If you are using Hive, you must manually change the Hive Metastore FS root to point to the Nameservice URI instead of the NameNode URI, as follows:
 
-1. Find the current FS root on the Hive host.
+a. Find the current FS root on the Hive host.
 
 hive --config /etc/hive/conf/conf.server --service metatool -listFSRoot
 
 utput should look like: Listing FS Roots... hdfs://[NAMENODE\_HOST]/apps/hive/warehouse.
 
-2. Change the FS root.
+b. Change the FS root.
 
 $ hive --config /etc/hive/conf/conf.server --service metatool -updateLocation [NEW\_LOCATION] [OLD\_LOCATION]
 
@@ -120,74 +121,81 @@ $ hive --config /etc/hive/conf/conf.server --service metatool -updateLocation hd
 
 The output looks similar to:
 
-Successfully updated the following locations... Updated X records in SDS table **Important:![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.008.png)**
+Successfully updated the following locations... Updated X records in SDS table 
 
-The Hive configuration path for a default HDP 2.3.x or later stack is /etc/hive/conf/conf.server
+>**Important**
+>
+>The Hive configuration path for a default HDP 2.3.x or later stack is /etc/hive/conf/conf.server
+>
+>The Hive configuration path for a default HDP 2.2.x or earlier stack is /etc/hive/conf
 
-The Hive configuration path for a default HDP 2.2.x or earlier stack is /etc/hive/conf
+  c. Adjust the ZooKeeper Failover Controller retries setting for your environment.
+   
+    i. Browse to **Services** > **HDFS** > **Configs** > **Advanced core-site**.
 
-3. Adjust the ZooKeeper Failover Controller retries setting for your environment.
-   1. Browse to **Services** > **HDFS** > **Configs** > **Advanced core-site**.
-3. Set ha.failover-controller.active-standby-elector.zk.op.retries=120.
+  d. Set ha.failover-controller.active-standby-elector.zk.op.retries=120.
+
 4. On **Select Hosts**, select a host for the additional NameNode and the JournalNodes, and then click **Next**.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.009.jpeg)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/283db353-cea0-4535-a051-18f0caf3964c)
 
 5. On Review, confirm your host selections and click **Next**:
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.010.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/c5c193fe-0238-4b3e-9093-5cc7382de26b)
 
 6. Follow the directions on the **Manual Steps Required: Create Checkpoint on NameNode** page.
 
 You must log in to your current NameNode host and run the commands to put your NameNode into safe mode and create a checkpoint.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.011.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d32fc08a-9488-444c-9bed-033afc2c6f57)
 
 When Ambari detects success and the message on the bottom of the window changes to Checkpoint created, click **Next**.
 
 7. On **Configure Components**, monitor the configuration progress bars.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.012.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/7865c73e-f3c1-48ed-bb55-7b25d4e8215b)
 
-When all componets have been configured successfully, click **Next**
+When all components have been configured successfully, click **Next**
 
 8. Follow the instructions on **Manual Steps Required: Initialize JournalNodes**.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.013.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/58b87c5a-ced4-4629-89ed-63c1c3fba6e9)
 
 You must log in to your current NameNode host to run the command to initialize the JournalNodes. When JournalNodes initiate successfully, click **Next**.
 
 9. On **Start Components**, monitor the progress bars as the ZooKeeper servers and NameNode start.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.014.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/bcab9028-9851-41a6-8acc-e6da0bae2d6a)
 
 When ZooKeeper servers and NameNode have started, click **Next**.
 
 In a cluster with Ranger enabled, and with Hive configured to use MySQL, Ranger will fail to start if MySQL is stopped. To work around this issue, start the Hive MySQL database and then retry starting components.
 
-**10.**On **Manual Steps Required: Initialize NameNode HA Metadata**, complete all steps, using the instructions on
+10. On **Manual Steps Required: Initialize NameNode HA Metadata**, complete all steps, using the instructions on the page.
 
-the page.
-
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.015.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/e17d4112-d2a7-476e-968d-4b499aac80dc)
 
 For this step, you must log in to both the current NameNode and the additional NameNode. Make sure you are logged in to the correct host for each command. Click **OK** to confirm, after you complete each command. When you have completed the four steps required to intialize metadata, click **Next**.
 
-**11.**On **Finalize HA Setup**, monitor the progress bars, the wizard completes HA setup.
+11. On **Finalize HA Setup**, monitor the progress bars, the wizard completes HA setup.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.016.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/ebe66ccf-1472-4b04-bcab-060b06c9c85b)
 
 When the wizard completes HA setup, click **Done** to finish the wizard.
 
-After **Ambari Web** reloads, you may see some alert notifications. Wait a few minutes until all the services restart. **12.**Restart any components using Ambari Web, if necessary.
+After **Ambari Web** reloads, you may see some alert notifications. Wait a few minutes until all the services restart. 
+
+12. Restart any components using Ambari Web, if necessary.
 
 **What to do next**
 
-Review and confirm all recommended configuration changes. **Related Information**
+Review and confirm all recommended configuration changes. 
+
+**Related Information**
 
 Review and confirm configuration changes Restart all required services
 
-<a name="_page11_x56.69_y129.61"></a>**Manage JournalNodes**
+### Manage JournalNodes
 
 After enabling NameNode high availability, use the Manage JournalNodes wizards to maintain at least three active JournalNodes.
 
@@ -204,7 +212,7 @@ NameNode high availability requires that you must maintain at least three, activ
 1. In **Ambari Web**, browse to **Services** > **HDFS** > **Summary**.
 1. Click **Service Actions**, then click **Manage JournalNodes**.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.017.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/1a2ca08d-8b68-452a-af75-15b97723a9d5)
 
 3. On **Assign JournalNodes**, make assignments by clicking the **+** and **-** icons and selecting host names in the drop- down menus.
 
@@ -214,60 +222,59 @@ The **Assign JournalNodes** page enables you to maintain three, current JournalN
 
 4. On **Review**, verify the summary of your JournalNode host assignments and the related configuration changes.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.019.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/99ba0203-47ae-40ae-8d8c-5922c7831195)
 
 When you are satisfied that all assignments match your intentions, click **Next**.
 
 5. Using a remote shell, complete the steps on **Save Namespace**.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.020.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/fde5828a-8760-43aa-8919-1081f2b97347)
 
 When you have successfully created a checkpoint, click **Next**.
 
 6. On **Add/Remove JournalNodes**, monitor the progress bars.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.021.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/90777408-e3ee-4b56-bb3e-518e97d7284e)
 
 When progress completes, click **Next**.
 
 7. Follow the instructions on **Manual Steps Required: Format JournalNodes**.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.022.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/4560d6f1-d926-4ece-bb29-d703acadb58c)
 
 When JournalNodes have initialized, click **Next**.
 
 8. In the remote shell, confirm that you want to initialize JournalNodes, by entering Y, at the following prompt: Re-format filesystem in QJM to [host.ip.address.1, host.ip.address.2, host.ip.address.3,] ? (Y or N) Y
+
 9. On **Start Active NameNodes**, monitor the progress bars.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.023.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/8e057bb8-5388-40bf-8e5e-388e5e964759)
 
 When all services have re-started, click **Next**.
 
-**10.**On **Manual Steps Required: Bootstrap Standby NameNode**, complete each step, using the instructions on the
+**10.**On **Manual Steps Required: Bootstrap Standby NameNode**, complete each step, using the instructions on the page.
 
-page.
-
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.024.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/fa207ef3-dde7-468c-97ff-c06ae919282e)
 
 When you complete the bootstrap steps, click **Next**.
 
-**11.**In the remote shell, confirm that you want to bootstrap the standby NameNode, by entering Y, at the following
-
-prompt:
+11. In the remote shell, confirm that you want to bootstrap the standby NameNode, by entering Y, at the following prompt:
 
 RE-format filesystem in Storage Directory /grid/0/hadoop/hdfs/namenode ? (Y or N) Y
 
-**12.**On **Start All Services**, monitor the progress bars.
+12. On **Start All Services**, monitor the progress bars.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.025.png)When the wizard has started all services, click **Done**. After **Ambari Web** reloads, you may see some alert notifications. Wait a few minutes until all the services restart and alerts clear.
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3143be52-f297-4c50-a49b-98cf999e166d)
 
-**13.**Restart any components using **Ambari Web**, if necessary.
+When the wizard has started all services, click **Done**. After **Ambari Web** reloads, you may see some alert notifications. Wait a few minutes until all the services restart and alerts clear.
+
+13. Restart any components using **Ambari Web**, if necessary.
 
 **What to do next**
 
 Review and confirm all recommended configuration changes.
 
-<a name="_page15_x56.69_y143.61"></a>**Rolling back NameNode high availablity**
+### Rolling back NameNode high availablity
 
 To disable (roll back) NameNode high availability, perform these tasks (depending on your installation): **Stop HBase**
 
@@ -299,7 +306,9 @@ sudo su -l [HDFS\_USER] -c 'kinit -kt /etc/security/keytabs/nn.service.keytab nn
 
 In this example, [HDFS\_USER] is the HDFS service user (for example, hdfs), [HOSTNAME] is the Active NameNode hostname, and [REALM] is your Kerberos realm.
 
-**What to do next** Stop all services.
+**What to do next** 
+
+Stop all services
 
 **Stop all services**
 
@@ -311,7 +320,7 @@ In **Ambari Web** > **Services** you can stop all listed services simultaneously
 
 - In **Services**, click **...** and then click **Stop All**.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.026.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/96f4dfea-85af-48ca-91a2-c92ff8d29f23)
 
 All listed services stop.
 
@@ -324,14 +333,9 @@ Prepare the Ambari server host for NameNode rollback.
 **Procedure**
 
 1. Log in to the Ambari server host.
-1. Set the following environment variables:
+2. Set the following environment variables:
 
-17**![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.027.png)
-Ambari Managing high availability![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.002.png)
-
-**export AMBARI\_USER=AMBARI\_USERNAME export AMBARI\_PW=AMBARI\_PASSWORD export AMBARI\_PORT=AMBARI\_PORT**
-
-Substitute the value of the administrative user for Ambari Web. The default value is admin.
+**export AMBARI\_USER=AMBARI\_USERNAME export AMBARI\_PW=AMBARI\_PASSWORD export AMBARI\_PORT=AMBARI\_PORT**:- Substitute the value of the administrative user for Ambari Web. The default value is admin.
 
 Substitute the value of the administrative password for Ambari Web. The default value is admin.
 
