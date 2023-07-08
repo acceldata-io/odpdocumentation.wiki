@@ -19,7 +19,7 @@ Make sure the appropriate properties are defined in the hdfs-site.xml file and y
 
 <name>dfs.hosts.exclude</name> 
 
-<value><HADOOP\_CONF\_DIR>/dfs.exclude</value>  
+<value><HADOOP_CONF_DIR>/dfs.exclude</value>  
 
 <final>true</final> 
 
@@ -32,9 +32,9 @@ where <HADOOP\_CONF\_DIR> is the directory for storing the Hadoop configuration 
 ```
 <property>
 
-` `<name>yarn.resourcemanager.nodes.exclude-path</name>  <value><HADOOP\_CONF\_DIR>/yarn.exclude</value>
+<name>yarn.resourcemanager.nodes.exclude-path</name>  <value><HADOOP\_CONF\_DIR>/yarn.exclude</value>
 
-` `<final>true</final> 
+<final>true</final> 
 
 </property>
 ```
@@ -84,7 +84,7 @@ su <HDFS\_USER>
 
 hdfs dfsadmin -refreshNodes
 ```
->**Note:
+>**Note:**
 >
 > If no dfs.include file is specified, all DataNodes are considered to be included in the cluster (unless excluded in the dfs.exclude file). The dfs.hosts and dfs.hosts.exclude properties in hdfs-site.xml are used to specify the dfs.include and dfs.exclude files.
 
@@ -229,11 +229,14 @@ su -l hdfs -c "hdfs dfsadmin -refreshNodes"
   - On the ResourceManager host machine, edit the /etc/hadoop/conf/yarn.include  file and add the list of the slave node host names (separated by newline character).
 
 
->**Note:
+>**Note:**
 >
 >If no yarn.include file is specified, all NodeManagers are considered to be included in the cluster (unless excluded in the yarn.exclude file). The >yarn.resourcemanager.nodes.include-path and yarn.resourcemanager.nodes.exclude-path properties in yarn-site.xml are used to specify the yarn.include >and yarn.exclude files.
 
-- On the ResourceManager host machine, execute the following command: su -l yarn -c "yarn rmadmin -refreshNodes"
+- On the ResourceManager host machine, execute the following command: 
+```
+su -l yarn -c "yarn rmadmin -refreshNodes"
+```
 
 ### Add HBase Region Server
 
@@ -519,7 +522,7 @@ And secure Cluster 2 has the following RM mapping rule:
 
 <value>
 
-RULE:[2:$1@$0](rm@.\*BA.YISEC3.COM)s/.\*/yarn/       DEFAULT
+RULE: [2:$1@$0](rm@.\*BA.YISEC3.COM)s/.\*/yarn/       DEFAULT
 
 </value>
 
@@ -533,11 +536,13 @@ The solution is to use the same RM mapping rule in both Cluster 1 and Cluster 2:
 ```
 <property>
 
-<name>hadoop.security.auth\_to\_local</name>
+<name>hadoop.security.auth_to_local</name>
 
 <value>
 
-RULE:[2:$1@$0](rm@.\*SEC1.SUP1.COM)s/.\*/yarn/       RULE:[2:$1@$0](rm@.\*BA.YISEC3.COM)s/.\*/yarn/       DEFAULT
+RULE: [2:$1@$0](rm@.*BA.YISEC3.COM)s/.*/yarn/
+
+DEFAULT
 
 </value>
 
@@ -561,7 +566,9 @@ Modify the following properties in the hdfs-site.xml file for both cluster A and
 
 2. Add the dfs.internal.nameservices property:
 
-- In cluster A: dfs.internal.nameservices = HAA
+- In cluster A: 
+
+dfs.internal.nameservices = HAA
 
 - In cluster B:
 
@@ -579,8 +586,10 @@ dfs.ha.namenodes.HAA = nn1,nn2
 
 4. Add the dfs.namenode.rpc-address.<cluster>.<nn> property:
 
-- In Cluster A: dfs.namenode.rpc-address.HAB.nn1 = <NN1\_fqdn>:8020  <br/>
-                dfs.namenode.rpc-address.HAB.nn2 = <NN2\_fqdn>:8020
+- In Cluster A: 
+
+dfs.namenode.rpc-address.HAB.nn1 = <NN1\_fqdn>:8020  <br/>
+dfs.namenode.rpc-address.HAB.nn2 = <NN2\_fqdn>:8020
 
 - In Cluster B:
 
@@ -1138,7 +1147,7 @@ The following table lists the default port used by Zeppelin.
 | - | - | - | - | - | - |
 |Zeppelin|UI port|9995||TCP|The port for the Zeppelin web UI.|
 
-### <a name="_page28_x56.69_y619.61"></a>**ZooKeeper service ports
+### ZooKeeper service ports
 
 Note the default ports used by Zookeeper service.
 
@@ -1197,7 +1206,7 @@ su -l knox -c "/usr/hdp/current/knox-server/bin/gateway.sh start"
 
 3. Start ZooKeeper. Execute this command on the ZooKeeper host machine(s):
 ```
-su - zookeeper -c "export ZOOCFGDIR=/usr/hdp/current/zookeeper-server/ <br/>conf ; export ZOOCFG=zoo.cfg; source /usr/hdp/current/zookeeper-server/ <br/>conf/zookeeper-env.sh ; /usr/hdp/current/zookeeper-server/bin/zkServer.sh  start"
+su - zookeeper -c "export ZOOCFGDIR=/usr/hdp/current/zookeeper-server/ <br/> conf ; export ZOOCFG=zoo.cfg; source /usr/hdp/current/zookeeper-server/ <br/> conf/zookeeper-env.sh ; /usr/hdp/current/zookeeper-server/bin/zkServer.sh  start"
 ```
 4. Start HDFS
 - If you are running NameNode HA (High Availability), start the JournalNodes by executing these commands on the JournalNode host machines:
