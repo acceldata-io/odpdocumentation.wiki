@@ -276,7 +276,9 @@ Review and confirm all recommended configuration changes.
 
 ### Rolling back NameNode high availablity
 
-To disable (roll back) NameNode high availability, perform these tasks (depending on your installation): **Stop HBase**
+To disable (roll back) NameNode high availability, perform these tasks (depending on your installation): 
+
+### Stop HBase
 
 **Procedure**
 
@@ -288,7 +290,7 @@ To disable (roll back) NameNode high availability, perform these tasks (dependin
 
 Checkpoint the acitve NameNode.
 
-**Checkpoint the active NameNode**
+### Checkpoint the active NameNode
 
 **About this task**
 
@@ -310,7 +312,7 @@ In this example, [HDFS\_USER] is the HDFS service user (for example, hdfs), [HOS
 
 Stop all services
 
-**Stop all services**
+### Stop all services
 
 **About this task**
 
@@ -328,47 +330,44 @@ All listed services stop.
 
 Prepare the Ambari server host for NameNode rollback.
 
-**Prepare the Ambari server host for NameNode rollback** To prepare for the NameNode rollback task:
+### Prepare the Ambari server host for NameNode rollback
+
+To prepare for the NameNode rollback task:
 
 **Procedure**
 
 1. Log in to the Ambari server host.
 2. Set the following environment variables:
 
-**export AMBARI\_USER=AMBARI\_USERNAME export AMBARI\_PW=AMBARI\_PASSWORD export AMBARI\_PORT=AMBARI\_PORT**:- Substitute the value of the administrative user for Ambari Web. The default value is admin.
+**export AMBARI_USER=AMBARI_USERNAME**:- Substitute the value of the administrative user for Ambari Web. The default value is admin.
 
-Substitute the value of the administrative password for Ambari Web. The default value is admin.
+**export AMBARI_PW=AMBARI\_PASSWORD**:- Substitute the value of the administrative password for Ambari Web. The default value is admin.
 
-Substitute the Ambari Web port. The default value is 8080.
+**export AMBARI_PORT=AMBARI_PORT**:-Substitute the Ambari Web port. The default value is 8080.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.027.png)
-Ambari Managing high availability![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.002.png)
+**export AMBARI_PROTO=AMBARI_PROTOCOL**:- Substitute the value of the protocol for connecting to Ambari Web. Options are http or https. The default value is http.
 
-**export AMBARI\_PROTO=AMBARI\_PROTOCOL** Substitute the value of the protocol for connecting to
+**export CLUSTER_NAME=CLUSTER_NAME**:- Substitute the name of your cluster, which you set during installation: for example, mycluster.
 
-Ambari Web. Options are http or https. The default value is http.
+**export NAMENODE_HOSTNAME=NN_HOSTNAME**:- Substitute the FQDN of the host for the non-HA  NameNode: for example, nn01.mycompany.com.
 
-**export CLUSTER\_NAME=CLUSTER\_NAME** Substitute the name of your cluster, which you set
+**export ADDITIONAL_NAMENODE_HOSTNAME=ANN_HOSTNAME**:- Substitute the FQDN of the host for the additional NameNode in your HA setup.
 
-during installation: for example, mycluster.
+**export SECONDARY\_NAMENODE\_HOSTNAME=SNN\_HOSTNAME**:- Substitute the FQDN of the host for the standby NameNode for the non-HA setup.
 
-**export** Substitute the FQDN of the host for the non-HA **NAMENODE\_HOSTNAME=NN\_HOSTNAME** NameNode: for example, nn01.mycompany.com.
+**export JOURNALNODE1\_HOSTNAME=JOUR1\_HOSTNAME**:- Substitute the FQDN of the host for the first Journal Node.
 
-**export** Substitute the FQDN of the host for the additional **ADDITIONAL\_NAMENODE\_HOSTNAME=ANN\_HOSTNAME**NameNode in your HA setup.
+**export JOURNALNODE2\_HOSTNAME=JOUR2\_HOSTNAME**:- Substitute the FQDN of the host for the second Journal Node.
 
-**export** Substitute the FQDN of the host for the standby **SECONDARY\_NAMENODE\_HOSTNAME=SNN\_HOSTNAME**NameNode for the non-HA setup.
+**export JOURNALNODE3\_HOSTNAME=JOUR3\_HOSTNAME**:- Substitute the FQDN of the host for the third Journal Node.
 
-**export** Substitute the FQDN of the host for the first Journal **JOURNALNODE1\_HOSTNAME=JOUR1\_HOSTNAME**Node.
+3. Double check that these environment variables are set correctly.
 
-**export** Substitute the FQDN of the host for the second Journal **JOURNALNODE2\_HOSTNAME=JOUR2\_HOSTNAME**Node.
-
-**export** Substitute the FQDN of the host for the third Journal **JOURNALNODE3\_HOSTNAME=JOUR3\_HOSTNAME**Node.
-
-3. Double check that these environment variables are set correctly. **What to do next**
+ **What to do next**
 
 Restore the HBase configuration.
 
-**Restore the HBase configuration**
+### Restore the HBase configuration
 
 **About this task**
 
@@ -381,12 +380,10 @@ If you have installed HBase, you might need to restore a configuration to its pr
 Use the environment variables that you set up when preparing the Ambari server host for rollback for the variable names.
 
 - If hbase.rootdir is set to the NameService ID you set up using the **Enable NameNode HA** wizard, you must revert hbase-site to non-HA values. For example, in "hbase.rootdir":"hdfs://[name-service-id]:8020/apps/ hbase/data", the hbase.rootdir property points to the NameService ID and the value must be rolled back.
+
 - If hbase.rootdir points instead to a specific NameNode host, it does not need to be rolled back. For example, in "hbase.rootdir":"hdfs://[nn01.mycompany.com]:8020/apps/hbase/data", the hbase.rootdir property points to a specific NameNode host and not a NameService ID. This does not need to be rolled back; you can proceed to delete ZooKeeper failover controllers.
-2. If you must roll back the hbase.rootdir value, on the Ambari Server host, use the config.sh script to make the necessary change:
 
-/var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p[AMBARI\_PW] -
-
-port [AMBARI\_PORT] set localhost [CLUSTER\_NAME] hbase-site hbase.rootdir hdfs:// [NAMENODE\_HOSTNAME]:8020/apps/hbase/data
+2. If you must roll back the hbase.rootdir value, on the Ambari Server host, use the config.sh script to make the necessary change: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p[AMBARI\_PW] - port [AMBARI\_PORT] set localhost [CLUSTER\_NAME] hbase-site hbase.rootdir hdfs:// [NAMENODE\_HOSTNAME]:8020/apps/hbase/data
 
 Use the environment variables that you set up when preparing the Ambari server host for rollback for the variable names.
 
@@ -400,7 +397,7 @@ The hbase.rootdir property should now be the same as the NameNode hostname, not 
 
 Delete the ZooKeeper failover controllers.
 
-**Delete ZooKeeper failover controllers**
+### Delete ZooKeeper failover controllers
 
 **Before you begin**
 
@@ -424,7 +421,7 @@ This command should return an empty items array.
 
 Modify HDFS configurations.
 
-**Modify HDFS configurations**
+### Modify HDFS configurations
 
 You may need to modify your hdfs-site configuration and/or your core-site configuration.
 
@@ -454,36 +451,39 @@ If you see any of the following properties, you must delete them from your confi
 
 Where [NAMESERVICE\_ID] is the NameService ID you created when you ran the **Enable NameNode HA** wizard.
 
-**Procedure**
+>**Note**:
+>
+>For Ambari 2.6.0 and higher, config.sh is not supported and will fail. Use config.py instead.
 
-1. Note -
+**Procedure** 
 
-For Ambari 2.6.0 and higher, config.sh is not supported and will fail. Use config.py instead.
-
-2. On the Ambari Server host, execute the following for each property you found: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] delete localhost [CLUSTER\_NAME] hdfs-site [PROPERTY\_NAME]
+1. On the Ambari Server host, execute the following for each property you found: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] delete localhost [CLUSTER\_NAME] hdfs-site [PROPERTY\_NAME]
 
 Replace [PROPERTY\_NAME] with the name of each of the properties to be deleted.
 
-3. Verify that all of the properties have been deleted: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] get localhost [CLUSTER\_NAME] hdfs-site
+2. Verify that all of the properties have been deleted: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] get localhost [CLUSTER\_NAME] hdfs-site
 
 None of the properties listed above should be present.
 
-4. Determine whether you must modify your core-site configuration: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] get localhost [CLUSTER\_NAME] core-site
+3. Determine whether you must modify your core-site configuration: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] get localhost [CLUSTER\_NAME] core-site
+
 4. If you see the property ha.zookeeper.quorum, delete it: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] delete localhost [CLUSTER\_NAME] core-site ha.zookeeper.quorum
-4. If the property fs.defaultFS is set to the NameService ID, revert it to its non-HA value: "fs.defaultFS":"hdfs://[name-service-id]" The property fs.defaultFS needs to be modified as it points to a NameService ID "fs.defaultFS":"hdfs://[nn01.mycompany.com]"
+
+5. If the property fs.defaultFS is set to the NameService ID, revert it to its non-HA value: "fs.defaultFS":"hdfs://[name-service-id]" The property fs.defaultFS needs to be modified as it points to a NameService ID "fs.defaultFS":"hdfs://[nn01.mycompany.com]"
 
 You need not change the property fs.defaultFS, because it points to a specific NameNode, not to a NameService ID.
 
-7. Revert the property fs.defaultFS to the NameNode host value: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] set localhost [CLUSTER\_NAME] core-site fs.defaultFS hdfs://[NAMENODE\_HOSTNAME]
+6. Revert the property fs.defaultFS to the NameNode host value: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] set localhost [CLUSTER\_NAME] core-site fs.defaultFS hdfs://[NAMENODE\_HOSTNAME]
+
 7. Verify that the core-site properties are now properly set: /var/lib/ambari-server/resources/scripts/configs.py -u [AMBARI\_USER] -p [AMBARI\_PW] -port [AMBARI\_PORT] get localhost [CLUSTER\_NAME] core-site
 
 The property fs.defaultFS should be the NameNode host and the property ha.zookeeper.quorum should not appear.
 
 **What to do next**
 
-Re-create the standby NameNode.
+Re-create the standby NameNode
 
-**Re-create the standby NameNode**
+### Re-create the standby NameNode
 
 You may need to recreate your standby NameNode.
 
@@ -508,7 +508,9 @@ This should return a non-empty items array containing the standby NameNode.
 
 Re-enable the standby NameNode.
 
-**Re-enable the standby NameNode** To re-enable the standby NameNode:
+### Re-enable the standby NameNode
+
+To re-enable the standby NameNode:
 
 **Procedure**
 
@@ -519,8 +521,10 @@ curl -u [AMBARI\_USER]:[AMBARI\_PW] -H "X-Requested-By: ambari" -i -X PUT -
 d '{"RequestInfo":{"context":"Enable Secondary NameNode"},"Body":{"HostRoles": {"state":"INSTALLED"}}}'[AMBARI\_PROTO]://localhost:[AMBARI\_PORT]/api/v1/clusters/ [CLUSTER\_NAME]/hosts/[SECONDARY\_NAMENODE\_HOSTNAME}/host\_components/ SECONDARY\_NAMENODE
 
 2. Analyze the output.
-2. If this returns 200, proceed to delete all JournalNodes.
-2. If this input returns the value 202, wait a few minutes and then run the following command:
+
+3. If this returns 200, proceed to delete all JournalNodes.
+
+4. If this input returns the value 202, wait a few minutes and then run the following command:
 
 curl -u [AMBARI\_USER]:[AMBARI\_PW] -H "X-Requested-By: ambari" -i -X GET "[AMBARI\_PROTO]:// localhost:[AMBARI\_PORT]/api/v1/clusters/
 
@@ -528,9 +532,11 @@ curl -u [AMBARI\_USER]:[AMBARI\_PW] -H "X-Requested-By: ambari" -i -X GET "[AMBA
 
 5. Wait for the response "state" : "INSTALLED" before proceeding.
 
-**What to do next** Delete all JournalNodes.
+**What to do next** 
 
-**Delete all JournalNodes**
+Delete all JournalNodes.
+
+### Delete all JournalNodes
 
 You may need to delete any JournalNodes.
 
@@ -560,7 +566,7 @@ This should return an empty items array.
 
 Delete all additional NameNodes.
 
-**Delete the additional NameNode**
+### Delete the additional NameNode
 
 You may need to delete your additional NameNode.
 
@@ -583,12 +589,13 @@ This should return an items array that shows only one NameNode.
 
 Verify HDFS components.
 
-**Verify the HDFS components**
+### Verify the HDFS components
 
 **Procedure**
 
 1. Browse to **Ambari Web UI** > **Services** > **HDFS**.
-1. Check the Summary panel and ensure that the first three lines look like this:
+2. Check the Summary panel and ensure that the first three lines look like this:
+
 - NameNode
 - SNameNode
 - DataNodes
@@ -597,7 +604,7 @@ You should not see a line for JournalNodes.
 
 **What to do next** Start HDFS service.
 
-**Start HDFS**
+### Start HDFS
 
 **Before you begin**
 
@@ -606,8 +613,8 @@ Before starting HDFS, verify that you have the correct components.
 **Procedure**
 
 1. In **Ambari Web**, click **Service Actions**, then click **Start**.
-1. If the progress bar does not show that the service has completely started and has passed the service checks, repeat Step 1.
-1. To start all of the other services, click **Actions** > **Start All** in the **Services** navigation panel.
+2. If the progress bar does not show that the service has completely started and has passed the service checks, repeat Step 1.
+3. To start all of the other services, click **Actions** > **Start All** in the **Services** navigation panel.
 
 <a name="_page22_x56.69_y149.93"></a>**Configuring ResourceManager high availability**
 
