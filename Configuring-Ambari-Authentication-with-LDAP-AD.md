@@ -27,7 +27,7 @@ For each case, you must run the ambari-server setup-ldap command line utility on
 
 Prompts marked with an asterisk (\*) are required values.
 
-Prompt | Description
+**Prompt** | **Description**
 --|--
 **Please select the type of LDAP you want to use*** |Selecting a datastore type for the LDAP integration with helps Ambari provide the most appropriate default configuration values for the upcoming, default configurations. Supported options are AD, IPA and “Generic LDAP”.
 **Primary URL Host*** |  The fully qualified hostname for the LDAP server. 
@@ -198,7 +198,7 @@ To configure LDAP integration against IPA using the cli wizard:
 1. Run ambari-server setup-ldap on the Ambari server host.
 1. Provide the following information about your domain.
 
-**Prompt | Example value for IPA 
+**Prompt** | **Example value for IPA** 
 --|--
 **Please select the type of LDAP you want to use :** | IPA
 **Primary URL Host*** | ipa.hortonworks.site 
@@ -425,7 +425,7 @@ To configure LDAP integration against generic LDAP using the cli wizard:
 1. Run ambari-server setup-ldap on the Ambari server host.
 2. Provide the following information about your domain.
 
-**Prompt | Example value for OpenLDAP 
+**Prompt** | ****Example value for OpenLDAP**** 
 --|--
 **Please select the type of LDAP you want to use :** | Generic
 **Primary URL Host*** | ipa.hortonworks.site 
