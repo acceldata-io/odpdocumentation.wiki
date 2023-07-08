@@ -6,11 +6,13 @@ Recommended datastores for users are Active Directory (AD), FreeIPA, and Open LD
 
 **Related Information**
 
-Configuring Ambari to authenticate external users Preparing for LDAPS integration
+[Configuring Ambari to authenticate external users](https://github.com/acceldata-io/odpdocumentation/wiki/Configuring-Ambari-Authentication-with-LDAP-AD#configuring-ambari-to-authenticate-external-users)
 
-Synchronize LDAP Users and Groups
+[Preparing for LDAPS integration](https://github.com/acceldata-io/odpdocumentation/wiki/Configuring-Ambari-Authentication-with-LDAP-AD#preparing-for-ldaps-integration)
 
-LDAP Authentication and Authorization Testing
+[Synchronize LDAP Users and Groups](https://github.com/acceldata-io/odpdocumentation/wiki/Configuring-Ambari-Authentication-with-LDAP-AD#synchronize-ldap-users-and-groups)
+
+[LDAP Authentication and Authorization Testing](https://github.com/acceldata-io/odpdocumentation/wiki/Configuring-Ambari-Authentication-with-LDAP-AD#ldap-authentication-and-authorization-testing)
 
 # Configuring Ambari to authenticate external users
 
@@ -406,9 +408,11 @@ The flag to disable endpoint identification is only available in Ambari 2.7.3 an
 
 **What to do next**
 
-Synchronize your LDAP users and groups. **Related Information**
+Synchronize your LDAP users and groups. 
 
-Preparing for LDAPS integration
+**Related Information**
+
+[Preparing for LDAPS integration](https://github.com/acceldata-io/odpdocumentation/wiki/Configuring-Ambari-Authentication-with-LDAP-AD#preparing-for-ldaps-integration)
 
 # Generic, Open LDAP setup example
 
