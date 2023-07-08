@@ -616,13 +616,15 @@ Before starting HDFS, verify that you have the correct components.
 2. If the progress bar does not show that the service has completely started and has passed the service checks, repeat Step 1.
 3. To start all of the other services, click **Actions** > **Start All** in the **Services** navigation panel.
 
-<a name="_page22_x56.69_y149.93"></a>**Configuring ResourceManager high availability**
+# Configuring ResourceManager high availability
 
 You can configure high availability for ResourceManager by using the Enable ResourceManager HA wizard. **Enable ResourceManager high availability**
 
 To access the wizard and enable ResourceManager high availability:
 
-<a name="_page22_x56.69_y195.41"></a>**About this task**
+## Configuring Resource Manager High Availability
+
+**About this task**
 
 If you are working in an HDP 2.2 or later environment, you can configure high availability for ResourceManager by using the Enable ResourceManager HA wizard.
 
@@ -636,30 +638,32 @@ You must have at least three:
 **Procedure**
 
 1. In **Ambari Web**, browse to **Services** > **YARN** > **Summary**.
-1. Select Service Actions and choose Enable ResourceManager HA. The **Enable ResourceManager HA** wizard launches, describing a set of automated and manual steps that you must take to set up ResourceManager high availability.
-1. On **Get Started**, read the overview of enabling ResourceManager HA.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.028.png)
+2. Select Service Actions and choose Enable ResourceManager HA. The **Enable ResourceManager HA** wizard launches, describing a set of automated and manual steps that you must take to set up ResourceManager high availability.
+
+3. On **Get Started**, read the overview of enabling ResourceManager HA.
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/4c1bbc10-5975-4813-ba0f-8fc199cb4177)
 
 Click **Next** to proceed.
 
 4. On **Select Host**, accept the default selection or choose an available host.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.029.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/a7ef1186-7b5c-4cf8-ab99-15429655177b)
 
 Click **Next** to proceed.
 
 5. On **Review Selections**, expand YARN if necessary, to review all the configuration changes proposed for YARN.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.030.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/01b83e4c-d76b-426c-9d1d-9976974272c2)
 
 Click **Next** to approve the changes and start automatically configuring ResourceManager HA.
 
 6. On **Configure Components**, click **Complete** when all the progress bars finish tracking.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.031.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/3c5c3230-1d51-4cea-8591-25671b3efbd3)
 
-<a name="_page24_x56.69_y248.01"></a>**Disable ResourceManager high availability**
+## Disable ResourceManager High Availability
 
 Using the Ambari API, delete the ResourceManager. Then, use the ZooKeeper client to update the znode permissions.
 
@@ -674,13 +678,14 @@ Because these steps involve using the Ambari REST API, you should test and verif
 **Procedure**
 
 1. In **Ambari Web**, stop YARN and ZooKeeper services.
-1. On the Ambari server host, use the Ambari API to retrieve the YARN configurations into a JSON file. /var/lib/ambari-server/resources/scripts/configs.py get [AMBARI\_SERVER] [CLUSTER\_NAME] yarn-site yarn- site.json
+2. On the Ambari server host, use the Ambari API to retrieve the YARN configurations into a JSON file. /var/lib/ambari server/resources/scripts/configs.py get [AMBARI\_SERVER] [CLUSTER\_NAME] yarn-site yarn-site.json
 
 In this example, [AMBARI\_SERVER] is the hostname of your Ambari Server and [CLUSTER\_NAME] is the name of your cluster.
 
 For Ambari 2.6.0 and higher, config.sh is not supported and will fail. Use config.py instead.
 
 3. In the yarn-site.json file, change yarn.resourcemanager.ha.enabled to false and delete the following properties:
+
 - yarn.resourcemanager.ha.rm-ids
 - yarn.resourcemanager.hostname.rm1
 - yarn.resourcemanager.hostname.rm2
@@ -690,7 +695,9 @@ For Ambari 2.6.0 and higher, config.sh is not supported and will fail. Use confi
 - yarn.resourcemanager.webapp.https.address.rm2
 - yarn.resourcemanager.cluster-id
 - yarn.resourcemanager.ha.automatic-failover.zk-base-path
+
 4. Verify that the following properties in the yarn-site.json file are set to the ResourceManager hostname you are keeping:
+
 - yarn.resourcemanager.hostname
 - yarn.resourcemanager.admin.address
 - yarn.resourcemanager.webapp.address
@@ -701,27 +708,32 @@ For Ambari 2.6.0 and higher, config.sh is not supported and will fail. Use confi
 - yarn.timeline-service.webapp.https.address
 - yarn.timeline-service.address
 - yarn.log.server.url
+
 5. Search the yarn-site.json file and remove any references to the ResourceManager hostname that you are removing.
-5. Search the yarn-site.json file and remove any properties that might still be set for ResourceManager IDs. For example, rm1 and rm2.
-5. Save the yarn-site.json file and set that configuration against the Ambari Server. /var/lib/ambari-server/resources/scripts/configs.py set [AMBARI\_SERVER] [CLUSTER\_NAME] yarn-site yarn- site.json
-5. Using the Ambari API, delete the ResourceManager host component for the host that you are deleting. curl --user admin:admin -i -H "X-Requested-By: ambari" -X DELETE http://ambari.server:8080/api/v1/clusters/ cluster.name/hosts/hostname/host\_components/RESOURCEMANAGER
-5. In **Ambari Web**, start the ZooKeeper service.
 
-**10.**On a host that has the ZooKeeper client installed, use the ZooKeeper client to change znode permissions.
+6. Search the yarn-site.json file and remove any properties that might still be set for ResourceManager IDs. For example, rm1 and rm2.
 
+7. Save the yarn-site.json file and set that configuration against the Ambari Server. /var/lib/ambari-server/resources/scripts/configs.py set [AMBARI\_SERVER] [CLUSTER\_NAME] yarn-site yarn- site.json
+
+8. Using the Ambari API, delete the ResourceManager host component for the host that you are deleting. curl --user admin:admin -i -H "X-Requested-By: ambari" -X DELETE http://ambari.server:8080/api/v1/clusters/ cluster.name/hosts/hostname/host\_components/RESOURCEMANAGER
+
+9. In **Ambari Web**, start the ZooKeeper service.
+
+10. On a host that has the ZooKeeper client installed, use the ZooKeeper client to change znode permissions.
+```
 /usr/hdp/current/zookeeper-client/bin/zkCli.sh![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.032.png)
 
 getAcl /rmstore/ZKRMStateRoot
 
 setAcl /rmstore/ZKRMStateRoot world:anyone:rwcda
-
-**11.**In **Ambari Web**, restart ZooKeeper service and start YARN service.
+```
+11. In **Ambari Web**, restart ZooKeeper service and start YARN service.
 
 **What to do next**
 
 Review and confirm all recommended configuration changes.
 
-<a name="_page25_x56.69_y438.23"></a>**Configuring HBase high availability**
+# Configuring HBase High Availability
 
 Ambari enables simple setup of multiple HBase Masters.
 
@@ -729,14 +741,17 @@ To help you achieve redundancy for high availability in a production environment
 
 During the Apache HBase service installation and depending on your component assignment, Ambari installs and configures one HBase Master component and multiple RegionServer components. To configure high availability for the HBase service, you can run two or more HBase Master components. HBase uses ZooKeeper for coordination of the active Master in a cluster running two or more HBase Masters. This means, when active HBase Master fails, the client will be automatically routed to standby Master.
 
-<a name="_page25_x56.69_y603.71"></a>**Add a new HBase master to an existing cluster**
+## Add a new HBase master to an existing cluster
 
 **Procedure**
 
 1. Log in to the Ambari management interface as a cluster administrator. admin/admin
-1. In **Ambari Web**, browse to **Services** > **HBase**.
-1. In **Service Actions**, click **+ Add HBase Master**.
-1. Choose the host on which to install the additional HBase master; then click **Confirm Add**.
+
+2. In **Ambari Web**, browse to **Services** > **HBase**.
+
+3. In **Service Actions**, click **+ Add HBase Master**.
+
+4. Choose the host on which to install the additional HBase master; then click **Confirm Add**.
 
 **Results**
 
@@ -746,7 +761,7 @@ Ambari installs the new HBase Master and reconfigures HBase to manage multiple M
 
 Add a standby HBase master to the cluster.
 
-<a name="_page26_x56.69_y128.61"></a>**Add a standby HBase master to a new cluster**
+## Add a standby HBase master to a new cluster
 
 During cluster deployment, you can add a standby HBase master when you add the active HBase master.
 
@@ -754,11 +769,11 @@ During cluster deployment, you can add a standby HBase master when you add the a
 
 - Click the **+** sign that is displayed to the right of the HBase Master host name. of the existing
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.033.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/834c2807-1d98-4dc0-8590-4e702081428b)
 
 The first host you add will be the active node. The second will be the standby HBase Master.
 
-<a name="_page26_x56.69_y340.50"></a>**Setting Up Multiple HBase Masters Manually**
+# Setting Up Multiple HBase Masters Manually
 
 Set up your active HBase master using the cluster deployment wizard. If necessary, add additional HBase masters manually.
 
@@ -766,7 +781,7 @@ Set up your active HBase master using the cluster deployment wizard. If necessar
 
 You must configure the first node (node-1) on your cluster by following the instructions in the cluster deployment topic.
 
-<a name="_page26_x56.69_y448.98"></a>**Configure passwordless ssh access for HBase**
+## Configure passwordless ssh access for HBase
 
 **About this task**
 
@@ -775,15 +790,16 @@ The first node on the cluster (node-1) must be able to log in to other nodes on 
 **Procedure**
 
 1. On node-1, stop HBase service.
-1. On node-1, log in as an HBase user and generate an SSH key pair.
+2. On node-1, log in as an HBase user and generate an SSH key pair.
 
 $ ssh-keygen -t rsa
 
 The system prints the location of the key pair to standard output. The default name of the public key is id\_rsa.pub.
 
-3. Create a directory to hold the shared keys on the other nodes.
-1) On node-2, log in as an HBase user and create an .ssh/ directory in your home directory.
-1) On node-3, log in as an HBase user and create an .ssh/ directory in your home directory.
+3. Create a directory to hold the shared keys on the other nodes.<br/>
+   a) On node-2, log in as an HBase user and create an .ssh/ directory in your home directory.<br/>
+   b) On node-3, log in as an HBase user and create an .ssh/ directory in your home directory.
+
 4. Use Secure Copy (scp) or any other standard secure means to copy the public key from node-1 to the other two nodes. On each node in the cluster, create a new file called .ssh/authorized\_keys (if it does not already exist) and append the contents of the id\_rsa.pub file to it.
 
 $ cat id\_rsa.pub >> ~/.ssh/authorized\_keys
@@ -791,11 +807,12 @@ $ cat id\_rsa.pub >> ~/.ssh/authorized\_keys
 Ensure that you do not overwrite your existing .ssh/authorized\_keys files by concatenating the new key onto the existing file using the >> operator rather than the > operator.
 
 5. Use Secure Shell (SSH) from node-1 to either of the other nodes using the same user name. You should not be prompted for password.
-5. On node-2, repeat Step 5, because it runs as a backup Master.
 
-<a name="_page27_x56.69_y134.61"></a>**Prepare node-1 for Hbase**
+6. On node-2, repeat Step 5, because it runs as a backup Master.
 
-Prevent the RegionServer on node-1 from starting.
+## Prepare node-1 for Hbase
+
+Prevent the Region Server on node-1 from starting.
 
 **About this task**
 
@@ -814,7 +831,7 @@ For example, for node-1, it is called as node-1.test.com.
 For example, node-2.test.com.
 
 3. Configure ZooKeeper on node-1 by editing conf/hbase-site.xml and adding the following properties:
-
+```
 <property>![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.034.png)
 
 <name>hbase.zookeeper.quorum</name> <value>node-1.test.com,node-2.test.com,node-3.test.com</value> </property>
@@ -824,6 +841,7 @@ For example, node-2.test.com.
 <name>hbase.zookeeper.property.dataDir</name> <value>/usr/local/zookeeper</value>
 
 </property>
+```
 
 This configuration directs HBase to start and manage a ZooKeeper instance on each node of the cluster. You can learn more about configuring ZooKeeper at the Apache Zookeeper project site.
 
@@ -831,7 +849,7 @@ This configuration directs HBase to start and manage a ZooKeeper instance on eac
 
 In this example, node-1.test.com.
 
-<a name="_page27_x56.69_y550.81"></a>**Prepare node-2 and node-3 for Hbase**
+## Prepare node-2 and node-3 for Hbase
 
 **About this task**
 
@@ -840,17 +858,23 @@ Before preparing node-2 and node-3, each node of your cluster must have the same
 **Procedure**
 
 1. Download and unpack HBase on node-2 and node-3.
-1. Copy the configuration files from node-1 to node-2 and node-3.
-1. Copy the contents of the conf/ directory to the conf/ directory on node-2 and node-3.
 
-<a name="_page27_x56.69_y705.21"></a>**Start and test your HBase cluster**
+2. Copy the configuration files from node-1 to node-2 and node-3.
+
+3. Copy the contents of the conf/ directory to the conf/ directory on node-2 and node-3.
+
+## Start and test your HBase cluster
 
 **Procedure**
 
 1. Use the jps command to ensure that HBase is not running.
-1. Kill HMaster, HRegionServer, and HQuorumPeer processes, if they are running.
-1. Start the cluster by running the start-hbase.sh command on node-1. Your output is similar to this:
 
+2. Kill HMaster, HRegionServer, and HQuorumPeer processes, if they are running.
+
+3. Start the cluster by running the start-hbase.sh command on node-1. 
+
+Your output is similar to this:
+```
 $ bin/start-hbase.sh![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.035.png)
 
 node-3.test.com: starting zookeeper, logging to /home/hbuser/hbase-0.98.3- hadoop2/bin/../logs/hbase-hbuser-zookeeper-node-3.test.com.out node-1.example.com: starting zookeeper, logging to /home/ hbuser/hbase-0.98.3-hadoop2/bin/../logs/hbase-hbuser-zookeeper- node-1.test.com.out
@@ -866,36 +890,40 @@ node-2.test.com: starting regionserver, logging to /home/hbuser/ hbase-0.98.3-ha
 node-2.test.com: starting master, logging to /home/hbuser/hbase-0.98.3- hadoop2/bin/../logs/hbase-hbuser-master-node2.test.com.out
 
 ZooKeeper starts first, followed by the Master, then the RegionServers, and finally the backup Masters.
+```
 
 4. Run the jps command on each node to verify that the correct processes are running on each server. Example1. node-1 jps Output
-
+```
 $ jps![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.036.png)
 
 20355 Jps
 
 20071 HQuorumPeer 20137 HMaster
+```
 
 Example 2. node-2 jps Output
-
+```
 $ jps![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.037.png)
 
 15930 HRegionServer 16194 Jps
 
 15838 HQuorumPeer 16010 HMaster
+```
 
 Example 3. node-3 jps Output
-
+```
 $ jps![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.038.png)
 
 13901 Jps
 
 13639 HQuorumPeer 13737 HRegionServer
+```
 
 ZooKeeper Process Name
 
 You might see additional Java processes running on your servers as well, if they are used for any other purposes.
 
-The HQuorumPeer process is a ZooKeeper instance which is controlled and started by HBase. If you use ZooKeeper this way, it is limited to one instance per cluster node and is appropriate for testing only. If ZooKeeper is run outside of HBase, the process is called QuorumPeer. For more about ZooKeeper configuration, including using an external ZooKeeper instance with HBase, see the zookeeper project site.
+The HQuorumPeer process is a ZooKeeper instance which is controlled and started by HBase. If you use ZooKeeper this way, it is limited to one instance per cluster node and is appropriate for testing only. If ZooKeeper is run outside of HBase, the process is called QuorumPeer. For more about ZooKeeper configuration, including using an external ZooKeeper instance with HBase, see the [zookeeper](https://hbase.apache.org/book.html#zookeeper) project site.
 
 5. Browse to the Web UI and test your new connections.
 
@@ -905,11 +933,11 @@ Web UI Port Changes
 
 In HBase newer than 0.98.x, the HTTP ports used by the HBase Web UI changed from 60010 for the Master and 60030 for each RegionServer to 16010 for the Master and 16030 for the RegionServer.
 
-<a name="_page29_x56.69_y182.93"></a>**Configuring Hive high availability**
+# Configuring Hive high availability
 
 The Apache Hive service has multiple, associated components. The active Hive components are Hive Metastore and HiveServer2. You can configure high availability for the Hive service in HDP 2.2 or later by running two or more of each of those components. The relational database that backs the Hive Metastore itself should also be made highly available using best practices defined for the database system in use and should be done after consultation with your in-house DBA.
 
-<a name="_page29_x56.69_y282.41"></a>**Add a Hive metastore component**
+## Add a Hive metastore component
 
 **Before you begin**
 
@@ -918,8 +946,10 @@ If you have ACID enabled in Hive, ensure that the Run Compactor setting is enabl
 **Procedure**
 
 1. In **Ambari Web**, browse to **Services** > **Hive**.
-1. In **Service Actions**, click the **+ Add Hive Metastore** option.
-1. Choose the host on which to install the additional Hive Metastore; then click **Confirm Add**.
+
+2. In **Service Actions**, click the **+ Add Hive Metastore** option.
+
+3. Choose the host on which to install the additional Hive Metastore; then click **Confirm Add**.
 
 **Results**
 
@@ -929,7 +959,7 @@ Ambari installs the component and reconfigures Hive to handle multiple Hive Meta
 
 Review and confirm all recommended configuration changes.
 
-<a name="_page29_x56.69_y514.81"></a>**Add a HiveServer2 component**
+## Add a HiveServer2 component
 
 **Procedure**
 
@@ -945,13 +975,13 @@ Ambari installs the additional HiveServer2 component.
 
 Review and confirm all recommended configuration changes.
 
-<a name="_page29_x56.69_y696.21"></a>**Add a WebHCat server**
+## Add a WebHCat server
 
 **Procedure**
 
 1. In **Ambari Web**, browse to the host on which you want to install another WebHCat Server.
-1. On the **Host** page, click **+Add**.
-1. Click **WebHCat** from the list.
+2. On the **Host** page, click **+Add**.
+3. Click **WebHCat** from the list.
 
 **Results**
 
@@ -961,19 +991,21 @@ Ambari installs the new server and reconfigures Hive to manage multiple Metastor
 
 Review and confirm all recommended configuration changes.
 
-<a name="_page30_x56.69_y215.93"></a>**Configuring Storm high availability**
+# Configuring Storm high availability
 
 Use Ambari to configure HA for Storm, by adding a Nimbus component.
 
 In HDP 2.3 or later, you can use Ambari to configure high availability for the Apache Storm Nimbus server by adding aan additional, standby Nimbus component.
 
-<a name="_page30_x56.69_y291.41"></a>**Add a Nimbus Component**
+## Add a Nimbus Component
 
 **Procedure**
 
 1. In **Ambari Web**, browse to **Services** > **Storm**.
-1. In **Service Actions**, click the **+ Add Nimbus** option.
-1. Click the host on which to install the additional Nimbus; then click **Confirm Add**.
+
+2. In **Service Actions**, click the **+ Add Nimbus** option.
+
+3. Click the host on which to install the additional Nimbus; then click **Confirm Add**.
 
 **Results**
 
@@ -983,48 +1015,50 @@ Ambari installs the component and reconfigures Storm to handle multiple Nimbus i
 
 Review and confirm all recommended configuration changes.
 
-<a name="_page30_x56.69_y485.13"></a>**Configuring Oozie high availability**
+# Configuring Oozie high availability
 
 To set up high availability for the Apache Oozie service in HDP 2.2 or later, you can run two or more instances of the Oozie Server component.
 
-<a name="_page30_x56.69_y548.61"></a>**Add an Oozie server component**
+## Add an Oozie server component
 
 **Before you begin**
 
 - The relational database that backs the Oozie Server should also be made highly available using best practices defined for the database system in use and should be done after consultation with your in-house DBA. Using the default installed Derby database instance is not supported with multiple Oozie Server instances; therefore, you must use an existing relational database. When using Apache Derby for the Oozie Server, you do not have the option to add Oozie Server components to your cluster.
+
 - High availability for Oozie requires the use of an external virtual IP address or load balancer to direct traffic to the Oozie servers.
 
 **Procedure**
 
 1. In **Ambari Web**, browse to the host on which you want to install another Oozie Server.
+
 2. On the **Host** page, click **+Add**.
-2. Click **Oozie Server** from the list. Ambari installs the new Oozie Server.
-2. Configure your external load balancer.
-2. Update the Oozie configuration.
-1) Browse to **Services** > **Oozie** > **Configs**.
-1) In oozie-site, add the following property values:
+
+3. Click **Oozie Server** from the list. Ambari installs the new Oozie Server.
+
+4. Configure your external load balancer.
+
+5. Update the Oozie configuration.
+
+   a) Browse to **Services** > **Oozie** > **Configs**.
+
+   b) In oozie-site, add the following property values:
 
 32**![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.027.png)
 Ambari Managing high availability![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.002.png)
 
-**oozie.zookeeper.connection.string**
+**oozie.zookeeper.connection.string** :- List of ZooKeeper hosts with ports: for example, <br>c6401.ambari.apache.org:2181, <br>c6402.ambari.apache.org:2181, <br>c6403.ambari.apache.org:2181
 
-**oozie.services.ext oozie.base.url**
+**oozie.services.ext**:- org.apache.oozie.service.ZKLocksService, <br>org.apache.oozie.service.ZKXLogStreamingService, <br>org.apache.oozie.service.ZKJobsConcurrencyService
 
-List of ZooKeeper hosts with ports: for example, c6401.ambari.apache.org:2181, c6402.ambari.apache.org:2181, c6403.ambari.apache.org:2181
+**oozie.base.url**:- http://[CLOADBALANCER\_HOSTNAME]:11000/ oozie
 
-org.apache.oozie.service.ZKLocksService, org.apache.oozie.service.ZKXLogStreamingService, org.apache.oozie.service.ZKJobsConcurrencyService
+  c) In oozie-env, uncomment the oozie\_base\_url property and change its value to point to the load balancer. export oozie\_base\_url="http://<loadbalance.hostname>:11000/oozie"
 
-http://[CLOADBALANCER\_HOSTNAME]:11000/ oozie
-
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.027.png)
-Ambari Managing high availability![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.002.png)
-
-3) In oozie-env, uncomment the oozie\_base\_url property and change its value to point to the load balancer. export oozie\_base\_url="http://<loadbalance.hostname>:11000/oozie"
 6. Restart Oozie.
-6. Update the HDFS configuration properties for the Oozie proxy user.
-1) Browse to **Services** > **HDFS** > **Configs**.
-1) In core-site, update the hadoop.proxyuser.oozie.hosts property to include the newly added Oozie Server host.
+
+7. Update the HDFS configuration properties for the Oozie proxy user. <br>
+a) Browse to **Services** > **HDFS** > **Configs**. <br>
+b) In core-site, update the hadoop.proxyuser.oozie.hosts property to include the newly added Oozie Server host.
 
 Use commas to separate multiple host names.
 
@@ -1043,10 +1077,14 @@ In Ambari 2.4.0.0, adding or removing Atlas Metadata Servers requires manually e
 **Procedure**
 
 1. In **Ambari Web**, click **Hosts**, then select the host on which to install the standby Atlas Metadata Server.
-1. On the **Summary** page of the new Atlas Metadata Server host, click **Add** > **Atlas Metadata Server**.
-1. Complete the wizard steps to add the new Atlas Metadata Server. Ambari adds the new Atlas Metadata Server in a Stopped state.
-1. On **Services**, browse to **Atlas** > **Configs** > **Advanced**.
-1. In **Advanced application-properties**, append the atlas.rest.address property with a comma and the value for the new Atlas Metadata Server.
+
+2. On the **Summary** page of the new Atlas Metadata Server host, click **Add** > **Atlas Metadata Server**.
+
+3. Complete the wizard steps to add the new Atlas Metadata Server. Ambari adds the new Atlas Metadata Server in a Stopped state.
+
+4. On **Services**, browse to **Atlas** > **Configs** > **Advanced**.
+
+5. In **Advanced application-properties**, append the atlas.rest.address property with a comma and the value for the new Atlas Metadata Server.
 
 atlas.rest.address property,http(s):[HOST\_NAME]:[PORT\_NUMBER]
 
@@ -1054,21 +1092,26 @@ The default protocol is http. If the atlas.enableTLS property is set to true, us
 
 6. Stop all running Atlas Metadata Servers.
 
-**Important:**  You must use the **Stop** command to stop the Atlas Metadata Servers. Do not use a **Restart ![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.008.png)**command. This attempts to first stop the newly added Atlas Server, which at this point does not contain any configurations in /etc/atlas/conf.
+>**Important:**
+>
+> You must use the **Stop** command to stop the Atlas Metadata Servers. Do not use a **Restart** command. This attempts to first stop the newly added Atlas Server, which at this point does not contain any configurations in /etc/atlas/conf.
 
 7. In **Ambari Web**, browse to **Services** > **Atlas**  > **Service Actions**, then, click **Start**.
 
 Ambari automatically configures the following Atlas properties in the /etc/atlas/conf/atlas-application.properties file:
 
-- atlas.server.ids
-- atlas.server.address.$id
+- atlas.server.ids<br/>
+- atlas.server.address.$id <br/>
 - atlas.server.ha.enabled
+
 8. To refresh the configuration files, restart the following services that contain Atlas hooks:
-- Hive
-- Storm
-- Falcon
-- Sqoop
+
+- Hive<br/>
+- Storm<br/>
+- Falcon<br/>
+- Sqoop<br/>
 - Oozie
+
 9. In **Services**, browse to **Actions** > **Restart All Required**.
 
 When you update the Atlas configuration settings in Ambari, Ambari marks the services that require restart. **10.**Browse to **Oozie** > **Service Actions**, then click **Restart All**.
@@ -1077,15 +1120,20 @@ Apache Oozie requires a restart after an Atlas configuration update, but may not
 
 **What to do next**
 
-Review and confirm all recommended configuration changes. **Related Information**
+Review and confirm all recommended configuration changes. 
 
-Review and confirm configuration changes Restart all required services
+**Related Information**
 
-<a name="_page32_x56.69_y492.93"></a>**Enabling Ranger admin high availability**
+Review and confirm configuration changes 
+
+Restart all required services
+
+# Enabling Ranger Admin High Availability
 
 You can configure Ranger Admin high availability (HA) with or without SSL on an Ambari-managed cluster. Please note that the configuration settings used in this section are sample values. You should adjust these settings to reflect your environment (folder locations, passwords, file names, and so on).
 
 **Related Information**
 
-Configuring Apache Ranger High Availability Review and confirm configuration changes Restart all required services
-33**![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.027.png)
+Configuring Apache Ranger High Availability
+Review and confirm configuration changes
+Restart all required services
