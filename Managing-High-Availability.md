@@ -38,48 +38,48 @@ If you attempt to add a second Collector to the cluster without first switching 
 1. Then, re-add the Collector.
 
 **Example**
-
+```
 Traceback (most recent call last):![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.005.png)
 
 File ![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.006.png)
 
-` `"/var/lib/ambari-agent/cache/common-services/AMBARI\_METRICS/0.1.0/package/ scripts/metrics\_collector.py", line 150, in <module>
+"/var/lib/ambari-agent/cache/common-services/AMBARI\_METRICS/0.1.0/package/ scripts/metrics\_collector.py", line 150, in <module>
 
-` `AmsCollector().execute()
+AmsCollector().execute()
 
 File
 
-` `"/usr/lib/python2.6/site-packages/resource\_management/libraries/script/
+"/usr/lib/python2.6/site-packages/resource\_management/libraries/script/
 
 script.py", line 313, in execute
 
-` `method(env)
+method(env)
 
 File "/var/lib/ambari-agent/cache/common-services/AMBARI\_METRICS/0.1.0/package/ scripts/metrics\_collector.py", line 48, in start self.configure(env, action = 'start') # for security File
 
-` `"/usr/lib/python2.6/site-packages/resource\_management/libraries/script/
+"/usr/lib/python2.6/site-packages/resource\_management/libraries/script/
 
 script.py", line 116, in locking\_configure original\_configure(obj, \*args,
 
-` `\*\*kw)
+\*\*kw)
 
 File
 
-` `"/var/lib/ambari-agent/cache/common-services/AMBARI\_METRICS/0.1.0/package/ scripts/metrics\_collector.py", line 42, in configure raise
+"/var/lib/ambari-agent/cache/common-services/AMBARI\_METRICS/0.1.0/package/ scripts/metrics\_collector.py", line 42, in configure raise
 
 Fail("AMS in embedded mode cannot have more than 1 instance.
 
 Delete all but 1 instances or switch to Distributed mode ")
 
-` `resource\_management.core.exceptions.
+resource\_management.core.exceptions.
 
 Fail: AMS in embedded mode cannot have more than 1 instance.
 
 Delete all but 1 instances or switch to Distributed mode
 
-<a name="_page4_x56.69_y338.33"></a>**Configuring NameNode high availability**
+## Configuring NameNode high availability
 
-<a name="_page4_x56.69_y371.81"></a>**Enable NameNode high availability**
+### Enable NameNode high availability
 
 To ensure that another NameNode in your cluster is always available if the active NameNode host fails, you should enable and configure NameNode high availability on your cluster using Ambari Web.
 
@@ -100,7 +100,7 @@ The **Enable HA wizard** describes the set of automated and manual steps you mus
 
 You use this Nameservice ID instead of the NameNode FQDN after HA is set up.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.007.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/0ee6ee26-6266-4e0a-b06c-0cd3c1c9400e)
 
 If you are using Hive, you must manually change the Hive Metastore FS root to point to the Nameservice URI instead of the NameNode URI, as follows:
 
