@@ -132,8 +132,10 @@ Successfully updated the following locations... Updated X records in SDS table
 >The Hive configuration path for a default HDP 2.2.x or earlier stack is /etc/hive/conf
 
   c. Adjust the ZooKeeper Failover Controller retries setting for your environment.
+
    
     i. Browse to **Services** > **HDFS** > **Configs** > **Advanced core-site**.
+
 
     d. Set ha.failover-controller.active-standby-elector.zk.op.retries=120.
 
@@ -256,7 +258,7 @@ When JournalNodes have initialized, click **Next**.
 
 When all services have re-started, click **Next**.
 
-**10.**On **Manual Steps Required: Bootstrap Standby NameNode**, complete each step, using the instructions on the page.
+10. On **Manual Steps Required: Bootstrap Standby NameNode**, complete each step, using the instructions on the page.
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/fa207ef3-dde7-468c-97ff-c06ae919282e)
 
@@ -721,7 +723,7 @@ For Ambari 2.6.0 and higher, config.sh is not supported and will fail. Use confi
 
 7. Save the yarn-site.json file and set that configuration against the Ambari Server. /var/lib/ambari-server/resources/scripts/configs.py set [AMBARI\_SERVER] [CLUSTER\_NAME] yarn-site yarn- site.json
 
-8. Using the Ambari API, delete the ResourceManager host component for the host that you are deleting. curl --user admin:admin -i -H "X-Requested-By: ambari" -X DELETE http://ambari.server:8080/api/v1/clusters/ cluster.name/hosts/hostname/host\_components/RESOURCEMANAGER
+8. Using the Ambari API, delete the ResourceManager host component for the host that you are deleting. curl --user admin:admin -i -H "X-Requested-By: ambari" -X DELETE http:// ambari.server:8080/api/v1/clusters/ cluster.name/hosts/hostname/host\_components/RESOURCEMANAGER
 
 9. In **Ambari Web**, start the ZooKeeper service.
 
@@ -933,7 +935,7 @@ The HQuorumPeer process is a ZooKeeper instance which is controlled and started 
 
 5. Browse to the Web UI and test your new connections.
 
-You should be able to connect to the UI for the Master http://node-1.test.com:16010/ or the standby master at http://node-2.test.com:16010/. If you can connect through localhost but not from another host, check your firewall rules. You can see the web UI for each of the RegionServers at port 16030 of their IP addresses, or by clicking their links in the web UI for the Master.
+You should be able to connect to the UI for the Master http: //node-1.test.com:16010/ or the standby master at http: //node-2.test.com:16010/. If you can connect through localhost but not from another host, check your firewall rules. You can see the web UI for each of the RegionServers at port 16030 of their IP addresses, or by clicking their links in the web UI for the Master.
 
 Web UI Port Changes
 
@@ -1128,9 +1130,9 @@ Review and confirm all recommended configuration changes.
 
 **Related Information**
 
-Review and confirm configuration changes 
+[Review and confirm configuration changes](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/managing-and-monitoring-ambari/content/amb_review_and_confirm_configuration_changes.html) 
 
-Restart all required services
+[Review and confirm configuration changes](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/managing-and-monitoring-ambari/content/amb_restart_all_required_services.html)
 
 # Enabling Ranger Admin High Availability
 
@@ -1138,8 +1140,8 @@ You can configure Ranger Admin high availability (HA) with or without SSL on an 
 
 **Related Information**
 
-Configuring Apache Ranger High Availability
+[Configuring Apache Ranger High Availability](https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/fault-tolerance/content/configuring_apache_ranger_high_availability.html)
 
-Review and confirm configuration changes
+[Review and confirm configuration changes](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/managing-and-monitoring-ambari/content/amb_review_and_confirm_configuration_changes.html)
 
-Restart all required services
+[Restart All Required Services](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/managing-and-monitoring-ambari/content/amb_restart_all_required_services.html)
