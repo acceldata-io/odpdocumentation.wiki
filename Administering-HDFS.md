@@ -1208,12 +1208,14 @@ su -l knox -c "/usr/hdp/current/knox-server/bin/gateway.sh start"
 ```
 su - zookeeper -c "export ZOOCFGDIR=/usr/hdp/current/zookeeper-server/ 
 conf ; export ZOOCFG=zoo.cfg; source /usr/hdp/current/zookeeper-server/ 
-conf/zookeeper-env.sh ; /usr/hdp/current/zookeeper-server/bin/zkServer.sh  start"
+conf/zookeeper-env.sh ; /usr/hdp/current/zookeeper-server/bin/zkServer.sh  
+start"
 ```
 4. Start HDFS
 - If you are running NameNode HA (High Availability), start the JournalNodes by executing these commands on the JournalNode host machines:
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-journalnode/../hadoop/sbin/ <br/>hadoop-daemon.sh start journalnode"
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-journalnode/../hadoop/sbin/ 
+hadoop-daemon.sh start journalnode"
 ```
 where $HDFS\_USER is the HDFS user. For example, hdfs.
 
@@ -1226,41 +1228,50 @@ hadoop-daemon.sh start namenode"
 
 - If you are running NameNode HA, start the ZooKeeper Failover Controller (ZKFC) by executing the following command on all NameNode machines. The starting sequence of the ZKFCs determines which NameNode will become Active.
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/ hadoop-daemon.sh start zkfc"
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/ 
+hadoop-daemon.sh start zkfc"
 ```
 
 - If you are not running NameNode HA, execute the following command on the Secondary NameNode host machine. If you are running NameNode HA, the Standby NameNode takes on the role of the Secondary NameNode.
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/ hadoop-daemon.sh start secondarynamenode"!
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/ 
+hadoop-daemon.sh start secondarynamenode"!
 ```
 - Execute these commands on all DataNodes:
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-datanode/../hadoop/sbin/ hadoop-daemon.sh start datanode"
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-datanode/../hadoop/sbin/ 
+hadoop-daemon.sh start datanode"
 ```
 
 5. Start YARN
 
 - Execute this command on the ResourceManager host machine(s):
 ```
-su -l yarn -c "/usr/hdp/current/hadoop-yarn-resourcemanager/sbin/yarn- daemon.sh start resourcemanager"
+su -l yarn -c "/usr/hdp/current/hadoop-yarn-resourcemanager/sbin/yarn- 
+daemon.sh start resourcemanager"
 ```
 - Execute this command on the History Server host machine:
 ```
-su -l mapred -c "/usr/hdp/current/hadoop-mapreduce-historyserver/sbin/ mr-jobhistory-daemon.sh start historyserver"
+su -l mapred -c "/usr/hdp/current/hadoop-mapreduce-historyserver/sbin/ 
+mr-jobhistory-daemon.sh 
+start historyserver"
 ```
 - Execute this command on the timeline server:
 ```
-su -l yarn -c "/usr/hdp/current/hadoop-yarn-timelineserver/sbin/yarn- daemon.sh start timelineserver"
+su -l yarn -c "/usr/hdp/current/hadoop-yarn-timelineserver/sbin/yarn- 
+daemon.sh start timelineserver"
 ```
 - Execute this command on all NodeManagers:
 ```
-su -l yarn -c "/usr/hdp/current/hadoop-yarn-nodemanager/sbin/yarn- daemon.sh start nodemanager"
+su -l yarn -c "/usr/hdp/current/hadoop-yarn-nodemanager/sbin/yarn- 
+daemon.sh start nodemanager"
 ```
 6. Start HBase
 
 - Execute this command on the HBase Master host machine:
 ```
-su -l hbase -c "/usr/hdp/current/hbase-master/bin/hbase-daemon.sh start  master; sleep 25"
+su -l hbase -c "/usr/hdp/current/hbase-master/bin/hbase-daemon.sh 
+start  master; sleep 25"
 ```
 - Execute this command on all RegionServers:
 ```
@@ -1272,11 +1283,12 @@ start regionserver"
 7. Start the Hive Metastore. On the Hive Metastore host machine, execute the following commands:
 ```
 su $HIVE\_USER 
-
-nohup /usr/hdp/current/hive-metastore/bin/hive --service metastore>/var/ log/hive/hive.out 2>/var/log/hive/hive.log &
-
-Where $HIVE\_USER is the Hive user. For example,hive.
+nohup /usr/hdp/current/hive-metastore/bin/hive --service metastore>/var/ 
+log/hive/hive.out 2>/var/log/hive/hive.log &
 ```
+
+Where $HIVE\_USER is the Hive user. For example, hive.
+
 
 8. Start HiveServer2. On the Hive Server2 host machine, execute the following commands:
 ```
@@ -1304,9 +1316,9 @@ This command starts several subprocesses corresponding to the different Hue comp
 11. Start Storm services using a process controller, such as supervisord. For example, to start the storm-nimbus service:
 ```
 sudo /usr/bin/supervisorctl 
-
-storm-drpc RUNNING pid 9801, uptime 0:05:05 storm-nimbus STOPPED Dec 01 06:18 PM storm-ui RUNNING pid 9800, uptime 0:05:05 supervisor> start storm-nimbus
-
+storm-drpc RUNNING pid 9801, uptime 0:05:05 storm-nimbus 
+STOPPED Dec 01 06:18 PM storm-ui RUNNING pid 9800, 
+uptime 0:05:05 supervisor> start storm-nimbus
 storm-nimbus: started
 ```
 
