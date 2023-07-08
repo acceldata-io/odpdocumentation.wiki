@@ -221,7 +221,7 @@ To configure LDAP integration against IPA using the cli wizard:
 **Search Base** | cn=accounts,dc=hortonworks,dc=site
 **Referral method*** | follow
 **Bind anonymously*** | true
-**Bind DN:** uid=ldapbind,cn=users,cn=accounts,dc=hortonworks,dc=site 
+**Bind DN:** | uid=ldapbind,cn=users,cn=accounts,dc=hortonworks,dc=site 
 **Bind DN Password:** |
 **Handling behavior for username collisions:** | convert
 **Force lower-case user names** | true
