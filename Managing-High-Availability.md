@@ -125,12 +125,6 @@ The output looks similar to:
 
 Successfully updated the following locations... Updated X records in SDS table 
 
->**Important**
->
->The Hive configuration path for a default HDP 2.3.x or later stack is /etc/hive/conf/conf.server
->
->The Hive configuration path for a default HDP 2.2.x or earlier stack is /etc/hive/conf
-
   c. Adjust the ZooKeeper Failover Controller retries setting for your environment.
 
    
@@ -745,7 +739,7 @@ Review and confirm all recommended configuration changes.
 
 Ambari enables simple setup of multiple HBase Masters.
 
-To help you achieve redundancy for high availability in a production environment, Apache HBase supports deployment of multiple HBase Masters in a cluster. If you are working in an HDP 2.2 or later environment, Apache Ambari enables simple setup of multiple HBase Masters. Hortonworks recommends that you use Ambari to configure multiple HBase Masters.
+To help you achieve redundancy for high availability in a production environment, Apache HBase supports deployment of multiple HBase Masters in a cluster. Acceldata recommends that you use Ambari 2.7.6 to configure multiple HBase Masters.
 
 During the Apache HBase service installation and depending on your component assignment, Ambari installs and configures one HBase Master component and multiple RegionServer components. To configure high availability for the HBase service, you can run two or more HBase Master components. HBase uses ZooKeeper for coordination of the active Master in a cluster running two or more HBase Masters. This means, when active HBase Master fails, the client will be automatically routed to standby Master.
 
@@ -943,7 +937,7 @@ In HBase newer than 0.98.x, the HTTP ports used by the HBase Web UI changed from
 
 # Configuring Hive high availability
 
-The Apache Hive service has multiple, associated components. The active Hive components are Hive Metastore and HiveServer2. You can configure high availability for the Hive service in HDP 2.2 or later by running two or more of each of those components. The relational database that backs the Hive Metastore itself should also be made highly available using best practices defined for the database system in use and should be done after consultation with your in-house DBA.
+The Apache Hive service has multiple, associated components. The active Hive components are Hive Metastore and HiveServer2. The relational database that backs the Hive Metastore itself should also be made highly available using best practices defined for the database system in use and should be done after consultation with your in-house DBA.
 
 ## Add a Hive metastore component
 
@@ -1003,7 +997,7 @@ Review and confirm all recommended configuration changes.
 
 Use Ambari to configure HA for Storm, by adding a Nimbus component.
 
-In HDP 2.3 or later, you can use Ambari to configure high availability for the Apache Storm Nimbus server by adding aan additional, standby Nimbus component.
+In ODP 3.2.2.0 or later, you can use Ambari to configure high availability for the Apache Storm Nimbus server by adding an additional, standby Nimbus component.
 
 ## Add a Nimbus Component
 
