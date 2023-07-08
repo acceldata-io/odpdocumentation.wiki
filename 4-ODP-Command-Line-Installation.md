@@ -1,4 +1,4 @@
-# 1. Preparing to Manually Install ODP 
+# 1. Preparing to Install ODP Manually 
 
 This chapter describes how to prepare to install Open source Data Platform (ODP) manually. You must complete the following tasks before you deploy Hadoop cluster using ODP: 
 
