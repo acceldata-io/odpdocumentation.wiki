@@ -19,7 +19,9 @@ Make sure the appropriate properties are defined in the hdfs-site.xml file and y
 
 <name>dfs.hosts.exclude</name> 
 
-<value><HADOOP\_CONF\_DIR>/dfs.exclude</value>  <final>true</final> 
+<value><HADOOP\_CONF\_DIR>/dfs.exclude</value>  
+
+<final>true</final> 
 
 </property> 
 ```
