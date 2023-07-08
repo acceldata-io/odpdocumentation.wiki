@@ -4,7 +4,7 @@ Ambari web provides a wizard-driven user experience that enables you to configur
 
 Ambari web provides a wizard-driven user experience that enables you to configure high availability of the components that support services across the stack. High availability is assured through establishing active and standby components. In the event that the active component fails or becomes unavailable, the standby component is available. After configuring high availability for a service, Ambari enables you to manage and disable (roll back) high availability of components in that service.
 
-<a name="_page2_x56.69_y255.53"></a>**Enabling AMS high availability**
+## Enabling AMS high availability
 
 Make AMS highly available by switching AMS to distributed mode and adding a second, standby Metrics Collector.
 
@@ -21,7 +21,7 @@ You must deploy AMS in distributed, not embedded mode.
 1. In **Ambari Web**, browse to the host where you would like to install another collector.
 1. On the **Host** page, click **+Add**.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.003.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/6e328837-beed-4f95-8685-c2e07bad49a6)
 
 3. Click **Metrics Collector** from the **+Add** list.
 
@@ -29,7 +29,7 @@ Ambari installs the new Metrics Collector and configures Ambari Metrics for HA. 
 
 4. In **Ambari Web** > **Components**, start the new Collector component.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.004.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/d59fb353-0063-42c6-8131-5b03d83d0f5d)
 
 If you attempt to add a second Collector to the cluster without first switching AMS to distributed mode, the collector will install but will not be able to be started. To resolve this:
 
