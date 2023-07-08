@@ -371,14 +371,15 @@ hadoop distcp -f hdfs://nn1:8020/srclist hdfs://nn2:8020/destination
 ```
 Where srclist contains:
 ```
-hdfs://nn1:8020/source/a  <br/>
+hdfs://nn1:8020/source/a 
 hdfs://nn1:8020/source/b
 ```
 DistCp from HDP-1.3.x to HDP-2.x
 
 When using DistCp to copy from a HDP-1.3.x cluster to a HDP-2.x cluster, the format is:
 ```
-hadoop distcp hftp://<hdp 1.3.x namenode host>:50070/<folder path of source>  <br/>
+hadoop distcp hftp://<hdp 1.3.x namenode host>:50070/
+<folder path of source> 
 hdfs://<hdp 2.x namenode host>/<folder path of target>
 ```
 Here is an example of a DistCp copy from HDP 1.3.0 to HDP-2.0:
@@ -414,16 +415,23 @@ The -update and -overwrite options warrant further discussion, since their handl
 
 Consider a copy from /source/first/ and /source/second/ to /target/, where the source paths have the following contents:
 ```
-hdfs://nn1:8020/source/first/1 <br/>hdfs://nn1:8020/source/first/2 <br/> hdfs://nn1:8020/source/second/10 <br/> hdfs://nn1:8020/source/second/20
+hdfs://nn1:8020/source/first/1 
+hdfs://nn1:8020/source/first/2 
+hdfs://nn1:8020/source/second/10 
+hdfs://nn1:8020/source/second/20
 ```
 
 When DistCp is invoked without -update or -overwrite, the DistCp defaults would create directories first/ and second/, under /target. Thus:
 ```
-distcp hdfs://nn1:8020/source/first hdfs://nn1:8020/source/second <br/>hdfs:// nn2:8020/target
+distcp hdfs://nn1:8020/source/first hdfs://nn1:8020/source/second 
+hdfs:// nn2:8020/target
 ```
 would yield the following contents in /target:
 
-hdfs://nn2:8020/target/first/1 <br/>hdfs://nn2:8020/target/first/2 <br/>hdfs://nn2:8020/target/second/10 <br/>hdfs://nn2:8020/target/second/20
+hdfs://nn2:8020/target/first/1 
+hdfs://nn2:8020/target/first/2 
+hdfs://nn2:8020/target/second/10 
+hdfs://nn2:8020/target/second/20
 
 When either -update or -overwrite is specified, the contents of the source directories are copied to the target, and not the source directories themselves. Thus:
 ```
@@ -431,7 +439,10 @@ distcp -update hdfs://nn1:8020/source/first hdfs://nn1:8020/source/second  hdfs:
 ```
 would yield the following contents in /target:
 ```
-hdfs://nn2:8020/target/1 <br/>hdfs://nn2:8020/target/2<br/> hdfs://nn2:8020/target/10<br/> hdfs://nn2:8020/target/20
+hdfs://nn2:8020/target/1 
+hdfs://nn2:8020/target/2 
+hdfs://nn2:8020/target/10 
+hdfs://nn2:8020/target/20
 ```
 
 By extension, if both source folders contained a file with the same name ("0", for example), then both sources would map an entry to /target/0 at the destination. Rather than permit this conflict, DistCp will abort.
@@ -443,16 +454,23 @@ distcp hdfs://nn1:8020/source/first hdfs://nn1:8020/source/second hdfs:// nn2:80
 
 With sources/sizes:
 ```
-hdfs://nn1:8020/source/first/1 32 <br/>hdfs://nn1:8020/source/first/2 <br/>
-hdfs://nn1:8020/source/second/10 64 <br/>hdfs://nn1:8020/source/second/20 
+hdfs://nn1:8020/source/first/1 32 
+hdfs://nn1:8020/source/first/2 
+hdfs://nn1:8020/source/second/10 64 
+hdfs://nn1:8020/source/second/20 
 ```
 And destination/sizes:
 ```
-hdfs://nn2:8020/target/1 32 <br/>hdfs://nn2:8020/target/10 32 <br/>hdfs://nn2:8020/target/20 64
+hdfs://nn2:8020/target/1 32 
+hdfs://nn2:8020/target/10 32 
+hdfs://nn2:8020/target/20 64
 ```
 Will effect:
 ```
-hdfs://nn2:8020/target/1 32<br/> hdfs://nn2:8020/target/2 32 <br/>hdfs://nn2:8020/target/10 64 <br/>hdfs://nn2:8020/target/20 32
+hdfs://nn2:8020/target/1 32
+hdfs://nn2:8020/target/2 32 
+hdfs://nn2:8020/target/10 64 
+hdfs://nn2:8020/target/20 32
 ```
 1 is skipped because the file-length and contents match. 2 is copied because it does not exist at the target. 10 and 20 are overwritten because the contents don’t match the source.
 
@@ -588,24 +606,29 @@ dfs.ha.namenodes.HAA = nn1,nn2
 
 - In Cluster A: 
 
-dfs.namenode.rpc-address.HAB.nn1 = <NN1\_fqdn>:8020  <br/>
+dfs.namenode.rpc-address.HAB.nn1 = <NN1\_fqdn>:8020  
 dfs.namenode.rpc-address.HAB.nn2 = <NN2\_fqdn>:8020
 
 - In Cluster B:
 
-dfs.namenode.rpc-address.HAA.nn1 = <NN1\_fqdn>:8020  <br/>
+dfs.namenode.rpc-address.HAA.nn1 = <NN1\_fqdn>:8020 
 dfs.namenode.rpc-address.HAA.nn2 = <NN2\_fqdn>:8020
 
 5. Add the following properties to enable distcp over WebHDFS and secure WebHDFS:
 
 - In Cluster A:
 
-dfs.namenode.http-address.HAB.nn1 = <NN1_fqdn>:50070 <br/>dfs.namenode.http-address.HAB.nn2 = <NN2_fqdn>:50070<br/> dfs.namenode.https-address.HAB.nn1 = <NN1_fqdn>:50470<br/> dfs.namenode.https-address.HAB.nn2 = <NN2_fqdn>:50470
+dfs.namenode.http-address.HAB.nn1 = <NN1_fqdn>:50070 
+dfs.namenode.http-address.HAB.nn2 = <NN2_fqdn>:50070
+dfs.namenode.https-address.HAB.nn1 = <NN1_fqdn>:50470
+dfs.namenode.https-address.HAB.nn2 = <NN2_fqdn>:50470
 
 - In Cluster B:
 
-dfs.namenode.http-address.HAA.nn1 = <NN1_fqdn>:50070 <br/>dfs.namenode.http-address.HAA.nn2 = <NN2_fqdn>:50070
-<br/>dfs.namenode.https-address.HAA.nn1 = <NN1_fqdn>:50470 <br/>dfs.namenode.https-address.HAA.nn2 = <NN2_fqdn>:50470
+dfs.namenode.http-address.HAA.nn1 = <NN1_fqdn>:50070 
+dfs.namenode.http-address.HAA.nn2 = <NN2_fqdn>:50070
+dfs.namenode.https-address.HAA.nn1 = <NN1_fqdn>:50470
+dfs.namenode.https-address.HAA.nn2 = <NN2_fqdn>:50470
 
 6. Add the dfs.client.failover.proxy.provider.<cluster> property:
 
@@ -1362,7 +1385,7 @@ Before performing any upgrades or uninstalling software, stop all of the Hadoop 
 
 1. Stop Ranger. Execute the following commands on the Ranger host machine:
 ```
-sudo service ranger-admin stop <br/>
+sudo service ranger-admin stop 
 sudo service ranger-usersync stop
 ```
 
@@ -1445,7 +1468,9 @@ where $HDFS\_USER is the HDFS user. For example, hdfs.
 
 9. Stop ZooKeeper. Execute this command on the ZooKeeper host machine(s):
 ```
-su - zookeeper -c "export ZOOCFGDIR=/usr/hdp/current/zookeeper-server/ <br/>conf ; export ZOOCFG=zoo.cfg; source /usr/hdp/current/zookeeper-server/ <br/>conf/zookeeper-env.sh ; /usr/hdp/current/zookeeper-server/bin/zkServer.sh  stop"
+su - zookeeper -c "export ZOOCFGDIR=/usr/hdp/current/zookeeper-server/
+conf ; export ZOOCFG=zoo.cfg; source /usr/hdp/current/zookeeper-server/
+conf/zookeeper-env.sh ; /usr/hdp/current/zookeeper-server/bin/zkServer.sh  stop"
 ```
 
 10. Stop Hue. Execute the following command:
@@ -1455,15 +1480,20 @@ su - zookeeper -c "export ZOOCFGDIR=/usr/hdp/current/zookeeper-server/ <br/>conf
 
 11. Start Storm services using a process controller, such as supervisor. For example, to stop the storm-nimbus service:
 ```
-sudo /usr/bin/supervisorctl <br/>
-storm-drpc RUNNING pid 9801, uptime 0:03:20 <br/> storm-nimbus RUNNING pid 9802, uptime 0:03:20 <br/> storm-ui RUNNING pid 9800, uptime 0:03:20 <br/>supervisor> stop storm-nimbus<br/> storm-nimbus: stopped
+sudo /usr/bin/supervisorctl 
+storm-drpc RUNNING pid 9801, uptime 0:03:20 
+storm-nimbus RUNNING pid 9802, uptime 0:03:20 
+storm-ui RUNNING pid 9800, uptime 0:03:20 
+supervisor> stop storm-nimbus
+storm-nimbus: stopped
 ```
 
 where $STORM\_USER is the operating system user that installed Storm. For example, storm. 
 
 12. Stop Kafka. Execute this command on the Kafka host machine(s):
 ```
-su $KAFKA\_USER <br/>/usr/hdp/current/kafka-broker/bin/kafka stop
+su $KAFKA\_USER 
+/usr/hdp/current/kafka-broker/bin/kafka stop
 ```
 
 where$KAFKA\_USER is the operating system user that installed Kafka. For example, Kafka. 
