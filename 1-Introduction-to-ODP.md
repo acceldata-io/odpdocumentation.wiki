@@ -13,7 +13,7 @@ Acceldata supports the Open-Source Data Platform. To use the Acceldata supported
 
 The following image displays the architecture of ODP. 
 
-![](https://github.com/acceldata-io/odpdocumentation/blob/main/myarch.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/fb50ce12-b542-4a3b-ae12-e66279451d7b)
 
 # Open Source Data Platform Specifications
 
