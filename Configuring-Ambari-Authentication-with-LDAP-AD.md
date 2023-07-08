@@ -50,22 +50,24 @@ Prompt | Description
 **Bind anonymously*** | If true, bind to the LDAP server anonymously. If false, bind to the LDAP server non-anonymously.
 **Bind DN*:** | If you set Bind anonymously to false, enter the Distinguished Name (“DN”) for the LDAP service account that can be used to search. This account should exist in LDAP and have sufficient privilege to search the directory tree, but does not require any administrative or login privileges.
 **Bind DN Password*:** | Enter the password for your LDAP manager DN. If this password eventually expires or gets changed in the LDAP server, it should be updated here also.
-**Handling behavior for username collisions*:** | When Ambari finds duplicate user accounts, what strategy should Ambari use. (convert/skip). <br/><br/> **Skip** <br/><br/> Avoids importing any users from ldap that already exist as local users. <br/><br/> **Convert** <br/><br/> Merges the lists of local and ldap user credentials. In this case, the default username "admin" allows login with either the local password or the ldap
-password. Further, the Convert option prevents managing the local users overlapped with ldap users. <br/><br/> To avoid overlapping local users with ldap users, choose the SKIP option. If you choose the Convert option, consider changing the default password for potentially overlapped local users, before running ldap sync
+**Handling behavior for username collisions*:** | When Ambari finds duplicate user accounts, what strategy should Ambari use. (convert/skip). <br/><br/> **Skip** <br/><br/> Avoids importing any users from ldap that already exist as local users. <br/><br/> **Convert** <br/><br/> Merges the lists of local and ldap user credentials. In this case, the default username "admin" allows login with either the local password or the ldap password. Further, the Convert option prevents managing the local users overlapped with ldap users. <br/><br/> To avoid overlapping local users with ldap users, choose the SKIP option. If you choose the Convert option, consider changing the default password for potentially overlapped local users, before running ldap sync
 **Force lower-case user names**| Standardizes all username characters on lowercase, such that Admin==admin.
 **Results from LDAP are paginated when requested** | Determines when pagination should be used when reading responses to ldapsearch operations. Generally, we recommend pagination for large Active Directory trees. You should ensure that your LDAP implementations support pagination.
 **Disable endpoint identification during SSL handshake.** | This option is available in Ambari 2.7.3+ and can be used to bypass the newer java requirements that the certificate of the LDAP server contains the IP of the server as a SAN. Equivalent of passing in this flag on jvm startup options: - Dcom.sun.jndi.ldap.object.disableEndpointIdentification=true
+
+# Preparing for LDAPS integration
 
 **About this task**
 
 If the LDAP server has has a certificate signed by a "well known" CA, no further action is needed as the default Java truststore contains a list of public CAs. If you are using an organizational CA or self-signed certificate, there are two ways of meeting this requirement:
 
-1) Tell Ambari to use a custom truststore that already contains the certificate of the CA that signed the LDAP host certificate. The ambari-server setup-ldap cli utility provides options that support secure and custom truststores, but the custom truststore must be created in advance and available for Ambari to use. The ambari-server setup-ldap cli utility provides options that support secure and custom truststores, but the custom truststore must be created in advance and available for Ambari to use.
-1) Import the public certificate of the CA that signed the LDAP host certificate into the default Java truststore. ($JAVA\_HOME/jre/lib/security/cacerts) This option may be less secure if the LDAP server uses a self-signed certificate that will become a trusted CA by all processes running on the Ambari host. In addition, since the default Java truststore is tied to the specific version of Java, updating the Java version will require the CA cert to be reconfigured into the newer Java's truststore.
+A) Tell Ambari to use a custom truststore that already contains the certificate of the CA that signed the LDAP host certificate. The ambari-server setup-ldap cli utility provides options that support secure and custom truststores, but the custom truststore must be created in advance and available for Ambari to use. The ambari-server setup-ldap cli utility provides options that support secure and custom truststores, but the custom truststore must be created in advance and available for Ambari to use.
 
-**Note:![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.004.png)**
+B) Import the public certificate of the CA that signed the LDAP host certificate into the default Java truststore. ($JAVA\_HOME/jre/lib/security/cacerts) This option may be less secure if the LDAP server uses a self-signed certificate that will become a trusted CA by all processes running on the Ambari host. In addition, since the default Java truststore is tied to the specific version of Java, updating the Java version will require the CA cert to be reconfigured into the newer Java's truststore.
 
-The truststore information is still stored in the ambari.properties file, and not the ambari database along with the remaining LDAP settings. Configuring a custom truststore of modifying the existing truststore requires a restart of the Ambari server, for the settings to take effect.
+>**Note**:
+>
+>The truststore information is still stored in the ambari.properties file, and not the ambari database along with the remaining LDAP settings. Configuring a custom truststore of modifying the existing truststore requires a restart of the Ambari server, for the settings to take effect.
 
 **Before you begin**
 
@@ -76,44 +78,51 @@ Path A - Use a Custom Truststore
 - If you are using Active Directory as your LDAP provider, obtain the public certificate of the CA that signed the AD certificate and create a new truststore to import the CA cert (or the ldap host if self-signed) into.
 
 If necessary, convert the SSL certificate to X.509 format:
-
+```
 openssl x509 -in ad-ca.pem -out ad-ca.crt![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.005.png)
 
 $JAVA\_HOME/bin/keytool -import -trustcacerts -alias root -file $PATH\_TO\_YOUR\_LDAPS\_CERT -keystore /etc/security/ldaps-truststore.jks
+```
 
 when prompted, enter a password. you will use this during setup.
 
 - If you are using FreeIPA as your LDAP provider and have registered the ipa-client on the Ambari host with the same IPA instance, a preconfigured truststore that contains the “well-known” CAs alongside IPA’s CA public cert should exist in /etc/pki/java/cacerts You can verify this by listing the contents of this file.
-
+```
 $JAVA\_HOME/bin/keytool -list -keystore /etc/pki/java/cacerts -storepass  changeit | ![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.006.png)
 
 grep ipaca
+```
 
 Path B - Import to default Java truststore
 
 You can Import an SSL certificate to the existing keystore, such as the default jre certificates store, by typing the following command after setting your JAVA\_HOME:
 
 If necessary, convert the SSL certificate to X.509 format:
-
+```
 openssl x509 -in slapd.pem -out slapd.crt ![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.007.png)
 
 $JAVA\_HOME/bin/keytool -import -trustcacerts -file slapd.crt -keystore $JAVA\_HOME/jre/lib/security/cacerts
+```
 
-**Note:**  Be sure to restart Ambari server to have it pick up the modified truststore.![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.004.png)
+>**Note:**
+>
+> Be sure to restart Ambari server to have it pick up the modified truststore.
 
 **Procedure**
 
 1. On the Ambari Server host, run ambari-server setup-ldap and respond to each prompt.
-1. If you set Use SSL\* = true, the following prompt appears: Do you want to provide custom TrustStore for Ambari?:
-1. If you are using IPA and have installed the ipa-client and registered the Ambari host with IPA, type y. When you select this option, enter:
+
+2. If you set Use SSL\* = true, the following prompt appears: Do you want to provide custom TrustStore for Ambari?:
+
+3. If you are using IPA and have installed the ipa-client and registered the Ambari host with IPA, type y. When you select this option, enter:
+
 - At the TrustStore type prompt, enter jks.
+
 - At the Path to TrustStore file prompt, enter /etc/pki/java/cacerts
+
 - At the Password for TrustStore prompt, type changeit, unless you changed it, in which case you should provide the current password.
+
 4. If you AD/LDAP and have precreated a custom truststore using the steps above, type y.
-
-6**![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.003.png)
-
-Configuring Ambari Authentication with LDAP/AD Active Directory LDAP setup example![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.002.png)
 
 When you select this option, enter:
 
@@ -123,9 +132,10 @@ When you select this option, enter:
 At the Password for TrustStore prompt, type the password that you defined for the keystore.
 
 5. Review your settings and if they are correct, select y.
-5. Start or restart the Ambari server. ambari-server restart
 
-<a name="_page6_x56.69_y179.06"></a>**Active Directory LDAP setup example**
+6. Start or restart the Ambari server. ambari-server restart
+
+# Active Directory LDAP setup example
 
 If the users for whom you want to enable authentication into Ambari UI are stored in Active Directory, you should configure Ambari to integrate directly against your AD instance. Selecting AD as an LDAP type helps the wizard configure some smarter defaults for the the attribute values that tend to work in most AD instances.
 
@@ -138,81 +148,42 @@ To configure LDAP integration against AD using the cli wizard:
 **Procedure**
 
 1. Run ambari-server setup-ldap on the Ambari server host.
-1. Provide the following information about your domain.
+2. Provide the following information about your domain.
 
-**Prompt Example value for AD Please select the type of LDAP you want to use :** AD
-
-**Primary URL Host\*** ad.hortonworks.site **Primary URL Port** 636
-
-**Secondary URL Host (optional)**
-
-**Secondary URL Port (optional)**
-
-**Use SSL\*** true
-
-**Do you want to provide custom TrustStore for** n
-
-**Ambari [y/n]**
-
-**TrustStore type** jks
-
-**Path to TrustStore**
-
-**Password for TrustStore**
-
-**User object class** user
-
-**User name attribute\*** sAMAccountName
-
-**Group object class\*** group
-
+**Prompt** | **Example value for AD** 
+--|--
+**Please select the type of LDAP you want to use :** | AD
+**Primary URL Host\*** | ad.hortonworks.site 
+**Primary URL Port** | 636
+**Secondary URL Host (optional)** |
+**Secondary URL Port (optional)** |
+**Use SSL*** | true
+**Do you want to provide custom TrustStore for Ambari [y/n]** | n
+**TrustStore type** | jks
+**Path to TrustStore** |
+**Password for TrustStore** | 
+**User object class** | user
+**User name attribute*** | sAMAccountName
+**Group object class*** | group
 **Group name attribute\*** cn
-
-**Group member attribute\*** member
-
-**Distinguished name attribute\*** distinguishedName
-
-**Search Base** CN=Users,dc=hortonworks,dc=site
-
-8**![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.003.png)
-Configuring Ambari Authentication with LDAP/AD FreeIPA LDAP setup example![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.002.png)
-
-**Prompt**
-
-**Referral method\***
-
-**Bind anonymously\***
-
-**Bind DN:**
-
-**Bind DN Password:**
-
-**Handling behavior for username collisions:**
-
-**Force lower-case user names**
-
-**Results from LDAP are paginated when requested**
+**Group member attribute*** | member
+**Distinguished name attribute*** | distinguishedName
+**Search Base** | CN=Users,dc=hortonworks,dc=site
+**Referral method*** | follow
+**Bind anonymously*** | false
+**Bind DN:** | CN=ldapbind,CN=Users,dc=hortonworks,dc=site 
+**Bind DN Password:** |
+**Handling behavior for username collisions:** | convert
+**Force lower-case user names** | true
+**Results from LDAP are paginated when requested** | true
 
 3. Verify your default settings.
-
-FreeIPA LDAP setup example
-
-**Example value for AD**
-
-follow
-
-false CN=ldapbind,CN=Users,dc=hortonworks,dc=site
-
-convert true true
-
-![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.003.png)
-Configuring Ambari Authentication with LDAP/AD FreeIPA LDAP setup example![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.002.png)
 
 **What to do next**
 
 Synchronize your LDAP users and groups.
 
-<a name="_page7_x56.69_y267.56"></a>**FreeIPA LDAP setup example**
+# FreeIPA LDAP setup example
 
 If the users for whom you want to enable authentication into Ambari UI are stored in FreeIPA, you should configure Ambari to integrate directly against your IPA instance. Selecting IPA as an LDAP type helps the wizard configure some smarter defaults for the the attribute values that tend to work in most IPA instances.
 
@@ -227,57 +198,40 @@ To configure LDAP integration against IPA using the cli wizard:
 1. Run ambari-server setup-ldap on the Ambari server host.
 1. Provide the following information about your domain.
 
-**Prompt Example value for IPA Please select the type of LDAP you want to use :** IPA
+**Prompt | Example value for IPA 
+--|--
+**Please select the type of LDAP you want to use :** | IPA
+**Primary URL Host*** | ipa.hortonworks.site 
+**Primary URL Port** | 636
+**Secondary URL Host (optional)** |
+**Secondary URL Port (optional)** |
+**Use SSL*** | true
+**Do you want to provide custom TrustStore for Ambari [y/n]** | y 
+**TrustStore type** | jks
+**Path to TrustStore** | /etc/pki/java/cacerts 
+**Password for TrustStore** | changeit
+**User object class** | posixaccount
+**User name attribute*** | uid
+**Group object class*** | posixGroup
+**Group name attribute*** | cn
+**Group member attribute*** | member
+**Distinguished name attribute*** | dn
+**Search Base** | cn=accounts,dc=hortonworks,dc=site
+**Referral method*** | follow
+**Bind anonymously*** | true
+**Bind DN:** uid=ldapbind,cn=users,cn=accounts,dc=hortonworks,dc=site 
+**Bind DN Password:** |
+**Handling behavior for username collisions:** | convert
+**Force lower-case user names** | true
+**Results from LDAP are paginated when requested** | false
 
-**Primary URL Host\*** ipa.hortonworks.site **Primary URL Port** 636
+3. >**Note:
+>
+>The truststore configuration can leverage the IPA CA created during ipa-client installation at /etc/pki/ cacerts/java.
 
-**Secondary URL Host (optional)**
+See Choosing options during ambari-server setup-ldap for more details. 
 
-**Secondary URL Port (optional)**
-
-**Use SSL\*** true
-
-**Do you want to provide custom TrustStore for** y
-
-**Ambari [y/n]**
-
-**TrustStore type** jks
-
-**Path to TrustStore** /etc/pki/java/cacerts **Password for TrustStore** changeit
-
-**User object class** posixaccount
-
-**User name attribute\*** uid
-
-**Group object class\*** posixGroup
-
-**Prompt Example value for IPA**
-
-**Group name attribute\*** cn
-
-**Group member attribute\*** member
-
-**Distinguished name attribute\*** dn
-
-**Search Base** cn=accounts,dc=hortonworks,dc=site
-
-**Referral method\*** follow
-
-**Bind anonymously\*** true
-
-**Bind DN:** uid=ldapbind,cn=users,cn=accounts,dc=hortonworks,dc=site **Bind DN Password:**
-
-**Handling behavior for username collisions:** convert
-
-**Force lower-case user names** true
-
-**Results from LDAP are paginated when requested** false
-
-3. **Note:![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.004.png)**
-
-The truststore configuration can leverage the IPA CA created during ipa-client installation at /etc/pki/ cacerts/java.
-
-See Choosing options during ambari-server setup-ldap for more details. Restart Ambari Server.
+Restart Ambari Server.
 
 A restart is required before Ambari can leverage the custom truststore.
 
@@ -288,40 +242,45 @@ A restart is required before Ambari can leverage the custom truststore.
 FreeIPA Tips for determining LDAP Search Properties:
 
 - IPA Clients contain /etc/ipa/default.conf with various LDAP server properties:
-
+```
 [root@demo ~]# cat /etc/ipa/default.conf   basedn = dc=hortonworks,dc=site![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.008.png)
 
-`  `realm = HORTONWORKS.SITE
+realm = HORTONWORKS.SITE
 
-`  `domain = hortonworks.site
+domain = hortonworks.site
 
-`  `server = ipa.hortonworks.site
+server = ipa.hortonworks.site
+```
 
 - Determining valid user attributes (posixaccount, uid, etc): ipa user-show hadoopadmin --raw --all
 - Determining valid group attributes (posixgroup, member, memberUid, etc):  ipa group-show admins --raw --all
 - Verifying ldapbind account and search base using ldapsearch
+```
+[root@demo ~]# yum install -y openldap-clients
 
-[root@demo ~]# yum install -y openldap-clients ![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.009.png)
+ #Test ldap bind properties  <br/>
+AM\_LDAP\_SEARCHBASE="cn=accounts,dc=hortonworks,dc=site" <br/>
+AM\_LDAP\_BINDDN="uid=ldapbind,cn=users,cn=accounts,dc=hortonworks,dc=site" <br/>
+AM\_LDAP\_BINDDN\_PW="BadPass#1" <br/>
+AM\_LDAP\_URL=ldaps://ipa.hortonworks.com:636 <br/>
 
-- Test ldap bind properties AM\_LDAP\_SEARCHBASE="cn=accounts,dc=hortonworks,dc=site" AM\_LDAP\_BINDDN="uid=ldapbind,cn=users,cn=accounts,dc=hortonworks,dc=site" AM\_LDAP\_BINDDN\_PW="BadPass#1" AM\_LDAP\_URL=ldaps://ipa.hortonworks.com:636
-- Search for a valid uid and ensure the searchbase, bind dn, and ldapurl  resolve properly
+ #Search for a valid uid and ensure the searchbase, bind dn, and ldapurl  resolve properly <br/>
+[root@demo ~]# ldapsearch -D ${AM\_LDAP\_BINDDN} \<br/>
+-w ${AM\_LDAP\_BINDDN\_PW} \ <br/>
+-b ${AM\_LDAP\_SEARCHBASE} \ <br/>
+-H ${AM\_LDAP\_URL} uid=hadoopadmin <br/>
 
-[root@demo ~]# ldapsearch -D ${AM\_LDAP\_BINDDN} \
-
--w ${AM\_LDAP\_BINDDN\_PW} \
-
--b ${AM\_LDAP\_SEARCHBASE} \
-
--H ${AM\_LDAP\_URL} uid=hadoopadmin
-
-- Tail results of a valid ldapsearch for a single uid:
-
-numResponses: 2 numEntries: 1![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.010.png)
+ #Tail results of a valid ldapsearch for a single uid:
+numResponses: 2 
+numEntries: 1
+```
 
 **Example**
 
-Example configuring LDAP integration against IPA: Using interactive CLI:
+Example configuring LDAP integration against IPA: 
 
+Using interactive CLI:
+```
 [root@demo certificates]# ambari-server setup-ldap![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.011.png)
 
 Currently 'no auth method' is configured, do you wish to use LDAP instead
@@ -360,7 +319,7 @@ Group name attribute (cn):
 
 Group member attribute (memberUid): member
 
-` `Distinguished name attribute (dn):
+Distinguished name attribute (dn):
 
 Search Base (dc=ambari,dc=apache,dc=org): cn=accounts,dc=hortonworks,dc=site
 
@@ -370,24 +329,24 @@ Bind anonymously [true/false] (false):
 
 Bind DN
 
-` `(uid=ldapbind,cn=users,cn=accounts,dc=ambari,dc=apache,dc=org):  uid=ldapbind,cn=users,cn=accounts,dc=hortonworks,dc=site Enter Bind DN Password:
+(uid=ldapbind,cn=users,cn=accounts,dc=ambari,dc=apache,dc=org):  uid=ldapbind,cn=users,cn=accounts,dc=hortonworks,dc=site Enter Bind DN Password:
 
 Confirm Bind DN Password:
 
 Handling behavior for username collisions [convert/skip] for LDAP sync
-
-` `(skip):
+(skip):
 
 Force lower-case user names [true/false]:
 
 Results from LDAP are paginated when requested [true/false]:
+```
 
-**Note:![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.004.png)**
-
-In Ambari 2.7.1, the User Object Class and Group Object Class defaults of the IPA defaults must be overwritten.
+>**Note:**
+>
+>In Ambari 2.7.1, the User Object Class and Group Object Class defaults of the IPA defaults must be overwritten.
 
 Using non-interactive CLI:
-
+```
 ambari-server setup-ldap \![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.012.png)
 
 --ldap-url=ipa.hortonworks.site:636  \
@@ -416,15 +375,32 @@ ambari-server setup-ldap \![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.
 
 --ldap-sync-username-collisions-behavior=convert  \
 
-12**![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.003.png)
+--ldap-force-setup \ 
 
-Configuring Ambari Authentication with LDAP/AD Generic, Open LDAP setup example![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.002.png)
+--ldap-force-lowercase-usernames=true \ 
 
---ldap-force-setup \ --ldap-force-lowercase-usernames=true \ --ldap-pagination-enabled=false \ --ambari-admin-username=admin \ --ambari-admin-password=adminpassword \ --truststore-type=jks \ --truststore-path=/etc/pki/java/cacerts \ --truststore-password=changeit \ --ldap-secondary-host="" \ --ldap-secondary-port=0 \ --ldap-sync-disable-endpoint-identification=true![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.013.png)
+--ldap-pagination-enabled=false \ 
 
-**Note:![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.004.png)**
+--ambari-admin-username=admin \ 
 
-In Ambari 2.7.1, the ldap-type can must be passed in interactively.
+--ambari-admin-password=adminpassword \ 
+
+--truststore-type=jks \ 
+
+--truststore-path=/etc/pki/java/cacerts \ 
+
+--truststore-password=changeit \ 
+
+--ldap-secondary-host="" \ 
+
+--ldap-secondary-port=0 \ 
+
+--ldap-sync-disable-endpoint-identification=true
+```
+
+>**Note:**
+>
+>In Ambari 2.7.1, the ldap-type can must be passed in interactively.
 
 The flag to disable endpoint identification is only available in Ambari 2.7.3 and greater versions.
 
@@ -434,7 +410,7 @@ Synchronize your LDAP users and groups. **Related Information**
 
 Preparing for LDAPS integration
 
-<a name="_page10_x56.69_y321.16"></a>**Generic, Open LDAP setup example**
+# Generic, Open LDAP setup example
 
 If the users for whom you want to enable authentication into Ambari UI are stored in LDAP, you should configure Ambari to integrate directly against your LDAP instance. Selecting Generic LDAP as an LDAP type helps the wizard configure some smarter defaults for the the attribute values that tend to work in most OpenLDAP instances.
 
@@ -447,87 +423,39 @@ To configure LDAP integration against generic LDAP using the cli wizard:
 **Procedure**
 
 1. Run ambari-server setup-ldap on the Ambari server host.
-1. Provide the following information about your domain.
+2. Provide the following information about your domain.
 
-**Prompt Example value for OpenLDAP Please select the type of LDAP you want to use :** Generic
-
-**Primary URL Host\*** openldap.hortonworks.site **Primary URL Port** 389
-
-**Secondary URL Host (optional)**
-
-**Secondary URL Port (optional)**
-
-**Use SSL\*** false
-
-**Do you want to provide custom TrustStore for** n
-
-**Ambari [y/n]**
-
-**TrustStore type**
-
-**Path to TrustStore Password for TrustStore**
-
-13**![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.003.png)
-Configuring Ambari Authentication with LDAP/AD![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.002.png)
-
-**Prompt**
-
-**User object class**
-
-**User name attribute\***
-
-**Group object class\***
-
-**Group name attribute\***
-
-**Group member attribute\***
-
-**Distinguished name attribute\***
-
-**Search Base**
-
-**Referral method\***
-
-**Bind anonymously\***
-
-**Bind DN:**
-
-**Bind DN Password:**
-
-**Handling behavior for username collisions: Force lower-case user names**
-
-**Results from LDAP are paginated when requeste**
+**Prompt | Example value for OpenLDAP 
+--|--
+**Please select the type of LDAP you want to use :** | Generic
+**Primary URL Host*** | ipa.hortonworks.site 
+**Primary URL Port** | 389
+**Secondary URL Host (optional)** |
+**Secondary URL Port (optional)** |
+**Use SSL*** | false
+**Do you want to provide custom TrustStore for Ambari [y/n]** | n 
+**TrustStore type** | 
+**Path to TrustStore** |  
+**Password for TrustStore** | 
+**User object class** | organizationalPerson
+**User name attribute*** | uid
+**Group object class*** | groupOfNames
+**Group name attribute*** | cn
+**Group member attribute*** | uniquemember
+**Distinguished name attribute*** | 
+**Search Base** | ou=people,dc=hortonworks,dc=site
+**Referral method*** | follow
+**Bind anonymously*** | false
+**Bind DN:** | uid=ldapbind,ou=people,dc=hortonworks,dc=site 
+**Bind DN Password:** |
+**Handling behavior for username collisions:** | convert
+**Force lower-case user names** | true
+**Results from LDAP are paginated when requested** | false
 
 3. Verify your default settings.
 
-Synchronize LDAP Users and Groups
 
-**Example value for OpenLDAP** organizationalPerson
-
-uid
-
-groupOfNames
-
-cn
-
-uniquemember
-
-ou=people,dc=hortonworks,dc=site
-
-follow
-
-false uid=ldapbind,ou=people,dc=hortonworks,dc=site
-
-convert true false
-
-14**![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.003.png)
-Configuring Ambari Authentication with LDAP/AD![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.002.png)
-
-**What to do next**
-
-Synchronize your LDAP users and groups.
-
-<a name="_page11_x56.69_y393.56"></a>**Synchronize LDAP Users and Groups**
+# Synchronize LDAP Users and Groups
 
 After setting up your LDAP integration, you must synchronize LDAP users and groups with Ambari, using the .ambari-server sync-ldap [option] utility.
 
@@ -543,36 +471,18 @@ The ambari-server sync-ldap [option] utility provides three options for synchron
 
 Run ambari-server sync-ldap [option] and answer the prompts to initiate the sync.
 
-**Option Description**
-
-**--users users.txt --groups groups.txt** Specific Set of Users and Groups
-
-Use this option to synchronize a specific set of users and groups from LDAP into Ambari. Provide the command a text file of comma-separated users and groups. The comma separated entries in each of these files should be based off of the values in LDAP of the attributes chosen during setup. The "User name attribute" should be used for the users.txt file, and the "Group name attribute" should be used for the groups.txt file. This command
-
-![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.003.png)
-
-Configuring Ambari Authentication with LDAP/AD Synchronize LDAP Users and Groups![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.002.png)
-
-**Option Description**
-
-will find, import, and synchronize the matching LDAP entities with Ambari.
-
-**--existing** Existing users and groups
-
-After you have performed a synchronization of a specific set of users and groups (above), you use this option to synchronize only those entities that are in Ambari with LDAP. Users will be removed from Ambari if they no longer exist in LDAP, and group membership in Ambari will be updated to match LDAP.
-
-**--all** All users and groups
-
-Only use this option if you are sure you want to synchronize all users and groups from LDAP into Ambari. If you only want to synchronize a subset of users and groups, use a specific set of users and groups option.
-
-This will import all entities with matching LDAP user and group object classes into Ambari.
+**Option** | **Description**
+--|--
+**--users users.txt --groups groups.txt** | Specific Set of Users and Groups. <br/> Use this option to synchronize a specific set of users and groups from LDAP into Ambari. Provide the command a text file of comma-separated users and groups. The comma separated entries in each of these files should be based off of the values in LDAP of the attributes chosen during setup. The "User name attribute" should be used for the users.txt file, and the "Group name attribute" should be used for the groups.txt file. This command will find, import, and synchronize the matching LDAP entities with Ambari.
+**--existing** | Existing users and groups. <br/> After you have performed a synchronization of a specific set of users and groups (above), you use this option to synchronize only those entities that are in Ambari with LDAP. Users will be removed from Ambari if they no longer exist in LDAP, and group membership in Ambari will be updated to match LDAP.
+**--all** | All users and groups. <br/> Only use this option if you are sure you want to synchronize all users and groups from LDAP into Ambari. If you only want to synchronize a subset of users and groups, use a specific set of users and groups option. <br/> This will import all entities with matching LDAP user and group object classes into Ambari.
 
 The users you have just imported are initially granted the Ambari User privilege. Ambari Users can read metrics, view service status and configuration, and browse job information. For these new users to be able to start or stop services, modify configurations, and run smoke tests, they must be Admins. To make this change, as an Ambari Admin, use **Manage Ambari** > **Users** > **Edit**. For instructions, see Modify access levels for users and groups.
 
 **Example**
 
 Example output after synchronizing LDAP users and groups in Ambari.
-
+```
 [root@demo ~]# ambari-server sync-ldap --all Using python  /usr/bin/python![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.014.png)
 
 Syncing with LDAP...
@@ -585,35 +495,32 @@ Fetching LDAP configuration from DB. Syncing all...
 
 Completed LDAP Sync. Summary:
 
-`  `memberships:
+memberships:
 
-`    `removed = 0
+removed = 0
 
-`    `created = 16
+created = 16
 
-`  `users:
+users:
 
-`    `skipped = 1
+skipped = 1
 
-`    `removed = 0
+removed = 0
 
-`    `updated = 0
+updated = 0
 
-`    `created = 15
+created = 15
 
-`  `groups:
+groups:
 
-`    `updated = 0
+updated = 0
 
-`    `removed = 0
+removed = 0
 
-`    `created = 26
+created = 26
 
 Ambari Server 'sync-ldap' completed successfully.
-
-15**![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.003.png)
-
-Configuring Ambari Authentication with LDAP/AD LDAP Authentication and Authorization Testing![](Aspose.Words.6b3bb9c6-958e-44b3-b933-8dbe2daf57ac.002.png)
+```
 
 **What to do next**
 
@@ -623,7 +530,7 @@ Review log files for failed synchronization attempts, at /var/log/ambari-server/
 
 Modify access levels for users and groups
 
-<a name="_page13_x56.69_y153.56"></a>**LDAP Authentication and Authorization Testing**
+# LDAP Authentication and Authorization Testing
 
 You can use Ambari **Ambari Web** > **Manage Users and Groups** to check whether users and groups appear as expected.
 
@@ -634,8 +541,10 @@ After you have saved your ldap configurations and synchronized users successfull
 **Procedure**
 
 1. In **Ambari Web** > **Manage Ambari** > **Users**, verify that you can see all imported users, grouped correctly.
-1. In **Ambari Web** > **Manage Ambari** > **Groups**, click a group name to assign access roles to imported groups or users.
-1. Verify that your imported users can log in with their ldap credentials and perform role-appropirate tasks.
+
+2. In **Ambari Web** > **Manage Ambari** > **Groups**, click a group name to assign access roles to imported groups or users.
+
+3. Verify that your imported users can log in with their ldap credentials and perform role-appropirate tasks.
 
 **What to do next**
 
