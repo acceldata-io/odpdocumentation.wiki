@@ -28,7 +28,7 @@ where <HADOOP\_CONF\_DIR> is the directory for storing the Hadoop configuration 
 
 - Ensure that the following property is defined in your yarn-site.xml file.
 ```
-<property> ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.003.png)
+<property>
 
 ` `<name>yarn.resourcemanager.nodes.exclude-path</name>  <value><HADOOP\_CONF\_DIR>/yarn.exclude</value>
 
@@ -65,7 +65,7 @@ where <HADOOP\_CONF\_DIR> is the directory for storing the Hadoop configuration 
 
 2. Update the NameNode with the new set of excluded DataNodes. On the NameNode host machine, execute the following command:
 ```
-su <HDFS\_USER> ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.005.png)
+su <HDFS\_USER>
 
 hdfs dfsadmin -refreshNodes
 ```
@@ -78,7 +78,7 @@ where <HDFS\_USER> is the user owning the HDFS services. For example, hdfs.
 
 5. If your cluster utilizes a dfs.include file, remove the decommissioned nodes from the <HADOOP\_CONF\_DIR>/ dfs.include file on the NameNode host machine, then execute the following command:
 ```
-su <HDFS\_USER> ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.006.png)
+su <HDFS\_USER> 
 
 hdfs dfsadmin -refreshNodes
 ```
@@ -108,7 +108,7 @@ where <HADOOP\_CONF\_DIR> is the directory for storing the Hadoop configuration 
 
 3. Update the Resource Manager with the new set of NodeManagers. On the ResourceManager host machine, execute the following command:
 ```
-su <YARN\_USER>![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.005.png)
+su <YARN\_USER>
 
 yarn rmadmin -refreshNodes
 ```
@@ -190,7 +190,7 @@ Use the following instructions to manually add a slave node:
 - Option I: Copy Hadoop config files from an existing slave node.
   - On an existing slave node, make a copy of the current configurations:
 ```
-tar zcvf hadoop\_conf.tgz /etc/hadoop/conf ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.009.png)
+tar zcvf hadoop\_conf.tgz /etc/hadoop/conf
 ```
 - Copy this file to each of the new nodes:
 ```
@@ -221,7 +221,7 @@ daemon.sh start nodemanager"
 
 - On the NameNode host machine, execute the following command:
 ```
-su -l hdfs -c "hdfs dfsadmin -refreshNodes"![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.012.png)
+su -l hdfs -c "hdfs dfsadmin -refreshNodes"
 ```
 - To add new NodeManagers to the yarn.include file:
   - On the ResourceManager host machine, edit the /etc/hadoop/conf/yarn.include  file and add the list of the slave node host names (separated by newline character).
@@ -231,7 +231,7 @@ su -l hdfs -c "hdfs dfsadmin -refreshNodes"![](Aspose.Words.11b98d47-15c1-468c-a
 >
 >If no yarn.include file is specified, all NodeManagers are considered to be included in the cluster (unless excluded in the yarn.exclude file). The >yarn.resourcemanager.nodes.include-path and yarn.resourcemanager.nodes.exclude-path properties in yarn-site.xml are used to specify the yarn.include >and yarn.exclude files.
 
-- On the ResourceManager host machine, execute the following command: su -l yarn -c "yarn rmadmin -refreshNodes"![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.013.png)
+- On the ResourceManager host machine, execute the following command: su -l yarn -c "yarn rmadmin -refreshNodes"
 
 ### Add HBase Region Server
 
@@ -247,14 +247,14 @@ Use the following instructions to manually add HBase RegionServer hosts:
 
 - For RHEL/CentOS
 ```
-yum install zookeeper hbase ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.014.png)
+yum install zookeeper hbase 
 ```
 
 2. On each of the new slave nodes, add the HDP repository to yum:
 
 - RHEL/CentOS:
 ```
-wget -nv http://public-repo-1.hortonworks.com/HDP/centos6/2.x/ updates/2.3.0.0/hdp.repo -O /etc/yum.repos.d/hdp.repo ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.016.png)
+wget -nv http://public-repo-1.hortonworks.com/HDP/centos6/2.x/ updates/2.3.0.0/hdp.repo -O /etc/yum.repos.d/hdp.repo 
 ```
 
 3. Copy the HBase configurations to the new slave nodes and set appropriate permissions.
@@ -262,14 +262,14 @@ wget -nv http://public-repo-1.hortonworks.com/HDP/centos6/2.x/ updates/2.3.0.0/h
 - Option I: Copy HBase config files from an existing slave node.
   - On any existing slave node, make a copy of the current configurations:
 ```
-tar zcvf hbase\_conf.tgz /etc/hbase/conf ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.019.png)
+tar zcvf hbase\_conf.tgz /etc/hbase/conf
 
 tar zcvf zookeeper\_conf.tgz /etc/zookeeper/conf 
 ```
 
 - Copy these files to each of the new nodes:
 ```
-rm -rf /etc/hbase/conf![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.020.png)
+rm -rf /etc/hbase/conf
 
 mkdir -p /etc/hbase/conf
 
@@ -302,7 +302,7 @@ mkdir -p $HBASE\_CONF\_DIR ;
 
 Copy all of the configuration files to $HBASE\_CONF\_DIR
 ```
-chmod a+x $HBASE\_CONF\_DIR/;![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.024.png)
+chmod a+x $HBASE\_CONF\_DIR/;
 
 chown -R $HBASE\_USER:$HADOOP\_GROUP $HBASE\_CONF\_DIR/../ ; 
 
@@ -315,7 +315,7 @@ mkdir -p $ZOOKEEPER\_CONF\_DIR
 ```
 Copy all of the configuration files to $ZOOKEEPER\_CONF\_DIR
 ```
-chmod a+x $ZOOKEEPER\_CONF\_DIR/;![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.024.png)
+chmod a+x $ZOOKEEPER\_CONF\_DIR/;
 
 chown -R $ZOOKEEPER\_USER:$HADOOP\_GROUP $ZOOKEEPER\_CONF\_DIR/../ ; 
 
@@ -357,12 +357,12 @@ Where hdfs: //nn1:8020/source is the data source, and hdfs://nn2:8020/ destinati
 
 You can also specify multiple source directories:
 ```
-hadoop distcp hdfs://nn1:8020/source/a hdfs://nn1:8020/source/b hdfs://  nn2:8020/destination![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.027.png)
+hadoop distcp hdfs://nn1:8020/source/a hdfs://nn1:8020/source/b hdfs://  nn2:8020/destination
 ```
 
 Or specify multiple source directories from a file with the -f option:
 ```
-hadoop distcp -f hdfs://nn1:8020/srclist hdfs://nn2:8020/destination ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.028.png)
+hadoop distcp -f hdfs://nn1:8020/srclist hdfs://nn2:8020/destination 
 ```
 Where srclist contains:
 ```
@@ -378,7 +378,7 @@ hdfs://<hdp 2.x namenode host>/<folder path of target>
 ```
 Here is an example of a DistCp copy from HDP 1.3.0 to HDP-2.0:
 ```
-hadoop distcp hftp://namenodehdp130.test.com:50070/apps/hive/warehouse/db/  hdfs://namenodehdp20.test.com/data/raw/![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.030.png)
+hadoop distcp hftp://namenodehdp130.test.com:50070/apps/hive/warehouse/db/  hdfs://namenodehdp20.test.com/data/raw/
 ```
 
 When copying from multiple sources, DistCp will abort the copy with an error message if two sources collide, but collisions at the destination are resolved based on the options specified. By default, files already existing at the destination are skipped (i.e. not replaced by the source file). A count of skipped files is reported at the end of each job, but it may be inaccurate if a copier failed for some subset of its files, but succeeded on a later attempt.
@@ -529,7 +529,7 @@ The DistCp job from Cluster 1 to Cluster 2 will fail because Cluster 2 cannot re
 The solution is to use the same RM mapping rule in both Cluster 1 and Cluster 2:
 
 ```
-<property>![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.042.png)
+<property>
 
 <name>hadoop.security.auth\_to\_local</name>
 
@@ -740,7 +740,7 @@ There are differences between DistCp latest version and the legacy DistCp versio
 
 - Why does DistCp run out of memory? If the number of individual files/directories being copied from the source path(s) is extremely large (e.g. 1,000,000 paths), DistCp might run out of memory while determining the list of paths for copy. This is not unique to the new DistCp implementation. To get around this, consider changing the - Xmx JVM heap- size parameters, as follows:
 ```
-bash$ export HADOOP\_CLIENT\_OPTS="-Xms64m -Xmx1024m"  bash$ hadoop distcp /source /target![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.043.png)
+bash$ export HADOOP\_CLIENT\_OPTS="-Xms64m -Xmx1024m"  bash$ hadoop distcp /source /target
 ```
 ## DistCp additional considerations
 
@@ -780,7 +780,7 @@ To use an HSFTP source (i.e. using the HSFTP protocol), a SSL configuration file
 
 The following is an example of the contents of a SSL Configuration file:
 ```
-<configuration>![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.044.png)
+<configuration>
 
 <property>
 
@@ -842,7 +842,7 @@ The following table lists the default ports used by the various Accumulo service
 |Monitor log aggregation|Monitor nodes (Active Monitor and any standby)|4560|N/A|<p>Log4j socket</p><p>which accepts logs forwarded from other Accumulo services</p>|No|monitor.port.log4j in accumulo-site.xml|
 |Tracer|Tracer nodes|12234|N/A|The Tracer thrift server|Yes (if enabled)|trace.port.client in accumulo-site.xml|
 |Thrift Proxy (optional)|Proxy nodes|42424|N/A|The Thrift Proxy server|Yes (if enabled)|port in proxy.properties|
-|TabletServer Replication Service|Slave nodes|10002|N/A|TabletServer Thrift service supporting multi-instance Accumulo replication|No|<p>replication.receipt.service.port in accumulo- site.xml</p><p>**Note:**  Hive and Accumulo installed on the same host might result in a potential port conflict because hive.server2.webui.port in hive-site.xml also uses port 10002. To avoid this port conflict, consider installing Hive and Accumulo on different hosts of your cluster.![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.046.png)</p>|
+|TabletServer Replication Service|Slave nodes|10002|N/A|TabletServer Thrift service supporting multi-instance Accumulo replication|No|<p>replication.receipt.service.port in accumulo- site.xml</p><p>**Note:**  Hive and Accumulo installed on the same host might result in a potential port conflict because hive.server2.webui.port in hive-site.xml also uses port 10002. To avoid this port conflict, consider installing Hive and Accumulo on different hosts of your cluster.</p>|
 |Master Replication Service|Master nodes (Active master and any standby)|10001|N/A|Master Thrift service supporting multi- instance Accumulo replication|No|master.replication.coordinator.port in accumulo-site.xml|
 
 ### Atlas service ports
@@ -1200,20 +1200,20 @@ su - zookeeper -c "export ZOOCFGDIR=/usr/hdp/current/zookeeper-server/ <br/>conf
 4. Start HDFS
 - If you are running NameNode HA (High Availability), start the JournalNodes by executing these commands on the JournalNode host machines:
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-journalnode/../hadoop/sbin/ <br/>hadoop-daemon.sh start journalnode"![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.050.png)
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-journalnode/../hadoop/sbin/ <br/>hadoop-daemon.sh start journalnode"
 ```
 where $HDFS\_USER is the HDFS user. For example, hdfs.
 
 - Execute this command on the NameNode host machine(s):
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.051.png)
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/
 
 hadoop-daemon.sh start namenode"
 ```
 
 - If you are running NameNode HA, start the ZooKeeper Failover Controller (ZKFC) by executing the following command on all NameNode machines. The starting sequence of the ZKFCs determines which NameNode will become Active.
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/ hadoop-daemon.sh start zkfc"![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.052.png)
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/ hadoop-daemon.sh start zkfc"
 ```
 
 - If you are not running NameNode HA, execute the following command on the Secondary NameNode host machine. If you are running NameNode HA, the Standby NameNode takes on the role of the Secondary NameNode.
@@ -1251,14 +1251,14 @@ su -l hbase -c "/usr/hdp/current/hbase-master/bin/hbase-daemon.sh start  master;
 ```
 - Execute this command on all RegionServers:
 ```
-su -l hbase -c "/usr/hdp/current/hbase-regionserver/bin/hbase-daemon.sh![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.018.png)
+su -l hbase -c "/usr/hdp/current/hbase-regionserver/bin/hbase-daemon.sh
 
 start regionserver"
 ```
 
 7. Start the Hive Metastore. On the Hive Metastore host machine, execute the following commands:
 ```
-su $HIVE\_USER ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.024.png)
+su $HIVE\_USER 
 
 nohup /usr/hdp/current/hive-metastore/bin/hive --service metastore>/var/ log/hive/hive.out 2>/var/log/hive/hive.log &
 
@@ -1290,7 +1290,7 @@ This command starts several subprocesses corresponding to the different Hue comp
 
 11. Start Storm services using a process controller, such as supervisord. For example, to start the storm-nimbus service:
 ```
-sudo /usr/bin/supervisorctl ![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.056.png)
+sudo /usr/bin/supervisorctl 
 
 storm-drpc RUNNING pid 9801, uptime 0:05:05 storm-nimbus STOPPED Dec 01 06:18 PM storm-ui RUNNING pid 9800, uptime 0:05:05 supervisor> start storm-nimbus
 
@@ -1310,7 +1310,7 @@ where $KAFKA\_USER is the operating system user that installed Kafka. For exampl
 
 13. Start the Atlas server with the following commands:
 ```
-/usr/hdp/<hdp-version>/atlas/bin/atlas\_start.py –port 21000![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.057.png)
+/usr/hdp/<hdp-version>/atlas/bin/atlas\_start.py –port 21000
 ```
 ### Stopping HDP services
 
@@ -1366,7 +1366,7 @@ su -l hbase -c "/usr/hdp/current/hbase-regionserver/bin/hbase-daemon.sh  stop re
 
 - Execute this command on the HBase Master host machine:
 ```
-su -l hbase -c "/usr/hdp/current/hbase-master/bin/hbase-daemon.sh stop  master"![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.051.png)
+su -l hbase -c "/usr/hdp/current/hbase-master/bin/hbase-daemon.sh stop  master"
 ```
 
 7. Stop YARN
@@ -1383,7 +1383,7 @@ su -l mapred -c "/usr/hdp/current/hadoop-mapreduce-historyserver/sbin/ mr-jobhis
 
 - Execute this command on the timeline server host machine(s):
 ```
-su -l yarn -c "/usr/hdp/current/hadoop-yarn-timelineserver/sbin/yarn- daemon.sh stop timelineserver"![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.062.png)
+su -l yarn -c "/usr/hdp/current/hadoop-yarn-timelineserver/sbin/yarn- daemon.sh stop timelineserver"
 ```
 - Execute this command on the ResourceManager host machine(s):
 
@@ -1392,17 +1392,17 @@ su -l yarn -c "/usr/hdp/current/hadoop-yarn-resourcemanager/sbin/yarn- daemon.sh
 8. Stop HDFS
 - Execute this command on all DataNodes:
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-datanode/../hadoop/sbin/ hadoop-daemon.sh stop datanode"![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.016.png)
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-datanode/../hadoop/sbin/ hadoop-daemon.sh stop datanode"
 ```
 
 - If you are not running NameNode HA (High Availability), stop the Secondary NameNode by executing this command on the Secondary NameNode host machine:
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/ hadoop-daemon.sh stop secondarynamenode"![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.017.png)
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/ hadoop-daemon.sh stop secondarynamenode"
 ```
 
 - Execute this command on the NameNode host machine(s):
 ```
-su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/![](Aspose.Words.11b98d47-15c1-468c-a28f-bcefb0eb1627.018.png)
+su -l hdfs -c "/usr/hdp/current/hadoop-hdfs-namenode/../hadoop/sbin/
 
 hadoop-daemon.sh stop namenode"
 ```
