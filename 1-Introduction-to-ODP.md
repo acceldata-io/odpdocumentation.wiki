@@ -59,7 +59,9 @@ Official Apache component versions for ODP.
 |Ozone  |1.3.0  |Q3-2023  |
 
 # ODP Process Methodology
-![](https://github.com/acceldata-io/odpdocumentation/blob/main/ODP%20process%20management.drawio%20(2).png)
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/9fb83cc7-e198-4c33-9421-aae6fc7e6d9c)
+
 
 # ODP Migration Options
 
@@ -69,25 +71,18 @@ Acceldata supports three types of migrations for ODP. The three migration method
 
 This is the fastest migration process and does not require you to uninstall the existing version. You can start this migration process without saving data beyond normal precautions. 
 
-
-<div align="center">
-    <img src="https://github.com/acceldata-io/odpdocumentation/blob/main/In-place.png">
-</div>
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/13e4ffe3-4f0c-4af7-939b-c0bd6d8087b6)
 
 ## Side-car Upgrade
 
 You can use the side-car migration technique when you have tight service-level agreements (SLAs) that preclude an extended. This process minimizes downtime on individual workloads while providing a straightforward roll-back mechanism on a per-workload basis.
 
-<div align="center">
-    <img src="https://github.com/acceldata-io/odpdocumentation/blob/main/sidecar.drawio.png">
-</div>
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/b8486a2d-54fe-41f4-95b0-9f3f20f01802)
 
 ## Forklift Upgrade
 
 Forklift upgrade requires major changes to your existing IT infrastructure. Forklift upgrades are a result of relatively minor enhancements that cannot be implemented piece by piece due to legacy systems. In such cases, the hardware and software needs to be updated simultaneously, creating a job so large that it requires a metaphorical forklift to carry it out.
 
-<div align="center">
-    <img src="https://github.com/acceldata-io/odpdocumentation/blob/main/sidecar.drawio.png">
-</div>
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/4d762867-d782-443b-b609-50001c8b0be8)
 
 
