@@ -10,59 +10,26 @@ Apache Ambari enables you to provision, manage, and monitor your Hadoop cluster.
 
 Familiarity with the following basic terms can help you to understand the key concepts associated with Ambari administration: 
 
-**Ambari Admin**  Specific privileges granted to a user that enables that 
+Terminology  | Description
+--|--
+**Ambari Admin** | Specific privileges granted to a user that enables that  user to administer Ambari. Users with the Ambari Admin privilege can grant this privilege to other users or revoke it from them. 
+**Ambari Admin Page** | Ambari Web page accessible only to users with the Ambari Admin privilege. 
+**Ambari Web** | Graphical User Interface (GUI) that provides user access to Ambari-managed cluster resources. 
+**account** | Username, password, and privileges. 
+**cluster** | an installation of a Hadoop cluster, based on a particular stack, that is managed by Ambari. 
+**group** | Unique group of users in Ambari. 
+**group type** | Local and LDAP. Local groups are maintained in the Ambari database. LDAP groups are imported to (and synchronized with) an external LDAP, if one is configured. 
+**permissions** | The permissions granted to a principal user or group for a particular view. 
+**principal** | User or group that can be authenticated by Ambari. 
+**privilege** | The mapping of a principal to a permission or role and a resource. For example, the user joe is granted the role of Cluster Operator on the cluster DevCluster. 
+**resource** |  The resource available and managed in Ambari. Ambari supports two types of resources: cluster and view. An Ambari Admin assigns permissions for a resource for users and groups. 
+**role** | The role that is assigned to a principal (user or group) on a particular cluster. 
+**user** | Unique user in Ambari. 
+**user type** | Local and LDAP. Local users are maintained in the Ambari database and authentication is performed against the Ambari database. LDAP users are imported to (and synchronized with) an external LDAP, if one is configured. 
+**version** | Stack version, which includes a set of repositories to install that version on a cluster. 
+**view** | A user interface component that is available to Ambari
 
-user to administer Ambari. Users with the Ambari Admin privilege can grant this privilege to other users or revoke it from them. 
-
-**Ambari Admin Page**  Ambari Web page accessible only to users with 
-
-the Ambari Admin privilege. 
-
-**Ambari Web**  Graphical User Interface (GUI) that provides user access 
-
-to Ambari-managed cluster resources. 
-
-**account**  Username, password, and privileges. 
-
-**cluster**  an installation of a Hadoop cluster, based on a 
-
-particular stack, that is managed by Ambari. 
-
-**group**  Unique group of users in Ambari. 
-
-**group type**  Local and LDAP. Local groups are maintained in the 
-
-Ambari database. LDAP groups are imported to (and synchronized with) an external LDAP, if one is configured. 
-
-**permissions**  The permissions granted to a principal user or group for 
-
-a particular view. 
-
-**principal**  User or group that can be authenticated by Ambari. **privilege**  The mapping of a principal to a permission or role and 
-
-a resource. For example, the user joe is granted the role of Cluster Operator on the cluster DevCluster. 
-
-**resource**  The resource available and managed in Ambari. Ambari 
-
-supports two types of resources: cluster and view. An Ambari Admin assigns permissions for a resource for users and groups. 
-
-**role**  The role that is assigned to a principal (user or group) 
-
-on a particular cluster. 
-
-**user**  Unique user in Ambari. 
-
-**user type**  Local and LDAP. Local users are maintained in the 
-
-Ambari database and authentication is performed against the Ambari database. LDAP users are imported to (and synchronized with) an external LDAP, if one is configured. 
-
-**version**  Stack version, which includes a set of repositories 
-
-to install that version on a cluster. 
-
-**view**  A user interface component that is available to Ambari
-
-<a name="_page5_x48.00_y214.00"></a>**Using the Administrator role in Ambari Web** 
+# Using the Administrator Role in Ambari Web
 
 An Ambari-level Administrator can access the Ambari Admin page using the default, admin/admin credentials. Use the Ambari Admin page to perform the following tasks. 
 
@@ -70,7 +37,7 @@ An Ambari-level Administrator can access the Ambari Admin page using the default
 
 Managing Cluster Roles 
 
-<a name="_page5_x48.00_y330.00"></a>**Log In to Ambari as administrator** 
+## Log In to Ambari as administrator
 
 After installing Ambari, you can log in to Ambari as administrator using the default credentials:  **username/password = admin/admin** 
 
@@ -94,15 +61,15 @@ The Ambari Admin page displays.
 
 If necessary, change the admin password. 
 
-<a name="_page5_x48.00_y664.00"></a>**Using the Ambari Admin page** 
+## Using the Ambari Admin page
 
 Use the Ambari Admin page to create new clusters, register remote clusters, deploy views, and manage users and groups. 
 
 When you first log in to Ambari as an administrator, **Ambari Admin** > **Cluster Management** > **Cluster Information** page displays the **Launch Install Wizard** option. Click **Launch Install Wizard** to deploy an Ambari- managed, cluster. 
 
-![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.001.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/db1600b2-4ec6-4512-9c96-a3dd026dd5e2)
 
-Other **Ambari Admi** options include: 
+Other **Ambari Admin** options include: 
 
 - **Dashboard** will provide access to **Ambari Admin** operations options. 
 - **Cluster Information** initially provides the option to install a cluster. 
@@ -114,13 +81,13 @@ After you create a cluster, the **Dashboard** option displays. Use the **Dashboa
 
 After you create a cluster, the **Ambari Admin** > **Cluster Management** > **Cluster Information** page displays the cluster name and blueprint information for the cluster you just created. You can export (download) the Ambari blueprint. 
 
-![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.002.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/6ff68c55-dfb8-4330-b728-c1dc27dfff92)
 
 **Versions** displays current component version information, and the option to register versions stored in specific repositorites. 
 
-![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.003.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/872bc34d-b7f1-41d9-8dc3-2b4f8df959f2)
 
-<a name="_page7_x48.00_y590.00"></a>**Create a cluster** 
+## Create a cluster
 
 After you have successfully installed Ambari, you can create a cluster by using the Ambari cluster install wizard. 
 
@@ -130,23 +97,27 @@ After you have successfully installed Ambari, you can create a cluster by using 
 
 **What to do next** 
 
-Complete all steps in the cluster install wizard. **Related Information** 
+Complete all steps in the cluster install wizard. 
+
+**Related Information** 
 
 Installing, Configuring, and Deploying a Cluster 
 
-<a name="_page8_x48.00_y64.00"></a>**Using Ambari Blueprints** 
+## Using Ambari Blueprints
 
 Ambari Blueprints provide an API to perform cluster installations. 
 
 You can build a reusable "blueprint" that defines which Stack to use, how Service Components should be laid out across a cluster and what configurations to set. 
 
-![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.004.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/b132dcbb-18cb-4c0c-89e7-5e5382cb54a0)
 
 After setting up a blueprint, you can call the API to instantiate the cluster by providing the list of hosts to use. The Ambari Blueprint framework promotes reusability and facilitates automating cluster installations without UI interaction. 
 
-**Related Information** Ambari Wiki - Blueprints 
+**Related Information** 
 
-<a name="_page8_x48.00_y548.00"></a>**Export an Ambari Blueprint** 
+Ambari Wiki - Blueprints 
+
+## Export an Ambari Blueprint
 
 You can export a cluster definition as a JSON file for reuse. 
 
@@ -157,25 +128,27 @@ An Ambari Blueprint defines the Stack version and service components for a clust
 **Procedure** 
 
 - During cluster installation, in the Ambari Installation wizard **Review** dialog, click **Generate Blueprint**. 
+
 - After a cluster has been deployed: 
-1) From the Ambari Dashboard user menu, click **Manage Ambari**. 
-1) In **Admin** > **Cluster Information**, click **Download**. 
+
+a) From the Ambari Dashboard user menu, click **Manage Ambari**. 
+b) In **Admin** > **Cluster Information**, click **Download**. 
 
 A file named blueprint.json exports to the default directory for file downloads on your local machine. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.005.png)
 
-<a name="_page9_x48.00_y64.00"></a>**Changing the admin password** 
+## Changing the admin password 
 
 Using the Ambari Admin page, you can change the password for the default admin user to create a unique administrator credential for your system. 
 
 **Procedure** 
 
 1. In **Admin/Users**, for a listed Ambari Administrator user, click **Actions** > **Edit**. 
-1. In **Users/[USERNAME]**, click **CHANGE PASSWORD**. 
-1. Click **Change Password**. 
-1. In **Change Password for [USERNAME]**, type the current password and then your new password, twice. 
-1. Click **OK**. 
+2. In **Users/[USERNAME]**, click **CHANGE PASSWORD**. 
+3. Click **Change Password**. 
+4. In **Change Password for [USERNAME]**, type the current password and then your new password, twice. 
+5. Click **OK**. 
 
-<a name="_page9_x48.00_y252.00"></a>**Changing JDK** 
+## Changing JDK
 
 During your initial Ambari Server Setup, you select the JDK to use or provide a path to a custom JDK already installed on your hosts. After setting up your cluster, you may change the JDK version. 
 
@@ -183,77 +156,100 @@ During your initial Ambari Server Setup, you select the JDK to use or provide a 
 
 Acceldata ODP 3.x platforms support both Oracle JDK 8 and Open JDK 8 versions. ODP does not bundle either JDK libraries but certify ODP components using both Oracle and Open JDK libraries. Oracle announced Oracle JDK 11 release in September 2018 that requires support subscription. Please note that Oracle will not post further updates of Java SE 8 to its public download sites for commercial use after January 2019. Customers who need continued access to critical bug fixes and security fixes as well as general maintenance for Java SE 8 or previous versions can get long term support through Oracle Java SE Subscription or Oracle Java SE Desktop Subscription. For further details on Oracle JDK, please see the Oracle Java SE Support Roadmap. 
 
-To change the JDK implementation for an existing cluster: **Procedure** 
+To change the JDK implementation for an existing cluster: 
+
+**Procedure** 
 
 1. On the Ambari Server host, re-run Ambari Server Setup. ambari-server setup 
-1. At the prompt: change the JDK ?, Enter y. 
-1. At the prompt: Do you want to change Oracle JDK [y/n] (n)?, Enter y. 
-1. At the prompt:choose a JDK:, Enter 2 to change the JDK implementation. **Option  Description** 
-1. **- Oracle JDK 1.8 + Java Cryptography**  If you choose Oracle JDK 1.8, the JDK you choose **Extension (JCE) Policy Files 8**  downloads and installs automatically on the Ambari Server host. This option requires that you have 
 
-an internet connection as the Ambari Server will download and install this JDK on all hosts in the cluster. 
+2. At the prompt: change the JDK ?, Enter **y**. 
 
-2. **- Custom JDK**  If you choose Custom JDK, verify or add the custom JDK path on all hosts in the cluster. Use this option if you want to use OpenJDK or do not have an internet connection (and have pre-installed the JDK on all hosts). 
+3. At the prompt: Do you want to change Oracle JDK [y/n] (n)?, Enter y. 
 
-**Important:** If you use a custom JDK, AND if kerberos is enabled with AES-256 encryption. you must ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)also update your JCE security policy files on the Ambari Server and all hosts in the cluster to match thenew JDK version. If you are running Kerberos and do not update the JCE to match the JDK, you will have issues starting services. 
+4. At the prompt:choose a JDK:, Enter 2 to change the JDK implementation.
+
+**Option** | **Description**
+--|--
+ **- [1] Oracle JDK 1.8 + Java Cryptography** | If you choose Oracle JDK 1.8, the JDK you choose **Extension (JCE) Policy Files 8**  downloads and installs automatically on the Ambari Server host. This option requires that you have an internet connection as the Ambari Server will download and install this JDK on all hosts in the cluster. 
+**- [2] Custom JDK** | If you choose Custom JDK, verify or add the custom JDK path on all hosts in the cluster. Use this option if you want to use OpenJDK or do not have an internet connection (and have pre-installed the JDK on all hosts). 
+
+>**Important:** 
+>
+>If you use a custom JDK, AND if kerberos is enabled with AES-256 encryption. you must ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)also update your JCE security policy files on the Ambari Server and all hosts in the cluster to match thenew JDK version. If you are running Kerberos and do not update the JCE to match the JDK, you will have issues starting services. 
 
 **What to do next** 
 
 After setup completes, you must restart each component for the new JDK to be used by the Hadoop services. Using the Ambari Web UI, do the following tasks: 
 
 1. Restart Ambari Server. ambari-server restart 
-1. Log in to the Ambari Server and restart all cluster services. 
+2. Log in to the Ambari Server and restart all cluster services. 
 
-**Important: ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)**
+>**Important:
+>
+>If, after changing the JDK, you experience issues with communication between Ambari Server and Ambari Agents, refer to Java/Python updates and Ambari >Agent TLS settings in Acceldata Community Connection for more information. 
+>
+>Additionally if customer certificates were imported into the previous JDK’s cacerts trust store, they need to be re-imported into the new JDK’s cacerts >trust store. See Preparing for LDAPS integration for more details. 
 
-If, after changing the JDK, you experience issues with communication between Ambari Server and Ambari Agents, refer to Java/Python updates and Ambari Agent TLS settings in Acceldata Community Connection for more information. 
-
-Additionally if customer certificates were imported into the previous JDK’s cacerts trust store, they need to be re-imported into the new JDK’s cacerts trust store. See Preparing for LDAPS integration for more details. 
-
-<a name="_page10_x48.00_y409.00"></a>**Move the ZooKeeper server** 
+## Move the ZooKeeper server
 
 To move the ZooKeeper server to a new host: 
 
 **Procedure** 
 
 1. In **Ambari Web** > **Services**, click **ZooKeeper**. 
-1. Click **Actions** > **Stop**. All ZooKeeper servers stop. 
-1. In **Ambari Web** > **Hosts**, click the host on which you want to install the new ZooKeeper server. 
-1. On the **Summary** page of the new ZooKeeper host, click **+Add** > **ZooKeeper Server**. 
-1. Update the following properties on the new ZooKeeper server (use the existing ZooKeeper server settings as a reference). 
+
+2. Click **Actions** > **Stop**. All ZooKeeper servers stop. 
+
+3. In **Ambari Web** > **Hosts**, click the host on which you want to install the new ZooKeeper server. 
+
+4. On the **Summary** page of the new ZooKeeper host, click **+Add** > **ZooKeeper Server**. 
+
+5. Update the following properties on the new ZooKeeper server (use the existing ZooKeeper server settings as a reference). 
+
 - ha.zookeeper.quorum 
 - hbase.zookeeper.quorum 
 - templeton.zookeeper.hosts 
 - yarn.resourcemanager.zk-address 
 - hive.zookeeper.quorum 
 - hive.cluster.delegation.token.store.zookeeper.connectString 
-6. In **Ambari Web** > **Hosts**, click the original ZooKeeper server host. 
-6. In **Components**, for the ZooKeeper Master component, click **Actions** > **Delete Service** to delete the original ZooKeeper server. 
-6. Save the HDFS namespace. 
+
+6. In **Ambari Web** > **Hosts**, click the original ZooKeeper server host.
+ 
+7. In **Components**, for the ZooKeeper Master component, click **Actions** > **Delete Service** to delete the original ZooKeeper server. 
+
+8. Save the HDFS namespace. 
+
 9. Restart the new ZooKeeper server and the Hive service. 
 
 **What to do next** 
 
 Review and confirm all recommended configuration changes. 
 
-<a name="_page11_x48.00_y117.00"></a>**Renaming a cluster** 
+## Renaming a cluster
 
-After you create a cluster, you can give it a new name. **Procedure** 
+After you create a cluster, you can give it a new name. 
+
+**Procedure** 
 
 1. On the Ambari Admin page, in **Cluster Information** > **Cluster Name\***, enter up to 80 alphanumeric characters to rename your cluster. 
 
-![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.007.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/c60aa051-3df2-4c13-a333-2326a3823807)
 
-**Note:** If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 characters or less), to ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)accommodate the fact that Kerberos principals will be appended to the cluster name string and that some identity providers impose a limit on the total principal name length. 
+>**Note:** 
+>
+>If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 characters or less), to ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)accommodate the fact that Kerberos principals will be appended to the cluster name string and that some identity providers impose a limit on the total principal name length. 
 
 2. Click **Save**. 
-2. Confirm. 
+
+3. Confirm. 
+
 2. Optional step(s) 
-1) IF you are running Ranger: Edit each service name to match the new cluster name. 
+   a) IF you are running Ranger: Edit each service name to match the new cluster name. 
 
 If you do not rename each service to include the new cluster name, Ranger automatically creates a new repository using the new cluster name that contains only the default policies. In this case, to recover your original data, export the customized service policy repository, and then import that repository to overwrite the default policy list generated by Ranger. See Importing and Exporting Resource-based policies for more detailed import and export steps. 
 
-2) IF your cluster is Kerberos-enabled: Regenerate keytabs. **Note:** Regenrating keytabs will incur cluster downtime. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)
+   b) IF your cluster is Kerberos-enabled: Regenerate keytabs. **Note:** Regenrating keytabs will incur cluster downtime. 
+
 5. Restart Ambari server and the Ambari agents. 
 
 After renaming the cluster, alert checks must be re-queued on the agents. Therefore, you must restart Ambari Server and the Ambari Agents for the change to take effect. 
@@ -262,7 +258,7 @@ After renaming the cluster, alert checks must be re-queued on the agents. Theref
 
 Changing the name of the cluster changes the name of the Ambari REST API resource for the cluster. 
 
-<a name="_page12_x48.00_y258.00"></a>**Registering a remote cluster** 
+## Registering a Remote Cluster 
 
 Ambari-managed clusters not local to your Ambari server host must be registered as remote clusters with your Ambari Server. 
 
@@ -273,14 +269,16 @@ You might work with clusters that are managed by Ambari but are not local to you
 **Procedure** 
 
 1. In **Ambari Admin** > **Remote Clusters**, click **Register Remote Cluster**. 
-1. In **Remote Clusters/Register**, enter a name for the remote cluster, the Ambari cluster URL, and a cluster username and associated password. 
-1. Click **Save**. 
+
+2. In **Remote Clusters/Register**, enter a name for the remote cluster, the Ambari cluster URL, and a cluster username and associated password. 
+
+3. Click **Save**. 
 
 **Results** 
 
 The remote cluster is now available for configuring View instances. 
 
-<a name="_page12_x48.00_y544.00"></a>**Setting up Ambari to use an Internet proxy server** 
+# Setting up Ambari to use an Internet proxy server 
 
 To access public software repositories using the Internet, Ambari should use a proxy server. 
 
@@ -292,29 +290,36 @@ If you plan to use public repositories (repositories available on the Internet) 
 Therefore, if your environment requires use of an Internet proxy server for access, you must: 
 
 1. Configure Ambari Server to use a proxy server. 
-1. Configure yum on all cluster hosts to use that proxy server. 
+2. Configure yum on all cluster hosts to use that proxy server. 
 
 Ambari can install software if you have no Internet access. If you have no Internet access (via a proxy server or otherwise), you can use local repositories for installing the cluster software. In that case, configuring Ambari to use a proxy server is not required. However, Ambari and the hosts in the cluster must have access to your local repositories. 
 
-If the Ambari Server is behind a firewall, you must instruct the ambari-server setup command to use a proxy when downloading a JDK. To do so, define the http\_proxy environment variable in the shell before running the setup command. For example: 
-
-export http\_proxy=http://{username}:{password}@{proxyHost}:{proxyPort} ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.009.png)ambari-server setup 
-
+If the Ambari Server is behind a firewall, you must instruct the ambari-server setup command to use a proxy when downloading a JDK. To do so, define the http_proxy environment variable in the shell before running the setup command. For example: 
+```
+export http\_proxy=http://{username}:{password}@{proxyHost}:{proxyPort} 
+ambari-server setup 
+```
 where {username} and {password} are optional. 
 
 Defining a proxy server, username and password in /etc/yum.conf means all users of yum connect to the proxy server with those details. Please consult your system administrators and refer to your operating system documentation for more details on this configuration and possible alternatives. 
 
-<a name="_page13_x48.00_y330.00"></a>**Configure Ambari server to use a proxy server** 
+## Configure Ambari server to use a proxy server 
 
-You can configure Ambari Server to access the Internet using a proxy server. **Procedure** 
+You can configure Ambari Server to access the Internet using a proxy server. 
+
+**Procedure** 
 
 1. On the Ambari Server host, stop Ambari Server. ambari-server stop 
-1. Add proxy settings to the following script: /var/lib/ambari-server/ambari-env.sh. -Dhttp.proxyHost=[YOUR\_PROXY\_HOST] -Dhttp.proxyPort=[YOUR\_PROXY\_PORT] 
-1. Optionally, to prevent some host names from accessing the proxy server, define the list of excluded hosts. -Dhttp.nonProxyHosts=[pipe|separated|list|of|hosts] 
-1. If your proxy server requires authentication, add the username and password. -Dhttp.proxyUser=[USER\_NAME] -Dhttp.proxyPassword=[PASSWORD] 
-1. Restart the Ambari Server to pick up this change. ambari-server restart 
 
-<a name="_page13_x48.00_y564.00"></a>**Configuring yum to use Internet proxy settings** 
+2. Add proxy settings to the following script: /var/lib/ambari-server/ambari-env.sh. -Dhttp.proxyHost=[YOUR\_PROXY\_HOST] -Dhttp.proxyPort=[YOUR\_PROXY\_PORT] 
+
+3. Optionally, to prevent some host names from accessing the proxy server, define the list of excluded hosts. -Dhttp.nonProxyHosts=[pipe|separated|list|of|hosts] 
+
+4. If your proxy server requires authentication, add the username and password. -Dhttp.proxyUser=[USER\_NAME] -Dhttp.proxyPassword=[PASSWORD] 
+
+5. Restart the Ambari Server to pick up this change. ambari-server restart 
+
+## Configuring yum to use Internet proxy settings
 
 You can set up a yum configuration file to use your proxy server. 
 
@@ -327,13 +332,16 @@ It is important to highlight that defining a proxy server, username and password
 **Procedure** 
 
 1. On each host in the cluster, specify the proxy settings in /etc/yum.conf by adding an entry such as: proxy=http://[YOUR\_PROXY\_HOST]:[YOUR\_PROXY\_PORT] 
-1. If your proxy server requires authentication, add the username and password, as follows: 
 
-enableProxyAuth=1 ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.010.png)proxy\_username=[USER\_NAME] proxy\_password=[PASSWORD] 
-
+2. If your proxy server requires authentication, add the username and password, as follows: 
+```
+enableProxyAuth=1 
+proxy\_username=[USER\_NAME] 
+proxy\_password=[PASSWORD] 
+```
 3. Save the yum configuration file. 
 
-<a name="_page14_x48.00_y194.00"></a>**Managing cluster roles** 
+# Managing Cluster Roles
 
 Ambari-level administrators can assign user and group access to Ambari-, Cluster-, Host-, Service-, and User- (view- only) level permissions. 
 
