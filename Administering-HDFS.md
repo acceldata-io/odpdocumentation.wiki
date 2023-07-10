@@ -166,9 +166,9 @@ Ensure that the new slave nodes meet the following prerequisites:
 
 - Ensure that all of the ports are available.
 
-- To install Hive metastore or to use an external database for Oozie metastore, ensure that you deploy either a MySQL or an Oracle database in your cluster. For instructions, see "Meet Minimum System Requirements" in the Installing HDP Manually guide.
+- To install Hive metastore or to use an external database for Oozie metastore, ensure that you deploy either a MySQL or an Oracle database in your cluster. 
 
-- Your system must have the correct JDK installed on all of the nodes in the cluster. For more information, see "Meet Minimum System Requirements" in the Installing HDP Manually guide.
+- Your system must have the correct JDK installed on all of the nodes in the cluster.
 
 ### Add slave nodes
 
