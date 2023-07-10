@@ -429,7 +429,7 @@ Add Service to Cluster|| |||<img width="17" alt="image" src="https://github.com/
 |<p>Manage </p><p>stack versions ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
 |Edit stack repository URLs ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
 
-<a name="_page19_x48.00_y64.00"></a>**Modify access levels for users and groups** 
+## Modify access levels for users and groups
 
 Use **Ambari Admin** > **Users** to manage access levels for users and groups. 
 
@@ -439,19 +439,23 @@ An Ambari Admin can manage the role assignment of local and remote users importe
 
 **Procedure** 
 
-- In **Ambari Admin** > **Users**, click **Users** to display the current users known to Ambari. 
-- To modify access for a user, click **Edit** next to a user name. 
-- In **Admin/Users**, click an option from the **User Access** list. 
-- In **Ambari Admin** > **Users**, click **Groups** to display the current groups known to Ambari. 
-- To modify access for a group, click **Edit** next to a group name. 
+1.  In **Ambari Admin** > **Users**, click **Users** to display the current users known to Ambari. 
 
-![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.012.png)
+2.  To modify access for a user, click **Edit** next to a user name. 
+
+3.  In **Admin/Users**, click an option from the **User Access** list. 
+
+4. In **Ambari Admin** > **Users**, click **Groups** to display the current groups known to Ambari. 
+
+5. To modify access for a group, click **Edit** next to a group name. 
+
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/72133364-da98-4382-b495-87b3ec7cfc0d)
 
 - In **Admin/Groups** for that group, click an option from the **Group Access** 
 
-list. .![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.013.png)
+![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/c76acaf4-c676-4304-80dd-6b44e5107982)
 
-<a name="_page20_x48.00_y66.00"></a>**Managing versions** 
+# Managing Versions
 
 Ambari stores multiple versions of components and provides the ability to set one of those versions as current. 
 
@@ -461,7 +465,7 @@ Ambari enables you to manage versions of the stack installed in the cluster and 
 
 [Register and install a target version ](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/bk_ambari-upgrade/content/upgrading_HDP_register_and_install_target_version.html)
 
-<a name="_page20_x48.00_y237.00"></a>**Register a new version** 
+## Register a new version
 
 Use **Ambari Admin** > **Versions** to register a new stack version. 
 
@@ -472,51 +476,22 @@ Use **Ambari Admin** > **Versions** to register a new stack version.
 If necessary, click **Manage Versions**, then **OK**. 
 
 2. In **Ambari Admin** > **Versions** click **Register Version**. 
-2. Select the software version and method of delivery for your cluster. **Choose  Description** 
 
-20 **![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.005.png)**
+3. Select the software version and method of delivery for your cluster. **Choose  Description** 
 
-**ODP Stack ODP Version** 
-
-The available ODP versions are shown in TABs. When you select a TAB, Ambari attempts to discover what specific version of that ODP Stack is available. That list is shown in a DROPDOWN. For that specific version, the available Services are displayed, with their Versions shown in the TABLE. 
-
-If Ambari has access to the Internet, the specific Versions will be listed as options in the DROPDOWN. If you have a Version Definition File for a version that is not listed, you can click Add Version… and upload the VDF file. In addition, a Default Version Definition is also included in the list if you do not have Internet access or are not sure which specific version to install. If you choose the Default Version Definition, you must enter the two-digit Version Number in the **Name** input field. 
-
-` `**![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.005.png)**
-
-**Repository Delivery Method** Using a Public Repository requires Internet connectivity. Using a Local 
-
-Repository requires you have configured the software in a repository available in your network. To use the public software repositories, see the list of available ODP Repositories for each OS. Or, if you are using a local repository, enter the Base URLs for the local repository you have created. 
+Choose | Description
+--|--
+**ODP Stack**|The available ODP versions are shown in TABs. When you select a TAB, Ambari attempts to discover what specific version of that ODP Stack is available. That list is shown in a DROPDOWN. For that specific version, the available Services are displayed, with their Versions shown in the TABLE.
+**ODP Version** |If Ambari has access to the Internet, the specific Versions will be listed as options in the DROPDOWN. If you have a Version Definition File for a version that is not listed, you can click Add Version… and upload the VDF file. In addition, a Default Version Definition is also included in the list if you do not have Internet access or are not sure which specific version to install. If you choose the Default Version Definition, you must enter the two-digit Version Number in the **Name** input field.
+**Repository Delivery Method** | Using a Public Repository requires Internet connectivity. Using a Local Repository requires you have configured the software in a repository available in your network. To use the public software repositories, see the list of available ODP Repositories for each OS. Or, if you are using a local repository, enter the Base URLs for the local repository you have created. 
 
 4. Review **Advanced Options**. 
 
-**Choice  Description** 
+Choice | Description
+--|--
 
-**Skip Repository Base URL validation (Advanced)**  Ambari will attempt to connect to the repository Base 
-
-URLs and validate that you have entered a validate repository. If not, an error will be shown that you must correct before proceeding. This option will skip the Base URL validation. 
-
-**Use RedHat Satellite/Spacewalk:**  This option will only be enabled when you plan to 
-
-use a Local Repository. When you choose this 
-
-option for the software repositories, you are responsible 
-
-for configuring the repository channel in Satellite/ 
-
-**Choice  Description** 
-
-Spacewalk. Please refer to the Red Hat Satellite/ Spacewalk documentation for more information. 
-
-Once configured, it is very important that ensure 
-
-the  repositories  you  confirm  for  the  selected 
-
-stack 
-
-version are available on the hosts in the cluster. Ambari will not distribute or use .repo files and will rely 
-
-on Satellite/Spacewalk as having the repositories configured with the correct stack version. 
+**Skip Repository Base URL validation (Advanced)** | Ambari will attempt to connect to the repository Base URLs and validate that you have entered a validate repository. If not, an error will be shown that you must correct before proceeding. This option will skip the Base URL validation. 
+**Use RedHat Satellite/Spacewalk:** | This option will only be enabled when you plan to use a Local Repository. When you choose this option for the software repositories, you are responsible for configuring the repository channel in Satellite/ Spacewalk. Please refer to the Red Hat Satellite/ Spacewalk documentation for more information. Once configured, it is very important that ensure the  repositories  you  confirm  for  the  selected stack version are available on the hosts in the cluster. Ambari will not distribute or use .repo files and will rely on Satellite/Spacewalk as having the repositories configured with the correct stack version. 
 
 5. Click **Save**. 
 
@@ -524,44 +499,47 @@ on Satellite/Spacewalk as having the repositories configured with the correct st
 
 Update Version Repository Base URLs 
 
-<a name="_page22_x48.00_y274.00"></a>**Update version repository base urls** 
+## Update version repository base urls
 
 Use **Admin/Versions/Repositories** to provide URLs for your source repositories. 
 
 **Procedure** 
 
 1. Browse to **Ambari Admin** > **Versions**. If necessary, click **Manage Versions**, then **OK**. 
-1. In **Admin/Versions**, click the version name you want to modify. 
-1. In **Repositories**, modify the base URLs for the repositories. To use the public software repositories, see the list of available ODP repositories for each OS. Or, if you are using a local repository, enter the Base URLs for the local repository you have created. 
-1. Click **Save**. 
-1. Click **Confirm Change**. You must confirm the change since you are about to change repository Base URLs that are already in use. Please confirm that you intend to make this change and that the new Base URLs point to the same exact stack version and build. 
 
-<a name="_page22_x48.00_y511.00"></a>**De-register a version** 
+2. In **Admin/Versions**, click the version name you want to modify. 
+
+3. In **Repositories**, modify the base URLs for the repositories. To use the public software repositories, see the list of available ODP repositories for each OS. Or, if you are using a local repository, enter the Base URLs for the local repository you have created. 
+
+4. Click **Save**. 
+
+5. Click **Confirm Change**. You must confirm the change since you are about to change repository Base URLs that are already in use. Please confirm that you intend to make this change and that the new Base URLs point to the same exact stack version and build. 
+
+## De-register a version
 
 Use **Admin/Versions** to de-register a selected stack version. **Procedure** 
 
 1. Browse to **Ambari Admin** > **Versions**. If necessary, click **Manage Versions**, then **OK**. 
-1. Click the version you want to de-register. Only versions that are not installed in a cluster can be de-registered. 
-1. Click **De-register Version** and then confirm. 
 
-<a name="_page22_x48.00_y670.00"></a>**Managing local users** 
+2. Click the version you want to de-register. Only versions that are not installed in a cluster can be de-registered. 
 
-As an Ambari administrator, you can create and manage users and groups available to Ambari. You can also import 
+3. Click **De-register Version** and then confirm. 
 
-user and group information into Ambari from external LDAP systems. 
+# Managing local users
 
-You use the Ambari Admin page to manage both local and LDAP users. Local users are stored in and authenticate against the Ambari database. LDAP users have basic account information stored in the Ambari database. Unlike 
+As an Ambari administrator, you can create and manage users and groups available to Ambari. You can also import user and group information into Ambari from external LDAP systems. 
 
-local users, LDAP users authenticate against an external LDAP system. To use LDAP users with Ambari, you must configure Ambari to authenticate against an external LDAP system. Ambari grants no permissions by default to a new user, created either locally or by synchronizing against LDAP, You, as an Ambari administrator, must explicitly grant each user permissions to access clusters or views. 
+You use the Ambari Admin page to manage both local and LDAP users. Local users are stored in and authenticate against the Ambari database. LDAP users have basic account information stored in the Ambari database. Unlike local users, LDAP users authenticate against an external LDAP system. To use LDAP users with Ambari, you must configure Ambari to authenticate against an external LDAP system. Ambari grants no permissions by default to a new user, created either locally or by synchronizing against LDAP, You, as an Ambari administrator, must explicitly grant each user permissions to access clusters or views. 
 
-You, as an Ambari administrator, can create new users, delete users, change user passwords, and edit user settings. <a name="_page24_x48.00_y150.00"></a>**Manage privileges for local and ldap users** 
+You, as an Ambari administrator, can create new users, delete users, change user passwords, and edit user settings. 
+
+## Manage privileges for local and ldap users
 
 You can control certain privileges for local and LDAP users. 
 
 The following table lists the privileges available and those not available to the Ambari administrator for local and LDAP Ambari users. 
 
 **Table 5: Ambari Administrator Privileges for Local and LDAP Users** 
-
 
 
 |**Ambari Administrator Privilege** |**Local User** |**LDAP User** |
@@ -577,7 +555,7 @@ The following table lists the privileges available and those not available to th
 
 [Configuring Ambari Authentication for LDAP/AD ](https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/ambari-authentication-ldap-ad/content/authe_ldapad_configuring_ambari_for_ldap_or_active_directory_authentication.html)
 
-<a name="_page24_x48.00_y430.00"></a>**Create a local user** 
+## Create a local user
 
 You, as an Ambari administrator, can create new, local users. 
 
@@ -592,7 +570,7 @@ All user name characters are converted to lowercase.
 4. Enter a password, and then confirm that password. 
 4. Click **Save**. 
 
-<a name="_page24_x48.00_y617.00"></a>**Set user status** 
+## Set user status 
 
 User status determines whether a user can or cannot log in to Ambari. 
 
@@ -603,13 +581,16 @@ User status indicates whether the user is active and allowed to log in to Ambari
 **Procedure** 
 
 1. On the Ambari Admin page, browse to **Users**. 
-1. Click the name of the user to modify. 
-1. Click the **Status** control to toggle between Active or Inactive. 
+
+2. Click the name of the user to modify. 
+
+3. Click the **Status** control to toggle between Active or Inactive. 
+
 1. Click **OK**. 
 
 The change is saved immediately. 
 
-<a name="_page25_x48.00_y175.00"></a>**Grant Ambari admin privileges** 
+## Grant Ambari admin privileges 
 
 Only an Ambari Administrator can grant another user Ambari Administrator privileges. 
 
@@ -620,11 +601,14 @@ You, as an Ambari administrator can grant one or more users Ambari administrator
 **Procedure** 
 
 1. On the Ambari Admin page, browse to **Users**. 
-1. Click the name of the user to modify. 
-1. Click the Ambari Admin control. 
-1. Click **Yes** to set or **No** to remove the Ambari Admin flag. 
 
-<a name="_page25_x48.00_y397.00"></a>**Configure password policy for users** 
+2. Click the name of the user to modify.
+
+3. Click the Ambari Admin control. 
+
+4. Click **Yes** to set or **No** to remove the Ambari Admin flag. 
+
+## Configure password policy for users
 
 Ambari administrator can configure password policy for users. 
 
@@ -635,46 +619,60 @@ You as an Ambari administrator can configure password policy users by performing
 **Procedure** 
 
 1. On the Ambari Server host, open open /etc/ambari-server/conf/ambari.properties with a text editor. 
-1. Add security.password.policy.regexp={some regexp} to ambari.properties file. Regular expression should follow the Java regex form[athttps://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html ](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html)
+
+2. Add security.password.policy.regexp={some regexp} to ambari.properties file. Regular expression should follow the Java regex form[athttps://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html ](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html)
 
 security.password.policy.regexp=^(?=.\*[A-Za-z])(?=.\*\\d)[A-Za-z\\d]{8,}$ 
 
-**Note:** ‘\’ character should be escaped by ‘\\’. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)
+>**Note:** 
+>
+>‘\’ character should be escaped by ‘\\’. 
 
 3. Add property security.password.policy.description={some description} to ambari.properties file. 
 
-**Note:** The plain text description of password policy will be displayed to end users when they attempt to ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)change the password to insecure value. 
+>**Note:** 
+>
+>The plain text description of password policy will be displayed to end users when they attempt to change the password to insecure value.  
 
 security.password.policy.description=Minimum length=15, Must contain at least three out of the following four  character  types  (numeric  character,  lower  case  alphabetic  characters,  upper  case  alphabetic characters, punctuation/special symbol) 
 
 4. Restart the Ambari Server. 
 
-<a name="_page26_x48.00_y64.00"></a>**Change the password for a local user** 
+## Change the password for a local user 
 
 An Ambari administrator can change local user passwords, but not LDAP user passwords. 
 
 **Procedure** 
 
 1. On the Ambari Admin page, browse to **Users**. 
-1. Click the name of the user to modify. 
-1. Click **Change password**. 
-1. Enter your administrator password, to confirm that you have required privileges. 
-1. Enter a password for the local user, and then confirm that password. 
-1. Click **Save**. 
 
-<a name="_page26_x48.00_y255.00"></a>**Delete a local user** 
+2. Click the name of the user to modify. 
+
+3. Click **Change password**. 
+
+4. Enter your administrator password, to confirm that you have required privileges. 
+
+5. Enter a password for the local user, and then confirm that password. 
+
+6. Click **Save**. 
+
+## Delete a local user 
 
 Deleting a local user removes the user account from the system, including all privileges associated with the user. If you want only to disable user log in, set the user status to Inactive. 
 
 **Procedure** 
 
 1. On the Ambari Admin page, browse to **Users**. 
-1. Click **Delete User**. 
-1. Confirm the deletion. 
 
-**Note:** You can reuse the name of a local user that has been deleted. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)
+2. Click **Delete User**. 
 
-<a name="_page26_x48.00_y445.00"></a>**Enable user home directory creation** 
+3. Confirm the deletion. 
+
+>**Note:** 
+>
+>You can reuse the name of a local user that has been deleted.
+
+## Enable user home directory creation 
 
 You can enable automated creation of a /user/[USER\_NAME] HDFS home directory for each user that you create. 
 
@@ -689,9 +687,12 @@ A common requirement to initialize user accounts to run Hadoop components is the
 vi /etc/ambari-server/conf/ambari.properties 
 
 2. Add the following property: ambari.post.user.creation.hook.enabled=true. 
-2. Add the script path to the ambari properties file: ambari.post.user.creation.hook=/var/lib/ambari- server/resources/ scripts/post-user-creation-hook.sh 
 
-**Important:** In a Kerberized environment, you must modify the kinit file path in the default user creation ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)hook script. 
+3. Add the script path to the ambari properties file: ambari.post.user.creation.hook=/var/lib/ambari- server/resources/ scripts/post-user-creation-hook.sh 
+
+>**Important:** 
+>
+>In a Kerberized environment, you must modify the kinit file path in the default user creation hook script 
 
 /var/lib/ambari-server/resources/scripts/post-user-creation-hook.sh 
 
@@ -701,7 +702,7 @@ vi /etc/ambari-server/conf/ambari.properties
 
 After enabling the post-user creation script, Ambari executes the script whenever a user is created and logs a message each time the script is invoked. If the script has a non-zero exit code, an ERROR is logged, otherwise an INFO-level message that includes the script path and parameters is logged. 
 
-<a name="_page28_x48.00_y122.00"></a>**Managing local group membership** 
+# Managing local group membership 
 
 You can manage membership of local groups by adding or removing users. **Understanding group types** 
 
@@ -709,22 +710,29 @@ Ambari supports two types of groups: local and LDAP.
 
 You use the Ambari Admin page to manage both local and LDAP groups. Local groups are stored in the Ambari database. LDAP groups have basic information stored in the Ambari database, including group membership information. Unlike local groups, LDAP groups are imported and synchronized from an external LDAP system. To use LDAP groups with Ambari, you must configure Ambari to authenticate against an external LDAP system. Ambari grants no permissions by default to a new group, created either locally or by synchronizing against LDAP. 
 
-<a name="_page28_x48.00_y329.00"></a>**Modify group membership** 
+## Modify group membership 
 
 Use **Admin/Groups** to add local users to an existing group. 
 
 **Procedure** 
 
 1. On the Ambari Admin page, browse to **Users** > **Groups**. 
-1. For a group name, under **Actions**, click edit. 
-1. In Groups/[group name], use the **Local Members** control to modify group membership. 
-1) Click in the **Local Members** text area. 
-1) In the New control, type a new local user name, 
-1) Click the **x** next to the name of a user to remove that user. 
-1) To save your changes, click the check mark. 
-1) To discard your changes, click **x**. 
 
-<a name="_page28_x48.00_y541.00"></a>**Create a local group** 
+2. For a group name, under **Actions**, click edit. 
+
+3. In Groups/[group name], use the **Local Members** control to modify group membership.
+ 
+  a) Click in the **Local Members** text area. 
+
+  b) In the New control, type a new local user name, 
+
+  c) Click the **x** next to the name of a user to remove that user. 
+
+  d) To save your changes, click the check mark. 
+
+  e) To discard your changes, click **x**. 
+
+## Create a local group 
 
 Use **Admin/Groups** to create or manage an existing local group. 
 
@@ -735,7 +743,7 @@ Use **Admin/Groups** to create or manage an existing local group.
 1. Enter a unique group name. 
 1. Click **Save**. 
 
-<a name="_page28_x48.00_y696.00"></a>**Delete a local group** 
+## Delete a local group
 
 Use **Admin/Groups** to create or manage an existing local group. 
 
@@ -750,7 +758,7 @@ Use **Admin/Groups** to create or manage an existing local group.
 
 Deleting a local group also removes associated group membership information, including privileges. 
 
-<a name="_page29_x48.00_y191.00"></a>**Installing Ambari agents manually** 
+# Installing Ambari agents manually 
 
 Install Ambari agents manually if you do not have SSH for Ambari to install them. 
 
@@ -763,7 +771,7 @@ In cases where you do not have SSH for Ambari to automatically install the agent
 1. Download the Ambari repository. 
 1. Install the Ambari agent manually. 
 
-<a name="_page29_x48.00_y397.00"></a>**Download the Ambari repository on RHEL-CentOS-Oracle Linux 7** 
+## Download the Ambari repository on RHEL-CentOS 
 
 To install Ambari agents, first download the Ambari repository to a host in your cluster. 
 
@@ -774,35 +782,38 @@ On a server host that has Internet access, use a command line editor to do the f
 **Procedure** 
 
 1. Log in to your host as root. 
-1. Download the Ambari repository file to a directory on your installation host. 
 
+2. Download the Ambari repository file to a directory on your installation host. 
+```
 wget -nv[ http://public-repo-1.Acceldata.com/ambari/centos7/2.x/updates/2.7.4.0/ambari.repo ](http://public-repo-1.hortonworks.com/ambari/centos7/2.x/updates/2.7.4.0/ambari.repo)-O /etc/ yum.repos.d/ambari.repo 
+```
 
-**Important:** Do not modify the ambari.repo file name. This file is expected to be available on the Ambari ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)Server host during Agent registration. 
+>**Important:** 
+>
+>Do not modify the ambari.repo file name. This file is expected to be available on the Ambari ![](Aspose.Words.c09cecf7-790e-412f-97f3->55fca5106e21.006.png)Server host during Agent registration. 
 
-3. Confirm that the repository is configured by checking the repo 
-
-list. yum repolist 
+3. Confirm that the repository is configured by checking the repo list. yum repolist 
 
 You should see values for Ambari repositories listed similar to the following. Version values vary, depending on the installation. 
 
-28 **![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.005.png)**
+```
+repo id                    repo name              status 
 
-repo id  repo name  status ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.014.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.015.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.016.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.017.png)ambari-2.7.4.0-118  ambari Version - ambari-2.7.4.0-118 
+ambari-2.7.4.0-118  ambari Version - ambari-2.7.4.0-118 
 
-12  ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.018.png)
+12  
 
 epel/x86\_64  Extra Packages for Enterprise Linux 7 - x86\_64 
 
-11,387  ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.019.png)
+11,387  
 
-ol7\_UEKR4/x86\_64  Latest Unbreakable Enterprise Kernel Release 4 
+ol7\_UEKR4/x86_64  Latest Unbreakable Enterprise Kernel Release 4 
 
-for Oracle Linux 7Server (x86\_64)  295 ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.020.png)ol7\_latest/x86\_64  Oracle Linux 7Server Latest (x86\_64) 
+for Oracle Linux 7 Server (x86_64)  295 ol7\_latest/x86\_64  Oracle Linux 7Server Latest (x86\_64) 
 
 18,642 
 
-puppetlabs-deps/x86\_64  Puppet Labs Dependencies El 7 - x86\_64 ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.021.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.022.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.023.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.024.png)
+puppetlabs-deps/x86_64  Puppet Labs Dependencies El 7 - x86\_64 
 
 17 
 
@@ -811,17 +822,18 @@ puppetlabs-products/x86\_64 Puppet Labs Products El 7 - x86\_64
 225 
 
 repolist: 30,578 
+```
 
 4. Accept the warning about trusting the Acceldata GPG Key. 
 
-That key will be automatically downloaded and used to validate packages from Acceldata. You will see the following message: 
-
+This key is automatically downloaded and used to validate packages from Acceldata. You can view the following message: 
+```
 Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.025.png)
 
 [<jenkin@Acceldata.com>" ](mailto:jenkin@hortonworks.com)
 
 From :[ http://s3.amazonaws.com/dev.Acceldata.com/ambari/ ](http://s3.amazonaws.com/dev.hortonworks.com/ambari/)centos7/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins 
-
+```
 <a name="_page31_x48.00_y231.00"></a>**Install the Ambari agents manually on RHEL-CentOS-Oracle 7** 
 
 Install an Ambari agent on each host in your cluster. 
