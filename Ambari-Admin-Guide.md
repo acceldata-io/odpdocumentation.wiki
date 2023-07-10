@@ -417,7 +417,7 @@ Add Service to Cluster|| |||<img width="17" alt="image" src="https://github.com/
 **Table 4: Ambari-Level Permissions** 
 
 
-|**Permissions  Cluster User** |**Service Operator** |**Service Administrator** |**Cluster Operator** |**Cluster Administrator** |**Ambari Administrator** |
+|**Permissions** | **Cluster User** |**Service Operator** |**Service Administrator** |**Cluster Operator** |**Cluster Administrator** |**Ambari Administrator** |
 | - | - | - | - | - | - | - | 
 |Create new clusters |||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/901e546a-9ba4-4d9e-aa02-0396ef1c656e">|
 |Set service users and groups |
