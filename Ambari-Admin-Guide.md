@@ -420,14 +420,14 @@ Add Service to Cluster|| |||<img width="17" alt="image" src="https://github.com/
 |**Permissions** | **Cluster User** |**Service Operator** |**Service Administrator** |**Cluster Operator** |**Cluster Administrator** |**Ambari Administrator** |
 | - | - | - | - | - | - | - | 
 |Create new clusters ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
-|Set service users and groups |
-|Rename clusters |
-|Manage users |
-|Manage groups |
-|Manage Ambari Views ||
-|Assign permission and roles |
-|<p>Manage </p><p>stack versions |
-|Edit stack repository URLs |||||||
+|Set service users and groups ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
+|Rename clusters ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
+|Manage users ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
+|Manage groups ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
+|Manage Ambari Views ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
+|Assign permission and roles ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
+|<p>Manage </p><p>stack versions ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
+|Edit stack repository URLs ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
 
 <a name="_page19_x48.00_y64.00"></a>**Modify access levels for users and groups** 
 
