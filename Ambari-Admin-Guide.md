@@ -136,7 +136,7 @@ b) In **Admin** > **Cluster Information**, click **Download**.
 
 A file named blueprint.json exports to the default directory for file downloads on your local machine. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.005.png)
 
-## Changing the admin password 
+## Changing the Admin Password 
 
 Using the Ambari Admin page, you can change the password for the default admin user to create a unique administrator credential for your system. 
 
