@@ -188,7 +188,7 @@ After setup completes, you must restart each component for the new JDK to be use
 >
 >If, after changing the JDK, you experience issues with communication between Ambari Server and Ambari Agents, refer to Java/Python updates and Ambari >Agent TLS settings in Acceldata Community Connection for more information. 
 >
->Additionally if customer certificates were imported into the previous JDK’s cacerts trust store, they need to be re-imported into the new JDK’s cacerts >trust store. See Preparing for LDAPS integration for more details. 
+>Additionally if customer certificates were imported into the previous JDK’s cacerts trust store, they need to be re-imported into the new JDK’s >cacerts >trust store. See Preparing for LDAPS integration for more details. 
 
 ## Move the ZooKeeper server
 
@@ -225,7 +225,7 @@ To move the ZooKeeper server to a new host:
 
 Review and confirm all recommended configuration changes. 
 
-## Renaming a cluster
+## Renaming a Cluster
 
 After you create a cluster, you can give it a new name. 
 
