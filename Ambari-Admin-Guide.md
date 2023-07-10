@@ -35,7 +35,7 @@ An Ambari-level Administrator can access the Ambari Admin page using the default
 
 **Related Information** 
 
-# Managing Cluster Roles 
+Managing Cluster Roles 
 
 ## Log In to Ambari as administrator
 
