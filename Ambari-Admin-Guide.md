@@ -417,21 +417,17 @@ Add Service to Cluster|| |||<img width="17" alt="image" src="https://github.com/
 **Table 4: Ambari-Level Permissions** 
 
 
-
-|**Permissions  Cluster User** |**Service Operator** |**Service Administrator** |**Cluster Operator** |**Cluster Administrator** |**Ambari Administrator** |||
-| - | - | :- | - | :- | :- | :- | :- |
-|<p>Create </p><p>new clusters </p>|||||||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Set service users and groups |||||||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Rename clusters ||||||||
-|||||||||
-|Manage users ||||||||
-|||||||||
-|Manage groups ||||||||
-|||||||||
-|Manage Ambari Views |||||||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Assign permission and roles |||||||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|<p>Manage </p><p>stack versions </p>|||||||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Edit stack repository URLs |||||||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
+|**Permissions  Cluster User** |**Service Operator** |**Service Administrator** |**Cluster Operator** |**Cluster Administrator** |**Ambari Administrator** |
+| - | - | - | - | - | - | - | 
+|Create new clusters |||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/901e546a-9ba4-4d9e-aa02-0396ef1c656e">|
+|Set service users and groups |
+|Rename clusters |
+|Manage users |
+|Manage groups |
+|Manage Ambari Views ||
+|Assign permission and roles |
+|<p>Manage </p><p>stack versions |
+|Edit stack repository URLs |||||||
 
 <a name="_page19_x48.00_y64.00"></a>**Modify access levels for users and groups** 
 
