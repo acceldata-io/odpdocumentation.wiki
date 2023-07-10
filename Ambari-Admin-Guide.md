@@ -373,27 +373,32 @@ Use these tables to determine what permissions each role includes. For example: 
 
 |**Permissions** |**Cluster User** |**Service Operator** |**Service Administrator** |**Cluster Operator** |**Cluster Administrator** |**Ambari Administrator** |
 | - | - | - | :- | - | :- | :- |
-|View metrics |![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|View status informatio n |![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|View configurations |![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Compare configurations |![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|View service alerts |![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Start, stop, or restart service ||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Decommission or recommission ||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Run service checks ||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|<p>Turn </p><p>maintenance mode on or off </p>||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Perform service- specific tasks ||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Modify configurations |||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-
-
-
-|**Permissions** |**Cluster User** |**Service Operator** |**Service Administrator** |**Cluster Operator** |**Cluster Administrator** |**Ambari Administrator** |
-| - | - | - | :- | - | :- | :- |
-|Manage configuration groups |||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Move to another host |||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Enable HA |||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Enable or disable service alerts |||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
-|Add service to cluster |||||![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.011.png)|
+|View metrics |<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/35254fff-8afb-4f93-afc8-34de88470242">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/166e7549-3a3a-4b39-a615-38c20de8254e">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/933f5846-7fdd-4365-8d33-3d306e53d69b">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/de433f9a-2153-40cf-a509-ed670c48d557">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/901e546a-9ba4-4d9e-aa02-0396ef1c656e">
+|View status information |<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/35254fff-8afb-4f93-afc8-34de88470242">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/166e7549-3a3a-4b39-a615-38c20de8254e">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/933f5846-7fdd-4365-8d33-3d306e53d69b">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/de433f9a-2153-40cf-a509-ed670c48d557">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">|
+<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/901e546a-9ba4-4d9e-aa02-0396ef1c656e">
+|View configurations |
+|Compare configurations |
+|View service alerts |
+|Start, stop, or restart service |
+|Decommission or recommission |
+|Run service checks ||
+|Turn maintenance mode on or off|
+|Perform service-specific tasks |
+|Modify configurations |
+|Manage configuration groups |
+Move to Another Host |
+|Enable HA |
+|Enable or Disable Service Alerts |
+Add Service to Cluster|
 
 **Table 2: Host-Level Permissions** 
 
