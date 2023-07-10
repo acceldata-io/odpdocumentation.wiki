@@ -184,7 +184,7 @@ After setup completes, you must restart each component for the new JDK to be use
 1. Restart Ambari Server. ambari-server restart 
 2. Log in to the Ambari Server and restart all cluster services. 
 
->**Important:
+>**Important:**
 >
 >If, after changing the JDK, you experience issues with communication between Ambari Server and Ambari Agents, refer to Java/Python updates and Ambari >Agent TLS settings in Acceldata Community Connection for more information. 
 >
