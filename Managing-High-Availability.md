@@ -39,11 +39,9 @@ If you attempt to add a second Collector to the cluster without first switching 
 
 **Example**
 ```
-Traceback (most recent call last):![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.005.png)
+Traceback (most recent call last):
 
 File 
-
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.006.png)
 
 "/var/lib/ambari-agent/cache/common-services/AMBARI\_METRICS/0.1.0/package/ scripts/metrics\_collector.py", line 150, in <module>
 
@@ -214,9 +212,8 @@ NameNode high availability requires that you must maintain at least three, activ
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/1a2ca08d-8b68-452a-af75-15b97723a9d5)
 
-3. On **Assign JournalNodes**, make assignments by clicking the **+** and **-** icons and selecting host names in the drop- down menus.
+3. On **Assign JournalNodes**, make assignments by clicking the **+** and **-** icons and selecting host names in the drop-down menus.
 
-![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.018.png)
 
 The **Assign JournalNodes** page enables you to maintain three, current JournalNodes by updating each time you make an assignment.
 
@@ -723,7 +720,7 @@ For Ambari 2.6.0 and higher, config.sh is not supported and will fail. Use confi
 
 10. On a host that has the ZooKeeper client installed, use the ZooKeeper client to change znode permissions.
 ```
-/usr/hdp/current/zookeeper-client/bin/zkCli.sh![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.032.png)
+/usr/hdp/current/zookeeper-client/bin/zkCli.sh
 
 getAcl /rmstore/ZKRMStateRoot
 
@@ -834,7 +831,7 @@ For example, node-2.test.com.
 
 3. Configure ZooKeeper on node-1 by editing conf/hbase-site.xml and adding the following properties:
 ```
-<property>![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.034.png)
+<property>
 
 <name>hbase.zookeeper.quorum</name> <value>node-1.test.com,node-2.test.com,node-3.test.com</value> </property>
 
@@ -877,7 +874,7 @@ Before preparing node-2 and node-3, each node of your cluster must have the same
 
 Your output is similar to this:
 ```
-$ bin/start-hbase.sh![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.035.png)
+$ bin/start-hbase.sh
 
 node-3.test.com: starting zookeeper, logging to /home/hbuser/hbase-0.98.3- hadoop2/bin/../logs/hbase-hbuser-zookeeper-node-3.test.com.out node-1.example.com: starting zookeeper, logging to /home/ hbuser/hbase-0.98.3-hadoop2/bin/../logs/hbase-hbuser-zookeeper- node-1.test.com.out
 
@@ -896,7 +893,7 @@ ZooKeeper starts first, followed by the Master, then the RegionServers, and fina
 
 4. Run the jps command on each node to verify that the correct processes are running on each server. Example1. node-1 jps Output
 ```
-$ jps![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.036.png)
+$ jps
 
 20355 Jps
 
@@ -905,7 +902,7 @@ $ jps![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.036.png)
 
 Example 2. node-2 jps Output
 ```
-$ jps![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.037.png)
+$ jps
 
 15930 HRegionServer 16194 Jps
 
@@ -914,7 +911,7 @@ $ jps![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.037.png)
 
 Example 3. node-3 jps Output
 ```
-$ jps![](Aspose.Words.35a62fbe-7424-4cd2-9c70-5c3d17e60292.038.png)
+$ jps
 
 13901 Jps
 
