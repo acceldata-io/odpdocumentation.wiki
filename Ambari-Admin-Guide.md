@@ -419,7 +419,7 @@ Add Service to Cluster|| |||<img width="17" alt="image" src="https://github.com/
 
 |**Permissions** | **Cluster User** |**Service Operator** |**Service Administrator** |**Cluster Operator** |**Cluster Administrator** |**Ambari Administrator** |
 | - | - | - | - | - | - | - | 
-|Create new clusters |||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">|
+|Create new clusters ||||||<img width="17" alt="image" src="https://github.com/acceldata-io/odpdocumentation/assets/129827620/a76f9b73-badd-4b6d-b5c3-6ecebafe110f">||
 |Set service users and groups |
 |Rename clusters |
 |Manage users |
