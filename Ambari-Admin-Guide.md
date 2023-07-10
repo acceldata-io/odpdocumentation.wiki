@@ -35,7 +35,7 @@ An Ambari-level Administrator can access the Ambari Admin page using the default
 
 **Related Information** 
 
-Managing Cluster Roles 
+# Managing Cluster Roles 
 
 ## Log In to Ambari as administrator
 
@@ -87,7 +87,7 @@ After you create a cluster, the **Ambari Admin** > **Cluster Management** > **Cl
 
 ![image](https://github.com/acceldata-io/odpdocumentation/assets/129827620/872bc34d-b7f1-41d9-8dc3-2b4f8df959f2)
 
-## Create a cluster
+## Create a Cluster
 
 After you have successfully installed Ambari, you can create a cluster by using the Ambari cluster install wizard. 
 
