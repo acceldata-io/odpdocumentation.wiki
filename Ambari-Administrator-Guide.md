@@ -1101,7 +1101,7 @@ If you have set up non-default, customized service user names for the Hadoop gro
 
 **mapreduce.cluster.administrators**:- A single space followed by the Hadoop group name. 
 
-Understanding Custom and Private Host Names 
+# Understanding Custom and Private Host Names 
 
 The Ambari Server relies on the host names of Ambari Agent to communicate to operators which hosts belong members of the cluster. You can configure custom or private host names. 
 
