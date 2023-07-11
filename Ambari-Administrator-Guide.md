@@ -493,7 +493,6 @@ Choose | Description
 
 Choice | Description
 --|--
-
 **Skip Repository Base URL validation (Advanced)** | Ambari will attempt to connect to the repository Base URLs and validate that you have entered a validate repository. If not, an error will be shown that you must correct before proceeding. This option will skip the Base URL validation. 
 **Use RedHat Satellite/Spacewalk:** | This option will only be enabled when you plan to use a Local Repository. When you choose this option for the software repositories, you are responsible for configuring the repository channel in Satellite/ Spacewalk. Please refer to the Red Hat Satellite/ Spacewalk documentation for more information. Once configured, it is very important that ensure the  repositories  you  confirm  for  the  selected stack version are available on the hosts in the cluster. Ambari will not distribute or use .repo files and will rely on Satellite/Spacewalk as having the repositories configured with the correct stack version. 
 
@@ -521,7 +520,9 @@ Use **Admin/Versions/Repositories** to provide URLs for your source repositories
 
 ## De-register a version
 
-Use **Admin/Versions** to de-register a selected stack version. **Procedure** 
+Use **Admin/Versions** to de-register a selected stack version. 
+
+**Procedure** 
 
 1. Browse to **Ambari Admin** > **Versions**. If necessary, click **Manage Versions**, then **OK**. 
 
