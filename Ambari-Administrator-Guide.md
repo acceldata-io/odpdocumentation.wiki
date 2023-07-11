@@ -35,7 +35,7 @@ An Ambari-level Administrator can access the Ambari Admin page using the default
 
 **Related Information** 
 
-[Managing Cluster Roles](https://github.com/acceldata-io/odpdocumentation/wiki/Ambari-Admin-Guide#managing-cluster-roles)
+[Managing Cluster Roles](https://github.com/acceldata-io/odpdocumentation/wiki/Ambari-Administrator-Guide#managing-cluster-roles)
 
 ## Log In to Ambari as administrator
 
