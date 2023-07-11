@@ -2124,17 +2124,18 @@ This example is specific for Centos/RHEL 7 OS systems. For production setups, pl
 1. On a dedicated host,[ Download the MySQL Connector/JDBC driver from MySQL.](https://dev.mysql.com/downloads/connector/j/) 
 
 2. Install mysql packages and configure them to start on boot. 
-
+```
 yum install mariadb-server -y 
 
 systemctl start mariadb systemctl enable mariadb 
+```
 
 3. Secure the installation. /usr/bin/mysql\_secure\_installation 
 
 4. Precreate databases and users. 
 
 % matches any host on your domain, so we add localhost explicitly 
-
+```
 mysql -uroot -p
 
 create database hive; 
@@ -2174,22 +2175,26 @@ grant all privileges on druid.\* to 'druid'@'localhost' identified by '[YOUR\_PA
 grant all privileges on druid.\* to 'druid'@'%. [YOUR\_DOMAIN\_NAME]' identified by '[YOUR\_PASSWORD]'; 
 
 exit; 
+```
 
 5. Install driver on ambari host. 
-
-yum install mysql-connector-java -y ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.078.png)
+```
+yum install mysql-connector-java -y
 
 ambari-server setup --jdbc-db=mysql --jdbc-driver=/usr/share/java/mysql- connector-java.jar 
+```
 
-<a name="_page74_x48.00_y334.00"></a>**Configuring network port numbers** 
+# Configuring Network Port Numbers 
 
 Ambari install wizard creates default port number assignments for Ambari Server and Ambari Agents which you can customize. 
 
 Ambari creates default port number assignments required to maintain communication between Ambari Server, Ambari Agents, and Ambari Web. An Ambari Administrator can customize port number assignments for Ambari Server and Ambari Agents. 
 
-**Related Information** Configuring Ports 
+**Related Information** 
 
-<a name="_page74_x48.00_y505.00"></a>**Default network port numbers for Ambari** 
+Configuring Ports 
+
+## Default Network Port Numbers for Ambari 
 
 Reference information related to Ambari port default settings. 
 
@@ -2200,11 +2205,10 @@ Reference information related to Ambari port default settings.
 |Ambari Server|Ambari Server host|8080|http|Interface to Ambari Web and Ambari REST API|No||
 |Ambari Server|Ambari Server host|8440|https|Handshake Port for Ambari Agents to Ambari Server|No||
 |Ambari Server|Ambari Server host|8441|https|Registration and Heartbeat Port for Ambari Agents to Ambari Server|No||
-|Ambari Agent|All hosts running Ambari Agents|8670 You can change the Ambari Agent ping port in the |tcp|Ping port used for alerts to check the health of the Ambari |No||
+|Ambari Agent|All hosts running Ambari Agents|8670 You can change the Ambari Agent ping port in the |tcp|Ping port used for alerts to check the health of the Ambari |No|
+||Ambari Agent configuration.||Agent|||
 
-|||Ambari Agent configuration.||Agent|||
-| :- | :- | - | :- | - | :- | :- |
-<a name="_page75_x48.00_y84.00"></a>**Change the default Ambari server port** 
+## Change the Default Ambari Server Port 
 
 To change the deafault port number, 8080, that Ambari Server uses to access Ambari Web, edit the Ambari properties file. 
 
@@ -2219,8 +2223,10 @@ Ambari Server should not be running when you change port numbers. Edit ambari.pr
 **Procedure** 
 
 1. On the Ambari Server host, open /etc/ambari-server/conf/ambari.properties with a text editor. 
-1. Add the client API port property and set it to your desired port value: client.api.port=[PORT\_NUMBER] 
-1. Start or re-start the Ambari Server. ambari-server start 
+
+2. Add the client API port property and set it to your desired port value: client.api.port=[PORT\_NUMBER] 
+
+3. Start or re-start the Ambari Server. ambari-server start 
 
 http://[YOUR\_AMBARI\_SERVER\_HOST]:[PORT\_NUMBER] 
 
@@ -2228,7 +2234,7 @@ http://[YOUR\_AMBARI\_SERVER\_HOST]:[PORT\_NUMBER]
 
 Ambari Server now accesses Ambari Web via the newly configured port. 
 
-<a name="_page75_x48.00_y438.00"></a>**Change the default Ambari server-agent port** 
+## Change the Default Ambari Server-agent Port 
 
 To change the deafault port number, 8187, that Ambari Server uses to access Ambari Agents, edit the Ambari properties file. 
 
@@ -2243,23 +2249,27 @@ Ambari Server should not be running when you change port numbers. Edit ambari.pr
 **Procedure** 
 
 1. On the Ambari Server host, open /etc/ambari-server/conf/ambari.properties with a text editor. 
-1. Add the following properties and set them to your desired port values: 
 
-SRVR\_TWO\_WAY\_SSL\_PORT\_PROPERTY = "security.server.two\_way\_ssl.port" SRVR\_TWO\_WAY\_SSL\_PORT = "8441" SRVR\_ONE\_WAY\_SSL\_PORT\_PROPERTY = 
+2. Add the following properties and set them to your desired port values: 
+
+SRVR_TWO_WAY_SSL_PORT_PROPERTY = "security.server.two_way_ssl.port" SRVR_TWO_WAY_SSL_PORT = "8441" SRVR_ONE_WAY_SSL_PORT_PROPERTY = 
 
 "security.server.one\_way\_ssl.port" SRVR\_ONE\_WAY\_SSL\_PORT = "8440" 
 
 3. On every Ambari Agent host, open /etc/ambari-agent/conf/ambari-agent.ini with a text editor. 
-3. Add the following properties and set them to your desired port values: url\_port=8440 secured\_url\_port=8441 
-3. Start or re-start the Ambari Server. ambari-server start 
 
+4. Add the following properties and set them to your desired port values: url_port=8440 secured_url_port=8441 
+
+5. Start or re-start the Ambari Server. ambari-server start 
+```
 http://[YOUR\_AMBARI\_SERVER\_HOST]:[PORT\_NUMBER] 
+```
 
 **Results** 
 
 Ambari Server now accesses Ambari Agents via the newly configured port. 
 
-<a name="_page76_x48.00_y239.00"></a>**Tuning Ambari performance** 
+# Tuning Ambari Performance 
 
 Ambari-managed clusters larger that 100 nodes may require tuning to perform optimally. For clusters larger than 100 nodes, consider the following tuning options: 
 
@@ -2278,12 +2288,15 @@ If you are using the Ambari Metrics service, you might want to consider switchin
 
 [Tuning performance for AMS ](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/using-ambari-core-services/content/amb_ams_performance_tuning.html)
 
-<a name="_page76_x48.00_y526.00"></a>**Adjusting Ambari server heap size** 
+Adjusting Ambari Server Heap Size** 
 
-Adjust the heap size on the Ambari server host to increase available memory. **Procedure** 
+Adjust the heap size on the Ambari server host to increase available memory. 
+
+**Procedure** 
 
 1. On the Ambari server host, edit the ambari-env.sh file: vi /var/lib/ambari-server/ambari-env.sh 
-1. For the AMBARI\_JVM\_ARGS variable, replace the default -Xmx2048m with a value such as: -Xmx4GB - Xmn2GB based on the number of nodes in your cluster. Use the following recommendations as guidance: 
+
+2. For the AMBARI\_JVM\_ARGS variable, replace the default -Xmx2048m with a value such as: -Xmx4GB - Xmn2GB based on the number of nodes in your cluster. Use the following recommendations as guidance: 
 
 **Table 16: Recommended Ambari Server heap size settings for large clusters** 
 
@@ -2294,7 +2307,7 @@ Adjust the heap size on the Ambari server host to increase available memory. **P
 |800 - 1200|8 GB|2 GB|
 |1200 - 1600|16 GB|2\.4 GB|
 
-<a name="_page77_x48.00_y51.00"></a>**Increase Ambari server cache size** 
+## Increase Ambari Server Cache Size 
 
 Increase the Amabari Server cache size to accommodate a large number of hosts. **Procedure** 
 
@@ -2306,15 +2319,13 @@ Where [CLUSTER\_SIZE] is the number of nodes in the cluster.
 
 where [EC\_CACHE\_SIZE\_VALUE] is the value calculated in the previous step, based on the number of nodes in the cluster. 
 
-<a name="_page77_x48.00_y245.00"></a>**Adjust jdbc connection pool settings** 
+## Adjust jdbc Connection Pool Settings 
 
 Add the following properties to adjust the jdbc connection pool settings: 
 
 On the Ambari Server host, in /etc/ambari-server/conf/ambari-properties, add the following properties and values: 
 
 **Table 17: JDBC Connection Pool Settings** 
-
-
 
 |**Property** |**Setting** |
 | - | - |
@@ -2324,7 +2335,7 @@ On the Ambari Server host, in /etc/ambari-server/conf/ambari-properties, add the
 |server.jdbc.connection-pool.max-idle-time- excess |0 |
 |server.jdbc.connection-pool.idle-test-interval |7200 |
 
-<a name="_page77_x48.00_y448.00"></a>**Increase MySQL wait\_timeout and interactive\_timeout settings** 
+## Increase MySQL wait_timeout and interactive_timeout Settings 
 
 Adjust the following properties to increase the timeout values for a MySQL Ambari backend database: 
 
@@ -2332,17 +2343,15 @@ Adjust the following properties to increase the timeout values for a MySQL Ambar
 
 If using MySQL as the Ambari database: 
 
-**Important: ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)**
-
-It is critical that the Ambari configuration for server.jdbc.connection-pool.max-idle-time and server.jdbc.connection-pool.idle-test-interval are lower than the MySQL wait\_timeout and interactive\_timeout set on the MySQL side. 
+>**Important: 
+>
+>It is critical that the Ambari configuration for server.jdbc.connection-pool.max-idle-time and server.jdbc.connection-pool.idle-test-interval are lower >than the MySQL wait_timeout and interactive_timeout set on the MySQL side. 
 
 **Procedure** 
 
-1. In your MSQL configuration, increase the wait\_timeout, interactive\_timeout, and max. connections settings. 
+1. In your MSQL configuration, increase the wait_timeout, interactive_timeout, and max. connections settings. 
 
 **Table 18: Recommended MySQL Timeout and Connection Settings** 
-
-
 
 |**Setting** |**Default** |**Recommended** |
 | - | - | - |
@@ -2354,14 +2363,12 @@ It is critical that the Ambari configuration for server.jdbc.connection-pool.max
 
 **Table 19: Recommended MySQL Connection Pool Settings** 
 
-
-
 |**Connection Pool Setting** |**Value Must Be** |**Timout Setting** |
 | - | - | - |
 |downserver.jdbc.connection-pool.max-idle-time |< |wait\_timeout |
 |server.jdbc.connection-pool.idle-test-interval |< |interactive\_timeout |
 
-<a name="_page78_x48.00_y272.00"></a>**Purge Ambari server database history** 
+Purge Ambari Server Database History 
 
 To reduce performance degradation, use an Ambari server CLI command to automate removal of historical records from the Ambari server database. 
 
@@ -2372,11 +2379,16 @@ After months of operating a larger cluster, an Ambari server may begin to accrue
 **Procedure** 
 
 1. Stop the Ambari Server by using ambari-server stop. 
-- ambari-server stop ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.079.png)
+```
+- ambari-server stop 
+Using python /usr/bin/python 
+Stopping ambari-server 
+Waiting for server stop 
+Ambari Server stopped 
+```
 
-Using python /usr/bin/python Stopping ambari-server Waiting for server stop Ambari Server stopped 
-
-2. Run db-purge-history . 
+2. Run db-purge-history. 
+```
 - ambari-server db-purge-history --cluster-name [PROD] --from-date ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.080.png)2017-08-01 
 
 Using python  /usr/bin/python 
@@ -2398,9 +2410,11 @@ Purging historical data completed. Check the ambari-server.log for
 details. 
 
 Ambari Server 'db-purge-history' completed successfully. 
+```
 
-3. Start the Ambari Server: by using ambari-server start . 
-- ambari-server start ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.081.png)
+3. Start the Ambari Server: by using ambari-server start. 
+```
+- ambari-server start
 
 Using python  /usr/bin/python 
 
@@ -2421,6 +2435,7 @@ Waiting for server start........................
 Server started listening on 8080 
 
 DB configs consistency check: no errors and warnings were found. Ambari Server 'start' completed successfully. 
+```
 
 **Results** 
 
@@ -2439,7 +2454,7 @@ The db-purge-history command analyzes tables in the Ambari Server database and r
 - TopologyHostTask 
 - TopologyLogicalTask 
 
-<a name="_page80_x48.00_y454.00"></a>**Optimizing Ambari agent performance** 
+## Optimizing Ambari Agent Performance 
 
 For clusters larger than 1500 nodes, you should configure Ambari agents to optimize performance by decreasing their reporting frequency. 
 
@@ -2449,25 +2464,25 @@ For clusters larger than 1,500 nodes, you should set two properties for optimal 
 
 **Property/Value** 
 
-**command\_update\_output**  When set to 0, the Ambari Agent only reports output 
+**command_update_output**:-  When set to 0, the Ambari Agent only reports output of component tasks, such as install/start, after the task completes. 
 
-of component tasks, such as install/start, after the task completes. 
+**send_alert_changes_only**:-  When set to 1, the Ambari Agent only sends alert status if the status changes. For example, alert status changes from OK to Warning, or changes from Critical to OK. Side Effect: When set to 1, no live text output of the alert displays in the Ambari Web UI. 
 
-**send\_alert\_changes\_only**  When set to 1, the Ambari Agent only sends alert status 
+On each cluster host, in the agent section of the ambari-agent.ini file: 
 
-if the status changes. For example, alert status changes from OK to Warning, or changes from Critical to OK. Side Effect: When set to 1, no live text output of the alert displays in the Ambari Web UI. 
-
-On each cluster host, in the agent section of the ambari-agent.ini file: **Procedure** 
+**Procedure** 
 
 1. Set command\_update\_output=0  
-1. Set send\_alert\_changes\_only=1 
-1. Restart the Ambari Agent.  ambari-agent restart 
 
-<a name="_page81_x48.00_y125.00"></a>**Customizing Ambari log and pid directories** 
+2. Set send\_alert\_changes\_only=1 
+
+3. Restart the Ambari Agent.  ambari-agent restart 
+
+# Customizing Ambari log and pid Directories 
 
 Ambari Server and Agents write log activity output to .log files and use a .pid file that contains the process identification number for their running process. 
 
-<a name="_page81_x48.00_y208.00"></a>**Finding Ambari log files** 
+## Finding Ambari log files 
 
 Default locations for Ambari Server and Agent log files. 
 
@@ -2475,66 +2490,78 @@ Ambari Server writes log files and .pid files on it's host in following, default
 
 **Table 20: Ambari Server Log File Locations** 
 
-
-
 |**Host** |**File Path** |**File Name** |
 | - | - | - |
 |[AMBARI\_SERVER\_FQDN] |/var/log/ambari-server/ |ambari-server.log |
 |[AMBARI\_SERVER\_FQDN] |/var/run/ambari-server/ |ambari-server.pid |
 
-Ambari Agents write log files and .pid files on each, respective agent host in following, default locations: **Table 21: Ambari Agent Log File Locations** 
+Ambari Agents write log files and .pid files on each, respective agent host in following, default locations: 
 
-
+**Table 21: Ambari Agent Log File Locations** 
 
 |**Host** |**File Path** |**File Name** |
 | - | - | - |
 |[AMBARI\_AGENT\_FQDN] |/var/log/ambari-agent/ |ambari-agent.log |
 |[AMBARI\_AGENT\_FQDN] |/var/run/ambari-agent/ |ambari-agent.pid |
 
-<a name="_page81_x48.00_y468.00"></a>**Configure Ambari logging level** 
+## Configure Ambari Logging Level 
 
 You can set the level at which Amabari Server and Ambari Agents create log files that record cluster operations activity. 
 
 **Procedure** 
 
 1. Using a command line editor on the Ambari Server host, browse to /etc/ambari-server/conf/log4j.properties. 
-1. Modify the logging level for Ambari Server by editing ambari-server.log. 
-1. Using a command line editor on the Ambari Agent host, browse to /etc/ambari-agent/conf/ambari-agent.ini . 
-1. Modify the logging level for each Agent by editing loglevel 
+
+2. Modify the logging level for Ambari Server by editing ambari-server.log. 
+
+3. Using a command line editor on the Ambari Agent host, browse to /etc/ambari-agent/conf/ambari-agent.ini . 
+
+4. Modify the logging level for each Agent by editing loglevel 
 
 You can also modify these locations. Generally, you should also consider setting log-rotate policies for your systems. Refer to your operating system documentation for more information on setting up log-rotate in your environment.
 
-<a name="_page81_x48.00_y665.00"></a>**Customizing Ambari agent log and pid directories** 
+## Customizing Ambari agent log and pid directories 
 
-To modify the Ambari agent log and pid locations: **Procedure** 
+To modify the Ambari agent log and pid locations: 
+
+**Procedure** 
 
 1. Using a command line editor on each host running an Ambari agent, stop the Ambari agent. ambari-agent stop 
-1. Edit the Ambari agent properties file. vi /etc/ambari-agent/conf/ambari-agent.ini 
-1. In the [AGENT] section, modify the piddir and logdir properties. 
 
-[AGENT] ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.083.png)logdir=/var/log/ambari-agent  piddir=/var/run/ambari-agent 
+2. Edit the Ambari agent properties file. vi /etc/ambari-agent/conf/ambari-agent.ini 
+
+3. In the [AGENT] section, modify the piddir and logdir properties. 
+```
+[AGENT] 
+
+logdir=/var/log/ambari-agent 
+
+piddir=/var/run/ambari-agent 
+```
 
 4. Save the ambari-agent.ini file. 
-4. Create the new directories and be sure to set the directory ownership and permissions to allow the Ambari agent process access. 
-4. Restart the Ambari agent.  ambari-agent start 
 
-<a name="_page82_x48.00_y257.00"></a>**Managing host participation for HDFS and YARN** 
+5. Create the new directories and be sure to set the directory ownership and permissions to allow the Ambari agent process access.
+ 
+6. Restart the Ambari agent.  ambari-agent start 
+
+# Managing Host Participation for HDFS and YARN 
 
 You can configure Ambari to manage which hosts in a cluster are included and excluded from participating in cluster operations for HDFS and YARN services. 
 
 Both HDFS and YARN can control which hosts in a cluster are included and excluded from participating in the cluster. HDFS uses the dfs.hosts and dfs.hosts.exclude properties to define those datanode hosts allowed and those not allowed  to  connect  to  the  NameNode.  YARN  uses  user-definable  files  configured  through  the yarn.resourcemanager.nodes.include-path  and  yarn.resourcemanager.nodes.exclude-path  properties  to  define those  hosts  running  the  NodeManager  component  allowed  and  those  not  allowed  to  communicate  with  the ResourceManager.  When  the  contents  of  these  files  are  modified,  both  the  HDFS  NameNode  and  YARN ResourceManager must be notified of these changes by invoking the -refreshNodes commands through[ dfsadmin ](https://hadoop.apache.org/docs/r2.7.3/hadoop-project-dist/hadoop-hdfs/HdfsUserGuide.html)for HDFS and[ rmadmin ](https://hadoop.apache.org/docs/r2.7.3/hadoop-yarn/hadoop-yarn-site/YarnCommands.html)for YARN. You can configure Ambari to manage host participation. 
 
-**Related Information [dfsadmin](https://hadoop.apache.org/docs/r2.7.3/hadoop-project-dist/hadoop-hdfs/HdfsUserGuide.html)[ rmadmin ](https://hadoop.apache.org/docs/r2.7.3/hadoop-yarn/hadoop-yarn-site/YarnCommands.html)**
+**Related Information 
 
-<a name="_page82_x48.00_y485.00"></a>**Ambari-managed host participation** 
+[dfsadmin](https://hadoop.apache.org/docs/r2.7.3/hadoop-project-dist/hadoop-hdfs/HdfsUserGuide.html)[ rmadmin ](https://hadoop.apache.org/docs/r2.7.3/hadoop-yarn/hadoop-yarn-site/YarnCommands.html)**
+
+## Ambari-managed Host Participation 
 
 When you use Ambari to configure manage.include.file properities for HDFS and YARN, Ambari manages how hosts for each component participate in the cluster when you add, delete, or decommission a component. 
 
 You can configure Ambari to manage the hosts that participate in a cluster for both YARN and HDFS services. You can enable this feature only for HDFS or for YARN, or for both services. When enabled, Ambari manages files included and excluded and updates their contents based on the state of hosts as displayed in Ambari Web. When files changes occur, Ambari calls the necessary refreshNodes commands to update the DataNode, NameNode, and ResourceManager host states as necessary. 
 
 **Table 22: User Actions, Ambari Operations, and Automated Tasks** 
-
-
 
 |**User Action** |**Ambari Operation** |**Include File Action** |**Exclude File Action** |**Refresh Nodes Call** |**Triggers Master Restart Indicator** |
 | - | - | - | - | - | :- |
@@ -2543,7 +2570,7 @@ You can configure Ambari to manage the hosts that participate in a cluster for b
 |Decommission a NodeManager or DataNode |Decommission Component |Remove hostname (YARN only) |Add hostname |Yes |No |
 |Recommission  a NodeManager or DataNode |Recommission Component |Add hostname (YARN only) |Remove hostname |Yes |No |
 
-<a name="_page83_x48.00_y254.00"></a>**Enable manage.include.files for HDFS** 
+## Enable manage.include.files for HDFS 
 
 Using Ambari Web, enable automated host participation by adding manage.include.files properties to the HDFS configuration. 
 
@@ -2554,8 +2581,10 @@ When manage.include.files is configured and enabled, Ambari manages files that i
 **Procedure** 
 
 1. Using **Ambari Web**, browse to **Services** > **HDFS**. 
-1. In the **Advanced hdfs-site** configuration section, add the manage.include.files=true property. 
-1. In the **Custom hdfs-site** configuration section, ensure that the dfs.hosts property appears and that it is set to a valid location of the HDFS NameNode on the filesystem . 
+
+2. In the **Advanced hdfs-site** configuration section, add the manage.include.files=true property. 
+
+3. In the **Custom hdfs-site** configuration section, ensure that the dfs.hosts property appears and that it is set to a valid location of the HDFS NameNode on the filesystem . 
 
 Also, ensure that the file exists and is owned by the user account being used to run the NameNode. dfs.hosts=/etc/hadoop/conf/dfs.include 
 
@@ -2576,15 +2605,18 @@ When configured and enabled, Ambari manages files that include and exclude hosts
 **Procedure** 
 
 1. Using **Ambari Web**, browse to **Services** > **YARN**. 
-1. In the **Advanced yarn-site** configuration section, add the manage.include.files=true property. 
-1. In the **Custom yarn-site** configuration section, ensure that the yarn.resourcemanager.nodes.include- pathproperty appears and that it is set to a valid location of the YARN Resource Manager on the filesystem . yarn.resourcemanager.nodes.include-path=/etc/hadoop/conf/yarn.include 
-1. Restart services, as prompted by Ambari. 
+
+2. In the **Advanced yarn-site** configuration section, add the manage.include.files=true property. 
+
+3. In the **Custom yarn-site** configuration section, ensure that the yarn.resourcemanager.nodes.include- pathproperty appears and that it is set to a valid location of the YARN Resource Manager on the filesystem . yarn.resourcemanager.nodes.include-path=/etc/hadoop/conf/yarn.include 
+
+4. Restart services, as prompted by Ambari. 
 
 **Results** 
 
 When manage.include.files is configured and enabled, Ambari manages files that include and exclude hosts participating in cluster operations. 
 
-<a name="_page84_x48.00_y239.00"></a>**Disable manage.include.files for HDFS** 
+## Disable manage.include.files for HDFS 
 
 Using Ambari Web, disnable automated host participation by setting manage.include.files properties to false in the HDFS configuration. 
 
@@ -2595,15 +2627,18 @@ When manage.include.files is disabled, Ambari does not manage the files that inc
 **Procedure** 
 
 1. Using **Ambari Web**, browse to **Services** > **HDFS**. 
-1. In the **Advanced hdfs-site** configuration section, set the manage.include.files property to false. 
-1. In the **Custom hdfs-site** configuration section, remove the dfs.hosts property 
-1. Restart services, as prompted by Ambari. 
+
+2. In the **Advanced hdfs-site** configuration section, set the manage.include.files property to false. 
+
+3. In the **Custom hdfs-site** configuration section, remove the dfs.hosts property 
+
+4. Restart services, as prompted by Ambari. 
 
 **Results** 
 
 When **manage.include.files** is disabled, Ambari does not manage the files that include and exclude hosts participating in cluster operations. 
 
-<a name="_page84_x48.00_y538.00"></a>**Disable manage.include.files for Yarn** 
+## Disable manage.include.files for Yarn 
 
 Using Ambari Web, disable automated host participation by setting manage.include.files properties to false in the YARN configuration. 
 
@@ -2613,9 +2648,12 @@ When **manage.include.files is** disabled, Ambari does not manage the files that
 
 **Procedure** 
 
-1. Using **Ambari Web**, browse to **Services** > **YARN**. 
-1. In the **Advanced yarn-site** configuration section, set the manage.include.files property to false.  
-1. In the **Custom yarn-site** configuration section, remove the yarn.resourcemanager.nodes.include-path property. 
+1. Using **Ambari Web**, browse to **Services** > **YARN**.
+ 
+2. In the **Advanced yarn-site** configuration section, set the manage.include.files property to false.  
+
+3. In the **Custom yarn-site** configuration section, remove the yarn.resourcemanager.nodes.include-path property. 
+
 4. Restart services, as prompted by Ambari. 
 
 **Results** 
