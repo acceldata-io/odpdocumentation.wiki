@@ -2603,7 +2603,7 @@ Also, ensure that the file exists and is owned by the user account being used to
 
 When manage.include.files is configured and enabled, Ambari manages files that include and exclude hosts participating in cluster operations. 
 
-<a name="_page83_x48.00_y609.00"></a>**Enable manage.include.files for Yarn** 
+## <a name="_page83_x48.00_y609.00"></a>**Enable manage.include.files for Yarn
 
 Using Ambari Web, enable automated host participation by adding manage.include.files properties to the YARN configuation. 
 
