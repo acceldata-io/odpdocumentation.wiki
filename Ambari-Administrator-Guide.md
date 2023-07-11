@@ -241,7 +241,7 @@ After you create a cluster, you can give it a new name.
 
 >**Note:** 
 >
->If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 characters or less), to accommodate the fact that Kerberos principals will be appended to the cluster name string and that some identity providers impose a >limit on the total principal name length. 
+>If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 characters or less), to accommodate the fact that Kerberos >principals will be appended to the cluster name string and that some identity providers impose a >limit on the total principal name length. 
 
 2. Click **Save**. 
 
@@ -316,7 +316,7 @@ You can configure Ambari Server to access the Internet using a proxy server.
 
 1. On the Ambari Server host, stop Ambari Server. ambari-server stop 
 
-2. Add proxy settings to the following script: /var/lib/ambari-server/ambari-env.sh. -Dhttp.proxyHost=[YOUR\_PROXY\_HOST] -Dhttp.proxyPort=[YOUR\_PROXY\_PORT] 
+2. Add proxy settings to the following script: /var/lib/ambari-server/ambari-env.sh. -Dhttp.proxyHost=[YOUR\_PROXY\_HOST] -Dhttp.proxyPort=[YOUR_PROXY_PORT] 
 
 3. Optionally, to prevent some host names from accessing the proxy server, define the list of excluded hosts. -Dhttp.nonProxyHosts=[pipe|separated|list|of|hosts] 
 
@@ -573,9 +573,10 @@ You, as an Ambari administrator, can create new, local users.
 All user name characters are converted to lowercase. 
 
 4. Enter a password, and then confirm that password. 
-4. Click **Save**. 
 
-## Set user status 
+5. Click **Save**. 
+
+## Set User Status 
 
 User status determines whether a user can or cannot log in to Ambari. 
 
@@ -591,7 +592,7 @@ User status indicates whether the user is active and allowed to log in to Ambari
 
 3. Click the **Status** control to toggle between Active or Inactive. 
 
-1. Click **OK**. 
+4. Click **OK**. 
 
 The change is saved immediately. 
 
@@ -755,9 +756,12 @@ Use **Admin/Groups** to create or manage an existing local group.
 **Procedure** 
 
 1. On the Ambari Admin page, browse to **Users** > **Groups**. 
-1. On **Admin/Groups**, review the list of group names. 
-1. For a named group, under Actions, click the can to delete the group. 
-1. Confirm. 
+
+2. On **Admin/Groups**, review the list of group names. 
+
+3. For a named group, under Actions, click the can to delete the group. 
+
+4. Confirm. 
 
 **Results** 
 
@@ -774,7 +778,8 @@ In cases where you do not have SSH for Ambari to automatically install the agent
 **Procedure** 
 
 1. Download the Ambari repository. 
-1. Install the Ambari agent manually. 
+
+2. Install the Ambari agent manually. 
 
 ## Download the Ambari repository on RHEL-CentOS 
 
@@ -837,7 +842,7 @@ Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds)
 
 [<jenkin@Acceldata.com>" ](mailto:jenkin@hortonworks.com)
 
-From :[ http://s3.amazonaws.com/dev.Acceldata.com/ambari/ ](http://s3.amazonaws.com/dev.hortonworks.com/ambari/)centos7/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins 
+From :[ http://s3.amazonaws.com/dev.Acceldata.com/ambari/](http://s3.amazonaws.com/dev.hortonworks.com/ambari/)centos7/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins 
 ```
 ## Install the Ambari agents manually on RHEL-CentOS
 
@@ -850,7 +855,8 @@ On every host in your cluster, use a command line editor to do the following ste
 **Procedure** 
 
 1. Install the Ambari Agent. yum install ambari-agent 
-1. Using a text editor, configure the Ambari Agent by editing the ambari-agent.ini file. as shown in the following: 
+
+2. Using a text editor, configure the Ambari Agent by editing the ambari-agent.ini file. as shown in the following: 
 ```
 vi /etc/ambari-agent/conf/ambari-agent.ini 
 [server] 
@@ -954,7 +960,7 @@ wget -nv http://public-repo-1.Acceldata.com/ambari/sles12/2.x/updates/2.7.4.0/am
 
 >**Note:** 
 >
->Do not modify the ambari.repo file name. This file is expected to be available on the Ambari Server host during Agent registration. 
+> Do not modify the ambari.repo file name. This file is expected to be available on the Ambari Server host during Agent registration. 
 
 3. Confirm the downloaded repository is configured by checking the repo list. zypper repos 
 
@@ -1006,13 +1012,11 @@ ambari-agent start
 
 The agent registers with the Server on start. 
 
-# Understanding Service Users and Groups** 
+# Understanding Service Users and Groups 
 
 Ambari creates Unix accounts for each service user and group during cluster installation. 
 
-Each Hadoop service runs under the ownership of their respective Unix accounts. These accounts are known 
-
-as service users. These service users belong to a special Unix group. "Smoke Test" is a service user dedicated specifically for running smoke tests on components during installation using the **Services** tab of the Ambari Web UI. You can also run service checks as the Smoke Test user on-demand after installation. You can customize any of these users and groups using the **Misc** tab during the **Customize Services** installation step. 
+Each Hadoop service runs under the ownership of their respective Unix accounts. These accounts are known as service users. These service users belong to a special Unix group. "Smoke Test" is a service user dedicated specifically for running smoke tests on components during installation using the **Services** tab of the Ambari Web UI. You can also run service checks as the Smoke Test user on-demand after installation. You can customize any of these users and groups using the **Misc** tab during the **Customize Services** installation step. 
 
 Use the **Skip Group Modifications** option to not modify the Linux groups in the cluster. Choosing this option is typically required if your environment manages groups using LDAP and not on the local Linux machines. 
 
@@ -1363,11 +1367,13 @@ psql
 
 \l 
 
-No ambari databases should appear in the list. 
+No Ambari databases should appear in the list. 
 
-7. Create a new Ambari database to hold the transferred data. create database ambari; 
+7. Create a new Ambari database to hold the transferred data. create database Ambari; 
 
-8. Exit the PostgreSQL interactive terminal. \q 
+8. Exit the PostgreSQL interactive terminal. 
+
+\q 
 
 ## Populate the new Ambari database 
 
@@ -1401,7 +1407,7 @@ LZO is a lossless data compression library that favors speed over compression ra
 
 **Related Information** 
 
-[Using LZO Compression with Hive queries ](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/administering-ambari/content/amb_using_lzo_compression_with_hive_queries.html)
+[Using LZO Compression with Hive queries](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/administering-ambari/content/amb_using_lzo_compression_with_hive_queries.html)
 
 ## Enable LZO compression 
 
@@ -1450,7 +1456,7 @@ If you are using a local repository installation, please use ODP 3.1.4 Repositor
 
 Configure core-site.xml for LZO. 
 
-Configure core-site.xml for LZO 
+## Configure core-site.xml for LZO 
 
 To enable LZO compression in your ODP cluster, you must install LZO compression libraries throughout the cluster and configure core-site.xml for LZO. 
 
@@ -1506,9 +1512,9 @@ When this flag is passed, Ambari will download and install GPL licensed LZO comp
 
 If you are installing the cluster and require a local repository, please refer to[ ODP 3.1.5 Repositories ](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/bk_ambari-installation/content/hdp_315_repositories.html)to obtain the repository. 
 
-The GPL license for LZO can be obtained at the following location:[ https://www.gnu.org/licenses/old- licenses/ gpl-2.0.en.html.](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html) 
+The GPL license for LZO can be obtained at the following location:[https://www.gnu.org/licenses/old- licenses/ gpl-2.0.en.html.](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html) 
 
-Disable Automatic LZO Library Download and Installation 
+## Disable Automatic LZO Library Download and Installation 
 
 If you no longer want Ambari to automatically download and install LZO compression libraries, you can disable this behavior by editing the Ambari Server property file and restarting the Ambari Server. 
 
