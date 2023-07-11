@@ -834,9 +834,9 @@ Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) ![](Aspose.Words.c09
 
 From :[ http://s3.amazonaws.com/dev.Acceldata.com/ambari/ ](http://s3.amazonaws.com/dev.hortonworks.com/ambari/)centos7/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins 
 ```
-<a name="_page31_x48.00_y231.00"></a>**Install the Ambari agents manually on RHEL-CentOS-Oracle 7** 
+## Install the Ambari agents manually on RHEL-CentOS
 
-Install an Ambari agent on each host in your cluster. 
+Install an Ambari Agent on each host in Your Cluster. 
 
 **About this task** 
 
@@ -846,16 +846,21 @@ On every host in your cluster, use a command line editor to do the following ste
 
 1. Install the Ambari Agent. yum install ambari-agent 
 1. Using a text editor, configure the Ambari Agent by editing the ambari-agent.ini file. as shown in the following: 
+```
+vi /etc/ambari-agent/conf/ambari-agent.ini 
+[server] 
+hostname=<your.ambari.server.hostname> 
+url_port=8440 
+secured_url_port=8441 
+```
 
-vi /etc/ambari-agent/conf/ambari-agent.ini ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.026.png)[server] hostname=<your.ambari.server.hostname> url\_port=8440 
+3. Start the agent on every host in your cluster. 
 
-secured\_url\_port=8441 
+ambari-agent start 
 
-3. Start the agent on every host in your cluster. ambari-agent start 
+The agent registers with the Server on start.  
 
-The agent registers with the Server on start. 
-
-<a name="_page31_x48.00_y533.00"></a>**Download the Ambari repository on Amazon Linux 2** 
+## Download the Ambari repository on SLES 11
 
 To install Ambari agents, first download the Ambari repository to a host in your cluster. 
 
@@ -866,111 +871,36 @@ On a server host that has Internet access, use a command line editor to do the f
 **Procedure** 
 
 1. Log in to your host as root. 
-1. Download the Ambari repository file to a directory on your installation host. 
 
-wget -nv[ http://public-repo-1.Acceldata.com/ambari/amazonlinux2/2.x/updates/2.7.4.0/ambari.repo ](http://public-repo-1.hortonworks.com/ambari/amazonlinux2/2.x/updates/2.7.4.0/ambari.repo)-O /etc/ yum.repos.d/ambari.repo 
+2. Download the Ambari repository file to a directory on your installation host. 
+```
+wget -nv[ http://public-repo-1.Acceldata.com/ambari/suse11/2.x/updates/2.7.4.0/ambari.repo ](http://public-repo-1.Acceldata.com/ambari/suse11/2.x/updates/2.7.4.0/ambari.repo)-O /etc/zypp/ repos.d/ambari.repo 
+```
 
-**Important:** Do not modify the ambari.repo file name. This file is expected to be available on the Ambari ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)Server host during Agent registration. 
+>**Note:** 
+>
+>Do not modify the ambari.repo file name. This file is expected to be available on the Ambari Server host during Agent registration. 
 
-3. Confirm that the repository is configured by checking the repo list. 
-
-yum repolist 
-
-You should see values for Ambari repositories listed similar to the following. Version values vary, depending on the installation. 
-
-repo id  repo name  status ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.027.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.028.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.016.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.017.png)ambari-2.7.4.0-118  ambari Version - ambari-2.7.4.0-118 
-
-12  ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.018.png)
-
-epel/x86\_64  Extra Packages for Enterprise Linux 7 - x86\_64 
-
-11,387  ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.029.png)
-
-ol7\_UEKR4/x86\_64  Latest Unbreakable Enterprise Kernel Release 4 
-
-for Oracle Linux 7Server (x86\_64)  295 ol7\_latest/x86\_64  Oracle Linux 7Server Latest (x86\_64) ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.030.png)
-
-18,642 
-
-puppetlabs-deps/x86\_64  Puppet Labs Dependencies El 7 - x86\_64 ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.022.png)
-
-17 
-
-puppetlabs-products/x86\_64 Puppet Labs Products El 7 - x86\_64 
-
-225 
-
-repolist: 30,578 
-
-4. Accept the warning about trusting the Acceldata GPG Key. 
-
-That key will be automatically downloaded and used to validate packages from Acceldata. You will see the following message: 
-
-Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.031.png)
-
-[<jenkin@Acceldata.com>" ](mailto:jenkin@hortonworks.com)
-
-From :[ http://s3.amazonaws.com/dev.Acceldata.com/ambari/ ](http://s3.amazonaws.com/dev.hortonworks.com/ambari/)centos7/RPM-GPG-KEY/RPM-GPG-KEY-Jenkins 
-
-<a name="_page33_x48.00_y378.00"></a>**Install the Ambari agents manually on Amazon Linux 2** 
-
-Install an Ambari agent on each host in your cluster. 
-
-**About this task** 
-
-On every host in your cluster, use a command line editor to do the following steps. 
-
-**Procedure** 
-
-1. Install the Ambari Agent. yum install ambari-agent 
-1. Using a text editor, configure the Ambari Agent by editing the ambari-agent.ini file. as shown in the following: 
-
-vi /etc/ambari-agent/conf/ambari-agent.ini ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.032.png)[server] hostname=<your.ambari.server.hostname> url\_port=8440 
-
-secured\_url\_port=8441 
-
-3. Start the agent on every host in your cluster. ambari-agent start 
-
-The agent registers with the Server on start. 
-
-<a name="_page33_x48.00_y679.00"></a>**Download the Ambari repository on SLES 11** 
-
-To install Ambari agents, first download the Ambari repository to a host in your cluster. 
-
-**About this task** 
-
-On a server host that has Internet access, use a command line editor to do the following steps. 
-
-**Procedure** 
-
-1. Log in to your host as root. 
-1. Download the Ambari repository file to a directory on your installation host. 
-
-wget -nv[ http://public-repo-1.Acceldata.com/ambari/suse11/2.x/updates/2.7.4.0/ambari.repo ](http://public-repo-1.hortonworks.com/ambari/suse11/2.x/updates/2.7.4.0/ambari.repo)-O /etc/zypp/ repos.d/ambari.repo 
-
-**Note:** Do not modify the ambari.repo file name. This file is expected to be available on the Ambari ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)Server host during Agent registration. 
-
-3. Confirm the downloaded repository is configured by checking the repo 
-
-list. zypper repos 
+3. Confirm the downloaded repository is configured by checking the repo list. zypper repos 
 
 You should see the Ambari repositories in the list, similar to the following. Version values vary, depending on the installation. 
-
-- | Alias  | Name  | ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.033.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.034.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.035.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.017.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.036.png)Enabled | Refresh --+--------------------------+-------------------------------------- +---------+--------  ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.030.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.037.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.038.png)
+```
+- | Alias  | Name  | Enabled | Refresh --+--------------------------+-------------------------------------- +---------+--------  ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.030.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.037.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.038.png)
 
 1 | ambari-2.7.4.0-118  | ambari Version - ambari-2.7.4.0-118  | Yes 
 
-| No ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.039.png)
+| No 
 
 2 | http-demeter.uni  |SUSE-Linux-Enterprise-Software -regensburg.de-c997c8f9 | -Development-Kit-11-SP3 12.1.1-1.57  | Yes 
 
-| Yes  ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.040.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.041.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.038.png)
+| Yes  
 
 3 | opensuse  | OpenSuse  | Yes 
 
 | Yes 
+```
 
-<a name="_page34_x48.00_y409.00"></a>**Install the Ambari agents manually on SLES 11** 
+## Install the Ambari agents manually on SLES 11 
 
 Install an Ambari agent on each host in your cluster. 
 
@@ -981,17 +911,26 @@ On every host in your cluster, use a command line editor to do the following ste
 **Procedure** 
 
 1. Install the Ambari Agent. zypper install ambari- agent 
-1. Configure the Ambari Agent by editing the ambari-agent.ini file as shown in the following: 
 
-vi /etc/ambari-agent/conf/ambari-agent.ini ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.042.png)[server] hostname=<your.ambari.server.hostname> url\_port=8440 
+2. Configure the Ambari Agent by editing the ambari-agent.ini file as shown in the following: 
+```
+vi /etc/ambari-agent/conf/ambari-agent.in
+
+[server] hostname=<your.ambari.server.hostname> 
+
+url\_port=8440 
 
 secured\_url\_port=8441 
+```
 
-3. Start the agent on every host in your cluster. ambari-agent start 
+3. Start the agent on every host in your cluster. 
+
+ambari-agent start 
 
 The agent registers with the Server on start. 
 
-<a name="_page34_x48.00_y723.00"></a>**Download the Ambari repository on SLES 12** 
+
+## Download the Ambari repository on SLES 12
 
 To install Ambari agents, first download the Ambari repository to a host in your cluster. 
 
@@ -1002,18 +941,20 @@ On a server host that has Internet access, use a command line editor to do the f
 **Procedure** 
 
 1. Log in to your host as root. 
-1. Download the Ambari repository file to a directory on your installation host. 
 
-wget -nv[ http://public-repo-1.Acceldata.com/ambari/sles12/2.x/updates/2.7.4.0/ambari.repo ](http://public-repo-1.hortonworks.com/ambari/sles12/2.x/updates/2.7.4.0/ambari.repo)-O /etc/zypp/ repos.d/ambari.repo 
+2. Download the Ambari repository file to a directory on your installation host. 
+```
+wget -nv http://public-repo-1.Acceldata.com/ambari/sles12/2.x/updates/2.7.4.0/ambari.repo -O /etc/zypp/ repos.d/ambari.repo 
+```
 
-**Note:** Do not modify the ambari.repo file name. This file is expected to be available on the Ambari ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)Server host during Agent registration. 
+>**Note:** 
+>
+>Do not modify the ambari.repo file name. This file is expected to be available on the Ambari Server host during Agent registration. 
 
-3. Confirm the downloaded repository is configured by checking the repo 
-
-list. zypper repos 
+3. Confirm the downloaded repository is configured by checking the repo list. zypper repos 
 
 You should see the Ambari repositories in the list, similar to the following. Version values vary, depending on the installation. 
-
+```
 - | Alias  | Name  | ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.043.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.044.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.017.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.036.png)Enabled | Refresh ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.045.png)
 
 --+-------------------------- +--------------------------------------+---------+-------- 
@@ -1027,8 +968,9 @@ You should see the Ambari repositories in the list, similar to the following. Ve
 3 | opensuse  | OpenSuse 
 
 | Yes  | Yes 
+```
 
-<a name="_page36_x48.00_y419.00"></a>**Install the Ambari agents manually on SLES 12** 
+## Install the Ambari Agents Manually on SLES 12 
 
 Install an Ambari agent on each host in your cluster. 
 
@@ -1039,112 +981,27 @@ On every host in your cluster, use a command line editor to do the following ste
 **Procedure** 
 
 1. Install the Ambari Agent. zypper install ambari- agent 
-1. Configure the Ambari Agent by editing the ambari-agent.ini file as shown in the following: 
 
-vi /etc/ambari-agent/conf/ambari-agent.ini ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.046.png)[server] hostname=<your.ambari.server.hostname> url\_port=8440 
+2. Configure the Ambari Agent by editing the ambari-agent.ini file as shown in the following: 
+```
+vi /etc/ambari-agent/conf/ambari-agent.ini 
+
+[server] 
+
+hostname=<your.ambari.server.hostname> 
+
+url\_port=8440 
 
 secured\_url\_port=8441 
+```
 
-3. Start the agent on every host in your cluster. ambari-agent start 
+3. Start the agent on every host in your cluster. 
+
+ambari-agent start 
 
 The agent registers with the Server on start. 
 
-<a name="_page37_x48.00_y51.00"></a>**Download the Ambari repository on Ubuntu 16** 
-
-To install Ambari agents, first download the Ambari repository to a host in your cluster. 
-
-36 **![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.005.png)**
-**About this task** 
-
-On a server host that has Internet access, use a command line editor to do the following steps. 
-
-**Procedure** 
-
-1. Log in to your host as root. 
-1. Download the Ambari repository file to a directory on your installation host. 
-
-wget -O /etc/apt/sources.list.d/ambari.list[ http://public- ](http://public-/)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.047.png)repo-1.Acceldata.com/ambari/ubuntu16/2.x/updates/2.7.4.0/ambari.list apt- key adv --recv-keys --keyserver keyserver.ubuntu.com B9733A7A07513CAD apt- get update 
-
-**Note:** Do not modify the ambari.list file name. This file is expected to be available on the Ambari Server ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)host during Agent registration. 
-
-3. Confirm that Ambari packages downloaded successfully by checking the package name list. 
-
-apt-cache showpkg ambari-server ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.048.png)apt-cache showpkg ambari-agent 
-
-apt-cache showpkg ambari-metrics-assembly 
-
-You should see the Ambari packages in the list. 
-
-<a name="_page38_x48.00_y351.00"></a>**Install the Ambari agents manually on Ubuntu 16** 
-
-Install an Ambari agent on each host in your cluster. 
-
-**About this task** 
-
-On every host in your cluster, use a command line editor to do the following steps. 
-
-**Procedure** 
-
-1. Install the Ambari Agent. apt-get install ambari- agent 
-1. Configure the Ambari Agent by editing the ambari-agent.ini file as shown in the following: 
-
-vi /etc/ambari-agent/conf/ambari-agent.ini ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.046.png)[server] hostname=<your.ambari.server.hostname> url\_port=8440 
-
-secured\_url\_port=8441 
-
-3. Start the agent on every host in your cluster. ambari-agent start 
-
-The agent registers with the Server on start. 
-
-<a name="_page38_x48.00_y654.00"></a>**Download the Ambari repository on Debian 9** 
-
-To install Ambari agents, first download the Ambari repository to a host in your cluster. 
-
-**About this task** 
-
-On a server host that has Internet access, use a command line editor to do the following steps. 
-
-38 **![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.005.png)**
-
-**Procedure** 
-
-1. Log in to your host as root. 
-1. Download the Ambari repository file to a directory on your installation host. 
-
-wget -O /etc/apt/sources.list.d/ambari.list[ http://public- ](http://public-/)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.049.png)repo-1.Acceldata.com/ambari/debian9/2.x/updates/2.7.4.0/ambari.list apt-key adv --recv-keys --keyserver keyserver.debian.com B9733A7A07513CAD apt-get update 
-
-**Note:** Do not modify the ambari.list file name. This file is expected to be available on the Ambari Server ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)host during Agent registration. 
-
-3. Confirm that Ambari packages downloaded successfully by checking the package name list. apt-cache showpkg ambari-server ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.050.png)
-
-apt-cache showpkg ambari-agent 
-
-apt-cache showpkg ambari-metrics-assembly 
-
-You should see the Ambari packages in the list. 
-
-<a name="_page39_x48.00_y310.00"></a>**Install the Ambari agents manually on Debian 9** 
-
-Install an Ambari agent on each host in your cluster. 
-
-**About this task** 
-
-On every host in your cluster, use a command line editor to do the following steps. 
-
-**Procedure** 
-
-1. Install the Ambari Agent. apt-get install ambari- agent 
-1. Configure the Ambari Agent by editing the ambari-agent.ini file as shown in the following: 
-
-vi /etc/ambari-agent/conf/ambari-agent.ini ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.051.png)[server] hostname=<your.ambari.server.hostname> url\_port=8440 
-
-secured\_url\_port=8441 
-
-3. Start the agent on every host in your cluster. ambari-agent start 
-
-The agent registers with the Server on start. 
-
-<a name="_page39_x48.00_y601.00"></a>**Understanding service users and groups** 
+# Understanding Service Users and Groups** 
 
 Ambari creates Unix accounts for each service user and group during cluster installation. 
 
@@ -1152,19 +1009,17 @@ Each Hadoop service runs under the ownership of their respective Unix accounts. 
 
 as service users. These service users belong to a special Unix group. "Smoke Test" is a service user dedicated specifically for running smoke tests on components during installation using the **Services** tab of the Ambari Web UI. You can also run service checks as the Smoke Test user on-demand after installation. You can customize any of these users and groups using the **Misc** tab during the **Customize Services** installation step. 
 
-40 **![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.005.png)**
-
 Use the **Skip Group Modifications** option to not modify the Linux groups in the cluster. Choosing this option is typically required if your environment manages groups using LDAP and not on the local Linux machines. 
 
 If you choose to customize names, Ambari checks to see if these custom accounts already exist. If they do not exist, Ambari creates them. The default accounts are always created during installation whether or not custom accounts are specified. These default accounts are not used and can be removed post-install. 
 
 All new service user accounts, and any existing user accounts used as service users, must have a UID greater than or equal to 1000. 
 
-<a name="_page41_x48.00_y150.00"></a>**Default user accounts** 
+## Default User Accounts 
 
-The Ambari Installation wizard creates default service user account names for each installed service. **Table 6: Default User Account Names for Services and Components** 
+The Ambari Installation wizard creates default service user account names for each installed service. 
 
-
+**Table 6: Default User Account Names for Services and Components** 
 
 |**Service** |**Component** |**Default User Account** |
 | - | - | - |
@@ -1189,14 +1044,7 @@ The Ambari Installation wizard creates default service user account names for ea
 |Slider |Slider clients |slider |
 |SmartSense |HST Server, HST Agent, Activity Analyzer, Activity Explorer |same as ambari agent |
 |Spark |Livey Servers |livy |
-
 |Spark |Spark History Server |spark |
-| - | - | - |
-
-
-
-|**Service** |**Component** |**Default User Account** |
-| - | - | - |
 |Sqoop |Sqoop |sqoop |
 |Storm |Masters (Nimbus, DRPC Server, Storm REST API, Server, Storm UI Server) Slaves (Supervisors, Logviewers) |storm |
 |Tez |Tez clients |tez |
@@ -1207,11 +1055,9 @@ The Ambari Installation wizard creates default service user account names for ea
 
 For all components, the Smoke Test user performs smoke tests against cluster services as part of the install process. It also can perform these on-demand, from the Ambari Web UI. The default user account for the smoke test user is ambari-qa. 
 
-<a name="_page43_x48.00_y310.00"></a>**Default group accounts** 
+## Default Group Accounts
 
 The Ambari Installation wizard creates default service group account names for each installed service. **Table 7: Default Group Account Names for Services and Components** 
-
-
 
 |**Service** |**Components** |**Default Group Account** |
 | - | - | - |
@@ -1222,7 +1068,7 @@ The Ambari Installation wizard creates default service group account names for e
 |Ranger KMS |Ranger KMS Server |kms |
 |Spark |Spark History Server |spark |
 
-<a name="_page43_x48.00_y521.00"></a>**Setting properties that depend on service or group user names** 
+## Setting properties that depend on service or group user names
 
 You must configure Service properties to match customized user and group names for each service. 
 
@@ -1233,54 +1079,51 @@ Some property values must be set to match specific service or service group user
 **Procedure** 
 
 1. Browse the Ambari Web UI > **Services** > **Service.Name** > **Configs** > **Advanced** > tabs. 
-1. Set the property value. 
+
+2. Set the property value. 
 
 If you have set up non-default, customized service user names for the **HDFS** service, you must edit the following properties in **HDFS Settings: Advanced**: 
 
-**dfs.permissions.superusergroup**  The same as the HDFS username. The default is hdfs . 
+**dfs.permissions.superusergroup**:- The same as the HDFS username. The default is hdfs . 
 
-**dfs.cluster.administrators**  A single space followed by the HDFS username. 
+**dfs.cluster.administrators**:- A single space followed by the HDFS username. 
 
 If you have set up non-default, customized service user names for the **HBase** service, you must edit the following properties in **HDFS Settings: Advanced**: 
 
-**dfs.block.local-path-access.user**  The HBase username. The default is hbase . 
+**dfs.block.local-path-access.user**:- The HBase username. The default is hbase . 
 
 If you have set up non-default, customized service user names for the Hadoop group name, you must edit the following properties, in **MapReduce Settings: Advanced**: 
 
-**mapreduce.cluster.administrators**  A single space followed by the Hadoop group name. 
+**mapreduce.cluster.administrators**:- A single space followed by the Hadoop group name. 
 
-<a name="_page45_x48.00_y181.00"></a>**Understanding custom and private host names** 
+Understanding Custom and Private Host Names 
 
 The Ambari Server relies on the host names of Ambari Agent to communicate to operators which hosts belong members of the cluster. You can configure custom or private host names. 
 
 It is common in large cluster deployments to use DNS aliases for specific hosts, so that configuration files mentioning those hosts do not need to be changed when the services on that host are moved to another physical machine. For example, if you have multiple deployed applications that write to HDFS, using a DNS alias instead of a physical host name to refer to the HDFS NameNode allows you to move the NameNode to other physical machines without having to change those deployed application’s HDFS client configuration. 
 
-In Ambari, individual hosts can be configured to use a public host name when referencing individual 
+In Ambari, individual hosts can be configured to use a public host name when referencing individual hosts in configuration files or in **Quick Links**. For example, if you have a physical host with a FQDN of revo1. Acceldata.local, and you have a DNS CNAME that also points to that host using nn1. Acceldata.local, it is possible to configure Ambari to use nn1. Acceldata.local for **Quick Links** associated with that host, and whenever nn1. Acceldata.local is used in configuration, Ambari will understand that it is associated with the revo1. Acceldata.local host. That way if you need to move the NameNode to revo4. Acceldata.local, you can configure that new host to use nn1. Acceldata.local for its public host name without having to make client configuration changes. 
 
-hosts in configuration files or in **Quick Links**. For example, if you have a physical host with a FQDN of 
+>**Note:** 
+>
+>You still have to modify the specific configuration properties that reference revo1. Acceldata.local and update them with the alias which you have >chosen to use, nn1. Acceldata.local in this case, in order for this feature to work >as expected. 
 
-revo1. Acceldata.local, and you have a DNS CNAME that also points to that host using nn1. Acceldata.local, it is possible to configure Ambari to use nn1. Acceldata.local for **Quick Links** associated with that host, and whenever nn1. Acceldata.local is used in configuration, Ambari will understand that it is associated with the revo1. Acceldata.local host. That way if you need to move the NameNode to revo4. Acceldata.local, you 
-
-can configure that new host to use nn1. Acceldata.local for its public host name without having to make client configuration changes. 
-
-**Note:** You still have to modify the specific configuration properties that reference revo1. Acceldata.local ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)and update them with the alias which you have chosen to use, nn1. Acceldata.local in this case, in order for this feature to work as expected. 
-
-<a name="_page45_x48.00_y491.00"></a>**Using custom and private host names** 
+## Using Custom and Private Host Names 
 
 Example scenarios for using custom and public host names. 
 
 Ambari Agents can be configured to register with the Ambari Server using custom host names and public host names. Ambari uses the host name of the agent to name and refer to that host in Ambari Web, for example in the **Hosts** list. The public host name, if configured, is used as an alias for the host when referenced in configuration and is used in **Quick Links** URLs. 
 
-To determine whether to use a custom host name or public host name, consider the following scenarios: **Table 8: When To Use Custom and Public Host Names** 
+To determine whether to use a custom host name or public host name, consider the following scenarios: 
 
-
+**Table 8: When To Use Custom and Public Host Names** 
 
 |**Scenario** |**Configuration** |
 | - | - |
 |If you have a host with the host name revo1. Acceldata.local, but you want it to show up in Ambari web UI as c1r1. Acceldata.local, you should: |Configure a custom host name |
 |If you have a host with the host name revo1. Acceldata.local and want to use a DNS CNAME of nn1. Acceldata.local to be used for **Quick Links** and as a configuration alias, you should: |Configure a public host name |
 
-<a name="_page46_x48.00_y64.00"></a>**Configure a public host name** 
+Configure a Public Host Name 
 
 Edit the host name script on each host to use a public host name. **Procedure** 
 
@@ -1289,10 +1132,11 @@ Edit the host name script on each host to use a public host name. **Procedure**
 Make sure that you chmod the script so it is executable by the user running the Ambari Agent. For most installations, 0755 is the sufficient permission to use. 
 
 The following script could be used to configure the Ambari Agent to use ‘nn1. Acceldata.local’ as the public host name. 
-
+```
 #!/bin/sh ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.052.png)
 
 echo ‘nn1. Acceldata.local’ 
+```
 
 2. Configure the Ambari Agent to use this script by editing the /etc/ambari-agent/conf/ambari-agent.ini using a text editor. 
 
@@ -1302,7 +1146,7 @@ In this case, Ambari Agent will use the /var/lib/ambari-agent/public\_host name.
 
 3. Restart the agent for these changes to take effect. ambari-agent restart 
 
-<a name="_page46_x48.00_y393.00"></a>**Configure a custom host name** 
+## Configure a Custom Host Name 
 
 Before deploying components to a host, customize the host name, if desired. 
 
@@ -1317,42 +1161,45 @@ Do not customize the host name of an Ambari Agent after components have already 
 Make sure that you chmod the script so it is executable by the user running the Ambari Agent. For most installations, 0755 is the sufficient permission to use. 
 
 The following script could be used to have the Ambari Agent register with the ‘c1r1. Acceldata.local’ host name. 
-
+```
 #!/bin/sh ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.053.png)
 
 echo ‘c1r1. Acceldata.local’ 
+```
 
-2. Configure the Ambari Agent to use this script, by editing the /etc/ambari-agent/conf/ambari-agent.ini using a 
-
-text editor. 
+2. Configure the Ambari Agent to use this script, by editing the /etc/ambari-agent/conf/ambari-agent.ini using a text editor. 
 
 Add the following property to the [agent] section: host name\_script=/var/lib/ambari-agent/host name.sh 
 
 In this case, Ambari Agent will use the /var/lib/ambari-agent/host name.sh script to determine the host name that it will use to register with the Ambari Server. 
 
-3. Restart the agent to ensure that it registers with the custom host 
+3. Restart the agent to ensure that it registers with the custom host name. 
 
-name. ambari-agent restart 
+ambari-agent restart 
 
-<a name="_page48_x48.00_y64.00"></a>**Public host name limitations** 
+## Public Host Name Limitations 
 
 Public host name capability is limited to the host. You cannot define public host names for components. 
 
 The public host name capability is currently available on the host level, and not the host-component level. For example, if you have a host which has a NameNode and ResourceManager on it, that host's public host name will be used in the configuration for both the NameNode and the ResourceManager. It is not possible to specify a public host name for only the NameNode or only the ResourceManager. It is only possible to specify the public host name for the physical host that is running both components. 
 
-<a name="_page48_x48.00_y198.00"></a>**Verifying public host name configuration** 
+## Verifying public Host Name Configuration 
 
 You can use the Ambari REST API to double-check that Ambari has associated the public host name configured for the Agent. 
 
-**Before you begin** Log in to Ambari. 
+**Before you begin** 
+
+Log in to Ambari. 
 
 **Procedure** 
 
 1. In your web browser, open a new tab. 
-1. In the new tab Enter the following URL to look at what has been configured for a specific host: http:// ambari.server:8080/api/v1/hosts/your.hosts.fqdn 
-1. Look for 'public\_host\_name' in the JSON returned from that request to ensure that the correct public host name has been configured for the host in question. 
 
-<a name="_page48_x48.00_y418.00"></a>**Changing host names** 
+2. In the new tab Enter the following URL to look at what has been configured for a specific host: http:// ambari.server:8080/api/v1/hosts/your.hosts.fqdn 
+
+3. Look for 'public\_host\_name' in the JSON returned from that request to ensure that the correct public host name has been configured for the host in question. 
+
+## Changing Host Names 
 
 A non-trivial change in which you must update the Ambari and all hosts of the new names. 
 
@@ -1367,15 +1214,19 @@ Circumstances may require that you change the names of the hosts in your existin
 
 **Procedure** 
 
-1. In **Ambari Web** > **Background Operations**, stop all pending commands and jobs. 
-1. In **Ambari Web** > **Dashboard**, stop all services. 
-1. Stop ambari-server and ambari-agents on all hosts. 
-
-ambari-server stop ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.054.png)ambari-agent stop 
+1. In **Ambari Web** > **Background Operations**, stop all pending commands and jobs.
+ 
+2. In **Ambari Web** > **Dashboard**, stop all services.
+ 
+3. Stop ambari-server and ambari-agents on all hosts. 
+```
+ambari-server stop
+ambari-agent stop 
+```
 
 4. Create \*.json file with host names changes. host\_names\_changes.json 
-
-{ ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.055.png)
+```
+{
 
 "cluster1" : { 
 
@@ -1386,23 +1237,35 @@ ambari-server stop ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.054.png
 } 
 
 } 
-
+```
 where cluster1 is cluster name and "c6400.ambari.apache.org" : "c6410.ambari.apache.org"is the host names pair in the format: 
-
+```
 [CURRENT\_HOST\_NAME] : [NEW\_HOST\_NAME] ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.057.png)
+```
 
-5. Execute the following command on the ambari-server host: ambari-server update-host-names host\_names\_changes.json 
-5. After successful end of this action, update host names for all nodes, according to changes that you added to \*.json file. 
-5. If you changed the host name for the node on which the ambari server resides, then you must update that name for every ambari-agent. In /etc/ambari-agent/conf/ambari-agent.ini, update the hostname field to the new host name for node on which the ambari-server resides. 
-5. Start ambari-server and ambari-agents on all hosts. 
+5. Execute the following command on the ambari-server 
 
-ambari-server start ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.058.png)
+host: ambari-server update-host-names 
+
+host\_names\_changes.json 
+
+6. After successful end of this action, update host names for all nodes, according to changes that you added to \*.json file. 
+
+7. If you changed the host name for the node on which the ambari server resides, then you must update that name for every ambari-agent. In /etc/ambari-agent/conf/ambari-agent.ini, update the hostname field to the new host name for node on which the ambari-server resides. 
+
+8. Start ambari-server and ambari-agents on all hosts. 
+```
+ambari-server start
 
 ambari-agent start 
+```
 
 9. If you have NameNode HA enabled, after starting the ZooKeeper service, you must: 
-1) Start all ZooKeeper components. 
-1) Execute the following command on one of the NameNode hosts: hdfs zkfc -formatZK -force 
+
+   a) Start all ZooKeeper components. 
+
+   b) Execute the following command on one of the NameNode hosts: hdfs zkfc -formatZK -force 
+
 10. Start all services, using Ambari Web. For each, browse to **Services** > **Service.name** > **Service Actions** > **Start**. 
 
 **What to do next** 
@@ -1413,7 +1276,7 @@ If you disabled Kerberos before starting this procedure, you must enable Kerbero
 
 [Enabling Kerberos Authentication Using Ambari ](https://docs.cloudera.com/HDPDocuments/HDP3/HDP-3.1.5/authentication-with-kerberos/content/enabling_kerberos_authentication_using_ambari.html)
 
-<a name="_page50_x48.00_y546.00"></a>**Moving the Ambari server** 
+# Moving the Ambari Server 
 
 Moving an existing Ambari Server to a new host requires installing a new Ambari Server and transferring data from the existing Ambari database to the new Ambari database. 
 
@@ -1421,28 +1284,32 @@ Moving an existing Ambari Server to a new host requires installing a new Ambari 
 
 This topic describes the high-level process for moiving an Ambari Server with a default, PostgresSQL database. If your Ambari Server uses a non-default databases, such as MySQL, Oracle, or an existing PostgreSQL instance, you must use backup, restore, and stop/start procedures specific to that database type. 
 
-<a name="_page50_x48.00_y702.00"></a>**Back up current Ambari database** 
+## Back up Current Ambari Database** 
 
 Creates a copy of the current Ambari database and meta info. 
 
 **Procedure** 
 
 1. On the Ambari Server host, stop the original Ambari Server. ambari-server stop 
-1. Create a directory to hold the database backups. 
 
-cd /tmp ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.010.png)
+2. Create a directory to hold the database backups. 
+```
+cd /tmp 
 
-mkdir dbdumps/ cd dbdumps/ 
+mkdir dbdumps/ 
+
+cd dbdumps/ 
+```
 
 3. Create the database backups. 
+```
+pg\_dump -U [AMBARI\_DB\_USERNAME] -f ambari.sql 
 
-pg\_dump -U [AMBARI\_DB\_USERNAME] -f ambari.sql ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.059.png)Password: [AMBARI\_DB\_PASSWORD] 
-
+Password: [AMBARI\_DB\_PASSWORD] 
+```
 where: 
 
 **Table 9: Database Dump Script Variables, Values, and Descriptions** 
-
-
 
 |**Variable** |**Description** |**Default** |
 | - | - | - |
@@ -1451,50 +1318,79 @@ where:
 
 4. Create a backup of the Ambari Server meta info. ambari-server backup 
 
-<a name="_page51_x48.00_y376.00"></a>**Update all Ambari agents** 
+## Update all Ambari Agents 
 
 Remove existing certificates from each host and point each agent to the new Ambari server host. **Procedure** 
 
 1. On each agent host, stop the agent. ambari-agent stop 
-1. Remove any existing agent certificates. rm /var/lib/ambari- agent/keys/\* 
-1. Using a text editor, edit /etc/ambari-agent/conf/ambari-agent.ini to point to the new host. 
 
-[server] ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.060.png)hostname={NEW\_AMBARI\_SERVER\_FQDN} url\_port=8440 secured\_url\_port=8441 
+2. Remove any existing agent certificates. rm /var/lib/ambari- agent/keys/\* 
 
-<a name="_page51_x48.00_y603.00"></a>**Install the new Ambari server** 
+3. Using a text editor, edit /etc/ambari-agent/conf/ambari-agent.ini to point to the new host. 
+```
+[server] 
+hostname={NEW\_AMBARI\_SERVER\_FQDN} 
+url_port=8440 
+secured_url_port=8441 
+```
 
-Install a new Ambari server on the new host, drop the old Ambari database, and add a new Ambari database. **Procedure** 
+## Install the new Ambari Server 
 
-1. Install the new Ambari server on the new host. yum install ambari-server 
-1. Run setup the Ambari Server and setup similar to how the original Ambari Server is configured. ambari-server setup 
-3. Restart the PostgreSQL instance. service postgresql restart 
-4. Open the PostgreSQL interactive terminal. 
-
-su - postgres ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.061.png)psql 
-
-5. Using the interactive terminal, drop the ambari database created by the new ambari setup and install. drop database ambari; 
-5. Check to make sure the databases have been dropped. \l No ambari databases should appear in the list. 
-5. Create a new ambari database to hold the transferred data. create database ambari; 
-5. Exit the PostgreSQL interactive terminal. \q 
-
-<a name="_page53_x48.00_y259.00"></a>**Populate the new Ambari database** 
-
-Add the saved, database backup to the new database. **Procedure** 
-
-1. Copy the saved data in /tmp/dbdumps/ambari.sql from Back up Current Ambari Database to the new Ambari Server host. 
-1. Load the saved data into the new database. psql -d ambari -f /tmp/dbdumps/ambari.sql 
-
-<a name="_page53_x48.00_y421.00"></a>**Start the new Ambari server and agents** 
+Install a new Ambari server on the new host, drop the old Ambari database, and add a new Ambari database.
 
 **Procedure** 
 
-1. Start the new Server. ambari- server start 
-1. On each Agent host, start the Ambari Agent. ambari-agent start 
-1. Open Ambari Web. 
+1. Install the new Ambari server on the new host. yum install ambari-server
+ 
+2. Run setup the Ambari Server and setup similar to how the original Ambari Server is configured. ambari-server setup
+ 
+3. Restart the PostgreSQL instance. service postgresql restart 
+
+4. Open the PostgreSQL interactive terminal. 
+```
+su - postgres 
+psql 
+```
+
+5. Using the interactive terminal, drop the Ambari database created by the new Ambari setup and install. drop database Ambari; 
+
+6. Check to make sure the databases have been dropped. 
+
+\l 
+
+No ambari databases should appear in the list. 
+
+7. Create a new Ambari database to hold the transferred data. create database ambari; 
+
+8. Exit the PostgreSQL interactive terminal. \q 
+
+## Populate the new Ambari database 
+
+Add the saved, database backup to the new database. 
+
+**Procedure** 
+
+1. Copy the saved data in /tmp/dbdumps/ambari.sql from Back up Current Ambari Database to the new Ambari Server host. 
+
+2. Load the saved data into the new 
+
+database. psql -d ambari -f 
+
+/tmp/dbdumps/ambari.sql 
+
+Start the new Ambari Server and Agents 
+
+**Procedure** 
+
+1. Start the new Server. ambari- server start
+ 
+2. On each Agent host, start the Ambari Agent. ambari-agent start 
+
+3. Open Ambari Web. 
 
 Point your browser to: [NEW\_AMBARI\_SERVER]:8080 
 
-<a name="_page53_x48.00_y587.00"></a>**Configuring LZO compression** 
+# Configuring LZO compression 
 
 LZO is a lossless data compression library that favors speed over compression ratio. Ambari does not install nor enable LZO compression libraries by default, and must be explicitly configured to do so. To enable LZO compression in your ODP cluster, you must install LZO compression libraries throughout the cluster, and configure core-site.xml for LZO. 
 
@@ -1502,7 +1398,7 @@ LZO is a lossless data compression library that favors speed over compression ra
 
 [Using LZO Compression with Hive queries ](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/administering-ambari/content/amb_using_lzo_compression_with_hive_queries.html)
 
-<a name="_page54_x48.00_y64.00"></a>**Enable LZO compression** 
+## Enable LZO compression 
 
 Enable automatic download and installation of LZO compression libraries and verify a valid ODP-GPL repository location. 
 
@@ -1514,31 +1410,34 @@ The LZO compression libraries are GPL software, and Ambari must be explicitly co
 
 1. Re-run Ambari Server Setup. 
 
-ambari-server setup ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.062.png)
-
+ambari-server setup 
 ... 
-
-GPL License for LZO:[ https://www.gnu.org/licenses/old-licenses/ ](http://www.gnu.org/licenses/old-licenses/)gpl-2.0.en.html 
-
+GPL License for LZO: https://www.gnu.org/licenses/old-licenses/ 
+gpl-2.0.en.html 
 Enable Ambari Server to download and install GPL Licensed LZO packages [y/ n] (n)? 
+```
 
-2. When prompted, review the GPL license and choose y. 
-2. Restart the Ambari 
+2. When prompted, review the GPL license and choose **y**. 
 
-Server. ambari-server 
+3. Restart the Ambari Server. 
 
-restart 
+ambari-server restart 
 
 The LZO compression library packages are stored in a separate ODP-GPL repository. 
 
 Now that the Ambari Server has been configured to download and install the LZO packages, it must be configured with the location of the ODP-GPL repository. Ensure the location of the ODP-GPL repositories are correct for your installation: 
 
 4. Log in to Ambari. 
-4. Browse to **Admin** > **Stack and Versions**. 
-4. Click the **Versions** tab. You see the version currently running, marked as **Current**. 
-4. Click **Manage Versions**. 
-4. Click on the version in the list that matches your current version. 
-4. Verify that the ODP-GPL repository is pointed to a valid location for your installation. 
+
+5. Browse to **Admin** > **Stack and Versions**. 
+
+6. Click the **Versions** tab. You see the version currently running, marked as **Current**. 
+
+7. Click **Manage Versions**. 
+
+8. Click on the version in the list that matches your current version. 
+
+9. Verify that the ODP-GPL repository is pointed to a valid location for your installation. 
 
 If you are using a local repository installation, please use ODP 3.1.4 Repositories to obtain the repository. 
 
@@ -1546,7 +1445,7 @@ If you are using a local repository installation, please use ODP 3.1.4 Repositor
 
 Configure core-site.xml for LZO. 
 
-<a name="_page54_x48.00_y612.00"></a>**Configure core-site.xml for LZO** 
+Configure core-site.xml for LZO 
 
 To enable LZO compression in your ODP cluster, you must install LZO compression libraries throughout the cluster and configure core-site.xml for LZO. 
 
@@ -1557,21 +1456,32 @@ Enable automatic download and installation of LZO compression libraries.
 **Procedure** 
 
 1. In **Ambari Web**Browse to **Services** > **HDFS** > **Configs**, then expand **Advanced core-site**. 
-1. Set the io.compression.codecs property value to: com.hadoop.compression.lzo.LzoCodec. 
-3. Add a description of the config modification, then click **Save**. 
-3. Expand the **Custom core-site.xml** section. 
-3. Click **Add Property**. 
-3. Add to Custom core-site.xml the following property key and value: 
 
-**Property Key**  io.compression.codec.lzo.class **Property Value**  com.hadoop.compression.lzo.LzoCodec 
+2. Set the io.compression.codecs property value to: com.hadoop.compression.lzo.LzoCodec. 
+
+3. Add a description of the config modification, then click **Save**. 
+
+4. Expand the **Custom core-site.xml** section. 
+
+5. Click **Add Property**. 
+
+6. Add to Custom core-site.xml the following property key and value: 
+
+**Property Key**:- io.compression.codec.lzo.class 
+
+**Property Value**:-  com.hadoop.compression.lzo.LzoCodec 
 
 7. Click **Save**. 
-7. Add a description of the config modification, then click **Save**. 
-7. Restart the HDFS, MapReduce2 and YARN services. 
 
-**Note:** If performing a Restart or a Restart All does not start the required package install, you may need ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)to stop, then start the HDFS service to install the necessary LZO packages. Restart is only available for a service in the Running or Started state. 
+8. Add a description of the config modification, then click **Save**. 
 
-<a name="_page56_x48.00_y272.00"></a>**Optional - Enable LZO using Ambari Blueprints** 
+9. Restart the HDFS, MapReduce2 and YARN services. 
+
+>**Note:** 
+>
+>If performing a Restart or a Restart All does not start the required package install, you may need to stop, then start the HDFS service to install the >necessary LZO packages. Restart is only available for a service in the Running or Started state. 
+
+## Optional - Enable LZO using Ambari Blueprints 
 
 When using Ambari to provision a cluster using Ambari Blueprints, you must do additional steps to configure Ambari to download and install LZO packages if the Blueprint configuration calls for LZO to be used. 
 
@@ -1582,7 +1492,8 @@ The Ambari server has a new silent setup parameter that can be used to enable Am
 **Procedure** 
 
 1. Re-run Ambari Server Setup. 
-1. Append the --enable-lzo-under-gpl-license parameter. ambari-server setup --enable-lzo-under- gpl-license 
+
+2. Append the --enable-lzo-under-gpl-license parameter. ambari-server setup --enable-lzo-under- gpl-license 
 
 When this flag is passed, Ambari will download and install GPL licensed LZO compression libraries from the ODP-GPL repository. By default, ODP 2.6.4 and later include repository locations for the ODP-GPL repository. 
 
@@ -1592,44 +1503,33 @@ If you are installing the cluster and require a local repository, please refer t
 
 The GPL license for LZO can be obtained at the following location:[ https://www.gnu.org/licenses/old- licenses/ gpl-2.0.en.html.](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html) 
 
-<a name="_page56_x48.00_y602.00"></a>**Disable automatic LZO library download and installation** 
+Disable Automatic LZO Library Download and Installation 
 
 If you no longer want Ambari to automatically download and install LZO compression libraries, you can disable this behavior by editing the Ambari Server property file and restarting the Ambari Server. 
 
 **Procedure** 
 
 1. Edit the Ambari Server properties file. vi /etc/ambari-server/conf/ambari.properties 
-1. Change the gpl.license.accepted property value to false. 
-1. Restart Ambari Server. 
+
+2. Change the gpl.license.accepted property value to false. 
+
+3. Restart Ambari Server. 
 
 ambari-server restart 
 
 Automatic LZO library download and installation is disabled. 
 
-**What to do next** Manually install LZO. 
+**What to do next** 
 
-<a name="_page58_x48.00_y106.00"></a>**Manually installing LZO libraries** 
+Manually install LZO. 
 
-If you have disabled automatic download and installation of LZO compression libraries, you must manually install them on each host in the cluster. 
-
-f you do not want the Ambari Server to automatically download and install GPL-licensed, LZO compression libraries, and you intend to configure ODP components to use LZO, you must manually install LZO compression libraries on each node in the cluster. You can find the LZO compression libraries in the ODP-GPL repository. Be sure to obtain the repository appropriate for your operating system. 
-
-<a name="_page58_x48.00_y237.00"></a>**Manually installing LZO on RHEL-CentOS-Oracle** 
+## Manually Installing LZO Libraries 
 
 If you have disabled automatic download and installation of LZO compression libraries, you must manually install them on each host in the cluster. 
 
-**About this task** 
+If you do not want the Ambari Server to automatically download and install GPL-licensed, LZO compression libraries, and you intend to configure ODP components to use LZO, you must manually install LZO compression libraries on each node in the cluster. You can find the LZO compression libraries in the ODP-GPL repository. Be sure to obtain the repository appropriate for your operating system. 
 
-If you do not wish for the Ambari Server to automatically download and install GPL-licensed, LZO compression libraries, and you intend to configure ODP components to use LZO, you must manually install LZO compression libraries on each node in the cluster. You can find the LZO compression libraries in the ODP-GPL repository. Be sure to obtain the repository appropriate for your Operating System. 
-
-**Procedure** 
-
-1. On each node in your cluster, configure the ODP-GPL repository. 
-1. Install the Hadoop LZO compression libraries. 
-
-yum install hadooplzo\_2\_6\_4\_0\_91.x86\_64 hadooplzo\_2\_6\_4\_0\_91-native.x86\_64 
-
-<a name="_page58_x48.00_y466.00"></a>**Manually Installing LZO on SUSE Linux** 
+## Manually installing LZO on RHEL-CentOS 
 
 If you have disabled automatic download and installation of LZO compression libraries, you must manually install them on each host in the cluster. 
 
@@ -1640,11 +1540,13 @@ If you do not wish for the Ambari Server to automatically download and install G
 **Procedure** 
 
 1. On each node in your cluster, configure the ODP-GPL repository. 
-1. Install the Hadoop LZO compression libraries. 
 
-zypper install hadooplzo\_2\_6\_4\_0\_91.x86\_64 hadooplzo\_2\_6\_4\_0\_91-native.x86\_64 
+2. Install the Hadoop LZO compression libraries. 
+```
+yum install hadooplzo_2_6_4_0_91.x86_64 hadooplzo_2_6_4_0_91-native.x86_64 
+```
 
-<a name="_page58_x48.00_y694.00"></a>**Manually installing LZO on Ubuntu or Debian** 
+## Manually Installing LZO on SUSE Linux 
 
 If you have disabled automatic download and installation of LZO compression libraries, you must manually install them on each host in the cluster. 
 
@@ -1655,11 +1557,30 @@ If you do not wish for the Ambari Server to automatically download and install G
 **Procedure** 
 
 1. On each node in your cluster, configure the ODP-GPL repository. 
-1. Install the Hadoop LZO compression libraries. 
 
-apt-get install hadooplzo\_2\_6\_4\_0\_91.x86\_64 hadooplzo\_2\_6\_4\_0\_91-native.x86\_64 
+2. Install the Hadoop LZO compression libraries. 
+```
+zypper install hadooplzo_2_6_4_0_91.x86_64 hadooplzo_2_6_4_0_91-native.x86_64 
+```
 
-<a name="_page59_x48.00_y208.00"></a>**Using LZO compression with Hive queries** 
+## Manually installing LZO on Ubuntu 20 
+
+If you have disabled automatic download and installation of LZO compression libraries, you must manually install them on each host in the cluster. 
+
+**About this task** 
+
+If you do not wish for the Ambari Server to automatically download and install GPL-licensed, LZO compression libraries, and you intend to configure ODP components to use LZO, you must manually install LZO compression libraries on each node in the cluster. You can find the LZO compression libraries in the ODP-GPL repository. Be sure to obtain the repository appropriate for your Operating System. 
+
+**Procedure** 
+
+1. On each node in your cluster, configure the ODP-GPL repository. 
+
+2. Install the Hadoop LZO compression libraries. 
+```
+apt-get install hadooplzo_2_6_4_0_91.x86_64 hadooplzo_2_6_4_0_91-native.x86_64 
+```
+
+# Using LZO compression with Hive queries 
 
 Using LZO Compression with Hive queries requires creating LZO files. **Create LZO files** 
 
@@ -1668,11 +1589,10 @@ You can output LZO files directly from a Hive query.
 **Procedure** 
 
 1. Create LZO files as the output of the Hive query. 
-1. Use lzo command utility or your custom Java to generate lzo.index for the .lzo files. Prefix the query string with these parameters: 
+
+2. Use lzo command utility or your custom Java to generate lzo.index for the .lzo files. Prefix the query string with these parameters: 
 
 **Table 10: Hive LZO Query String Parameters and Values** 
-
-
 
 |**Parameter** |**Value** |
 | - | - |
@@ -1682,46 +1602,53 @@ You can output LZO files directly from a Hive query.
 
 hive -e "SET mapreduce.output.fileoutputformat.compress.codec=com.hadoop.compression.lzo.LzoCodec; SET hive.exec.compress.output=true; SET mapreduce.output.fileoutputformat.compress=true;" 
 
-<a name="_page59_x48.00_y568.00"></a>**Write custom Java to create LZO files** 
+## Write custom Java to create LZO files 
 
 You may also write java that creates LZO files from text-formatted Hive query output. 
 
 **Procedure** 
 
-1. Create text files as the output of the Hive query.** 
-1. Write custom Java code to convert Hive query generated text files to .lzo files and generate lzo.index files for the** .lzo files. 
-1. Prefix the query string with these parameters:** 
+1. Create text files as the output of the Hive query.
+
+2. Write custom Java code to convert Hive query generated text files to .lzo files and generate lzo.index files for the** .lzo files.
+ 
+3. Prefix the query string with these parameters:** 
 
 **Table 11: Hive Query Parameters** 
-
-
 
 |**Parameter** |**Value** |
 | - | - |
 |SET hive.exec.compress.output |false |
 |SET mapreduce.output.fileoutputformat.compress |false |
-
+```
 hive -e "SET hive.exec.compress.output=false; SET mapreduce.output.fileoutputformat.compress=false;<query- string>" 
+```
 
-<a name="_page60_x48.00_y178.00"></a>**Using an existing or installing a default database** 
+# Using an Existing or Installing a default Database 
 
 Ambari installs a default database for each component. You may choose to set up components with a new or existing, non-default database. 
 
 Ambari installs the PostgreSQL, MySQL, and Derby databases for use with Ambari, Hive, and Oozie respectively, as default options. You may instead use a new, or an existing, non-default database instance with these components. To prepare Ambari to connect to a non-default database, you must download and set up database connectors before you set up the Ambari Server by running ambari-server setup. 
 
-**Important:** Using Microsoft SQL Server or SQL Anywhere database options are not supported. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)Using MySQL requires the default, InnoDB engine for MySQL 5.6. 
+> **Important:** 
+>
+> Using Microsoft SQL Server or SQL Anywhere database options are not supported. Using MySQL >requires the default, InnoDB engine for MySQL 5.6. 
 
-**Related Information [Acceldata Support Matrix ](https://supportmatrix.hortonworks.com/)**
+**Related Information** 
 
-<a name="_page60_x48.00_y403.00"></a>**Using an existing database with Ambari** 
+[Acceldata Support Matrix ](https://supportmatrix.hortonworks.com/)
 
-other than the embedded PostgreSQL database instance that Ambari Server uses by default. 
+## Using an Existing Database with Ambari 
+
+Other than the embedded PostgreSQL database instance that Ambari Server uses by default. 
 
 Before using Ambari with an existing database, consider: 
 
-- **Important:** Using the Microsoft SQL Server or SQL Anywhere database options are not supported. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)
+>**Important:** 
+>
+>Using the Microsoft SQL Server or SQL Anywhere database options are not supported.
 
-<a name="_page60_x48.00_y508.00"></a>**Using Ambari with Oracle** 
+### Using Ambari with Oracle 
 
 Before setting up Ambari Sever with an existing Oracle database; obtain the appropriate drivers and .jar files, create an Ambari user with sufficient permissions, and load the Ambari database schema. 
 
@@ -1731,8 +1658,6 @@ Determine the appropriate Oracle database version and obtain the release drivers
 
 **Table 12: Oracle Datbase Version Information** 
 
-
-
 |**Oracle Database Version  Drivers  File** |||
 | - | :- | :- |
 |Oracle Database 11g |Oracle Database 11g Release 2 drivers |ojdbc6.jar |
@@ -1741,14 +1666,17 @@ Determine the appropriate Oracle database version and obtain the release drivers
 **Procedure** 
 
 1. On the Ambari Server host, stage the appropriate JDBC driver file for later deployment. 
-1) Download the Oracle JDBC (OJDBC) driver from 
+   a) Download the Oracle JDBC (OJDBC) driver from 
 
 [https://www.oracle.com/technetwork/database/application- development/jdbc/downloads/index.html.](https://www.oracle.com/technetwork/database/application-development/jdbc/downloads/index.html) 
 
-2) Copy the .jar file to the Java share directory. cp ojdbc7.jar /usr/share/java/ 
-2) Make sure the .jar file has the appropriate permissions. chmod 644 /usr/share/java/ojdbc7.jar 
-2. Create a user for Ambari and grant that user appropriate permissions. using the Oracle database admin utility, run the following commands: 
-- sqlplus sys/root as sysdba ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.063.png)
+   b) Copy the .jar file to the Java share directory. cp ojdbc7.jar /usr/share/java/
+ 
+   c) Make sure the .jar file has the appropriate permissions. chmod 644 /usr/share/java/ojdbc7.jar 
+
+2. Create a user for Ambari and grant that user appropriate permissions. using the Oracle database admin utility, run the following commands:
+``` 
+- sqlplus sys/root as sysdba
 
 CREATE USER [AMBARI\_USER] IDENTIFIED BY [AMBARI\_PASSWORD] default 
 
@@ -1763,18 +1691,21 @@ GRANT create TABLE to [AMBARI\_USER];
 GRANT create SEQUENCE to [AMBARI\_USER]; 
 
 QUIT; 
+```
 
 Where [AMBARI\_USER] is the Ambari user name and [AMBARI\_PASSWORD] is the Ambari user password. 
 
 3. Load the Ambari Server database schema. 
-1) You must pre-load the Ambari database schema into your Oracle database using the schema script. sqlplus [AMBARI\_USER]/[AMBARI\_PASSWORD] Ambari-DDL-Oracle-CREATE.sql 
-1) Find the Ambari-DDL-Oracle-CREATE.sql file in the /var/lib/ambari-server/resources/ directory of the Ambari Server host after you have installed Ambari Server. 
+
+   a) You must pre-load the Ambari database schema into your Oracle database using the schema script. sqlplus [AMBARI\_USER]/[AMBARI\_PASSWORD] Ambari-DDL-Oracle-CREATE.sql 
+
+   b) Find the Ambari-DDL-Oracle-CREATE.sql file in the /var/lib/ambari-server/resources/ directory of the Ambari Server host after you have installed Ambari Server. 
 
 **What to do next** 
 
 When setting up the Ambari Server, select Advanced Database Configuration ] Option [2] Oracle and respond to the prompts using the username/password credentials you created in step 2. 
 
-<a name="_page62_x48.00_y408.00"></a>**Using Ambari with MySQL or MariaDB** 
+### Using Ambari with MySQL or MariaDB 
 
 Before setting up Ambari Sever with an existing, MySQL or Maria DB database; obtain the appropriate connectors and .jar files, create an Ambari user with sufficient permissions, and load the Ambari database schema. 
 
@@ -1785,12 +1716,19 @@ Determine the appropriate database version and obtain the release drivers and .j
 **Procedure** 
 
 1. On the Ambari Server host, stage the appropriate connector/JDBC driver file for later deployment. 
-1) On the Ambari Server host,[ Download the MySQL Connector/JDBC driver from MySQL ](https://dev.mysql.com/downloads/connector/j/)
-1) Run ambari-server setup --jdbc-db=mysql --jdbc-driver=/path/to/mysql/mysql-connector-java.jar 
-1) Confirm that .jar is in the Java share directory. ls /usr/share/java/mysql- connector-java.jar 
-1) Make sure the .jar file has the appropriate permissions - 644. 
+
+    a) On the Ambari Server host,[ Download the MySQL Connector/JDBC driver from MySQL ](https://dev.mysql.com/downloads/connector/j/)
+
+    b) Run ambari-server setup --jdbc-db=mysql --jdbc-driver=/path/to/mysql/mysql-connector-java.jar 
+
+    c) Confirm that .jar is in the Java share directory. ls /usr/share/java/mysql- connector-java.jar
+ 
+    d) Make sure the .jar file has the appropriate permissions - 644. 
+
 2. Create a user for Ambari and grant it permissions. using the MySQL database admin utility: 
-- mysql -u root -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.064.png)
+
+```
+- mysql -u root -p
 
 CREATE USER '[AMBARI\_USER]'@'%' IDENTIFIED BY '[AMBARI\_PASSWORD]'; 
 
@@ -1802,14 +1740,16 @@ CREATE USER '[AMBARI\_USER]'@'[AMBARI\_SERVER\_FQDN]' IDENTIFIED BY
 
 '[AMBARI\_PASSWORD]'; 
 
-GRANT ALL PRIVILEGES ON \*.\* TO '[AMBARI\_USER]'@'[AMBARI\_SERVER\_FQDN]'; FLUSH PRIVILEGES; 
+GRANT ALL PRIVILEGES ON \*.\* TO '[AMBARI\_USER]'@'[AMBARI\_SERVER\_FQDN]'; 
 
+FLUSH PRIVILEGES; 
+```
 Where [AMBARI\_USER] is the Ambari user name, [AMBARI\_PASSWORD] is the Ambari user password and [AMBARI\_SERVER\_FQDN] is the Fully Qualified Domain Name of the Ambari Server host. 
 
 3. Load the Ambari Server database schema. 
 
 You must pre-load the Ambari database schema into your MySQL/MariaDB database using the schema script. Run the script in the same location where you find the Ambari-DDL-MySQL-CREATE.sql file. You should find the Ambari-DDL-MySQL-CREATE.sql file in the /var/lib/ambari-server/resources/ directory of the Ambari Server host, after you have installed Ambari Server. 
-
+```
 mysql -u [AMBARI\_USER] -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.065.png)
 
 CREATE DATABASE [AMBARI\_DATABASE]; USE [AMBARI\_DATABASE]; 
@@ -1817,12 +1757,13 @@ CREATE DATABASE [AMBARI\_DATABASE]; USE [AMBARI\_DATABASE];
 SOURCE Ambari-DDL-MySQL-CREATE.sql; 
 
 Where [AMBARI\_USER] is the Ambari user name and [AMBARI\_DATABASE] is the Ambari database name. 
+```
 
 **What to do next** 
 
 When setting up the Ambari Server, select Advanced Database Configuration > Option [3] MySQL/MariaDB and enter the credentials you defined in Step 2. for user name, password and database name. 
 
-<a name="_page64_x48.00_y299.00"></a>**Using Ambari with PostgreSQL** 
+### Using Ambari with PostgreSQL 
 
 Before setting up Ambari Sever with an existing PostgreSQL database; obtain the appropriate connectors and .jar files, create an Ambari user with sufficient permissions, and load the Ambari database schema. 
 
@@ -1833,10 +1774,15 @@ Determine the appropriate database version and obtain the release drivers and .j
 **Procedure** 
 
 1. On the Ambari Server host, stage the appropriate JDBC driver file for later deployment. 
-1) On the Ambari server host,[ Download the PostgreSQL JDBC Driver from PostgreSQL.](https://jdbc.postgresql.org/) 
-1) Run ambari-server setup --jdbc-db=postgres --jdbc-driver=/path/to/postgres/postgresql.jar 
+
+   a) On the Ambari server host,[ Download the PostgreSQL JDBC Driver from PostgreSQL.](https://jdbc.postgresql.org/) 
+
+   b) Run ambari-server setup --jdbc-db=postgres --jdbc-driver=/path/to/postgres/postgresql.jar 
+
 2. Create a user for Ambari and grant it permissions. Using the PostgreSQL database admin utility: 
-- sudo -u postgres psql ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.066.png)
+
+```
+- sudo -u postgres psql
 
 CREATE DATABASE [AMBARI\_DATABASE]; 
 
@@ -1849,34 +1795,36 @@ CREATE SCHEMA [AMBARI\_SCHEMA] AUTHORIZATION [AMBARI\_USER];
 ALTER SCHEMA [AMBARI\_SCHEMA] OWNER TO [AMBARI\_USER]; 
 
 ALTER ROLE [AMBARI\_USER] SET search\_path to '[AMBARI\_SCHEMA]', 'public'; 
+```
 
 Where [AMBARI\_USER] is the Ambari user name [AMBARI\_PASSWORD] is the Ambari user password, [AMBARI\_DATABASE] is the Ambari database name and [AMBARI\_SCHEMA] is the Ambari schema name. 
 
 3. Load the Ambari Server database schema. 
 
 You must pre-load the Ambari database schema into your PostgreSQL database using the schema script. 
+```
+- psql -U [AMBARI\_USER] -d [AMBARI\_DATABASE] 
 
-- psql -U [AMBARI\_USER] -d [AMBARI\_DATABASE] ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.067.png)\connect [AMBARI\_DATABASE]; 
+\connect [AMBARI\_DATABASE]; 
 
 \i Ambari-DDL-Postgres-CREATE.sql; 
+```
 
-Find the Ambari-DDL-Postgres-CREATE.sql file in the /var/lib/ambari-server/resources/ directory of the Ambari 
-
-Server host after you have installed Ambari Server. 
+Find the Ambari-DDL-Postgres-CREATE.sql file in the /var/lib/ambari-server/resources/ directory of the Ambari Server host after you have installed Ambari Server. 
 
 **What to do next** 
 
 When setting up the Ambari Server, select Advanced Database Configuration > Option[4] PostgreSQL and enter the credentials you defined in Step 2. for user name, password, and database name. 
 
-<a name="_page66_x48.00_y119.00"></a>**Using a new or existing database with Hive** 
+## Using a New or Existing Database with Hive 
 
-including the embedded MySQL database instance that Ambari installs and Hive uses by 
+Including the embedded MySQL database instance that Ambari installs and Hive uses by default. Before using Hive with a new or existing database, consider: 
 
-default. Before using Hive with a new or existing database, consider: 
+>**Important:** 
+>
+>Using the Microsoft SQL Server or SQL Anywhere database options are not supported.
 
-**Important:** Using the Microsoft SQL Server or SQL Anywhere database options are not supported. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)
-
-<a name="_page66_x48.00_y224.00"></a>**Using Hive with Oracle** 
+### Using Hive with Oracle 
 
 Before using Hive with a new or existing Oracle database; obtain the appropriate driver and .jar files, and create a Hive user with sufficient permissions. 
 
@@ -1886,25 +1834,30 @@ Determine the appropriate Oracle database version and obtain the release drivers
 
 **Table 13: Oracle Database Version Information** 
 
-
-
 |**Oracle Database Version** |**Drivers** |**File** |
 | - | - | - |
 |Oracle Database 11g |Oracle Database 11g Release 2 drivers |ojdbc6.jar |
 |Oracle Database 12c |Oracle Database 12c Release 1 drivers |ojdbc6.jar |
 
-**Note:** Although Oracle recommends ojbdc version 7 for use with Oracle12, Hive 1.x, 2.x, and 3 currently ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.008.png)work best with ojdbc6. 
+>**Note:** 
+>
+>Although Oracle recommends ojbdc version 7 for use with Oracle12, Hive 1.x, 2.x, and 3 currently work best with ojdbc6. 
 
 **Procedure** 
 
 1. On the Ambari Server host, stage the appropriate JDBC driver file for later deployment. 
-1) Download the Oracle JDBC (OJDBC) driver from [http://www.oracle.com/technetwork/database/features/jdbc/ index-091264.html.](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html) 
-1) Make sure the .jar file has the appropriate permissions. chmod 644 ojdbc6.jar 
-1) Add the path to the downloaded .jar file. 
 
+   a) Download the Oracle JDBC (OJDBC) driver from [http://www.oracle.com/technetwork/database/features/jdbc/ index-091264.html.](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html) 
+
+   b) Make sure the .jar file has the appropriate permissions. chmod 644 ojdbc6.jar 
+
+   c) Add the path to the downloaded .jar file. 
+```
 ambari-server setup --jdbc-db=oracle --jdbc-driver=/path/to/downloaded/ojdbc6.jar 
+```
 
 2. Create a user for Hive and grant it permissions. using the Oracle database admin utility: 
+```
 - sqlplus sys/root as sysdba ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.068.png)
 
 CREATE USER [HIVE\_USER] IDENTIFIED BY [HIVE\_PASSWORD]; GRANT SELECT\_CATALOG\_ROLE TO [HIVE\_USER]; 
@@ -1912,10 +1865,11 @@ CREATE USER [HIVE\_USER] IDENTIFIED BY [HIVE\_PASSWORD]; GRANT SELECT\_CATALOG\_
 GRANT CONNECT, RESOURCE TO [HIVE\_USER]; 
 
 QUIT; 
+```
 
 Where [HIVE\_USER] is the Hive user name and [HIVE\_PASSWORD] is the Hive user password. 
 
-<a name="_page66_x48.00_y706.00"></a>**Using Hive with MySQL** 
+## Using Hive with MySQL 
 
 Before using Hive with a new or existing MySQL database; obtain the appropriate driver and .jar files, create a Hive 
 
@@ -1928,15 +1882,22 @@ Determine the appropriate database version and obtain the release drivers and .j
 **Procedure** 
 
 1. On the Ambari Server host, stage the appropriate MySQL connector for later deployment. 
-1) On the Ambari Server host,[ Download the MySQL Connector/JDBC driver from MySQL.](https://dev.mysql.com/downloads/connector/j/) 
-1) Runambari-server setup --jdbc-db=mysql --jdbc-driver=/path/to/mysql/mysql-connector-java.jar 
-1) Confirm that mysql-connector-java.jar is in the Java share directory. ls /usr/share/java/mysql-connector-java.jar 
-1) Make sure the .jar file has the appropriate permissions - 644. 
-1) Execute the following command: 
 
+  a) On the Ambari Server host,[ Download the MySQL Connector/JDBC driver from MySQL.](https://dev.mysql.com/downloads/connector/j/) 
+
+  b) Runambari-server setup --jdbc-db=mysql --jdbc-driver=/path/to/mysql/mysql-connector-java.jar 
+
+  c) Confirm that mysql-connector-java.jar is in the Java share directory. ls /usr/share/java/mysql-connector-java.jar 
+
+  d) Make sure the .jar file has the appropriate permissions - 644. 
+
+  e) Execute the following command: 
+```
 ambari-server setup --jdbc-db=mysql --jdbc-driver=/usr/share/java/mysql-connector-java.jar 
+```
 
 2. Create a user for Hive and grant it permissions. using the MySQL database admin utility: 
+```
 - mysql -u root -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.069.png)
 
 CREATE USER '[HIVE\_USER]'@'localhost' IDENTIFIED BY '[HIVE\_PASSWORD]'; GRANT ALL PRIVILEGES ON \*.\* TO '[HIVE\_USER]'@'localhost'; 
@@ -1949,21 +1910,24 @@ CREATE USER '[HIVE\_USER]'@'[HIVE\_METASTORE\_FQDN]' IDENTIFIED BY
 
 '[HIVE\_PASSWORD]'; 
 
-GRANT ALL PRIVILEGES ON \*.\* TO '[HIVE\_USER]'@'[HIVE\_METASTORE\_FQDN]'; FLUSH PRIVILEGES; 
+GRANT ALL PRIVILEGES ON \*.\* TO '[HIVE\_USER]'@'[HIVE\_METASTORE\_FQDN]'; 
+
+FLUSH PRIVILEGES; 
+```
 
 Where[HIVE\_USER] is the Hive user name, [HIVE\_PASSWORD] is the Hive user password and [HIVE\_METASTORE\_FQDN] is the Fully Qualified Domain Name of the Hive Metastore host. 
 
 3. Create the Hive database. 
 
 The Hive database must be created before loading the Hive database schema. 
-
-- mysql -u root -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.070.png)
+```
+- mysql -u root -p 
 
 CREATE DATABASE [HIVE\_DATABASE] 
-
+```
 Where [HIVE\_DATABASE] is the Hive database name. 
 
-<a name="_page68_x48.00_y514.00"></a>**Using Hive with PostgreSQL** 
+### Using Hive with PostgreSQL 
 
 Before using Hive with a new or existing PostgrSQL database; obtain the appropriate driver and .jar files, and create a Hive user with sufficient permissions. 
 
@@ -1974,22 +1938,24 @@ Determine the appropriate database version and obtain the release drivers and .j
 **Procedure** 
 
 1. On the Ambari Server host, stage the appropriate PostgreSQL connector for later deployment. 
-1) On the Ambari Server host,[ Download the PostgreSQL JDBC Driver from PostgreSQL.](https://jdbc.postgresql.org/) 
-1) Confirm that .jar is in the Java share 
 
-directory. ls /usr/share/java/postgresql-
+   a) On the Ambari Server host,[ Download the PostgreSQL JDBC Driver from PostgreSQL.](https://jdbc.postgresql.org/) 
 
-jdbc.jar 
+    b) Confirm that .jar is in the Java share directory. 
+    ```
+    ls /usr/share/java/postgresql-jdbc.jar    
+    ```
+    c) Change the access mode of the .jar file to 644. chmod 644 /usr/share/java/postgresql- jdbc.jar 
 
-3) Change the access mode of the .jar file to 644. chmod 644 /usr/share/java/postgresql- jdbc.jar 
-4) Execute the following command: 
-
-ambari-server setup --jdbc-db=postgres --jdbc-driver=/usr/share/java/postgresql-jdbc.jar 
+    d) Execute the following command: 
+      ```
+      ambari-server setup --jdbc-db=postgres --jdbc-driver=/usr/share/java/postgresql-jdbc.jar 
+      ```
 
 2. Create a user for Hive and grant it permissions. 
 
 using the PostgreSQL database admin utility: 
-
+```
 echo "CREATE DATABASE [HIVE\_DATABASE];" | psql -U postgres ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.071.png)
 
 echo "CREATE USER [HIVE\_USER] WITH PASSWORD '[HIVE\_PASSWORD]';" | psql -U 
@@ -1999,18 +1965,21 @@ postgres
 echo "GRANT ALL PRIVILEGES ON DATABASE [HIVE\_DATABASE] TO [HIVE\_USER];" | 
 
 psql -U postgres 
+```
 
 Where [HIVE\_USER] is the Hive user name, [HIVE\_PASSWORD] is the Hive user password and [HIVE\_DATABASE] is the Hive database name. 
 
-<a name="_page70_x48.00_y196.00"></a>**Using an existing database with Oozie** 
+## Using an Existing Database with Oozie
 
-other than the Derby database instance that Ambari installs by default. 
+Other than the Derby database instance that Ambari installs by default. 
 
 Before using Oozie with an existing database, consider: 
 
-**Important:** Using the Microsoft SQL Server or SQL Anywhere database options are not supported. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)
+> **Important:** 
+>
+> Using the Microsoft SQL Server or SQL Anywhere database options are not supported.
 
-<a name="_page70_x48.00_y301.00"></a>**Using Oozie with Oracle** 
+### Using Oozie with Oracle 
 
 Before using OOZIE with a new or existing Oracle database; obtain the appropriate driver and .jar files, and create a Hive user with sufficient permissions. 
 
@@ -2020,8 +1989,6 @@ Determine the appropriate Oracle database version and obtain the release drivers
 
 **Table 14: Oracle Datbase Version Information** 
 
-
-
 |**Oracle Database Version  Drivers  File** |||
 | - | :- | :- |
 |Oracle Database 11g |Oracle Database 11g Release 2 drivers |ojdbc6.jar |
@@ -2030,13 +1997,18 @@ Determine the appropriate Oracle database version and obtain the release drivers
 **Procedure** 
 
 1. On the Ambari Server host, stage the appropriate JDBC driver file for later deployment. 
-1) Download the Oracle JDBC (OJDBC) driver from [http://www.oracle.com/technetwork/database/features/jdbc/ index-091264.html.](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html) 
-1) Make sure the .jar file has the appropriate permissions. chmod 644 ojdbc7.jar 
-1) Add the path to the downloaded .jar file. 
 
-ambari-server setup --jdbc-db=oracle --jdbc-driver=/path/to/downloaded/ojdbc7.jar 
+   a) Download the Oracle JDBC (OJDBC) driver from [http://www.oracle.com/technetwork/database/features/jdbc/ index-091264.html.](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html) 
+
+   b) Make sure the .jar file has the appropriate permissions. chmod 644 ojdbc7.jar 
+
+   c) Add the path to the downloaded .jar file. 
+      ```
+      ambari-server setup --jdbc-db=oracle --jdbc-driver=/path/to/downloaded/ojdbc7.jar 
+      ```
 
 2. Create a user for OOZIE and grant it permissions. using the Oracle database admin utility: 
+```
 - sqlplus sys/root as sysdba ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.072.png)
 
 CREATE USER [OOZIE\_USER] IDENTIFIED BY [OOZIE\_PASSWORD]; GRANT ALL PRIVILEGES TO  [OOZIE\_USER]; 
@@ -2044,10 +2016,11 @@ CREATE USER [OOZIE\_USER] IDENTIFIED BY [OOZIE\_PASSWORD]; GRANT ALL PRIVILEGES 
 GRANT CONNECT, RESOURCE TO [OOZIE\_USER]; 
 
 QUIT; 
+```
 
 Where [OOZIE\_USER] is the Oozie user name and [OOZIE\_PASSWORD] is the Oozie user password. 
 
-<a name="_page71_x48.00_y51.00"></a>**Using Oozie with MySQL** 
+### Using Oozie with MySQL 
 
 Before using Oozie with a new or existing MySQL database; obtain the appropriate driver and .jar files, create a Oozie user with sufficient permissions, and create the Oozie database. 
 
@@ -2058,34 +2031,43 @@ Determine the appropriate database version and obtain the release drivers and .j
 **Procedure** 
 
 1. On the Ambari Server host, stage the appropriate MySQL connector for later deployment. 
-1) On the Ambari Server host,[ Download the MySQL Connector/JDBC driver from MySQL.](https://dev.mysql.com/downloads/connector/j/) 
-1) Runambari-server setup --jdbc-db=mysql --jdbc-driver=/path/to/mysql/mysql-connector-java.jar 
-1) Confirm that mysql-connector-java.jar is in the Java share directory. ls /usr/share/java/mysql-connector-java.jar 
-1) Make sure the .jar file has the appropriate permissions - 644. 
-1) Execute the following command: 
 
-ambari-server setup --jdbc-db=mysql --jdbc-driver=/usr/share/java/mysql-connector-java.jar 
+   a) On the Ambari Server host,[ Download the MySQL Connector/JDBC driver from MySQL.](https://dev.mysql.com/downloads/connector/j/) 
+
+   b) Runambari-server setup --jdbc-db=mysql --jdbc-driver=/path/to/mysql/mysql-connector-java.jar 
+
+   c) Confirm that mysql-connector-java.jar is in the Java share directory. ls /usr/share/java/mysql-connector-java.jar 
+
+   d) Make sure the .jar file has the appropriate permissions - 644. 
+
+   e) Execute the following command: 
+   ```
+   ambari-server setup --jdbc-db=mysql --jdbc-driver=/usr/share/java/mysql-connector-java.jar 
+   ```
 
 2. Create a user for Oozie and grant it permissions. using the MySQL database admin utility: 
-- mysql -u root -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.073.png)
+```
+- mysql -u root -p 
 
 CREATE USER '<OOZIEUSER>'@'%' IDENTIFIED BY '<OOZIEPASSWORD>'; GRANT ALL PRIVILEGES ON \*.\* TO '<OOZIEUSER>'@'%'; 
 
 FLUSH PRIVILEGES; 
+```
 
 Where [OOZIE\_USER] is the Oozie user name and [OOZIE\_PASSWORD] is the Oozie user password. 
 
 3. Create the Oozie database. 
 
 The Oozie database must be created before loading the Oozie database schema. 
-
+```
 - mysql -u root -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.074.png)
 
 CREATE DATABASE [OOZIE\_DATABASE] 
+```
 
 Where [OOZIE\_DATABASE] is the Oozie database name. 
 
-<a name="_page71_x48.00_y507.00"></a>**Using Oozie with PostgreSQL** 
+### Using Oozie with PostgreSQL 
 
 Before using Oozie with a new or existing PostgrSQL database; obtain the appropriate driver and .jar files, and create a Oozie user with sufficient permissions. 
 
@@ -2096,20 +2078,20 @@ Determine the appropriate database version and obtain the release drivers and .j
 **Procedure** 
 
 1. On the Ambari Server host, stage the appropriate PostgreSQL connector for later deployment. 
-1) On the Ambari Server host,[ Download the PostgreSQL JDBC Driver from PostgreSQL.](https://jdbc.postgresql.org/) 
-1) Confirm that .jar is in the Java share 
 
-directory. ls /usr/share/java/postgresql-
+   a) On the Ambari Server host,[ Download the PostgreSQL JDBC Driver from PostgreSQL.](https://jdbc.postgresql.org/) 
 
-jdbc.jar 
+   b) Confirm that .jar is in the Java share directory. ls /usr/share/java/postgresql-jdbc.jar 
 
-3) Change the access mode of the .jar file to 644. chmod 644 /usr/share/java/postgresql- jdbc.jar 
-4) Execute the following command: 
+   c) Change the access mode of the .jar file to 644. chmod 644 /usr/share/java/postgresql- jdbc.jar 
 
+   d) Execute the following command: 
+```
 ambari-server setup --jdbc-db=postgres --jdbc-driver=/usr/share/java/postgresql-jdbc.jar 
+```
 
 2. Create a user for Oozie and grant it permissions. Using the PostgreSQL database admin utility: 
-
+```
 echo "CREATE DATABASE [OOZIE\_DATABASE];" | psql -U postgres ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.072.png)
 
 echo "CREATE USER [OOZIE\_USER] WITH PASSWORD '[OOZIE\_PASSWORD]';" | psql - U postgres 
@@ -2117,10 +2099,11 @@ echo "CREATE USER [OOZIE\_USER] WITH PASSWORD '[OOZIE\_PASSWORD]';" | psql - U p
 echo "GRANT ALL PRIVILEGES ON DATABASE [OOZIE\_DATABASE] TO [OOZIE\_USER];" 
 
 | psql -U postgres 
+```
 
 Where [OOZIE\_USER] is the Oozie user name, [OOZIE\_PASSWORD] is the Oozie user password and [OOZIE\_DATABASE] is the Oozie database name. 
 
-<a name="_page72_x48.00_y221.00"></a>**Example: Install MariaDB for use with multiple components** 
+## Example: Install MariaDB for use with multiple components 
 
 Before deploying an Ambari-managed cluster, set up a secure MariaDB database and db users for each component with sufficient permissions. 
 
@@ -2135,16 +2118,20 @@ This example is specific for Centos/RHEL 7 OS systems. For production setups, pl
 **Procedure** 
 
 1. On a dedicated host,[ Download the MySQL Connector/JDBC driver from MySQL.](https://dev.mysql.com/downloads/connector/j/) 
-1. Install mysql packages and configure to start on boot. 
 
-yum install mariadb-server -y ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.075.png)systemctl start mariadb systemctl enable mariadb 
+2. Install mysql packages and configure them to start on boot. 
+
+yum install mariadb-server -y 
+
+systemctl start mariadb systemctl enable mariadb 
 
 3. Secure the installation. /usr/bin/mysql\_secure\_installation 
-3. Precreate databases and users. 
+
+4. Precreate databases and users. 
 
 % matches any host on your domain, so we add localhost explicitly 
 
-mysql -uroot -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.076.png)
+mysql -uroot -p
 
 create database hive; 
 
