@@ -1389,7 +1389,7 @@ database. psql -d ambari -f
 
 /tmp/dbdumps/ambari.sql 
 
-Start the new Ambari Server and Agents 
+## Start the new Ambari Server and Agents 
 
 **Procedure** 
 
