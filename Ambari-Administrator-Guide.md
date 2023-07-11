@@ -1128,7 +1128,7 @@ To determine whether to use a custom host name or public host name, consider the
 |If you have a host with the host name revo1. Acceldata.local, but you want it to show up in Ambari web UI as c1r1. Acceldata.local, you should: |Configure a custom host name |
 |If you have a host with the host name revo1. Acceldata.local and want to use a DNS CNAME of nn1. Acceldata.local to be used for **Quick Links** and as a configuration alias, you should: |Configure a public host name |
 
-Configure a Public Host Name 
+## Configure a Public Host Name 
 
 Edit the host name script on each host to use a public host name. **Procedure** 
 
