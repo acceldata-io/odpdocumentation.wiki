@@ -625,7 +625,7 @@ You as an Ambari administrator can configure password policy users by performing
 
 1. On the Ambari Server host, open open /etc/ambari-server/conf/ambari.properties with a text editor. 
 
-2. Add security.password.policy.regexp={some regexp} to ambari.properties file. Regular expression should follow the Java regex form at [https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html ](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html)
+2. Add security.password.policy.regexp={some regexp} to ambari.properties file. Regular expression should follow the Java regex form at [https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html](https://docs.oracle.com/javase/8/docs/api/java/util/regex/Pattern.html)
 
 security.password.policy.regexp=^(?=.\*[A-Za-z])(?=.\*\\d)[A-Za-z\\d]{8,}$ 
 
