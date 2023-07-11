@@ -2295,7 +2295,7 @@ If you are using the Ambari Metrics service, you might want to consider switchin
 
 [Tuning performance for AMS ](https://docs.cloudera.com/HDPDocuments/Ambari-2.7.5.0/using-ambari-core-services/content/amb_ams_performance_tuning.html)
 
-Adjusting Ambari Server Heap Size** 
+## Adjusting Ambari Server Heap Size 
 
 Adjust the heap size on the Ambari server host to increase available memory. 
 
