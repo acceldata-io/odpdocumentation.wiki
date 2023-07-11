@@ -2554,7 +2554,9 @@ Both HDFS and YARN can control which hosts in a cluster are included and exclude
 
 **Related Information 
 
-[dfsadmin](https://hadoop.apache.org/docs/r2.7.3/hadoop-project-dist/hadoop-hdfs/HdfsUserGuide.html)[ rmadmin ](https://hadoop.apache.org/docs/r2.7.3/hadoop-yarn/hadoop-yarn-site/YarnCommands.html)**
+[dfsadmin](https://hadoop.apache.org/docs/r2.7.3/hadoop-project-dist/hadoop-hdfs/HdfsUserGuide.html)
+
+[rmadmin](https://hadoop.apache.org/docs/r2.7.3/hadoop-yarn/hadoop-yarn-site/YarnCommands.html)**
 
 ## Ambari-managed Host Participation 
 
