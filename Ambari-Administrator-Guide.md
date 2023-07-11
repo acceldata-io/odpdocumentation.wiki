@@ -503,7 +503,7 @@ Choice | Description
 
 Update Version Repository Base URLs 
 
-## Update version repository base urls
+## Update Version Repository Base URLs
 
 Use **Admin/Versions/Repositories** to provide URLs for your source repositories. 
 
