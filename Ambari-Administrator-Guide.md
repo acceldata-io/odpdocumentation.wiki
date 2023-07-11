@@ -2375,7 +2375,7 @@ If using MySQL as the Ambari database:
 |downserver.jdbc.connection-pool.max-idle-time |< |wait\_timeout |
 |server.jdbc.connection-pool.idle-test-interval |< |interactive\_timeout |
 
-Purge Ambari Server Database History 
+## Purge Ambari Server Database History 
 
 To reduce performance degradation, use an Ambari server CLI command to automate removal of historical records from the Ambari server database. 
 
