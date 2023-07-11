@@ -341,8 +341,8 @@ It is important to highlight that defining a proxy server, username and password
 2. If your proxy server requires authentication, add the username and password, as follows: 
 ```
 enableProxyAuth=1 
-proxy\_username=[USER\_NAME] 
-proxy\_password=[PASSWORD] 
+proxy_username=[USER\_NAME] 
+proxy_password=[PASSWORD] 
 ```
 3. Save the yum configuration file. 
 
