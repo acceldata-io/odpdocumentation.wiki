@@ -1416,7 +1416,7 @@ The LZO compression libraries are GPL software, and Ambari must be explicitly co
 1. Re-run Ambari Server Setup. 
 
 ambari-server setup 
-... 
+``` 
 GPL License for LZO: https://www.gnu.org/licenses/old-licenses/ 
 gpl-2.0.en.html 
 Enable Ambari Server to download and install GPL Licensed LZO packages [y/ n] (n)? 
