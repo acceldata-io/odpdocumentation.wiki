@@ -134,7 +134,7 @@ An Ambari Blueprint defines the Stack version and service components for a clust
 a) From the Ambari Dashboard user menu, click **Manage Ambari**. 
 b) In **Admin** > **Cluster Information**, click **Download**. 
 
-A file named blueprint.json exports to the default directory for file downloads on your local machine. ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.005.png)
+A file named blueprint.json exports to the default directory for file downloads on your local machine. 
 
 ## Changing the Admin Password 
 
@@ -179,7 +179,7 @@ To change the JDK implementation for an existing cluster:
 
 >**Important:** 
 >
->If you use a custom JDK, AND if kerberos is enabled with AES-256 encryption. you must ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.006.png)also update your JCE security policy files on the Ambari Server and all hosts in the cluster to match thenew JDK version. If you are running Kerberos and do not update the JCE to match the JDK, you will have issues starting services. 
+>If you use a custom JDK, AND if kerberos is enabled with AES-256 encryption. you must also update your JCE security policy files on the Ambari Server and all hosts in the cluster to match thenew JDK version. If you are running Kerberos and do not update the JCE to match the JDK, you will have issues starting services. 
 
 **What to do next** 
 
@@ -241,7 +241,7 @@ After you create a cluster, you can give it a new name.
 
 >**Note:** 
 >
->If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 characters or less), to ![](Aspose.Words.c09cecf7-790e-412f-97f3->55fca5106e21.008.png)accommodate the fact that Kerberos principals will be appended to the cluster name string and that some identity providers impose a >limit on the total principal name length. 
+>If you plan to Kerberize the cluster, consider limiting the cluster name (to 12 characters or less), to accommodate the fact that Kerberos principals will be appended to the cluster name string and that some identity providers impose a >limit on the total principal name length. 
 
 2. Click **Save**. 
 
@@ -795,7 +795,7 @@ wget -nv[ http://public-repo-1.Acceldata.com/ambari/centos7/2.x/updates/2.7.4.0/
 
 >**Important:** 
 >
->Do not modify the ambari.repo file name. This file is expected to be available on the Ambari ![](Aspose.Words.c09cecf7-790e-412f-97f3->55fca5106e21.006.png)Server host during Agent registration. 
+>Do not modify the ambari.repo file name. This file is expected to be available on the Ambari Server host during Agent registration. 
 
 3. Confirm that the repository is configured by checking the repo list. yum repolist 
 
@@ -833,7 +833,7 @@ repolist: 30,578
 
 This key is automatically downloaded and used to validate packages from Acceldata. You can view the following message: 
 ```
-Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds) ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.025.png)
+Importing GPG key 0x07513CAD: Userid: "Jenkins (ODP Builds)
 
 [<jenkin@Acceldata.com>" ](mailto:jenkin@hortonworks.com)
 
@@ -890,7 +890,7 @@ wget -nv[ http://public-repo-1.Acceldata.com/ambari/suse11/2.x/updates/2.7.4.0/a
 
 You should see the Ambari repositories in the list, similar to the following. Version values vary, depending on the installation. 
 ```
-- | Alias  | Name  | Enabled | Refresh --+--------------------------+-------------------------------------- +---------+--------  ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.030.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.037.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.038.png)
+- | Alias  | Name  | Enabled | Refresh --+--------------------------+-------------------------------------- +---------+-------- 
 
 1 | ambari-2.7.4.0-118  | ambari Version - ambari-2.7.4.0-118  | Yes 
 
@@ -960,7 +960,7 @@ wget -nv http://public-repo-1.Acceldata.com/ambari/sles12/2.x/updates/2.7.4.0/am
 
 You should see the Ambari repositories in the list, similar to the following. Version values vary, depending on the installation. 
 ```
-- | Alias  | Name  | ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.043.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.044.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.017.png)![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.036.png)Enabled | Refresh ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.045.png)
+- | Alias  | Name  | Enabled | Refresh
 
 --+-------------------------- +--------------------------------------+---------+-------- 
 
@@ -1138,7 +1138,7 @@ Make sure that you chmod the script so it is executable by the user running the 
 
 The following script could be used to configure the Ambari Agent to use ‘nn1. Acceldata.local’ as the public host name. 
 ```
-#!/bin/sh ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.052.png)
+#!/bin/sh
 
 echo ‘nn1. Acceldata.local’ 
 ```
@@ -1167,7 +1167,7 @@ Make sure that you chmod the script so it is executable by the user running the 
 
 The following script could be used to have the Ambari Agent register with the ‘c1r1. Acceldata.local’ host name. 
 ```
-#!/bin/sh ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.053.png)
+#!/bin/sh 
 
 echo ‘c1r1. Acceldata.local’ 
 ```
@@ -1235,7 +1235,7 @@ ambari-agent stop
 
 "cluster1" : { 
 
-"c6400.ambari.apache.org" : "c6410.ambari.apache.org", ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.056.png)
+"c6400.ambari.apache.org" : "c6410.ambari.apache.org", 
 
 "c6401.ambari.apache.org" : "c6411.ambari.apache.org", .... 
 
@@ -1245,7 +1245,7 @@ ambari-agent stop
 ```
 where cluster1 is cluster name and "c6400.ambari.apache.org" : "c6410.ambari.apache.org"is the host names pair in the format: 
 ```
-[CURRENT\_HOST\_NAME] : [NEW\_HOST\_NAME] ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.057.png)
+[CURRENT\_HOST\_NAME] : [NEW\_HOST\_NAME] 
 ```
 
 5. Execute the following command on the ambari-server 
@@ -1755,7 +1755,7 @@ Where [AMBARI\_USER] is the Ambari user name, [AMBARI\_PASSWORD] is the Ambari u
 
 You must pre-load the Ambari database schema into your MySQL/MariaDB database using the schema script. Run the script in the same location where you find the Ambari-DDL-MySQL-CREATE.sql file. You should find the Ambari-DDL-MySQL-CREATE.sql file in the /var/lib/ambari-server/resources/ directory of the Ambari Server host, after you have installed Ambari Server. 
 ```
-mysql -u [AMBARI\_USER] -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.065.png)
+mysql -u [AMBARI\_USER] -p 
 
 CREATE DATABASE [AMBARI\_DATABASE]; USE [AMBARI\_DATABASE]; 
 
@@ -1863,7 +1863,7 @@ ambari-server setup --jdbc-db=oracle --jdbc-driver=/path/to/downloaded/ojdbc6.ja
 
 2. Create a user for Hive and grant it permissions. using the Oracle database admin utility: 
 ```
-- sqlplus sys/root as sysdba ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.068.png)
+- sqlplus sys/root as sysdba 
 
 CREATE USER [HIVE\_USER] IDENTIFIED BY [HIVE\_PASSWORD]; GRANT SELECT\_CATALOG\_ROLE TO [HIVE\_USER]; 
 
@@ -1903,7 +1903,7 @@ ambari-server setup --jdbc-db=mysql --jdbc-driver=/usr/share/java/mysql-connecto
 
 2. Create a user for Hive and grant it permissions. using the MySQL database admin utility: 
 ```
-- mysql -u root -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.069.png)
+- mysql -u root -p 
 
 CREATE USER '[HIVE\_USER]'@'localhost' IDENTIFIED BY '[HIVE\_PASSWORD]'; GRANT ALL PRIVILEGES ON \*.\* TO '[HIVE\_USER]'@'localhost'; 
 
@@ -1961,7 +1961,7 @@ Determine the appropriate database version and obtain the release drivers and .j
 
 using the PostgreSQL database admin utility: 
 ```
-echo "CREATE DATABASE [HIVE\_DATABASE];" | psql -U postgres ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.071.png)
+echo "CREATE DATABASE [HIVE\_DATABASE];" | psql -U postgres 
 
 echo "CREATE USER [HIVE\_USER] WITH PASSWORD '[HIVE\_PASSWORD]';" | psql -U 
 
@@ -2014,7 +2014,7 @@ Determine the appropriate Oracle database version and obtain the release drivers
 
 2. Create a user for OOZIE and grant it permissions. using the Oracle database admin utility: 
 ```
-- sqlplus sys/root as sysdba ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.072.png)
+- sqlplus sys/root as sysdba
 
 CREATE USER [OOZIE\_USER] IDENTIFIED BY [OOZIE\_PASSWORD]; GRANT ALL PRIVILEGES TO  [OOZIE\_USER]; 
 
@@ -2065,7 +2065,7 @@ Where [OOZIE\_USER] is the Oozie user name and [OOZIE\_PASSWORD] is the Oozie us
 
 The Oozie database must be created before loading the Oozie database schema. 
 ```
-- mysql -u root -p ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.074.png)
+- mysql -u root -p 
 
 CREATE DATABASE [OOZIE\_DATABASE] 
 ```
@@ -2097,7 +2097,7 @@ ambari-server setup --jdbc-db=postgres --jdbc-driver=/usr/share/java/postgresql-
 
 2. Create a user for Oozie and grant it permissions. Using the PostgreSQL database admin utility: 
 ```
-echo "CREATE DATABASE [OOZIE\_DATABASE];" | psql -U postgres ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.072.png)
+echo "CREATE DATABASE [OOZIE\_DATABASE];" | psql -U postgres 
 
 echo "CREATE USER [OOZIE\_USER] WITH PASSWORD '[OOZIE\_PASSWORD]';" | psql - U postgres 
 
@@ -2159,7 +2159,7 @@ grant all privileges on rangerkms.\* to rangerkms@'%. [YOUR\_DOMAIN\_NAME]' iden
 
 create database oozie; 
 
-grant all privileges on oozie.\* to 'oozie'@'localhost' identified by ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.077.png)'[YOUR\_PASSWORD]'; 
+grant all privileges on oozie.\* to 'oozie'@'localhost' identified by '[YOUR\_PASSWORD]'; 
 
 grant all privileges on oozie.\* to 'oozie'@'%. [YOUR\_DOMAIN\_NAME]' identified by '[YOUR\_PASSWORD]'; 
 
@@ -2390,7 +2390,7 @@ Ambari Server stopped
 
 2. Run db-purge-history. 
 ```
-- ambari-server db-purge-history --cluster-name [PROD] --from-date ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.080.png)2017-08-01 
+- ambari-server db-purge-history --cluster-name [PROD] --from-date 2017-08-01 
 
 Using python  /usr/bin/python 
 
@@ -2419,7 +2419,7 @@ Ambari Server 'db-purge-history' completed successfully.
 
 Using python  /usr/bin/python 
 
-Starting ambari-server ![](Aspose.Words.c09cecf7-790e-412f-97f3-55fca5106e21.082.png)
+Starting ambari-server 
 
 Ambari Server running with administrator privileges. 
 
