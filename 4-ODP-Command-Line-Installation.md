@@ -24,7 +24,7 @@ To run Open Source Data Platform, your system must meet minimum requirements.
 
 ### 1.1.1. Hardware Recommendations
 
-Although there is no single hardware requirement for installing ODP, there are some basic guidelines. A complete installation of ODP 2.6.0 consumes about 6.5 GB of disk space.
+Although there is no single hardware requirement for installing ODP, there are some basic guidelines. A complete installation of ODP 3.2.2 consumes about 8 GB of disk space.
 
 ### 1.1.2. Operating System Requirements
 
