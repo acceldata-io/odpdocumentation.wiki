@@ -86,7 +86,7 @@ The recommended maximum number of open file descriptors is 10000, or more. To ch
 
 ```
 ulimit -Sn
-<br/>
+
 ulimit -Hn
 ```
 
