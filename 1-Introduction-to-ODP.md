@@ -47,7 +47,7 @@ Official Apache component versions for ODP.
 
 | Name | Status |
 | --------------- | --------------- |
-|Java  | JDK 8 (Complete) <br> JDK 11 (TBD) |
+|Java  | JDK 1.8 (Complete) <br> JDK 11 (TBD) |
 
 
 ## Upcoming Releases
