@@ -573,7 +573,9 @@ Check to see if you need to delete your Additional NameNode, on the Ambari Serve
 
 curl -u [AMBARI\_USER]:[AMBARI\_PW] -H "X-Requested-By: ambari" -i -X GET [AMBARI\_PROTO]:// localhost:[AMBARI\_PORT]/api/v1/clusters/[CLUSTER\_NAME]/host\_components?HostRoles/ component\_name=NAMENODE
 
-If the items array contains two NameNodes, the Additional NameNode must be deleted. **Procedure**
+If the items array contains two NameNodes, the Additional NameNode must be deleted. 
+
+**Procedure**
 
 1. On the Ambari Server host, run the following command: curl -u [AMBARI\_USER]:[AMBARI\_PW] -H "X-Requested-By: ambari" -i -X DELETE [AMBARI\_PROTO]://localhost:[AMBARI\_PORT]/api/v1/clusters/[CLUSTER\_NAME]/hosts/ [ADDITIONAL\_NAMENODE\_HOSTNAME]/host\_components/NAMENODE
 1. Verify that the Additional NameNode has been deleted:
