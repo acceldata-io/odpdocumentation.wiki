@@ -7,6 +7,6 @@ Welcome to the ODP documentation. The contents of the documentation are as follo
 [5. ODP Command Line Installation](https://github.com/acceldata-io/odpdocumentation/wiki/4-ODP-Command-Line-Installation)  <br/>
 [6. Providing Authorization with Apache Ranger](https://github.com/acceldata-io/odpdocumentation/wiki/5-Providing-Authorization-with-Apache-Ranger)  <br/>
 [7. Administering HDFS](https://github.com/acceldata-io/odpdocumentation/wiki/7-Administering-HDFS)  <br/>
-[8 Configuring Ambari Authentication with LDAP AD](https://github.com/acceldata-io/odpdocumentation/wiki/8-Configuring-Ambari-Authentication-with-LDAP-AD)  <br/>
-[9 Managing and Monitoring a Cluster](https://github.com/acceldata-io/odpdocumentation/wiki/9-Managing-and-Monitoring-a-Cluster)  <br/>
+[8. Configuring Ambari Authentication with LDAP AD](https://github.com/acceldata-io/odpdocumentation/wiki/8-Configuring-Ambari-Authentication-with-LDAP-AD)  <br/>
+[9. Managing and Monitoring a Cluster](https://github.com/acceldata-io/odpdocumentation/wiki/9-Managing-and-Monitoring-a-Cluster)  <br/>
 [10. Managing High Availability](https://github.com/acceldata-io/odpdocumentation/wiki/Managing-High-Availability)  <br/>
