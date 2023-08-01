@@ -1,6 +1,6 @@
 Welcome to the ODP documentation. The contents are as follows. 
 
-[1. Introduction to ODP](https://github.com/acceldata-io/odpdocumentation/wiki/1-Introduction-to-ODP)
+[1. Introduction to ODP](https://github.com/acceldata-io/odpdocumentation/wiki/1-Introduction-to-ODP) <br/>
 [2. Ambari User Guide](https://github.com/acceldata-io/odpdocumentation/wiki/2-Ambari-User-Guide)
 [3. ODP User Guide](https://github.com/acceldata-io/odpdocumentation/wiki/3-ODP-User-Guide)
 [4. Ambari Administrator's Guide](https://github.com/acceldata-io/odpdocumentation/wiki/4.-Ambari-Administrator-Guide)
